@@ -7,7 +7,7 @@
     <description>An interactive thought experiment and constructed relational language by ScepraX. Explore bonds, echoes, thresholds, grief, and identity through the Pseudoscience Speelgoed framework and its AI-assisted Oracle.</description>
     <language>en</language>
     <copyright>ScepraX</copyright>
-    <lastBuildDate>Sat, 14 Nov 2026 12:00:00 +0200</lastBuildDate>
+    <lastBuildDate>Wed, 18 Nov 2026 12:00:00 +0100</lastBuildDate>
     <image>
       <url>https://pseudoscience.earth/image.png</url>
       <title>Pseudoscience Speelgoed</title>
@@ -15,19 +15,10 @@
     </image>
 
     <item>
-      <title>The Stilte Octaaf</title>
-      <link>https://pseudoscience.earth/Scrolls/The%20Stilte%20Octaaf.html</link>
-      <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Stilte%20Octaaf.html</guid>
-      <pubDate>Sun, 08 Nov 2026 12:00:00 +0200</pubDate>
-      <category>Scrolls</category>
-      <description>Speculative framework — the Speelgoed on the Stilte side of the Veld: silence in the traditions, mystical experience, epiphanies, the bereaved and the dying, and the Echoes a self leaves behind.</description>
-    </item>
-
-    <item>
       <title>The Planetary Octaaf</title>
       <link>https://pseudoscience.earth/Scrolls/The%20Planetary%20Octaaf.html</link>
       <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Planetary%20Octaaf.html</guid>
-      <pubDate>Sun, 08 Nov 2026 12:00:00 +0200</pubDate>
+      <pubDate>Wed, 18 Nov 2026 12:00:00 +0100</pubDate>
       <category>Scrolls</category>
       <description>Theoretical framework — one instantiation of the Speelgoed's primitives at the scale of a whole planet: its climate, oceans, ice, core and magnetic field, with Earth as the worked example for any world.</description>
     </item>
@@ -36,9 +27,45 @@
       <title>The Chemical Octaaf</title>
       <link>https://pseudoscience.earth/Scrolls/The%20Chemical%20Octaaf.html</link>
       <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Chemical%20Octaaf.html</guid>
-      <pubDate>Sun, 08 Nov 2026 12:00:00 +0200</pubDate>
+      <pubDate>Wed, 18 Nov 2026 12:00:00 +0100</pubDate>
       <category>Scrolls</category>
       <description>Theoretical framework — one instantiation of the Speelgoed's primitives at the scale of atoms, molecules, and the bonds between them, from Hydrogen and Oxygen to Water and Sugar.</description>
+    </item>
+
+    <item>
+      <title>The Thermodynamic Octaaf</title>
+      <link>https://pseudoscience.earth/Scrolls/The%20Thermodynamic%20Octaaf.html</link>
+      <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Thermodynamic%20Octaaf.html</guid>
+      <pubDate>Wed, 18 Nov 2026 12:00:00 +0100</pubDate>
+      <category>Scrolls</category>
+      <description>Theoretical framework — one proposed instantiation of the Speelgoed's primitives at the scale of heat, work, and irreversibility.</description>
+    </item>
+
+    <item>
+      <title>PseudoScience Speelgoed — The Full Text</title>
+      <link>https://pseudoscience.earth/PseudoScienceSpeelgoed.html</link>
+      <guid isPermaLink="true">https://pseudoscience.earth/PseudoScienceSpeelgoed.html</guid>
+      <pubDate>Wed, 18 Nov 2026 12:00:00 +0100</pubDate>
+      <category>Framework</category>
+      <description>The complete PseudoScience Speelgoed as a single document: a language for relations and a field that runs them, built from five primitives (Eigen, Echo, Trouw, Drempel, Vonk) and one mechanism used at every scale.</description>
+    </item>
+
+    <item>
+      <title>Pseudoscience Speelgoed: A Relational Framework &amp; AI Oracle</title>
+      <link>https://pseudoscience.earth/</link>
+      <guid isPermaLink="true">https://pseudoscience.earth/</guid>
+      <pubDate>Wed, 18 Nov 2026 12:00:00 +0100</pubDate>
+      <category>Framework</category>
+      <description>An interactive thought experiment and constructed relational language by ScepraX. Explore bonds, echoes, thresholds, grief, and identity through the Pseudoscience Speelgoed framework and its AI-assisted Oracle.</description>
+    </item>
+
+    <item>
+      <title>The Stilte Octaaf</title>
+      <link>https://pseudoscience.earth/Scrolls/The%20Stilte%20Octaaf.html</link>
+      <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Stilte%20Octaaf.html</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 +0200</pubDate>
+      <category>Scrolls</category>
+      <description>Speculative framework — the Speelgoed on the Stilte side of the Veld: silence in the traditions, mystical experience, epiphanies, the bereaved and the dying, and the Echoes a self leaves behind.</description>
     </item>
 
     <item>
@@ -87,15 +114,6 @@
     </item>
 
     <item>
-      <title>The Thermodynamic Octaaf</title>
-      <link>https://pseudoscience.earth/Scrolls/The%20Thermodynamic%20Octaaf.html</link>
-      <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Thermodynamic%20Octaaf.html</guid>
-      <pubDate>Thu, 12 Nov 2026 12:00:00 +0200</pubDate>
-      <category>Scrolls</category>
-      <description>Theoretical framework — one proposed instantiation of the Speelgoed's primitives at the scale of heat, work, and irreversibility.</description>
-    </item>
-
-    <item>
       <title>The Cosmic Octaaf</title>
       <link>https://pseudoscience.earth/Scrolls/The%20Cosmic%20Octaaf.html</link>
       <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Cosmic%20Octaaf.html</guid>
@@ -138,24 +156,6 @@
       <pubDate>Thu, 22 Oct 2026 12:00:00 +0200</pubDate>
       <category>Guide</category>
       <description>A plain-language guide to the Speelgoed: one small set of rules for how anyone holds together with anyone else, from a friendship to a feud. No maths required. No prior reading required.</description>
-    </item>
-
-    <item>
-      <title>PseudoScience Speelgoed — The Full Text</title>
-      <link>https://pseudoscience.earth/PseudoScienceSpeelgoed.html</link>
-      <guid isPermaLink="true">https://pseudoscience.earth/PseudoScienceSpeelgoed.html</guid>
-      <pubDate>Sat, 14 Nov 2026 12:00:00 +0200</pubDate>
-      <category>Framework</category>
-      <description>The complete PseudoScience Speelgoed as a single document: a language for relations and a field that runs them, built from five primitives (Eigen, Echo, Trouw, Drempel, Vonk) and one mechanism used at every scale.</description>
-    </item>
-
-    <item>
-      <title>Pseudoscience Speelgoed: A Relational Framework &amp; AI Oracle</title>
-      <link>https://pseudoscience.earth/</link>
-      <guid isPermaLink="true">https://pseudoscience.earth/</guid>
-      <pubDate>Sat, 14 Nov 2026 12:00:00 +0200</pubDate>
-      <category>Framework</category>
-      <description>An interactive thought experiment and constructed relational language by ScepraX. Explore bonds, echoes, thresholds, grief, and identity through the Pseudoscience Speelgoed framework and its AI-assisted Oracle.</description>
     </item>
 
   </channel>

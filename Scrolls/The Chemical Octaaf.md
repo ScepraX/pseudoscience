@@ -240,7 +240,7 @@ The Lexicon makes "the walk from God (😇) to Godin (😳)" the spine of every 
 
 §V.2 follows the ladder through both rungs of this entry: "There, Hydrogen is the God, fully Vol, and Oxygen the Godin, fully Leeg, and their Relatie is Water", and "In that Octaaf, Water is the God and hydrogen cyanide its Godin, the side that takes in what Water gives: the two together are formamide, every atom kept". Read with the lean of §2.1, both rungs hold.
 
-**The Atom rung.** In water, hydrogen has given and oxygen has received (§2.1). Their union releases Energie: 237.1 kJ of free energy per mole (§2.3). §III gives every Octaaf "Vol source, Leeg depth and the Medium they make", and §V.3 places the Medium between the two: "the space between a proton and an electron is the hydrogen atom’s own". It names no Medium for this rung. It is left open (§5, item 1).
+**The Atom rung.** In water, hydrogen has given and oxygen has received (§2.1). Their union releases Energie: 237.1 kJ of free energy per mole (§2.3). §III gives every Octaaf "Vol source, Leeg depth and the Medium they make", and §V.3 places the Medium between the two: "the separation between a proton and an electron is the hydrogen atom’s own". It names no Medium for this rung. It is left open (§5, item 1).
 
 **The Molecule rung.** Water and hydrogen cyanide join into formamide, HCN + H₂O → HCONH₂, with every atom kept. In that reaction Water gives: its oxygen offers a pair of electrons to the carbon of the C≡N group, which receives it. By the ledger of §2.1, Water is the giver and hydrogen cyanide the receiver, as §V.2 says. §V.2's Check adds that "from their chemistry come both the rings and the chains of life". **Grade: Correspondence.** This rung's Medium is not named either (§5, item 1).
 

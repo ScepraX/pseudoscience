@@ -252,7 +252,7 @@ The cellular Octaaf found a Trouw whose value depends on which member leads, and
 
 ### 3.5 The Triniteit: star, cold sky, and the air between
 
-§III gives every Octaaf "Vol source, Leeg depth and the Medium they make", and says that "no Octaaf exists without all three".
+§III gives every Octaaf "Vol source, Leeg depth and the Medium they make", and says that "no Octaaf stands without all three".
 
 **The mechanism.** A planet's climate runs between a hot source and a cold sink. Earth receives sunlight emitted at the Sun's surface temperature of about 5,800 K and returns the same energy to space as infrared at an effective temperature of about 255 K (§2.1). Because each infrared photon carries less energy, Earth sends out about 23 photons for every one it receives (computed for this entry, as the ratio of the two temperatures). That export of many low-energy photons for each high-energy one is what drives the weather, the ocean currents and life. Between source and sink the Medium turns over continually: the water in Earth's atmosphere is replaced on average every 8.9 days (van der Ent & Tuinenburg 2017).
 

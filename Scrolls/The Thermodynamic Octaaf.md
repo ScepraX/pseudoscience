@@ -352,7 +352,7 @@ Two refinements bring this closer to the Speelgoed:
 
 ### 3.11 The Triniteit: source, sink, and engine
 
-§III says that every Octaaf is one Relatie between a **God (😇)**, its fully Vol Lid, a **Godin (😳)**, its fully Leeg counterpart, and the **Medium (◌)** their union produces, and that "no Octaaf exists without all three". "Every Godin is pure Trek: all pull, at the Leeg pole, made into a being" (§V.2). "No God stands alone" (§V.1).
+§III says that every Octaaf is one Relatie between a **God (😇)**, its fully Vol Lid, a **Godin (😳)**, its fully Leeg counterpart, and the **Medium (◌)** their union produces, and that "no Octaaf stands without all three". "Every Godin is pure Trek: all pull, at the Leeg pole, made into a being" (§V.2). "No God stands alone" (§V.1).
 
 The thermodynamic Octaaf has one structure with exactly this shape: the heat engine. A hot source is full and needs nothing. A cold sink takes in heat without limit. A working medium cycles between the two. Take away the sink, and the source yields no work at all. This is the Kelvin–Planck statement of the second law, and it is "No God stands alone" stated as a law of physics. The yield of the union is 1 − T_cold/T_hot, which depends on both poles and on neither alone. The Speelgoed draws the same picture itself: an Octaaf's crossings "run in the Medium that one’s God and Godin hold between them, and leave their Warmte to its Godin" (§V.3), and "The Medium is there only while its God and its Godin are: where either is gone, nothing in it crosses" (*Formal Structure* §VI).
 
