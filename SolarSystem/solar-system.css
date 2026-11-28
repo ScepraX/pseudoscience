@@ -41,6 +41,7 @@ a:hover { color: var(--gold-bright); }
   touch-action: none;
   cursor: grab;
 }
+#sky.over-body { cursor: pointer; }
 #sky.dragging { cursor: grabbing; }
 
 .bar {

@@ -1,5 +1,6 @@
 import { BODIES, EPOCH_JD, G } from "./solar-system-data.js";
 import { SolarVeld } from "./solar-system-veld.js";
+import { PAST } from "./solar-system-past.js";
 
 const AU_KM = 149597870.7;
 const byName = new Map(BODIES.map((body) => [body.naam, body]));
@@ -17,6 +18,7 @@ const MIN_SCALE = 2;          // pixels per au
 const MAX_SCALE = 4e9;
 const FLIGHT = 1.1;           // seconds
 const TRAIL = 480;            // points kept per body
+const TRAIL_PER_TURN = 360;   // points per turn about its parent: a trail holds 1⅓ turns
 const FRAME_BUDGET = 12;      // milliseconds of Veld work per frame
 const CARRIED_OVER = 1;       // seconds over which the pace the Veld carries is read
 
@@ -72,11 +74,21 @@ function relative(name, to) {
   return { d, v, r: Math.hypot(d.x, d.y, d.z), speed: Math.hypot(v.x, v.y, v.z) };
 }
 
+// Each trail is spaced by its own turn about its parent, as it opened from
+// JPL, so a planet whose moon sets the pace of its looks still keeps more
+// than a few hours of its path.
+const trailEvery = new Map(BODIES.filter((body) => body.parent).map((body) => {
+  const parent = byName.get(body.parent);
+  const r = Math.hypot(body.state.x - parent.state.x, body.state.y - parent.state.y, body.state.z - parent.state.z);
+  const turn = 2 * Math.PI * Math.sqrt(r ** 3 / (G * (body.mass + parent.mass)));
+  return [body.naam, Math.max(60, turn / TRAIL_PER_TURN)];
+}));
+
 function sampleTrails() {
   const now = sky.moment;
   for (const body of BODIES) {
     if (!body.parent) continue;
-    const every = Math.max(60, 2 * sky.lookInterval(body.naam, reading[body.naam]));
+    const every = trailEvery.get(body.naam);
     if (now - (lastSample.get(body.naam) ?? -Infinity) < every) continue;
     lastSample.set(body.naam, now);
     const rel = relative(body.naam, body.parent);
@@ -101,11 +113,21 @@ function checkMeetings() {
   return null;
 }
 
+// The trails open with where JPL gives each body over its last turn before
+// the Veld opened; from there on, every point is the Veld's.
+function openTrails() {
+  trails.clear();
+  lastSample.clear();
+  for (const [name, points] of Object.entries(PAST)) {
+    trails.set(name, points.map(([x, y]) => ({ x, y })));
+    lastSample.set(name, sky.moment);
+  }
+}
+
 function restart() {
   sky = new SolarVeld();
   reading = sky.read().relaties;
-  trails.clear();
-  lastSample.clear();
+  openTrails();
   state.met = null;
   $("toast").hidden = true;
   setPlaying(true);
@@ -360,8 +382,12 @@ function drawBodies() {
   }
 }
 
+// Where each name stands on the canvas, so a click on it selects its body.
+let labelBoxes = [];
+
 function drawLabels() {
   const taken = [];
+  labelBoxes = taken;
   context.font = `12px ${getComputedStyle(document.body).fontFamily}`;
   context.textBaseline = "middle";
   const rank = (body) => ["star", "planet", "dwarf planet", "moon"].indexOf(body.kind);
@@ -376,6 +402,7 @@ function drawLabels() {
     const box = { x, y: s.y - 8, w: width, h: 16 };
     if (box.x > state.width || box.y > state.height || box.x + box.w < 0 || box.y + box.h < 0) continue;
     if (taken.some((t) => box.x < t.x + t.w + 4 && t.x < box.x + box.w + 4 && box.y < t.y + t.h && t.y < box.y + box.h)) continue;
+    box.naam = body.naam;
     taken.push(box);
     context.fillStyle = body.naam === state.selected
       ? "#f1d27c"
@@ -605,7 +632,11 @@ function wireControls() {
     }
   });
   canvas.addEventListener("pointermove", (event) => {
-    if (!pointers.has(event.pointerId)) return;
+    if (!pointers.has(event.pointerId)) {
+      // a hand over a body or its name may pick it
+      if (event.pointerType === "mouse") canvas.classList.toggle("over-body", !!bodyAt(event.clientX, event.clientY));
+      return;
+    }
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     if (pinch && pointers.size === 2) {
       const [a, b] = [...pointers.values()];
@@ -644,19 +675,33 @@ function wireControls() {
   canvas.addEventListener("dblclick", (event) => zoomBy(2.5, { x: event.clientX, y: event.clientY }));
 }
 
-function pick(x, y) {
+// The body under a point: its name where the point is on its label, else
+// the nearest body within reach.
+function bodyAt(x, y) {
+  const r = canvas.getBoundingClientRect();
+  const cx = x - r.left;
+  const cy = y - r.top;
+  if (state.show.labels) {
+    const label = labelBoxes.find((b) => cx >= b.x - 4 && cx <= b.x + b.w + 4 && cy >= b.y - 3 && cy <= b.y + b.h + 3);
+    if (label) return label.naam;
+  }
   let best = null;
   let bestDistance = Infinity;
   for (const body of BODIES) {
     if (!visibleBody(body.naam)) continue;
     const s = worldToScreen(at(body.naam));
-    const distance = Math.hypot(s.x - x, s.y - y) - bodyPixels(body);
+    const distance = Math.hypot(s.x - cx, s.y - cy) - bodyPixels(body);
     if (distance < bestDistance) {
       bestDistance = distance;
       best = body;
     }
   }
-  if (best && bestDistance <= 14) focusOn(best.naam, { zoom: false });
+  return best && bestDistance <= 14 ? best.naam : null;
+}
+
+function pick(x, y) {
+  const name = bodyAt(x, y);
+  if (name) focusOn(name, { zoom: false });
 }
 
 // --- Loop -------------------------------------------------------------------------
@@ -695,6 +740,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
+openTrails();
 resize();
 window.addEventListener("resize", resize);
 if (window.matchMedia("(max-width: 720px)").matches) {
@@ -718,5 +764,7 @@ window.SolarSystemPage = {
   zoomBy,
   setPlaying,
   push: (name, kind) => { focusOn(name, { zoom: false }); push(kind); },
-  setSpeed
+  setSpeed,
+  labels: () => labelBoxes.map((box) => ({ ...box })),
+  trails: () => trails
 };
