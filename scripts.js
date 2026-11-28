@@ -40,16 +40,33 @@
         raf = requestAnimationFrame(follow);
       } else { raf = null; }
     }
-    window.addEventListener("mousemove", function (e) {
-      tx = e.clientX; ty = e.clientY;
-      if (!body.classList.contains("cursor-active")) body.classList.add("cursor-active");
-      if (!raf) raf = requestAnimationFrame(follow);
-      var t = e.target;
-      var onLink = t.closest && t.closest("a,button,summary,input");
-      var onHam = t.closest && t.closest(".hamburger");
+    // what the halo stands over: a link lights it, the hamburger shapes it
+    function over(t) {
+      var onLink = t && t.closest && t.closest("a,button,summary,input");
+      var onHam = t && t.closest && t.closest(".hamburger");
       halo.classList.toggle("on-ham", !!onHam);
       halo.classList.toggle("on-link", !!onLink && !onHam);
+    }
+    window.addEventListener("mousemove", function (e) {
+      tx = e.clientX; ty = e.clientY;
+      // the system cursor stays until the halo has a place to stand
+      if (!body.classList.contains("cursor-active")) {
+        body.classList.add("cursor-active");
+        hx = tx; hy = ty;
+      }
+      if (!raf) raf = requestAnimationFrame(follow);
+      over(e.target);
     });
+    // scrolling moves the page under a pointer that stands still: read again
+    // what lies beneath it, once a frame
+    var reread = null;
+    window.addEventListener("scroll", function () {
+      if (reread || !body.classList.contains("cursor-active")) return;
+      reread = requestAnimationFrame(function () {
+        reread = null;
+        over(document.elementFromPoint(tx, ty));
+      });
+    }, { passive: true });
     window.addEventListener("mouseout", function (e) {
       if (!e.relatedTarget) body.classList.remove("cursor-active");
     });

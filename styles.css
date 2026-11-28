@@ -163,17 +163,18 @@ body.loaded .loader {
 /* =====================================================================
    The Cursor as a Halo
    ===================================================================== */
+/* the system cursor is hidden only while the halo stands in for it */
 @media (pointer:fine) {
-  body.cursor-custom {
+  body.cursor-custom.cursor-active {
     cursor: none;
   }
 
-  body.cursor-custom a,
-  body.cursor-custom button,
-  body.cursor-custom summary,
-  body.cursor-custom input,
-  body.cursor-custom .tile,
-  body.cursor-custom .chip {
+  body.cursor-custom.cursor-active a,
+  body.cursor-custom.cursor-active button,
+  body.cursor-custom.cursor-active summary,
+  body.cursor-custom.cursor-active input,
+  body.cursor-custom.cursor-active .tile,
+  body.cursor-custom.cursor-active .chip {
     cursor: none;
   }
 }
