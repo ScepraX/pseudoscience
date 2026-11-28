@@ -1,0 +1,114 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+
+import { Veld } from "../src/veld.js";
+import { SpeelgoedWet } from "../src/wetten/speelgoed.js";
+import { makeDeclaration } from "../test-support/fixtures.js";
+
+const VORMING = {
+  y0: 0.4, drempel: 0.5, leeg: 0.3,
+  waarden: { t0: 1, lam0: 3, ups: 0.3, upsR: 0.03, lean: 0.4, gR: 0.5, thetaA: 0.01, etaA: 0.05, thetaPi: 0.01 }
+};
+const START = {
+  W: 0.3,
+  thetaNew: 0.1,
+  step: 0.02,
+  nieuw: {
+    drempel: 0.6, leeg: 0.3, trouw: 0.2, zelfEigen: 0.05,
+    waarden: { D: 1, t0: 1, lam0: 3, ups: 0.3, upsR: 0.03, lean: 0.4, gR: 0.5, thetaA: 0.01, etaA: 0.05, thetaPi: 0.01 }
+  }
+};
+
+// One Solo, short of its Drempel, its Leeg and Zelf carrying it across: its
+// crossing towards Naar joins its own Trouw, a Winst past its Vol pole.
+function bearing() {
+  const declaration = makeDeclaration();
+  declaration.relaties = declaration.relaties.filter((relatie) => relatie.naam === "A");
+  declaration.octaven[0].vorming = structuredClone(VORMING);
+  declaration.octaven[0].start = structuredClone(START);
+  declaration.octaven[0].medium.outside = 40;
+  const band = declaration.relaties[0].spectra.Band;
+  Object.assign(band, { eigen: 0.2, drempel: 0.7, leeg: 0.5, trouw: 0.55, zelfEigen: 0.4, zelfEcho: 0.9, joined: false });
+  return declaration;
+}
+
+function run(declaration, until) {
+  const records = [];
+  const veld = Veld.open(declaration, { logger: { record: (record) => records.push(record) } });
+  try {
+    veld.advanceTo(until);
+  } catch (error) {
+    records.push({ kind: "error", what: { message: error.message } });
+  }
+  return { veld, records };
+}
+
+test("§XI: a Winst past the Vol pole bears one newborn for each θ_new of its excess", () => {
+  const { veld, records } = run(bearing(), 3);
+  assert.equal(records.find((record) => record.kind === "error"), undefined);
+  const start = records.find((record) => record.kind === "start");
+  assert.ok(start, "A must bear in this room");
+  assert.equal(start.relatie, "A");
+  assert.equal(start.what.newborns.length, Math.floor((start.what.excess + 1e-12) / START.thetaNew));
+  const births = records.filter((record) => record.kind === "forming" && record.what.birth && record.sequence > start.sequence - 50);
+  const handed = births.reduce((sum, record) => sum + record.what.trouw, 0);
+  assert.ok(Math.abs(handed - start.what.excess) < 1e-12, "the excess becomes the newborns' Trouw");
+  // Its books close: what it bore is booked as borne, every binding closes.
+  assert.ok(Math.abs(veld.read().octaven.General.snapshot.closure) < 1e-9);
+  assert.ok(veld.read("A").bore > 0);
+});
+
+test("§XI: a newborn is born across, carried by the parent that binds it most, until their Duo first crosses", () => {
+  const { veld, records } = run(bearing(), 3);
+  const start = records.find((record) => record.kind === "start");
+  assert.ok(start);
+  const name = start.what.newborns[0];
+  const birthMoment = start.moment;
+  const outAt = records.find((record) => record.kind === "change" && record.relatie === name && record.what.quantity === "carried");
+  const bond = `A–${name}`;
+  const bondCrossed = records.find((record) => record.kind === "crossing" && record.relatie === bond);
+  if (outAt) {
+    assert.ok(bondCrossed || records.some((record) => record.kind === "einde"), "it comes out at a crossing or an ending");
+    assert.ok(outAt.moment >= birthMoment);
+  } else {
+    assert.equal(veld.read(name).carriedBy, "A");
+  }
+  const born = veld.read().relaties[name];
+  if (born) assert.equal(born.kind, "Solo");
+});
+
+test("Schrift I §IV.3: where no Solo lives, the Veld turns, and the next opens with its Rouw as Trouw", () => {
+  const declaration = makeDeclaration();
+  declaration.octaven[0].vorming = structuredClone(VORMING);
+  for (const relatie of declaration.relaties) {
+    relatie.spectra.Band.trouw = relatie.leden.length === 0 ? 0.2 : relatie.spectra.Band.trouw;
+    if (relatie.leden.length === 0) relatie.spectra.Band.leeg = 0.05;
+  }
+  // Nothing holds these Solos: each ends at its first Vonk of its own.
+  for (const relatie of declaration.relaties.filter((r) => r.leden.length === 2)) relatie.spectra.Band.trouw = 0.01;
+  const { veld, records } = run(declaration, 10);
+  const turning = records.find((record) => record.kind === "einde" && record.relatie === null);
+  assert.ok(turning, "every Solo ends here, and the Veld turns");
+  assert.equal(turning.what.veld, "turning");
+  const turned = veld.read().octaven.General.snapshot.turned;
+  assert.deepEqual(turned.stilte, turning.what.stilte);
+  assert.ok(turned.stilte.Band > 0);
+
+  const next = makeDeclaration();
+  next.octaven[0].stilte = turned.stilte;
+  const opened = Veld.open(next);
+  const solos = next.relaties.filter((relatie) => relatie.leden.length === 0);
+  for (const relatie of solos) {
+    const expected = relatie.spectra.Band.trouw + turned.stilte.Band / solos.length;
+    assert.ok(Math.abs(opened.read(relatie.naam).spectra.Band.trouw - expected) < 1e-12);
+  }
+});
+
+test("a Veld that bore saves and loads with its newborns", () => {
+  const { veld, records } = run(bearing(), 3);
+  assert.ok(records.some((record) => record.kind === "start"));
+  const loaded = Veld.load(JSON.parse(JSON.stringify(veld.save())), { wetten: [SpeelgoedWet] });
+  assert.deepEqual(loaded.read(), veld.read());
+  loaded.advanceTo(5);
+  assert.ok(Math.abs(loaded.read().octaven.General.snapshot.closure) < 1e-9);
+});

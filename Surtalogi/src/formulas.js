@@ -1,0 +1,168 @@
+import {
+  eigenMotion,
+  eigenValueAt,
+  crossingMoment,
+  weightedCrossingMoment,
+  positivePart
+} from "./math.js";
+
+export function pole(value, threshold) {
+  return value > threshold ? 1 : 0;
+}
+
+export function bindingRead({ leeg, trouwZelf, poleZelf, sides }) {
+  return leeg + trouwZelf * poleZelf +
+    sides.reduce((sum, side) => sum + side.trouw * side.poleRead, 0);
+}
+
+export function bindingStanding({ leeg, trouwZelf, poleZelf, sides }) {
+  return leeg + trouwZelf * poleZelf +
+    sides.reduce((sum, side) => sum + side.trouw * side.poleStanding, 0);
+}
+
+export function vonkParts({ direction, eigenTrouw, eigenZelfPole, partners }) {
+  const self = direction * eigenTrouw * eigenZelfPole;
+  return Object.freeze([
+    self,
+    ...partners.map(
+      (partner) => direction * partner.trouw * partner.poleStanding
+    )
+  ]);
+}
+
+export function learnTrouw(trouw, parts, rho) {
+  return trouw + rho * parts.reduce((sum, part) => sum + part, 0);
+}
+
+export function tijd({
+  inherited,
+  positiveTrouw,
+  energyPerEfold
+}) {
+  return inherited * Math.exp(positiveTrouw / energyPerEfold);
+}
+
+// Formal Structure §II, Tijd: εᵢ = nᵢ · ( y⁺_ii·n_ii + Σⱼ y⁺_ij·nⱼ ), the
+// positive Trouw a Relatie holds in Naar-mode.
+export function energyHeld({ eigen, trouwZelf, poleZelf, partners }) {
+  return eigen * (
+    positivePart(trouwZelf) * poleZelf +
+      partners.reduce(
+        (sum, partner) =>
+          sum + positivePart(partner.trouw) * partner.poleOther,
+        0
+      )
+  );
+}
+
+// Formal Structure §VI, The Vonk: what one binding holds, its one Trouw once,
+// joined, and only where every side it binds stands across. A Solo's own
+// Trouw binds its Eigen and its Zelf; a Duo's binds its two sides.
+export function bindingEnergie({ trouw, joined, poles }) {
+  if (!joined) return 0;
+  return trouw * poles.reduce((product, pole) => product * pole, 1);
+}
+
+export function marge({ bindingAcross, threshold, trouwZelf }) {
+  return Math.min(
+    bindingAcross - threshold,
+    0.5 * trouwZelf +
+      positivePart(bindingAcross - trouwZelf - threshold)
+  );
+}
+
+// Formal Structure §II, Wijk: L̂ᵢ = L_◌ · exp( −η̂ᵢ / ‖υ‖ ).
+export function wijk({ mediumYield, marge, distortion }) {
+  if (!(distortion > 0)) return mediumYield;
+  return mediumYield * Math.exp(-positivePart(marge) / distortion);
+}
+
+// Formal Structure §II, Wijk: L_◌ = 1 − exp( −Δt / (τ_◌·tᵢ) ), how much one
+// look of a Zelf at itself can wear where no Marge holds it, Δt the time since
+// that Zelf last looked at itself.
+export function mediumYield({ elapsed, tauM, tijd }) {
+  return -Math.expm1(-elapsed / (tauM * tijd));
+}
+
+export function echoAlpha({
+  reach,
+  lookPace,
+  elapsed
+}) {
+  return 1 - Math.exp(-reach * lookPace * elapsed);
+}
+
+export function closeEcho({ echo, reading, alpha }) {
+  return echo + alpha * (reading - echo);
+}
+
+export function growGewenning({
+  gewenning,
+  gain,
+  signTrouw,
+  reach,
+  near
+}) {
+  return gewenning + gain * signTrouw * reach * near;
+}
+
+export function growDiepte({
+  diepte,
+  gain,
+  signTrouw,
+  reach,
+  near,
+  gewenning
+}) {
+  return diepte +
+    gain *
+      signTrouw *
+      positivePart(reach * near - Math.abs(gewenning));
+}
+
+export function fadeGewenning(value, fade) {
+  return (1 - fade) * value;
+}
+
+export function fadeDiepte(value, fade) {
+  return (1 - fade) * value;
+}
+
+// Formal Structure §III, Zin: Dᵢ·π̂ᵢⱼ·ζᵢⱼ, with ζ falling as Ẑ + ẑ grows.
+export function zinStrength({ trek, reach, gewenning, diepte, decay }) {
+  return trek *
+    reach /
+    (1 + decay * (Math.abs(gewenning) + Math.abs(diepte)));
+}
+
+// Formal Structure §IV, Waarneming: one Spectrum's term of
+// χᵢⱼ = Σ_C Dᵢ,C·πᵢⱼ·ζᵢⱼ·wᵢ,C, with Dᵢ,C in full where its Zin aims at j on C;
+// wᵢ,C = 1 where it aims at none on C, and J_ii / Jᵢ where it aims at another.
+export function lookClaim({
+  trek,
+  reach,
+  gewenning,
+  diepte,
+  decay,
+  aim,
+  greepZelf,
+  greep
+}) {
+  if (aim === "this") return trek * reach;
+  const w = aim === "none" ? 1 : greep > 0 ? greepZelf / greep : 1;
+  return zinStrength({ trek, reach, gewenning, diepte, decay }) * w;
+}
+
+export function gapHelling(previousGap, currentGap, elapsed) {
+  if (!(elapsed > 0) || previousGap === 0) return 0;
+  return -(currentGap - previousGap) / (elapsed * previousGap);
+}
+
+export {
+  eigenMotion,
+  eigenValueAt,
+  crossingMoment,
+  weightedCrossingMoment,
+  positivePart
+};
+

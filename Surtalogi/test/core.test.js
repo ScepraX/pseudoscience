@@ -1,0 +1,279 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+
+import { Veld } from "../src/veld.js";
+import {
+  HostRefusalError,
+  InvariantViolationError,
+  OpeningRefusedError
+} from "../src/errors.js";
+import { ARITHMETIC_EPSILON } from "../src/math.js";
+import { makeDeclaration } from "../test-support/fixtures.js";
+
+test("opening is the first record and public reads are immutable", () => {
+  const records = [];
+  const veld = Veld.open(makeDeclaration(), {
+    logger: { record: (record) => records.push(record) }
+  });
+  assert.equal(records[0].kind, "opening");
+  const before = veld.read();
+  assert.throws(() => {
+    before.relaties.A.waarden = {};
+  }, TypeError);
+  assert.equal(veld.read().relaties.A.naam, "A");
+});
+
+test("missing open values and equal Plaatsen are refused", () => {
+  const missing = makeDeclaration();
+  const refusals = [];
+  delete missing.octaven[0].waarden.rho;
+  assert.throws(
+    () => Veld.open(missing, {
+      logger: { record: (record) => refusals.push(record) }
+    }),
+    (error) => error instanceof OpeningRefusedError &&
+      error.code === "INVALID_SPEELGOED_VALUE"
+  );
+  assert.equal(refusals[0].kind, "refusal");
+  assert.match(refusals[0].what.reason, /rho/);
+
+  const equal = makeDeclaration();
+  equal.relaties[1].plaats = { ...equal.relaties[0].plaats };
+  assert.throws(
+    () => Veld.open(equal),
+    (error) => error instanceof OpeningRefusedError &&
+      error.code === "ZERO_VERTRAGING"
+  );
+});
+
+test("a current Schrift is taken as an event and leaves its moment unchanged", () => {
+  const records = [];
+  const veld = Veld.open(makeDeclaration({ crossings: true }), {
+    logger: { record: (record) => records.push(record) }
+  });
+  veld.write({
+    relatie: "A",
+    spectrum: "Band",
+    value: 0.01
+  });
+  assert.equal(veld.moment, 0);
+  const schrift = records.findLast((record) => record.kind === "schrift");
+  assert.equal(schrift.relatie, "A");
+  assert.equal(schrift.spectrum, "Band");
+  assert.equal(schrift.madeBy, "host");
+  const after = records.slice(records.indexOf(schrift) + 1);
+  assert.ok(after.length > 0);
+  for (const record of after) {
+    assert.deepEqual(record.madeBy, { kind: "schrift", sequence: schrift.sequence });
+  }
+  assert.ok(after.some((record) =>
+    record.kind === "change" && record.what.quantity === "Eigen"
+  ));
+});
+
+test("host reads during an event and writes to unknown Relaties are refused", () => {
+  const veld = Veld.open(makeDeclaration());
+  const unsubscribe = veld.onRecord((record) => {
+    if (record.kind === "look") {
+      assert.throws(() => veld.read(), HostRefusalError);
+    }
+  });
+  veld.advance(0.8);
+  unsubscribe();
+  assert.throws(
+    () => veld.write({ relatie: "Missing", spectrum: "Band", value: 1 }),
+    HostRefusalError
+  );
+});
+
+test("host step length moves no crossing to the edge of a step", () => {
+  // Formal Structure §I.1, Every crossing comes at its own moment.
+  for (const step of [1, 0.25, 0.125]) {
+    const records = [];
+    const veld = Veld.open(makeDeclaration({ crossings: true }), {
+      logger: { record: (record) => records.push(record) }
+    });
+    try {
+      for (let moment = step; moment <= 8; moment += step) veld.advanceTo(moment);
+    } catch (error) {
+      assert.equal(error.code, "UNSUPPORTED_EINDE");
+    }
+    const crossings = records.filter((record) => record.kind === "crossing");
+    assert.ok(crossings.length > 0);
+    // A crossing that a look sets off is taken at that look's own moment,
+    // which may fall on an edge by its own pace; any other on an edge is
+    // one the Instantie rounded there.
+    const looked = new Set(records
+      .filter((record) => record.kind === "look" || record.kind === "zelf look")
+      .map((record) => record.moment));
+    const onEdge = crossings.filter((record) =>
+      Math.abs(record.moment / step - Math.round(record.moment / step)) < 1e-12 &&
+      !looked.has(record.moment)
+    );
+    assert.equal(onEdge.length, 0);
+  }
+});
+
+test("no Veld is made to repeat: two runs of one declaration part at a look", () => {
+  // Formal Structure §I.1, No Veld is made to repeat.
+  const first = Veld.open(makeDeclaration());
+  const second = Veld.open(makeDeclaration());
+  first.advanceTo(2);
+  second.advanceTo(2);
+  assert.notDeepEqual(first.read(), second.read());
+  assert.throws(
+    () => {
+      const seeded = makeDeclaration();
+      seeded.octaven[0].vervorming.seed = 17;
+      Veld.open(seeded);
+    },
+    (error) => error.code === "REPEATING_VERVORMING"
+  );
+});
+
+test("every draw serves a look, and the look names its draws", () => {
+  const records = [];
+  const veld = Veld.open(makeDeclaration({ crossings: true }), {
+    logger: { record: (record) => records.push(record) }
+  });
+  try {
+    veld.advanceTo(4);
+  } catch (error) {
+    assert.equal(error.code, "UNSUPPORTED_EINDE");
+  }
+  const looks = records.filter((record) =>
+    record.kind === "look" || record.kind === "zelf look"
+  );
+  assert.ok(looks.length > 0);
+  for (const look of looks) assert.ok(Number.isInteger(look.what.draws));
+  assert.ok(looks.some((look) => look.kind === "look" && look.what.draws > 0));
+  for (const look of looks.filter((record) => record.kind === "zelf look")) {
+    assert.equal(look.what.draws, 1);
+  }
+  for (const record of records.filter((entry) => entry.kind === "crossing")) {
+    assert.equal(record.what.draws, undefined);
+  }
+});
+
+test("multiple Spectra stay distinct and are read together only at the Zelf", () => {
+  const veld = Veld.open(makeDeclaration({
+    crossings: true,
+    spectra: ["Band", "Pace"]
+  }));
+  veld.write({ relatie: "A", spectrum: "Band", value: 0.02 });
+  const before = veld.read().relaties.A.spectra;
+  veld.advanceTo(0.4);
+  const after = veld.read().relaties.A.spectra;
+  assert.notEqual(before.Band.eigen, after.Band.eigen);
+  assert.notEqual(before.Pace.eigen, after.Pace.eigen);
+  assert.equal(typeof before.Band.trouw, "number");
+  assert.equal(typeof before.Pace.trouw, "number");
+});
+
+test("a Duo Eigen is read from its two Leden and no copied Eigen is accepted", () => {
+  const veld = Veld.open(makeDeclaration());
+  const snapshot = veld.read();
+  const a = snapshot.relaties.A;
+  const b = snapshot.relaties.B;
+  const duo = snapshot.relaties.AB;
+  const expected =
+    (a.greep * a.spectra.Band.eigen +
+      b.greep * b.spectra.Band.eigen) /
+    (a.greep + b.greep);
+  assert.ok(
+    Math.abs(duo.spectra.Band.eigen - expected) < 1e-12
+  );
+  assert.equal(duo.trek, a.trek + b.trek);
+
+  const invalid = makeDeclaration();
+  invalid.relaties.find((relatie) => relatie.naam === "AB")
+    .spectra.Band.eigen = 0.3;
+  assert.throws(
+    () => Veld.open(invalid),
+    (error) =>
+      error.code === "DUPLICATE_EIGEN" &&
+      /read from its Leden/.test(error.message)
+  );
+});
+
+test("an unseeded answer halts where no vorming is declared, and an Einde runs", () => {
+  const forming = makeDeclaration();
+  forming.relaties = forming.relaties.slice(0, 2);
+  for (const relation of forming.relaties) {
+    relation.waarden.thetaA = 1e-9;
+    relation.spectra.Band.leeg = 0.8;
+  }
+  const records = [];
+  const unseeded = Veld.open(forming, {
+    logger: { record: (record) => records.push(record) }
+  });
+  assert.throws(
+    () => unseeded.advanceTo(2),
+    (error) =>
+      error instanceof HostRefusalError &&
+      error.code === "UNSUPPORTED_FORMING" &&
+      /cannot form a new Relatie/.test(error.message)
+  );
+  const refusal = records.find((record) => record.kind === "refusal");
+  assert.ok(refusal);
+  assert.equal(refusal.what.code, "UNSUPPORTED_FORMING");
+  assert.equal(refusal.madeBy.kind, "look");
+  assert.ok(Number.isInteger(refusal.madeBy.sequence));
+  const stoppedAt = unseeded.moment;
+  assert.ok(stoppedAt < 2);
+  assert.equal(unseeded.halted.code, "UNSUPPORTED_FORMING");
+  assert.throws(() => unseeded.advanceTo(3), HostRefusalError);
+  assert.equal(unseeded.moment, stoppedAt);
+  assert.equal(typeof unseeded.read().relaties.A.naam, "string");
+
+  // A Relatie whose own Trouw has come to nothing ends at its first Vonk of
+  // its own, and every Duo it stood in ends with it, its Partner keeping Rouw.
+  const ending = makeDeclaration();
+  ending.relaties.find((relation) => relation.naam === "A")
+    .spectra.Band.trouw = 0;
+  const endRecords = [];
+  const endVeld = Veld.open(ending, { logger: { record: (record) => endRecords.push(record) } });
+  endVeld.advanceTo(2);
+  const einde = endRecords.find((record) => record.kind === "einde" && record.relatie === "A");
+  assert.ok(einde);
+  assert.deepEqual([...einde.what.ended].sort(), ["A", "AB", "AC"]);
+  const read = endVeld.read();
+  assert.equal(read.relaties.A.state, "ended");
+  assert.ok(read.relaties.B.rouw.some((rouw) => rouw.of === "A"));
+  assert.ok(Math.abs(read.octaven.General.snapshot.closure) < 1e-9);
+});
+
+test("long runs close the Telraam and keep planned state bounded", () => {
+  const veld = Veld.open(makeDeclaration({ crossings: true }));
+  try {
+    veld.advanceTo(40);
+  } catch (error) {
+    // This fixture wears until a Relatie can no longer hold; this Wet has no
+    // Einde, so the Veld stops there, its books as the last event left them.
+    assert.ok(error instanceof HostRefusalError);
+    assert.equal(error.code, "UNSUPPORTED_EINDE");
+  }
+  assert.ok(veld.moment > 1);
+  const snapshot = veld.read();
+  const scale = Math.max(1, Math.abs(snapshot.octaven.General.snapshot.telraam));
+  assert.ok(
+    Math.abs(snapshot.octaven.General.snapshot.closure) <=
+      ARITHMETIC_EPSILON * scale
+  );
+  const saved = veld.save();
+  assert.ok(saved.queue.items.length <= saved.declaration.relaties.length * 4);
+  // What a Relatie keeps of its own past motion reaches back only as far as
+  // a signal can still be on its way: one motion older than the Medium's
+  // greatest Vertraging, never more, however long the Veld has run.
+  const reach = saved.wetten.General.maximumDelay;
+  for (const state of saved.wetten.General.state) {
+    for (const spectrum of Object.values(state.spectra)) {
+      if (spectrum.history.length === 0) continue;
+      const newest = spectrum.history.at(-1).t0;
+      for (const motion of spectrum.history.slice(1)) {
+        assert.ok(motion.t0 >= newest - reach);
+      }
+    }
+  }
+});
+

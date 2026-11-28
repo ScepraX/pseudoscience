@@ -1,8 +1,8 @@
 /* =====================================================================
    The Veld in Motion: drawing, panel and controls.
-   The simulation lives in veld-sim.js and knows nothing of this page.
-   Everything here reads the Veld and moves nothing in it, except a
-   Schrift the viewer writes.
+   The Veld runs in Surtalogi (veld-surtalogi.js), which knows nothing of
+   this page. Everything here reads the Veld and moves nothing in it, except
+   a Schrift the viewer writes and the strength of the sun.
    Gold leans towards Naar, white towards Van, black is Stilte.
    ===================================================================== */
 (function () {
@@ -54,10 +54,14 @@
   var ctx = canvas.getContext("2d");
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // ?embed=1 shows the field alone, as a card on the homepage runs it;
+  // ?speed=4 opens it at that speed
+  var opening = new URLSearchParams(location.search), embedded = opening.get("embed") === "1";
+  if (embedded) document.body.classList.add("embed");
+
   var state = {
-    running: !reduce, speed: 1, sel: null, selNode: null, follow: true, endedAt: 0,
-    seed: 1 + Math.floor(Math.random() * 99999), noiseSeed: 1 + Math.floor(Math.random() * 99999),
-    carry: 0, turn: null, genus: null
+    running: !reduce || embedded, speed: +opening.get("speed") || 1, sel: null, selNode: null, follow: true, endedAt: 0,
+    seed: 1, carry: 0, turn: null, genus: null
   };
   var TURN = 5, GENUS = 3;   // the pause of a turning, and how long its Genus is named, in seconds of the page
   var field = null, cssW = 0, cssH = 0, dpr = 1, L = 400;
@@ -75,23 +79,23 @@
     cssW = w; cssH = h; L = Math.min(w, h);
   }
 
-  // the values a new field opens with; a living Veld takes only Schriften
+  // the values a new field opens with; a living Veld takes only Schriften,
+  // and the sun
   function sliderParams() {
-    var D = Sim.DEFAULTS, f = +$("s-ups").value, nMax = +$("s-max").value;
-    return { ups: [D.ups[0] * f, D.ups[1] * f], warmte: +$("s-warmte").value, Lm: +$("s-lm").value,
-             nInit: Math.min(+$("s-init").value, nMax), nMax: nMax,
+    var D = Sim.DEFAULTS, f = +$("s-ups").value;
+    return { ups: [D.ups[0] * f, D.ups[1] * f], sun: +$("s-sun").value, nInit: +$("s-init").value,
              rho: +$("s-rho").value, y0: +$("s-y0").value, W: +$("s-w").value, reach: +$("s-reach").value };
   }
 
-  var query = new URLSearchParams(location.search), urlSeed = +query.get("seed") || 0;
+  var query = new URLSearchParams(location.search), urlSeed = +query.get("field") || 0;
   // a field opened from the settings; after a turning, a new Veld that
-  // begins with the old one's Rouw as its Trouw
+  // begins with the old one's Rouw as its Trouw. Each field is laid out by
+  // its number: nothing in an opening is drawn by chance
   function newField(keepSeed, turning) {
-    if (!keepSeed) { state.seed = urlSeed || 1 + Math.floor(Math.random() * 99999); urlSeed = 0; }
+    if (!keepSeed) { state.seed = urlSeed || (field ? state.seed + 1 : 1); urlSeed = 0; }
     if (!keepSeed && !turning) state.carry = 0;
-    state.noiseSeed = +query.get("noise") || 1 + Math.floor(Math.random() * 99999);
     resize();
-    field = new Field({ seed: state.seed, noiseSeed: state.noiseSeed, width: cssW, height: cssH, params: sliderParams(), carry: state.carry });
+    field = new Field({ seed: state.seed, width: cssW, height: cssH, params: sliderParams(), carry: state.carry });
     parts.length = 0; rings.length = 0; labels.length = 0;
     if (!turning) logLines.length = 0;
     state.sel = null; state.selNode = null; state.follow = true;
@@ -100,11 +104,11 @@
     pending.textContent = "";
     // ?warm=60 starts the field 60 seconds in; with reduced motion it starts 30 s in
     var warm = turning ? 0 : Math.min(+(query.get("warm") || (reduce ? 30 : 0)), 1800), opened = field.nodes.length;
-    for (var w = 0; w < warm * 10; w++) field.advance(0.1);
+    for (var w = 0; w < warm * 10; w++) { field.advance(0.1); if (w % 10 === 9) field.settle(); }
+    field.settle();
     field.events = [];
     if (turning) addLog("The Genus of a new Veld: its " + field.nodes.length + " Solos begin with the old one's Rouw as their Trouw, " +
-      fmt(field.carried, 3) + " among them, on top of what each draws" +
-      (Math.abs(field.left) >= 0.0005 ? ", and the " + fmt(field.left, 3) + " none could hold stays in Stilte." : "."));
+      fmt(field.carried, 3) + " shared among them, on top of what each opens with.");
     else addLog("A new field: " + opened + " Solos, each held by its Zelf, none bound yet.");
     renderLog();
     updatePanel(true);
@@ -242,7 +246,7 @@
             label("Start", c.x, c.y - 16, GOLDB);
           });
           if (d) addLog("Start: " + pair(d) + " hold more than their Vol pole, and " + ev.nodes.map(nm).join(", ") +
-            (ev.nodes.length > 1 ? " are born, each bound to both." : " is born, bound to both."));
+            (ev.nodes.length > 1 ? " are born, each bound to the two of them as one." : " is born, bound to the two of them as one."));
           else addLog("Start: " + nm(ev.parent) + " holds more than its Vol pole, and " + ev.nodes.map(nm).join(", ") +
             (ev.nodes.length > 1 ? " are born, each bound to it alone." : " is born, bound to it alone."));
           break;
@@ -848,14 +852,16 @@
 
     // the Telraam
     var Lg = field.ledger, inSolo = 0, inDuo = 0;
-    for (i = 0; i < field.nodes.length; i++) { var s = field.nodes[i]; if (s.state === "live") inSolo += s.yS * s.e.n * s.zs.n; }
+    for (i = 0; i < field.nodes.length; i++) { var s = field.nodes[i]; if (s.state === "live") inSolo += s.energie || 0; }
     for (i = 0; i < field.duos.length; i++) inDuo += duoEps(field.duos[i]);
     var cl = field.closure(), ok = Math.abs(cl) < 1e-9 * Math.max(1, field.base);
     $("telraam").innerHTML =
       row("Held by the Zelfs of Solos", inSolo.toFixed(4)) +
       row("Held by Duos", inDuo.toFixed(4)) +
-      row("Warmte of the Medium", field.warmte.toFixed(4)) +
-      row("ε + T◌, as it opened", (inSolo + inDuo + field.warmte).toFixed(4) + " · " + field.base.toFixed(4)) +
+      row("Warmte, as each stretch and Relatie last booked it", field.warmte.toFixed(4)) +
+      row("Given by the God · taken up by the Godin", "+" + field.given().toFixed(3) + " · −" + field.takenUp().toFixed(3)) +
+      row("ε + T◌ · as it opened, with what was given and taken up", (inSolo + inDuo + field.warmte).toFixed(4) + " · " +
+        (field.base + field.given() - field.takenUp()).toFixed(4)) +
       row("Winst (+) · Verlies (−), all told", "+" + Lg.winst.toFixed(3) + " · −" + Lg.verlies.toFixed(3)) +
       row("Account", ok ? "closes at every Vonk" : "off by " + cl.toExponential(2), ok ? "ok" : "bad");
 
@@ -878,7 +884,9 @@
     var gtxt = Object.keys(counts).map(function (k) { return k + (counts[k] > 1 ? " ×" + counts[k] : ""); }).join(", ") || "none now";
     var st = field.stats;
     $("fieldstats").innerHTML =
-      row("Solos", live + " of at most " + P.nMax) +
+      row("Solos", live) +
+      row("The sun: what the God gives", fmt(P.sun) + " Warmte a second") +
+      row("Warmte the Medium holds", fmt(field.medium(), 2) + " (" + fmt(field.temperature(), 2) + " where the Solos stand)") +
       row("Their Zelf's Trouw worn below 0.001", worn + " now") +
       row("Relaties", field.duos.length + " (" + naar + " in Naar)") +
       row("Bound in Naar, three or more", gtxt) +
@@ -887,10 +895,10 @@
       row("Waiting on Warmte now", hungry) +
       row("Held bound by what a parting lacks", bound + " now") +
       row("Relaties ended", (st.eindes + st.scheidingen + st.partners) + " (Einde " + st.eindes + ", Scheiding " + st.scheidingen + ")") +
-      row("Born at a Start", st.born + (st.unborn ? " (" + st.unborn + " held overfull: no room)" : "")) +
+      row("Born at a Start", st.born) +
       row("Run for", Math.floor(field.t) + " s") +
-      (field.carry ? row("Begun with the old Veld's Rouw", fmt(field.carried, 3) + " Trouw" +
-        (Math.abs(field.left) >= 0.0005 ? " (" + fmt(field.left, 3) + " in Stilte)" : "")) : "");
+      (field.carry ? row("Begun with the old Veld's Rouw", fmt(field.carried, 3) + " Trouw") : "") +
+      (field.halted ? row("Halted", esc(field.halted), "bad") : "");
     syncChips($("field-duos"), field.duos.map(function (d) {
       return { id: d.id, text: d.a.name + "–" + d.b.name + " · " + (d.e.n ? "Naar" : "Van") };
     }), "none yet");
@@ -969,7 +977,7 @@
       row("Vol/Leeg", fmt(n.vol) + " (Leeg S " + fmt(n.S) + ", its Zelf's Trouw " + fmtT(n.yS, 3) + ")") +
       row("Eigen x · Drempel θ", fmt(x) + " · " + fmt(n.th) + (n.e.n ? " (Naar)" : " (Van)")) +
       row("Binding read · as it stands", fmt(field.bindingSolo(n)) + " · " + fmt(field.standing(n))) +
-      row("Self-Echo · self-gap", fmt(n.eS) + " · " + fmt(x - n.eS)) +
+      row("self-Echo · self-gap", fmt(n.eS) + " · " + fmt(x - n.eS)) +
       row("Its Zelf", (n.zs.n ? "holds it across" : "does not hold it") +
         (Math.abs(n.yS) < 0.001 ? ", its Trouw worn almost to nothing; " +
           (n.duos.some(function (d) { return d.y > 0; }) ? "its Leeg and its Relaties hold it" : "its Leeg alone holds it") : "")) +
@@ -1096,10 +1104,11 @@
   on("play", function () { setRunning(!state.running); });
   on("replay", function () {
     newField(true);
-    addLog("The same field again, with new Vervorming in its looks: it parts from the last run at its first look.");
+    addLog("The same field again: its looks draw their Vervorming anew, and it parts from the last run at its first look.");
   });
   on("newfield", function () { newField(false); });
   Array.prototype.forEach.call(document.querySelectorAll("[data-speed]"), function (btn) {
+    btn.setAttribute("aria-pressed", +btn.getAttribute("data-speed") === state.speed ? "true" : "false");
     btn.addEventListener("click", function (ev) {
       if (ev.detail) btn.blur();
       state.speed = +btn.getAttribute("data-speed");
@@ -1111,14 +1120,30 @@
     var el = $(id), out = $(id + "-v");
     function upd(ev) {
       out.textContent = (+el.value).toFixed(digits);
-      if (ev && field) pending.textContent = "These values open the next field: press Replay or New field.";
+      if (!ev || !field) return;
+      // the viewer is the sun: its strength reaches the living Veld at once
+      if (id === "s-sun") { sunChanged = true; return; }
+      pending.textContent = "These values open the next field: press Replay or New field.";
     }
     el.addEventListener("input", upd);
     upd();
   }
   // the sliders open at the values this Instantie chose
-  var SLIDERS = { "s-ups": [1, 2], "s-warmte": ["warmte", 2], "s-lm": ["Lm", 2], "s-init": ["nInit", 0], "s-max": ["nMax", 0],
+  var SLIDERS = { "s-ups": [1, 2], "s-sun": ["sun", 2], "s-init": ["nInit", 0],
                   "s-rho": ["rho", 2], "s-y0": ["y0", 2], "s-w": ["W", 2], "s-reach": ["reach", 2] };
+  var sunChanged = false;
+  // the sun set on release, and while the hand moves it at most a few times a second
+  function shine() {
+    if (!sunChanged || !field) return;
+    sunChanged = false;
+    var v = +$("s-sun").value;
+    if (v === field.P.sun) return;
+    var up = v > field.P.sun;
+    field.setSun(v);
+    addLog("The sun " + (up ? "shines stronger" : "weakens") + ": the Veld's God gives " + fmt(v) + " Warmte a second.");
+  }
+  setInterval(shine, 250);
+  $("s-sun").addEventListener("change", shine);
   function setDefaults() {
     Object.keys(SLIDERS).forEach(function (id) {
       var k = SLIDERS[id][0];
@@ -1131,13 +1156,9 @@
   // presets: the same field again under other values. Characters, not Octaven
   var PRESETS = {
     instantie: { v: {}, note: "The values this page opens with." },
-    cold: { v: { "s-warmte": 0.6, "s-ups": 0.7, "s-lm": 0.03 },
-      note: "Little Warmte, little Vervorming and little wear: about a fifth as many Relaties form, and the field stays quiet." },
-    hot: { v: { "s-warmte": 1.4, "s-ups": 1.2, "s-lm": 0.07 },
-      note: "Much Warmte, Vervorming and wear: Relaties form and end nearly three times as often, and the field fills to its limit." },
     deep: { v: { "s-rho": 0.9, "s-y0": 0.9 },
       note: "Each Vonk moves its Trouw far, and every Relatie opens deep: bonds run about twice as deep." },
-    crowd: { v: { "s-init": 24, "s-max": 32, "s-reach": 0.25 },
+    crowd: { v: { "s-init": 24, "s-reach": 0.25 },
       note: "Many Solos, each reaching only those near it." }
   };
   Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function (btn) {
@@ -1182,6 +1203,7 @@
         simDt += step;
         if (performance.now() - t0 > 12) break;
       }
+      field.settle();
       pace = 0.9 * pace + 0.1 * simDt / dt;
       var shown = state.speed > 1 && pace < 0.85 * state.speed ? "running at " + Math.round(pace) + "×" : "";
       if (shown !== paceShown) { paceShown = shown; $("pace").textContent = shown; }

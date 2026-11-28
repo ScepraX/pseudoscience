@@ -127,6 +127,7 @@ layout: null
   <link rel="icon" href="image.svg" type="image/svg+xml" />
   <link rel="icon" href="image.png" sizes="any" type="image/png" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="animations.css" />
   <noscript>
     <style>
       #Speelgoed-reveal {
@@ -161,7 +162,7 @@ layout: null
     <div class="menu-inner">
       <ul class="menu-pages">
         <li><a href="#" id="menu-top-link">&#8593; Return to Bron</a></li>
-        <li><a href="Veld/index.html">&amp; The Veld in Motion</a></li>
+        <li><a href="#visions">&#9673; The Visions</a></li>
       </ul>
       <div id="menu-chapters"></div>
     </div>
@@ -255,7 +256,7 @@ layout: null
       </g>
     </svg>
 
-    <section class="orb-stage">
+    <section class="orb-stage" id="visions">
       <div class="crystal-ball" id="crystal-ball" role="button" tabindex="0" aria-expanded="false"
         aria-controls="Speelgoed-reveal">
         <svg class="svg-ball" viewBox="0 0 240 270" aria-hidden="true" focusable="false">
@@ -288,6 +289,8 @@ layout: null
             yourself</small></button>
         <button class="choice" id="ask-oracle" aria-expanded="false" aria-controls="ask-panel"><b>Ask the
             Oracle</b><small>let an AI gaze for you</small></button>
+        <button class="choice" id="watch-it-move" aria-expanded="false"><b>Have a
+            vision</b><small>see what the Oracle sees</small></button>
       </div>
     </section>
     <section class="copy-panel" id="ask-panel" hidden>
@@ -406,6 +409,7 @@ No Masker is **demanded**. No Drempel is **forced**. We **step** into this Relat
 
   <script src="speelgoed.js"></script>
   <script src="scripts.js"></script>
+  <script src="animations.js"></script>
 </body>
 
 </html>

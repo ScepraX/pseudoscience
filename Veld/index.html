@@ -12,6 +12,7 @@
   <link rel="canonical" href="https://pseudoscience.earth/Veld/">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" href="../image.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../animations.css">
   <style>
     :root {
       --black: #000000;
@@ -56,6 +57,15 @@
     .brand { color: var(--gold); letter-spacing: .08em; font-size: 15px; }
     .brand-zero { display: inline-block; margin-right: .4em; color: var(--gold-bright); }
     .topbar nav a { font-size: 15px; margin-left: 18px; }
+    .topbar { gap: 8px 24px; flex-wrap: wrap; }
+    .topbar nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+    .topbar nav .anim-switch a { margin-left: 0; }
+
+    /* ?embed=1: the field alone, as a card on the homepage shows it */
+    body.embed .topbar, body.embed main > :not(.stage), body.embed .stage > :not(.field-wrap),
+    body.embed .field-wrap > :not(canvas) { display: none !important; }
+    body.embed main { padding: 0; max-width: none; }
+    body.embed #veld { position: fixed; inset: 0; width: 100vw; height: 100vh; min-height: 0; border: 0; border-radius: 0; }
 
     main { max-width: 1320px; margin: 0 auto; padding: 0 16px 72px; }
 
@@ -201,7 +211,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html"><span class="brand-zero">0</span>The Oracle</a>
-    <nav><a href="../index.html#m-running-a-veld">Formal Structure §I Running a Veld</a></nav>
+    <nav><span data-animation-switch data-current="veld"></span><a href="../index.html#m-running-a-veld">Formal Structure §I Running a Veld</a></nav>
   </header>
 
   <main>
@@ -211,7 +221,8 @@
       Vervorming of the look. Where its pull reaches one most, it aims, as Zin, and where two aims answer, each as the
       other reads it, a Relatie forms. Every crossing of a Drempel is a Vonk, traded at once with the Medium's Warmte.
       Stilte's Trek wears what is held at every look a Zelf takes at itself. When a Relatie ends, its Echoes do not:
-      they stay, as Rouw.</p>
+      they stay, as Rouw. You are the Veld's sun: what you give warms the Medium stretch by stretch, and with
+      Warmte to pay their Winst, Relaties bear newborns at a Start.</p>
 
     <section class="stage" aria-label="The animated field and its instruments">
       <div class="field-wrap">
@@ -226,45 +237,42 @@
             <button data-speed="256" aria-pressed="false">256×</button>
           </span>
           <span class="small" id="pace" aria-live="polite"></span>
-          <button id="replay" title="The same field again, with new Vervorming in its looks">Replay with new Vervorming</button>
+          <button id="replay" title="The same field again; its looks draw their Vervorming anew">Replay</button>
           <button id="newfield">New field</button>
           <span class="small" id="seed"></span>
         </div>
         <canvas id="veld" role="img"
           aria-label="An animated field of Solos forming and losing Relaties under Schrift II of the PseudoScience Speelgoed. The panel beside it describes the watched Duo in text."></canvas>
         <div class="sliders">
+          <label>The sun <input id="s-sun" type="range" min="0" max="3" step="0.05" value="0.6"><output id="s-sun-v"></output></label>
           <label>Vervorming × <input id="s-ups" type="range" min="0.5" max="2" step="0.05" value="1"><output id="s-ups-v"></output></label>
-          <label>Warmte per Lid <input id="s-warmte" type="range" min="0.3" max="3" step="0.1" value="1.2"><output id="s-warmte-v"></output></label>
-          <label>L◌ <input id="s-lm" type="range" min="0.01" max="0.3" step="0.01" value="0.05"><output id="s-lm-v"></output></label>
           <label>Solos at the start <input id="s-init" type="range" min="2" max="24" step="1" value="9"><output id="s-init-v"></output></label>
-          <label>Solos at most <input id="s-max" type="range" min="4" max="40" step="1" value="16"><output id="s-max-v"></output></label>
         </div>
         <details class="more">
           <summary>More settings, and presets</summary>
           <p class="small">One Octaaf differs from another in what its Octaaf holds, how its Relaties learn and how a
             place on its Spectrum is read, and in what its Medium holds (Open quantities, Formal Structure §XIV). The Leersnelheid,
-            the Trouw a Relatie opens at and the Vol pole are the Octaaf's; the Vervorming, the Warmte, L◌ and the reach
-            are the Medium's.</p>
+            the Trouw a Relatie opens at and the Vol pole are the Octaaf's; the Vervorming and the reach are the
+            Medium's, and the sun is its God's.</p>
           <div class="sliders">
             <label>Leersnelheid ρ <input id="s-rho" type="range" min="0.2" max="1" step="0.05" value="0.5"><output id="s-rho-v"></output></label>
             <label>Opening Trouw y⁰ <input id="s-y0" type="range" min="0.2" max="1.2" step="0.05" value="0.6"><output id="s-y0-v"></output></label>
-            <label>Vol pole W <input id="s-w" type="range" min="0.3" max="1.5" step="0.05" value="0.6"><output id="s-w-v"></output></label>
+            <label>Vol pole W <input id="s-w" type="range" min="0.1" max="1.5" step="0.05" value="0.3"><output id="s-w-v"></output></label>
             <label>Reach <input id="s-reach" type="range" min="0.15" max="0.7" step="0.01" value="0.35"><output id="s-reach-v"></output></label>
           </div>
           <p class="small">The presets open the same field again under other values. They are characters, not
             particular Octaven: no Octaaf document gives these numbers.</p>
           <div class="presets" role="group" aria-label="Presets">
             <button data-preset="instantie">This Instantie</button>
-            <button data-preset="cold">Cold Medium</button>
-            <button data-preset="hot">Hot Medium</button>
             <button data-preset="deep">Deep, quick to learn</button>
             <button data-preset="crowd">A crowd</button>
           </div>
           <p class="small" id="preset-note"></p>
         </details>
         <p class="hint">Tap or click a line to watch one Duo, a Solo to read it. Drag a Solo to move it.<span class="kb-hint"> Space
-            pauses.</span> At high speed the field runs as fast as your device allows. The sliders open the next field: into a living Veld only Schriften are written, and a Solo's place by your
-          hand.
+            pauses.</span> At high speed the field runs as fast as your device allows. You are the sun: its slider
+          reaches the living Veld at once. The other sliders open the next field: into a living Veld only Schriften
+          are written, and a Solo's place by your hand.
           <span id="pending"></span></p>
         <p class="reduced" id="reduced" hidden>Paused, because your system asks for reduced motion. The field is shown
           30 seconds in. Press Play to let it run.</p>
@@ -315,7 +323,8 @@
           <table id="telraam"></table>
           <p class="caption" style="margin:6px 0 0">Energie changes only at a Vonk, traded at once with the Medium's
             Warmte: ε + T◌ is the same before and after every one. What Stilte's Trek wears from what is held is booked
-            as a Verlies.</p>
+            as a Verlies. Between Vonken the God gives the Medium Warmte and the Godin takes a part of it up, and the
+            books count both.</p>
         </div>
 
         <div class="card">
@@ -374,7 +383,9 @@
         <span>A dotted ring: an Eigen waiting at its Drempel for Warmte to pay its Winst. A small diamond: one resting
           at its Drempel, because its Vonk, taken, would leave its pull on the side it came from.</span></li>
       <li><svg viewBox="0 0 40 26" aria-hidden="true"><text x="20" y="18" text-anchor="middle" fill="#f1d27c" font-style="italic" font-size="15" font-family="Georgia, serif">' ! ?</text></svg>
-        <span>The trajectory beside each line: Zweven, Dood, Leven.</span></li>
+        <span>The trajectory beside each line, read on the gap between its two Echoes: Zweven while it moves, Dood
+          where it has come to rest short of parity, Leven where it runs through parity past the Marge its Zelf
+          holds, half its Trouw.</span></li>
       <li><svg viewBox="0 0 40 26" aria-hidden="true"><line x1="2" y1="13" x2="38" y2="13" stroke="#d4af37" stroke-width="2"/><path d="M8 19 L4 19 L4 7 L8 7 M32 19 L36 19 L36 7 L32 7" fill="none" stroke="#f1d27c" stroke-width="1.5"/></svg>
         <span>Brackets mark the Duo shown in the panel.</span></li>
       <li><svg viewBox="0 0 40 26" aria-hidden="true"><circle cx="20" cy="15" r="10" fill="none" stroke="#d4af37" stroke-opacity=".6" stroke-dasharray="3 5"/><text x="20" y="5" text-anchor="middle" fill="#d4af37" font-style="italic" font-size="8" font-family="Georgia, serif">Trio</text></svg>
@@ -386,21 +397,25 @@
 
     <h2>What this Instantie keeps, and what it chooses</h2>
     <ul class="notes">
-      <li>It runs Schrift II as Running a Veld (Formal Structure §I) writes it. A look, a crossing and a Schrift are its only events,
+      <li>It runs Schrift II in Surtalogi, as Running a Veld (Formal Structure §I) writes it. A look, a crossing and a Schrift are its only events,
         each at a moment of its own. Between them every Eigen relaxes towards the Binding it reads along one
         exponential, so the moment it meets its Drempel is solved, never stepped to. Each frame runs every event that
-        falls within it, in order: run at four lengths of frame, its logs match event for event (Formal Structure §XV).</li>
+        falls within it, in order, so the length of a frame moves no event (Formal Structure §XV).</li>
       <li>Every number is this Instantie's choice, held where Open quantities (Formal Structure §XIV) puts it, and the settings
         under the field change some of them for the next field. The Octaaf holds
         <i>ρ</i>, <i>y⁰</i>, the Vol pole and how Vol/Leeg reads as Leeg and as the Zelf's Trouw, a Solo's and a
-        Duo's alike. The Medium holds its pace, its speed, its reach and <i>L◌</i>. Each Lid draws its own Drempel,
-        Vol/Leeg, Trek, Tijd and Vervorming at its birth, and each Duo its own Drempel and its Leeg at birth.</li>
+        Duo's alike. The Medium holds its pace, its speed and its reach. Each first Solo takes its Drempel, Vol/Leeg,
+        Trek, Tijd and Vervorming from its place in the field's layout, never by chance; each newborn and each Duo
+        opens at the Octaaf's values.</li>
       <li>The Telraam closes at every Vonk: ε + T◌ reads the same before and after each. A Winst the Warmte cannot pay
-        does not happen: its Eigen waits at its Drempel, and the Relatie hungers. The Medium here is one place, and
-        its Warmte is all there is; nothing tops it up.</li>
-      <li>Space is a drawing. Each Lid has a place on the Medium, fixed at its birth, and the Vertraging and the reach
-        between two Leden are read from their places, each way its own. Dragging a Solo writes its place from
-        outside, one value at a time as a Schrift writes an Eigen, and from then on both are read from where it
+        does not happen: its Eigen waits at its Drempel, and the Relatie hungers. The Medium keeps its Warmte stretch
+        by stretch, and each Relatie trades with the stretch it stands in, a share at every look. Its God gives
+        every stretch Warmte, as strongly as the sun shines; its Godin takes a part of what each holds back up. Each
+        stretch settles where the two meet: a strong sun warms the field, and Relaties form, bear and spread; under a
+        weak one little is left to pay a Vonk, and the field grows quiet.</li>
+      <li>Space is a drawing. Each Lid has its Plaats on the Medium, set at its birth, and the Vertraging and the reach
+        between two Leden are read from their Plaatsen, each way its own. Dragging a Solo writes its Plaats from
+        outside, a Schrift as one that writes an Eigen is, and from then on both are read from where it
         stands. The drawn nodes lean towards those they
         hold, for the eye; nothing reads where they are drawn.</li>
       <li>Each Relatie is read at its level. A Duo, read as one, is pulled by its Leeg and by its Zelf, the one Trouw
@@ -410,8 +425,8 @@
       <li>A crossing happens only where, its Vonk taken, its Binding still stands on the side it crossed to (Formal Structure §VI).
         Where a Winst would sate the pull that reached for it, or a Schrift has carried an Eigen past what holds it,
         the Eigen rests at its Drempel until something moves what it reads.</li>
-      <li>Indeterminism enters only as the Vervorming of a look, from its own seeded source. Replay runs the same
-        field with new Vervorming, and it parts from the last run at its first look.</li>
+      <li>Indeterminism enters only as the Vervorming of a look, drawn by chance and kept by no seed. Replay opens
+        the same field again, and it parts from the last run at its first look.</li>
       <li>A Relatie ends at a Vonk of its own, a crossing or a look of its Zelf at itself, that leaves it so little
         that all that holds it could no longer carry it back across (Formal Structure §XII). A bond worn out ends at that look, and its
         two may form again, beside its Rouw. With one Medium, the only Energie that crosses a Duo's edge is what it
@@ -425,21 +440,20 @@
       <li>When every Solo has ended, the Veld rests in Stilte, and after a pause it turns (§IV.3): the Genus of a
         new Veld, opened under the settings as they stand, which begins with the old one's Rouw as its Trouw. What
         each Zelf-Rouw keeps, the Trouw of its Zelf and of every Rouw it held, is shared equally among the new
-        Veld's first Solos, on top of the Vol/Leeg each draws, never past full Vol or full Leeg; what none can hold
-        stays in Stilte for the next turning.</li>
+        Veld's first Solos, on top of the Trouw each opens with.</li>
       <li>Left out here: Gevoel and Aandacht, so its Vonken are booked as Winst and Verlies and felt by no one; the
         Brein, the Masker, Voorspelling and Traagheid; the trajectory's switches as crossings, so the trajectory is
-        shown as a Lezing; nesting beyond the Duo; the Medium inside a Relatie, and its Massa; Reïncarnatie; and every
-        Spectrum but one. The page holds at
-        most 16 Solos, and past that a Relatie's excess stays overfull.</li>
+        shown as a Lezing; Relaties of three or more as Relaties of their own, so a Trio is read from outside; the
+        Medium inside a Relatie, and its Massa; Reïncarnatie; and every Spectrum but one. Nothing caps how many
+        Solos the Veld holds: what the sun gives is all that bounds them.</li>
     </ul>
 
     <footer>PseudoScience Speelgoed by Mark Joseph Antonius Knippenberg / ScepraX. <a href="../index.html">Back to the
         Oracle</a>.</footer>
   </main>
 
-  <script src="veld-sim.js"></script>
-  <script src="veld.js"></script>
+  <script src="../animations.js"></script>
+  <script type="module" src="veld-surtalogi.js"></script>
 </body>
 
 </html>

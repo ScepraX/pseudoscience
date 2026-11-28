@@ -12,6 +12,7 @@ It is a *Speelgoed*, a toy: a constructed language to think with, not a scientif
 - **[The Speelgoed](https://pseudoscience.earth/)**: the full text, with its lexicon of Dutch terms.
 - **The Oracle**: download it from the homepage and give it to any chat AI, then ask it about a relationship of your own.
 - **[The Veld in Motion](https://pseudoscience.earth/Veld/)**: the rules running live, a field of points that bind, drift apart and remember.
+- **[Surtalogi](Surtalogi/)**: the dependency-free JavaScript library for running a reusable event-driven Veld in other projects.
 - **[The Octaven](Scrolls/)**: the Speelgoed read against physics, chemistry, biology, neuroscience and more, each claim graded by how well it holds.
 
 ## About this repository

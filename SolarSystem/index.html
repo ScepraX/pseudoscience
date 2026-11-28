@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Solar System as a Veld · PseudoScience Speelgoed</title>
+  <meta name="description"
+    content="The Sun, its planets, Pluto and their major moons moved by the relations of a Surtalogi Veld: each body's Trek, read a Vertraging late across the Medium, translated into motion. Starting from JPL Horizons, with pushes of your own.">
+  <meta name="author" content="ScepraX">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../image.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../animations.css">
+  <link rel="stylesheet" href="solar-system.css">
+  <script src="../animations.js" defer></script>
+  <script type="module" src="solar-system.js"></script>
+</head>
+
+<body>
+  <canvas id="sky" aria-label="The Solar System, seen from above the ecliptic"></canvas>
+
+  <header class="bar top">
+    <a class="brand" href="../">PseudoScience Speelgoed</a>
+    <nav data-animation-switch data-current="solar"></nav>
+    <nav class="picker" id="planets" aria-label="Bodies"></nav>
+    <nav class="picker moons" id="moons" aria-label="Moons"></nav>
+  </header>
+
+  <aside class="panel" id="panel" aria-live="polite">
+    <button class="panel-toggle" id="panel-toggle" type="button" aria-expanded="true"
+      aria-controls="panel-body" title="Show or hide the details">Details</button>
+    <div class="panel-body" id="panel-body">
+      <h2 id="body-name">Sun</h2>
+      <p class="kind" id="body-kind"></p>
+      <dl class="facts" id="body-facts"></dl>
+      <h3>In the Veld</h3>
+      <dl class="facts" id="veld-read"></dl>
+      <div id="push" class="push" hidden>
+        <h3>Push</h3>
+        <div class="push-row">
+          <button type="button" data-push="slower" title="Against its motion around its parent">Slower</button>
+          <button type="button" data-push="faster" title="With its motion around its parent">Faster</button>
+          <button type="button" data-push="inward" title="Towards its parent">Inward</button>
+          <button type="button" data-push="outward" title="Away from its parent">Outward</button>
+        </div>
+        <div class="push-row">
+          <span class="push-label">by</span>
+          <button type="button" data-size="0.01" aria-pressed="false">1%</button>
+          <button type="button" data-size="0.05" aria-pressed="true">5%</button>
+          <button type="button" data-size="0.2" aria-pressed="false">20%</button>
+          <span class="push-label">of its speed</span>
+        </div>
+      </div>
+      <p class="note">
+        Nothing here is moved but by the Veld. Every body is a Lid of one
+        <a href="../Surtalogi/">Surtalogi</a> Veld whose Medium carries courses: at each of its looks,
+        the Trek of every other bends its course by D·π, D all the Energie within the other and
+        π = G/r², read across the Vertraging r/c where the other's course has carried it since
+        (<em>Formal Structure</em>, Plaats; <em>The Cosmic Octaaf</em>, §2.1–2.2). Each is a Relatie
+        with a Zelf, whose looks at itself carry a Vervorming of their own, so no two runs are alike.
+        This page only reads and draws the Veld; a push is a Schrift on a course. It starts from JPL
+        Horizons, and trails are where the bodies went. Bodies are points: the flattening of
+        Jupiter and Mars, which speeds their nearest moons, is not held.
+      </p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <footer class="bar bottom">
+    <div class="group">
+      <button type="button" id="play" class="icon" title="Play or pause (space)" aria-label="Pause">❚❚</button>
+      <button type="button" id="slower" class="icon" title="Slower ([)" aria-label="Slower">−</button>
+      <span class="speed" id="speed">1 day / s</span>
+      <button type="button" id="faster" class="icon" title="Faster (])" aria-label="Faster">+</button>
+    </div>
+    <div class="group">
+      <span class="date" id="date"></span>
+      <button type="button" id="restart" title="Start again from JPL Horizons">Restart</button>
+    </div>
+    <div class="group">
+      <button type="button" id="zoom-out" class="icon" title="Zoom out (−)" aria-label="Zoom out">−</button>
+      <button type="button" id="zoom-in" class="icon" title="Zoom in (+)" aria-label="Zoom in">+</button>
+      <button type="button" id="overview" title="Whole system (Esc)">Overview</button>
+    </div>
+    <div class="group toggles">
+      <label><input type="checkbox" id="show-trails" checked> Trails</label>
+      <label><input type="checkbox" id="show-labels" checked> Labels</label>
+      <label><input type="checkbox" id="show-pulls" checked> Pulls</label>
+    </div>
+    <span class="scale" id="scale"></span>
+  </footer>
+</body>
+
+</html>

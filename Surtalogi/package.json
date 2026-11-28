@@ -1,0 +1,44 @@
+{
+  "name": "surtalogi",
+  "version": "1.0.0",
+  "description": "Event-driven JavaScript kernel for simulations of the PseudoScience Speelgoed.",
+  "type": "module",
+  "author": "Mark Joseph Antonius Knippenberg / ScepraX",
+  "license": "CC0-1.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ScepraX/pseudoscience.git",
+    "directory": "Surtalogi"
+  },
+  "sideEffects": false,
+  "files": [
+    "src",
+    "README.md",
+    "test",
+    "test-support"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./veld": "./src/veld.js",
+    "./wet": "./src/wet.js",
+    "./formulas": "./src/formulas.js",
+    "./wetten/speelgoed": "./src/wetten/speelgoed.js",
+    "./events": "./src/records.js",
+    "./errors": "./src/errors.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/index.js && node --test"
+  },
+  "keywords": [
+    "event-driven",
+    "simulation",
+    "speelgoed",
+    "veld",
+    "relationship"
+  ]
+}
+

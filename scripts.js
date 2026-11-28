@@ -493,7 +493,7 @@
     if (!main) return;
     function eligible() {
       return $$("p,li,blockquote,td,th,figcaption,dd", main).filter(function (el) {
-        return !el.closest(".copy-panel,.menu,.topbar,.seal,.orb-choices,.scrolls,.overture,#m-sources");
+        return !el.closest(".copy-panel,.menu,.topbar,.seal,.orb-choices,.scrolls,.vision-name,.overture,#m-sources");
       });
     }
     var blocks = eligible();

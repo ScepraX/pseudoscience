@@ -1,0 +1,532 @@
+import { OpeningRefusedError } from "../errors.js";
+
+const REQUIRED_OCTAAF_VALUES = Object.freeze([
+  "rho",
+  "gZ",
+  "gz",
+  "kZ",
+  "kz",
+  "zeta",
+  "alpha",
+  "Tt",
+  "beta",
+  "kMed",
+  "ageMed",
+  "S0",
+  "Y0"
+]);
+
+const REQUIRED_LID_VALUES = Object.freeze([
+  "D",
+  "t0",
+  "lam0",
+  "ups",
+  "upsR",
+  "lean",
+  "gR",
+  "thetaA",
+  "etaA",
+  "thetaPi"
+]);
+
+const REQUIRED_MEDIUM_VALUES = Object.freeze([
+  "tauM",
+  "speed",
+  "reach",
+  "warmte"
+]);
+
+const REQUIRED_SPECTRUM_VALUES = Object.freeze([
+  "drempel",
+  "leeg",
+  "trouw",
+  "zelfEigen",
+  "zelfEcho",
+  "joined"
+]);
+
+function finite(path, value, { min = -Infinity, max = Infinity } = {}) {
+  if (typeof value !== "number" || !Number.isFinite(value)) {
+    throw new OpeningRefusedError(`${path} must be a finite number.`, {
+      code: "INVALID_SPEELGOED_VALUE"
+    });
+  }
+  if (value < min || value > max) {
+    throw new OpeningRefusedError(
+      `${path} must be in [${min}, ${max}].`,
+      { code: "INVALID_SPEELGOED_VALUE" }
+    );
+  }
+  return value;
+}
+
+function requireObject(path, value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    throw new OpeningRefusedError(`${path} must be an object.`, {
+      code: "INVALID_SPEELGOED_VALUE"
+    });
+  }
+  return value;
+}
+
+function requireKeys(path, value, keys) {
+  for (const key of keys) {
+    if (!Object.prototype.hasOwnProperty.call(value, key)) {
+      throw new OpeningRefusedError(`${path}.${key} is missing.`, {
+        code: "INVALID_SPEELGOED_VALUE"
+      });
+    }
+  }
+}
+
+function rejectUnknownKeys(path, value, keys) {
+  const unknown = Object.keys(value).filter((key) => !keys.includes(key));
+  if (unknown.length > 0) {
+    throw new OpeningRefusedError(
+      `${path} has undeclared value${unknown.length === 1 ? "" : "s"}: ${unknown.join(", ")}.`,
+      { code: "INVALID_SPEELGOED_VALUE" }
+    );
+  }
+}
+
+function validateSideValues(path, spectrum, members) {
+  const sides = requireObject(`${path}.zijden`, spectrum.zijden);
+  rejectUnknownKeys(`${path}.zijden`, sides, members);
+  for (const reader of members) {
+    const side = requireObject(`${path}.zijden.${reader}`, sides[reader]);
+    requireKeys(`${path}.zijden.${reader}`, side, ["echo", "Z", "z"]);
+    rejectUnknownKeys(`${path}.zijden.${reader}`, side, ["echo", "Z", "z"]);
+    for (const key of ["echo", "Z", "z"]) {
+      finite(`${path}.zijden.${reader}.${key}`, side[key]);
+    }
+  }
+}
+
+export function validateSpeelgoedOpening(octaaf, relaties) {
+  rejectUnknownKeys(`${octaaf.naam}`, octaaf, [
+    "naam",
+    "wet",
+    "waarden",
+    "vervorming",
+    "vorming",
+    "start",
+    "stilte",
+    "god",
+    "godin",
+    "spectra",
+    "medium"
+  ]);
+  // Formal Structure §XI: where its Relaties bear, the Octaaf names its Vol
+  // pole W, θ_new, the step at which a newborn stands from its carrier, and
+  // what a newborn opens with.
+  if (octaaf.start !== undefined) {
+    if (!octaaf.vorming) {
+      throw new OpeningRefusedError(
+        `${octaaf.naam}.start needs vorming: a newborn's bond with each parent opens as every Relatie does.`,
+        { code: "INVALID_SPEELGOED_VALUE" }
+      );
+    }
+    const start = requireObject(`${octaaf.naam}.start`, octaaf.start);
+    requireKeys(`${octaaf.naam}.start`, start, ["W", "thetaNew", "step", "nieuw"]);
+    rejectUnknownKeys(`${octaaf.naam}.start`, start, ["W", "thetaNew", "step", "nieuw"]);
+    finite(`${octaaf.naam}.start.W`, start.W);
+    finite(`${octaaf.naam}.start.thetaNew`, start.thetaNew, { min: Number.MIN_VALUE });
+    finite(`${octaaf.naam}.start.step`, start.step, { min: Number.MIN_VALUE });
+    const nieuw = requireObject(`${octaaf.naam}.start.nieuw`, start.nieuw);
+    requireKeys(`${octaaf.naam}.start.nieuw`, nieuw, ["drempel", "leeg", "trouw", "zelfEigen", "waarden"]);
+    rejectUnknownKeys(`${octaaf.naam}.start.nieuw`, nieuw, ["drempel", "leeg", "trouw", "zelfEigen", "waarden"]);
+    for (const key of ["drempel", "leeg", "trouw", "zelfEigen"]) finite(`${octaaf.naam}.start.nieuw.${key}`, nieuw[key]);
+    const values = requireObject(`${octaaf.naam}.start.nieuw.waarden`, nieuw.waarden);
+    requireKeys(`${octaaf.naam}.start.nieuw.waarden`, values, REQUIRED_LID_VALUES);
+    rejectUnknownKeys(`${octaaf.naam}.start.nieuw.waarden`, values, REQUIRED_LID_VALUES);
+    for (const key of REQUIRED_LID_VALUES) finite(`${octaaf.naam}.start.nieuw.waarden.${key}`, values[key]);
+  }
+  // Schrift I §IV.3: a Veld that opens from a turning names what Stilte
+  // carried across, the old Veld's Rouw, on each Spectrum.
+  if (octaaf.stilte !== undefined) {
+    const stilte = requireObject(`${octaaf.naam}.stilte`, octaaf.stilte);
+    for (const [name, value] of Object.entries(stilte)) finite(`${octaaf.naam}.stilte.${name}`, value);
+  }
+  // Formal Structure §III, The answer, and §XIV: what a Relatie that forms
+  // opens with is its Octaaf's: its Trouw at y⁰, and the Leeg, Drempel and
+  // values of a new Relatie, named as the Veld opens.
+  if (octaaf.vorming !== undefined) {
+    const vorming = requireObject(`${octaaf.naam}.vorming`, octaaf.vorming);
+    requireKeys(`${octaaf.naam}.vorming`, vorming, ["y0", "drempel", "leeg", "waarden"]);
+    rejectUnknownKeys(`${octaaf.naam}.vorming`, vorming, ["y0", "drempel", "leeg", "waarden"]);
+    finite(`${octaaf.naam}.vorming.y0`, vorming.y0);
+    finite(`${octaaf.naam}.vorming.drempel`, vorming.drempel);
+    finite(`${octaaf.naam}.vorming.leeg`, vorming.leeg);
+    const values = requireObject(`${octaaf.naam}.vorming.waarden`, vorming.waarden);
+    const keys = REQUIRED_LID_VALUES.filter((key) => key !== "D");
+    requireKeys(`${octaaf.naam}.vorming.waarden`, values, keys);
+    rejectUnknownKeys(`${octaaf.naam}.vorming.waarden`, values, keys);
+    for (const key of keys) finite(`${octaaf.naam}.vorming.waarden.${key}`, values[key], { min: key === "lean" || key === "gR" || key === "etaA" || key === "thetaPi" ? 0 : Number.MIN_VALUE });
+  }
+  requireObject(`${octaaf.naam}.waarden`, octaaf.waarden);
+  requireKeys(`${octaaf.naam}.waarden`, octaaf.waarden, REQUIRED_OCTAAF_VALUES);
+  rejectUnknownKeys(
+    `${octaaf.naam}.waarden`,
+    octaaf.waarden,
+    REQUIRED_OCTAAF_VALUES
+  );
+  finite(`${octaaf.naam}.waarden.rho`, octaaf.waarden.rho, {
+    min: 0,
+    max: 1
+  });
+  for (const key of REQUIRED_OCTAAF_VALUES) {
+    const lower =
+      key === "Tt" || key === "alpha" || key === "ageMed" || key === "Y0"
+        ? Number.MIN_VALUE
+        : 0;
+    const upper = ["kZ", "kz"].includes(key) ? 1 : Infinity;
+    finite(`${octaaf.naam}.waarden.${key}`, octaaf.waarden[key], {
+      min: lower,
+      max: upper
+    });
+  }
+  if (octaaf.waarden.gZ === 0 && octaaf.waarden.gz === 0) {
+    throw new OpeningRefusedError(
+      `${octaaf.naam}.waarden: gZ and gz cannot both be zero because a held Zin must be able to fade.`,
+      { code: "UNFADING_ZIN" }
+    );
+  }
+  finite(`${octaaf.naam}.waarden.zeta`, octaaf.waarden.zeta, {
+    min: Number.MIN_VALUE
+  });
+
+  requireKeys(
+    `${octaaf.naam}.medium`,
+    octaaf.medium,
+    REQUIRED_MEDIUM_VALUES
+  );
+  rejectUnknownKeys(
+    `${octaaf.naam}.medium`,
+    octaaf.medium,
+    ["naam", "axes", "course", "outside", "field", ...REQUIRED_MEDIUM_VALUES]
+  );
+  // The Warmte the Medium keeps outside every binding as the Veld opens.
+  if (octaaf.medium.outside !== undefined) {
+    finite(`${octaaf.naam}.medium.outside`, octaaf.medium.outside, { min: 0 });
+  }
+  // Formal Structure §VI, Where it stands: a Medium that keeps its Warmte
+  // stretch by stretch names the size of a stretch, the extent its Leden
+  // cover, the Warmte each holds as the Veld opens, a stretch's capacity
+  // against an inside's, and g, the share of their difference a crossing
+  // trades. Its Warmte comes from what the God it relies on gives, and leaves
+  // towards its Godin.
+  if (octaaf.medium.field !== undefined) {
+    const field = requireObject(`${octaaf.naam}.medium.field`, octaaf.medium.field);
+    requireKeys(`${octaaf.naam}.medium.field`, field, ["size", "extent", "even", "capacity", "g"]);
+    rejectUnknownKeys(`${octaaf.naam}.medium.field`, field, ["size", "extent", "even", "capacity", "g"]);
+    finite(`${octaaf.naam}.medium.field.size`, field.size, { min: Number.MIN_VALUE });
+    finite(`${octaaf.naam}.medium.field.even`, field.even, { min: 0 });
+    finite(`${octaaf.naam}.medium.field.capacity`, field.capacity, { min: Number.MIN_VALUE });
+    finite(`${octaaf.naam}.medium.field.g`, field.g, { min: 0, max: 1 });
+    const extent = requireObject(`${octaaf.naam}.medium.field.extent`, field.extent);
+    requireKeys(`${octaaf.naam}.medium.field.extent`, extent, octaaf.medium.axes);
+    rejectUnknownKeys(`${octaaf.naam}.medium.field.extent`, extent, octaaf.medium.axes);
+    for (const axis of octaaf.medium.axes) {
+      const range = extent[axis];
+      if (!Array.isArray(range) || range.length !== 2 || !(range[1] > range[0])) {
+        throw new OpeningRefusedError(`${octaaf.naam}.medium.field.extent.${axis} must be [low, high].`, { code: "INVALID_MEDIUM" });
+      }
+    }
+    if (octaaf.medium.outside !== undefined) {
+      throw new OpeningRefusedError(`${octaaf.naam}.medium: a field keeps its Warmte stretch by stretch; it takes no outside.`, { code: "INVALID_MEDIUM" });
+    }
+    const god = requireObject(`${octaaf.naam}.god`, octaaf.god);
+    requireKeys(`${octaaf.naam}.god`, god, ["gift"]);
+    rejectUnknownKeys(`${octaaf.naam}.god`, god, ["gift"]);
+    finite(`${octaaf.naam}.god.gift`, god.gift, { min: 0 });
+    const godin = requireObject(`${octaaf.naam}.godin`, octaaf.godin);
+    requireKeys(`${octaaf.naam}.godin`, godin, ["takeUp"]);
+    rejectUnknownKeys(`${octaaf.naam}.godin`, godin, ["takeUp"]);
+    finite(`${octaaf.naam}.godin.takeUp`, godin.takeUp, { min: Number.MIN_VALUE });
+  } else if (octaaf.god !== undefined || octaaf.godin !== undefined) {
+    throw new OpeningRefusedError(`${octaaf.naam}: a God's gift and a Godin's take-up reach a Medium that keeps a field.`, { code: "INVALID_MEDIUM" });
+  }
+  // Formal Structure, State variables (Plaats) and What the Medium adds: where
+  // a Medium carries courses, the Trek of every Lid bends them; trek is how
+  // far Dₖ reaches, πₖₓ = trek / r², and least the least Vertraging the
+  // Medium carries, under which the square no longer thins.
+  const course = octaaf.medium.course;
+  if (course !== undefined) {
+    requireObject(`${octaaf.naam}.medium.course`, course);
+    requireKeys(`${octaaf.naam}.medium.course`, course, ["trek", "least"]);
+    rejectUnknownKeys(`${octaaf.naam}.medium.course`, course, ["trek", "least"]);
+    finite(`${octaaf.naam}.medium.course.trek`, course.trek, { min: Number.MIN_VALUE });
+    finite(`${octaaf.naam}.medium.course.least`, course.least, { min: Number.MIN_VALUE });
+  }
+  finite(`${octaaf.naam}.medium.tauM`, octaaf.medium.tauM, {
+    min: Number.MIN_VALUE
+  });
+  finite(`${octaaf.naam}.medium.speed`, octaaf.medium.speed, {
+    min: Number.MIN_VALUE
+  });
+  finite(`${octaaf.naam}.medium.reach`, octaaf.medium.reach, {
+    min: Number.MIN_VALUE
+  });
+  finite(`${octaaf.naam}.medium.warmte`, octaaf.medium.warmte, { min: 0 });
+
+  if (!Array.isArray(octaaf.spectra) || octaaf.spectra.length === 0) {
+    throw new OpeningRefusedError(
+      `${octaaf.naam}.spectra must list at least one Spectrum.`,
+      { code: "INVALID_SPEELGOED_VALUE" }
+    );
+  }
+  if (new Set(octaaf.spectra).size !== octaaf.spectra.length) {
+    throw new OpeningRefusedError(
+      `${octaaf.naam}.spectra contains a duplicate.`,
+      { code: "INVALID_SPEELGOED_VALUE" }
+    );
+  }
+  // Formal Structure §I.1: no Veld is made to repeat, so a Vervorming names
+  // its shape and keeps no seed, key or draw to run a Veld again.
+  requireObject(`${octaaf.naam}.vervorming`, octaaf.vervorming);
+  if (Object.prototype.hasOwnProperty.call(octaaf.vervorming, "seed")) {
+    throw new OpeningRefusedError(
+      `${octaaf.naam}.vervorming.seed is refused: a seed would make the Veld repeat, and no Veld is made to repeat (Formal Structure, Running a Veld).`,
+      { code: "REPEATING_VERVORMING" }
+    );
+  }
+  requireKeys(`${octaaf.naam}.vervorming`, octaaf.vervorming, ["shape"]);
+  rejectUnknownKeys(`${octaaf.naam}.vervorming`, octaaf.vervorming, ["shape"]);
+  if (octaaf.vervorming.shape !== "normal") {
+    throw new OpeningRefusedError(
+      `${octaaf.naam}.vervorming.shape must be "normal"; this Wet draws no other shape.`,
+      { code: "INVALID_VERVORMING" }
+    );
+  }
+
+  const byName = new Map(relaties.map((relatie) => [relatie.naam, relatie]));
+  const pairByMembers = new Map();
+  const signatures = new Set();
+  const places = new Set();
+  for (const relatie of relaties) {
+    rejectUnknownKeys(relatie.naam, relatie, [
+      "naam",
+      "kind",
+      "octaaf",
+      "leden",
+      "plaats",
+      "koers",
+      "massa",
+      "waarden",
+      "spectra"
+    ]);
+    if (relatie.leden.length !== 0 && relatie.leden.length !== 2) {
+      throw new OpeningRefusedError(
+        `${relatie.naam}: this Wet supports Solo and Duo structure, not ${relatie.leden.length} Leden.`,
+        { code: "UNSUPPORTED_RELATIE" }
+      );
+    }
+    if (relatie.leden.length === 2) {
+      for (const lid of relatie.leden) {
+        if (byName.get(lid)?.leden.length !== 0) {
+          throw new OpeningRefusedError(
+            `${relatie.naam}: a Duo member must be an undecomposed Relatie under this Wet.`,
+            { code: "UNSUPPORTED_NESTING" }
+          );
+        }
+      }
+      const key = [...relatie.leden].sort().join("\0");
+      if (pairByMembers.has(key)) {
+        throw new OpeningRefusedError(
+          `${relatie.naam}: the same two Leden already stand in a Duo.`,
+          { code: "DUPLICATE_DUO" }
+        );
+      }
+      pairByMembers.set(key, relatie.naam);
+    }
+
+    requireObject(`${relatie.naam}.waarden`, relatie.waarden);
+    const lidValues = relatie.leden.length === 0
+      ? REQUIRED_LID_VALUES
+      : REQUIRED_LID_VALUES.filter((key) => key !== "D");
+    requireKeys(
+      `${relatie.naam}.waarden`,
+      relatie.waarden,
+      lidValues
+    );
+    rejectUnknownKeys(
+      `${relatie.naam}.waarden`,
+      relatie.waarden,
+      lidValues
+    );
+    if (relatie.leden.length === 0) {
+      finite(`${relatie.naam}.waarden.D`, relatie.waarden.D, {
+        min: Number.MIN_VALUE
+      });
+    }
+    finite(`${relatie.naam}.waarden.t0`, relatie.waarden.t0, {
+      min: Number.MIN_VALUE
+    });
+    finite(`${relatie.naam}.waarden.lam0`, relatie.waarden.lam0, {
+      min: Number.MIN_VALUE
+    });
+    finite(`${relatie.naam}.waarden.ups`, relatie.waarden.ups, {
+      min: Number.MIN_VALUE
+    });
+    finite(`${relatie.naam}.waarden.upsR`, relatie.waarden.upsR, {
+      min: Number.MIN_VALUE
+    });
+    finite(`${relatie.naam}.waarden.lean`, relatie.waarden.lean, {
+      min: 0,
+      max: 1
+    });
+    finite(`${relatie.naam}.waarden.gR`, relatie.waarden.gR, { min: 0 });
+    // Formal Structure §XIV, A held want can fall: a Zin's pull is never
+    // zero, so a θ_A at or below zero is one no held Zin can fade below.
+    finite(`${relatie.naam}.waarden.thetaA`, relatie.waarden.thetaA, {
+      min: 0
+    });
+    if (!(relatie.waarden.thetaA > 0)) {
+      throw new OpeningRefusedError(
+        `${relatie.naam}.waarden.thetaA must be above zero: a held Zin's pull never reaches zero, so it could never fade below this Drempel.`,
+        { code: "UNFADING_ZIN" }
+      );
+    }
+    finite(`${relatie.naam}.waarden.etaA`, relatie.waarden.etaA, {
+      min: 0
+    });
+    finite(`${relatie.naam}.waarden.thetaPi`, relatie.waarden.thetaPi, {
+      min: 0,
+      max: 1
+    });
+
+    const spectrumValues = requireObject(
+      `${relatie.naam}.spectra`,
+      relatie.spectra
+    );
+    for (const spectrum of octaaf.spectra) {
+      const values = requireObject(
+        `${relatie.naam}.spectra.${spectrum}`,
+        spectrumValues[spectrum]
+      );
+      const required = relatie.leden.length === 0
+        ? ["eigen", ...REQUIRED_SPECTRUM_VALUES]
+        : REQUIRED_SPECTRUM_VALUES;
+      requireKeys(
+        `${relatie.naam}.spectra.${spectrum}`,
+        values,
+        required
+      );
+      rejectUnknownKeys(
+        `${relatie.naam}.spectra.${spectrum}`,
+        values,
+        relatie.leden.length === 0
+          ? required
+          : [...required, "zijden", "eigen"]
+      );
+      for (const key of required) {
+        if (key !== "joined") finite(
+          `${relatie.naam}.spectra.${spectrum}.${key}`,
+          values[key]
+        );
+      }
+      if (typeof values.joined !== "boolean") {
+        throw new OpeningRefusedError(
+          `${relatie.naam}.spectra.${spectrum}.joined must be boolean.`,
+          { code: "INVALID_SPEELGOED_VALUE" }
+        );
+      }
+      if (relatie.leden.length === 2) {
+        validateSideValues(
+          `${relatie.naam}.spectra.${spectrum}`,
+          values,
+          relatie.leden
+        );
+      }
+      if (
+        relatie.leden.length === 2 &&
+        Object.prototype.hasOwnProperty.call(values, "eigen")
+      ) {
+        throw new OpeningRefusedError(
+          `${relatie.naam}.spectra.${spectrum}.eigen is read from its Leden and must not be copied beside them.`,
+          { code: "DUPLICATE_EIGEN" }
+        );
+      }
+    }
+    const extraSpectra = Object.keys(spectrumValues).filter(
+      (name) => !octaaf.spectra.includes(name)
+    );
+    if (extraSpectra.length > 0) {
+      throw new OpeningRefusedError(
+        `${relatie.naam} declares undeclared Spectra: ${extraSpectra.join(", ")}.`,
+        { code: "INVALID_SPECTRUM" }
+      );
+    }
+
+    if (relatie.leden.length === 0) {
+      const plaats = requireObject(`${relatie.naam}.plaats`, relatie.plaats);
+      for (const axis of octaaf.medium.axes) {
+        finite(`${relatie.naam}.plaats.${axis}`, plaats[axis]);
+      }
+      for (const axis of Object.keys(plaats)) {
+        if (!octaaf.medium.axes.includes(axis)) {
+          throw new OpeningRefusedError(
+            `${relatie.naam}.plaats has undeclared axis ${axis}.`,
+            { code: "INVALID_MEDIUM" }
+          );
+        }
+      }
+      const placeKey = octaaf.medium.axes
+        .map((axis) => `${axis}:${plaats[axis]}`)
+        .join("\0");
+      if (places.has(placeKey)) {
+        throw new OpeningRefusedError(
+          `${relatie.naam}.plaats coincides with another Lid; a Medium cannot carry a distinct reading at once.`,
+          { code: "ZERO_VERTRAGING" }
+        );
+      }
+      places.add(placeKey);
+      if (course !== undefined) {
+        const koers = requireObject(`${relatie.naam}.koers`, relatie.koers);
+        requireKeys(`${relatie.naam}.koers`, koers, octaaf.medium.axes);
+        rejectUnknownKeys(`${relatie.naam}.koers`, koers, octaaf.medium.axes);
+        for (const axis of octaaf.medium.axes) finite(`${relatie.naam}.koers.${axis}`, koers[axis]);
+        if (!(Math.hypot(...octaaf.medium.axes.map((axis) => koers[axis])) < octaaf.medium.speed)) {
+          throw new OpeningRefusedError(
+            `${relatie.naam}.koers must stay below the Medium's pace, ${octaaf.medium.speed}.`,
+            { code: "INVALID_KOERS" }
+          );
+        }
+        // What it is made of: a Lid given what it is made of holds its own.
+        finite(`${relatie.naam}.massa`, relatie.massa, { min: Number.MIN_VALUE });
+      } else if (relatie.koers !== undefined || relatie.massa !== undefined) {
+        throw new OpeningRefusedError(
+          `${relatie.naam}: a koers and a massa are held only where the Medium carries courses.`,
+          { code: "INVALID_MEDIUM" }
+        );
+      }
+    } else if (relatie.koers !== undefined || relatie.massa !== undefined) {
+      throw new OpeningRefusedError(
+        `${relatie.naam}: a Duo stands at its Leden; it holds no course of its own.`,
+        { code: "INVALID_MEDIUM" }
+      );
+    } else if (relatie.plaats !== undefined) {
+      throw new OpeningRefusedError(
+        `${relatie.naam}: a Duo stands at its Leden and cannot declare its own Plaats.`,
+        { code: "INVALID_MEDIUM" }
+      );
+    }
+
+    const signature = JSON.stringify({
+      kind: relatie.kind,
+      waarden: relatie.waarden,
+      spectra: relatie.spectra,
+      plaats: relatie.plaats ?? null
+    });
+    if (signatures.has(signature)) {
+      throw new OpeningRefusedError(
+        `${relatie.naam} is seeded alike to another Relatie.`,
+        { code: "ALIKE_RELATIES" }
+      );
+    }
+    signatures.add(signature);
+  }
+
+  return { pairByMembers };
+}
+

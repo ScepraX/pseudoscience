@@ -1,0 +1,132 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+
+import {
+  bindingEnergie,
+  bindingRead,
+  crossingMoment,
+  eigenMotion,
+  eigenValueAt,
+  energyHeld,
+  learnTrouw,
+  lookClaim,
+  marge,
+  mediumYield,
+  tijd,
+  weightedCrossingMoment,
+  wijk
+} from "../src/formulas.js";
+
+test("exact exponential motion solves a Drempel crossing", () => {
+  const motion = eigenMotion(0.2, 0.7, 0);
+  motion.t0 = 2;
+  motion.target = 0.9;
+  motion.T = 3;
+  const crossing = crossingMoment(motion, 2);
+  const expected = 2 + 3 * Math.log((0.2 - 0.9) / (0.7 - 0.9));
+  assert.ok(crossing);
+  assert.ok(Math.abs(crossing.moment - expected) < 1e-14);
+  assert.ok(Math.abs(eigenValueAt(motion, crossing.moment) - 0.7) < 1e-14);
+});
+
+test("Binding and Trouw use the formulas rather than a proxy", () => {
+  assert.equal(
+    bindingRead({
+      leeg: 0.1,
+      trouwZelf: 0.4,
+      poleZelf: 1,
+      sides: [
+        { trouw: 0.3, poleRead: 1 },
+        { trouw: -0.2, poleRead: 1 }
+      ]
+    }),
+    0.6
+  );
+  assert.equal(learnTrouw(0.4, [0.2, -0.1], 0.5), 0.45);
+});
+
+test("Tijd, Marge and Wijk retain both poles and remain finite", () => {
+  assert.equal(tijd({
+    inherited: 2,
+    positiveTrouw: 0,
+    energyPerEfold: 3
+  }), 2);
+  assert.equal(marge({
+    bindingAcross: 0.9,
+    threshold: 0.6,
+    trouwZelf: 0.5
+  }), 0.25);
+  assert.equal(wijk({
+    mediumYield: 0.04,
+    marge: 1,
+    distortion: 0.2
+  }), 0.04 * Math.exp(-5));
+});
+
+test("a Duo crossing is solved from the weighted sum of its Leden", () => {
+  const first = eigenMotion(0.1, 0.7, 0);
+  const second = eigenMotion(0.9, 0.7, 0);
+  first.target = 0.9;
+  first.T = 1;
+  second.target = 0.2;
+  second.T = 4;
+  const crossing = weightedCrossingMoment(
+    [
+      { motion: first, weight: 3 },
+      { motion: second, weight: 1 }
+    ],
+    0.7,
+    0,
+    0
+  );
+  assert.ok(crossing);
+  const value =
+    0.75 * eigenValueAt(first, crossing.moment) +
+    0.25 * eigenValueAt(second, crossing.moment);
+  assert.ok(Math.abs(value - 0.7) < 1e-12);
+});
+
+
+test("§VI: a binding holds its one Trouw once, joined and with every side across", () => {
+  assert.equal(bindingEnergie({ trouw: 0.3, joined: true, poles: [1, 1] }), 0.3);
+  assert.equal(bindingEnergie({ trouw: 0.3, joined: true, poles: [1, 0] }), 0);
+  assert.equal(bindingEnergie({ trouw: -0.2, joined: true, poles: [1, 1] }), -0.2);
+  assert.equal(bindingEnergie({ trouw: 0.3, joined: false, poles: [1, 1] }), 0);
+});
+
+test("§II: εᵢ counts positive Trouw in Naar-mode only", () => {
+  assert.equal(energyHeld({
+    eigen: 1,
+    trouwZelf: 0.4,
+    poleZelf: 1,
+    partners: [{ trouw: 0.3, poleOther: 1 }, { trouw: -0.5, poleOther: 1 }]
+  }), 0.7);
+  assert.equal(energyHeld({
+    eigen: 0,
+    trouwZelf: 0.4,
+    poleZelf: 1,
+    partners: [{ trouw: 0.3, poleOther: 1 }]
+  }), 0);
+});
+
+test("§II: L_◌ is what the Eigen moves between two looks of its Zelf at itself", () => {
+  assert.equal(mediumYield({ elapsed: 0.7, tauM: 0.7, tijd: 1 }), 1 - Math.exp(-1));
+  assert.ok(mediumYield({ elapsed: 1e-9, tauM: 0.7, tijd: 1 }) > 0);
+  assert.ok(mediumYield({ elapsed: 50, tauM: 0.7, tijd: 1 }) <= 1);
+});
+
+test("§IV: χᵢⱼ gives an aim its share in full and the others theirs beside it", () => {
+  const base = {
+    trek: 2,
+    reach: 0.5,
+    gewenning: 0.3,
+    diepte: 0.1,
+    decay: 1,
+    greepZelf: 0.25,
+    greep: 1
+  };
+  const zeta = 1 / (1 + 0.4);
+  assert.equal(lookClaim({ ...base, aim: "this" }), 1);
+  assert.ok(Math.abs(lookClaim({ ...base, aim: "none" }) - zeta) < 1e-15);
+  assert.ok(Math.abs(lookClaim({ ...base, aim: "other" }) - zeta * 0.25) < 1e-15);
+});

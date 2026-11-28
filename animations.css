@@ -1,0 +1,170 @@
+/* The Oracle's visions: the vision in the crystal ball on the homepage, and
+   the switcher in each vision's top bar (built by animations.js). */
+
+.anim-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.anim-switch a {
+  color: rgba(255, 255, 255, .62);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding: 2px 0;
+  transition: color .2s, border-color .2s;
+}
+
+.anim-switch a:hover,
+.anim-switch a:focus-visible {
+  color: #f1d27c;
+}
+
+.anim-switch .anim-all {
+  color: rgba(212, 175, 55, .8);
+  letter-spacing: .06em;
+}
+
+.anim-switch .anim-all::after {
+  content: " ·";
+  color: rgba(255, 255, 255, .35);
+}
+
+.anim-switch a[aria-current="page"] {
+  color: #d4af37;
+  border-bottom-color: rgba(212, 175, 55, .6);
+}
+
+/* ---- the vision, inside the glass of the ball (its circle: r 100 at
+   120,120 in the ball's 240 x 270 drawing) ---- */
+.crystal-ball .vision {
+  position: absolute;
+  left: 8.3333%;
+  top: 7.4074%;
+  width: 83.3333%;
+  height: 74.0741%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.4s ease;
+}
+
+.crystal-ball.seeing .vision {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.crystal-ball .vision img,
+.crystal-ball .vision iframe {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  border: 0;
+  object-fit: cover;
+  filter: none;
+  pointer-events: none;
+}
+
+.crystal-ball .vision iframe {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.crystal-ball .vision iframe.awake {
+  opacity: 1;
+}
+
+/* the mist that gathers before each vision clears */
+.crystal-ball .vision::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(circle at 50% 50%, rgba(241, 210, 124, .55), rgba(212, 175, 55, .35) 45%, rgba(0, 0, 0, .9) 100%);
+  opacity: 1;
+  pointer-events: none;
+}
+
+.crystal-ball .vision.clear::before {
+  animation: vision-clear 1.8s ease forwards;
+}
+
+@keyframes vision-clear {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* the glass over it: its curve, its shine, and the gold at its rim */
+.crystal-ball .vision-glass {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 26% 18% at 37% 30%, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 58%, rgba(0, 0, 0, .55) 86%, rgba(212, 175, 55, .35) 100%);
+  box-shadow: inset 0 0 26px rgba(212, 175, 55, .35);
+}
+
+.crystal-ball.seeing .orb-caption {
+  opacity: 0;
+}
+
+.vision-name {
+  margin: -10px 0 0;
+  text-align: center;
+  font-style: italic;
+  font-size: .95rem;
+  color: rgba(255, 255, 255, .6);
+}
+
+.vision-name[hidden] {
+  display: none;
+}
+
+.vision-name .vision-into {
+  color: #f1d27c;
+  text-decoration: none;
+}
+
+.vision-name .vision-into:hover,
+.vision-name .vision-into:focus-visible {
+  text-decoration: underline;
+}
+
+.vision-name .vision-sep {
+  color: rgba(255, 255, 255, .35);
+}
+
+.vision-name .vision-fade {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: rgba(255, 255, 255, .55);
+  font: inherit;
+  cursor: pointer;
+}
+
+.vision-name .vision-fade:hover,
+.vision-name .vision-fade:focus-visible {
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crystal-ball .vision,
+  .crystal-ball .vision iframe {
+    transition: none;
+  }
+
+  .crystal-ball .vision.clear::before {
+    animation: none;
+    opacity: 0;
+  }
+}
