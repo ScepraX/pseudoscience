@@ -120,6 +120,8 @@ export class SolarVeld {
       this.veld.advanceTo(Math.min(target, this.veld.moment + stretch));
       if (performance.now() - started > budget) break;
     }
+    // whether it reached the moment asked within its budget
+    this.caughtUp = this.veld.moment >= target;
     return this.veld.moment;
   }
 

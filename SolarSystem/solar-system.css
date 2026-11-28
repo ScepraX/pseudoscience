@@ -207,6 +207,10 @@ input[type="date"] { border-radius: 8px; padding: 3px 8px; }
   font-variant-numeric: tabular-nums;
 }
 .speed.lagging { color: var(--gold); }
+.reached { font-size: 12px; font-style: italic; color: var(--gold); white-space: nowrap; }
+.reached[hidden] { display: none; }
+button:disabled { opacity: .35; cursor: default; border-color: var(--line); color: var(--white-faint); }
+.date { min-width: 128px; }
 
 .duos {
   list-style: none;

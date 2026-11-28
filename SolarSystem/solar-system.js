@@ -17,7 +17,8 @@ const MIN_SCALE = 2;          // pixels per au
 const MAX_SCALE = 4e9;
 const FLIGHT = 1.1;           // seconds
 const TRAIL = 480;            // points kept per body
-const FRAME_BUDGET = 8;       // milliseconds of Veld work per frame
+const FRAME_BUDGET = 12;      // milliseconds of Veld work per frame
+const CARRIED_OVER = 1;       // seconds over which the pace the Veld carries is read
 
 // ?embed=1: the sky alone, as a card on the homepage shows it: the inner
 // planets, a week a second
@@ -41,7 +42,8 @@ const state = {
   width: 0,
   height: 0,
   ratio: 1,
-  achieved: 0,
+  carried: { sim: 0, real: 0, rate: 0 },
+  behind: 0,
   met: null
 };
 
@@ -505,20 +507,30 @@ function renderPicker() {
   $("moons").replaceChildren(...moonsOf(host).map((moon) => make(moon.naam, true)));
 }
 
+// The pace asked for always shows; where this device cannot carry it, a note
+// beside it says what it does carry, read over the last second, and asking
+// for more is closed, since it would not run any faster.
+let clockShown = "";
 function updateClock() {
   const date = new Date((EPOCH_JD - 2440587.5) * 86_400_000 + sky.moment * 1000);
-  $("date").textContent = date.toISOString().slice(0, 10);
-  const speed = $("speed");
   const wanted = SPEEDS[state.speed].seconds;
-  if (state.playing && state.achieved > 0 && state.achieved < 0.9 * wanted) {
-    speed.classList.add("lagging");
-    speed.textContent = `${formatSeconds(state.achieved)} / s`;
-    speed.title = `The Veld can carry ${formatSeconds(state.achieved)} a second here, not ${SPEEDS[state.speed].label}`;
-  } else {
-    speed.classList.remove("lagging");
-    speed.textContent = SPEEDS[state.speed].label;
-    speed.title = "";
-  }
+  const iso = date.toISOString();
+  const dateText = wanted <= 86400 ? `${iso.slice(0, 10)} ${iso.slice(11, 16)}` : iso.slice(0, 10);
+  const lagging = state.playing && state.behind > 0.5 && state.carried.rate > 0 && state.carried.rate < 0.9 * wanted;
+  const reachedText = lagging ? `the Veld carries ${formatSeconds(state.carried.rate)} / s here` : "";
+  const key = `${dateText}|${state.speed}|${reachedText}`;
+  if (key === clockShown) return;
+  clockShown = key;
+  $("date").textContent = dateText;
+  const speed = $("speed");
+  speed.textContent = SPEEDS[state.speed].label;
+  speed.classList.toggle("lagging", lagging);
+  const reached = $("reached");
+  reached.textContent = reachedText;
+  reached.hidden = !lagging;
+  $("faster").disabled = lagging || state.speed === SPEEDS.length - 1;
+  $("faster").title = lagging ? "This device carries no faster pace" : "Faster (])";
+  $("slower").disabled = state.speed === 0;
 }
 
 function setPlaying(playing) {
@@ -531,7 +543,8 @@ function setPlaying(playing) {
 
 function setSpeed(index) {
   state.speed = Math.max(0, Math.min(SPEEDS.length - 1, index));
-  state.achieved = 0;
+  state.carried = { sim: 0, real: 0, rate: 0 };
+  state.behind = 0;
 }
 
 function wireControls() {
@@ -567,7 +580,7 @@ function wireControls() {
     else if (event.key === "+" || event.key === "=") zoomBy(1.6);
     else if (event.key === "-" || event.key === "_") zoomBy(1 / 1.6);
     else if (event.key === "Escape") overview();
-    else if (event.key === "]") setSpeed(state.speed + 1);
+    else if (event.key === "]" && !$("faster").disabled) setSpeed(state.speed + 1);
     else if (event.key === "[") setSpeed(state.speed - 1);
   });
 
@@ -655,7 +668,16 @@ function frame(now) {
   if (state.playing && seconds > 0) {
     const before = sky.moment;
     const reached = sky.advanceTo(before + SPEEDS[state.speed].seconds * seconds, FRAME_BUDGET);
-    state.achieved = 0.8 * state.achieved + 0.2 * ((reached - before) / seconds);
+    // how long it has kept falling short, and what it carried over the last second
+    state.behind = sky.caughtUp ? 0 : state.behind + seconds;
+    const carried = state.carried;
+    carried.sim += reached - before;
+    carried.real += seconds;
+    if (carried.real >= CARRIED_OVER) {
+      carried.rate = carried.sim / carried.real;
+      carried.sim = 0;
+      carried.real = 0;
+    }
     reading = sky.read().relaties;
     sampleTrails();
     const met = checkMeetings();
