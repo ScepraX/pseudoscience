@@ -7,12 +7,30 @@
     <description>An interactive thought experiment and constructed relational language by ScepraX. Explore bonds, echoes, thresholds, grief, and identity through the Pseudoscience Speelgoed framework and its AI-assisted Oracle.</description>
     <language>en</language>
     <copyright>ScepraX</copyright>
-    <lastBuildDate>Tue, 01 Dec 2026 13:58:00 +0100</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 20:08:00 +0100</lastBuildDate>
     <image>
       <url>https://pseudoscience.earth/image.png</url>
       <title>Pseudoscience Speelgoed</title>
       <link>https://pseudoscience.earth/</link>
     </image>
+
+    <item>
+      <title>The Planetary Octaaf</title>
+      <link>https://pseudoscience.earth/Scrolls/The%20Planetary%20Octaaf.html</link>
+      <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Planetary%20Octaaf.html</guid>
+      <pubDate>Tue, 01 Dec 2026 20:08:00 +0100</pubDate>
+      <category>Scrolls</category>
+      <description>Revised theoretical framework — scoped climate and ice-model hysteresis, distinct outgoing and incoming runaway-greenhouse limits, geodynamo symmetry and reversal dynamics, AMOC branches, a conditional weathering thermostat, and model-limited Moon formation.</description>
+    </item>
+
+    <item>
+      <title>The Cosmic Octaaf</title>
+      <link>https://pseudoscience.earth/Scrolls/The%20Cosmic%20Octaaf.html</link>
+      <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Cosmic%20Octaaf.html</guid>
+      <pubDate>Tue, 01 Dec 2026 19:48:00 +0100</pubDate>
+      <category>Scrolls</category>
+      <description>Revised theoretical framework — scoped cosmic delay, gravitational propagation, Jeans and cluster escape, Hawking radiation, virial and horizon models, evolving dark energy, CMB/BAO records, nucleosynthesis, and the galaxy-scale Trio.</description>
+    </item>
 
     <item>
       <title>The Cellular Octaaf</title>
@@ -78,15 +96,6 @@
     </item>
 
     <item>
-      <title>The Cosmic Octaaf</title>
-      <link>https://pseudoscience.earth/Scrolls/The%20Cosmic%20Octaaf.html</link>
-      <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Cosmic%20Octaaf.html</guid>
-      <pubDate>Mon, 30 Nov 2026 23:08:00 +0100</pubDate>
-      <category>Scrolls</category>
-      <description>Theoretical framework — one proposed instantiation of the Speelgoed's primitives at the scale of galaxies, spacetime, and the observable universe.</description>
-    </item>
-
-    <item>
       <title>The Quantum Octaaf</title>
       <link>https://pseudoscience.earth/Scrolls/The%20Quantum%20Octaaf.html</link>
       <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Quantum%20Octaaf.html</guid>
@@ -129,15 +138,6 @@
       <pubDate>Sat, 28 Nov 2026 12:00:00 +0100</pubDate>
       <category>Animation</category>
       <description>A living Instantie of the PseudoScience Speelgoed, run as Schrift II writes it: looks, crossings and Schriften, each at its own moment. Echoes lag, every Vonk trades with the Medium's Warmte, and Rouw stays. Now run by Surtalogi, under a sun whose strength you set: as it shines stronger, colonies of Relaties form, bear and spread. Watch one Duo up close, read its landscape, and see the Telraam close at every Vonk.</description>
-    </item>
-
-    <item>
-      <title>The Planetary Octaaf</title>
-      <link>https://pseudoscience.earth/Scrolls/The%20Planetary%20Octaaf.html</link>
-      <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Planetary%20Octaaf.html</guid>
-      <pubDate>Wed, 18 Nov 2026 12:00:00 +0100</pubDate>
-      <category>Scrolls</category>
-      <description>Theoretical framework — one instantiation of the Speelgoed's primitives at the scale of a whole planet: its climate, oceans, ice, core and magnetic field, with Earth as the worked example for any world.</description>
     </item>
 
     <item>
