@@ -4,3 +4,4 @@ _tools/
 lib/
 # Python caches
 __pycache__/
+.vscode/
