@@ -7,12 +7,21 @@
     <description>An interactive thought experiment and constructed relational language by ScepraX. Explore bonds, echoes, thresholds, grief, and identity through the Pseudoscience Speelgoed framework and its AI-assisted Oracle.</description>
     <language>en</language>
     <copyright>ScepraX</copyright>
-    <lastBuildDate>Tue, 01 Dec 2026 20:08:00 +0100</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 21:26:00 +0100</lastBuildDate>
     <image>
       <url>https://pseudoscience.earth/image.png</url>
       <title>Pseudoscience Speelgoed</title>
       <link>https://pseudoscience.earth/</link>
     </image>
+
+    <item>
+      <title>The Immunological Octaaf</title>
+      <link>https://pseudoscience.earth/Scrolls/The%20Immunological%20Octaaf.html</link>
+      <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Immunological%20Octaaf.html</guid>
+      <pubDate>Tue, 01 Dec 2026 21:26:00 +0100</pubDate>
+      <category>Scrolls</category>
+      <description>A new theoretical framework — kinetic-proofreading thresholds, costimulatory gates, candidate clonal Start, germinal-centre daughter variation, actively maintained tolerance, and live immune Diepte, with Marge, Vervorming, Rouw, affinity, self and Masker kept explicitly bounded.</description>
+    </item>
 
     <item>
       <title>The Planetary Octaaf</title>
