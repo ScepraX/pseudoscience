@@ -261,7 +261,7 @@ The far future then runs down as the earlier sections predict. Stars burn out. C
 
 ### 3.11 The Triniteit: stars, a black hole, and the galaxy they make
 
-§III says every Octaaf is one Relatie between a **God (😇)** that is fully Vol, a **Godin (😳)** that is fully Leeg, which "Embodies the principle of endless craving" (Lexicon), and the **Medium (◌)** their union produces; §V.2 that "A Godin at one Octaaf is integrated into the God of the next Octaaf."; and §V.1 adds: "Being God or Godin is a claim about one Relatie, not a rank a thing keeps."
+§III says every Octaaf is one Relatie between a **God (😇)** that is fully Vol, a **Godin (😳)** that is fully Leeg, which "Embodies the principle of endless craving" (Lexicon), and the **Medium (◌)** their union produces; §V.2 says "A Godin at one Octaaf is a Lid of the next Octaaf’s God, beside its own God"; and §V.1 adds: "Being God or Godin is a claim about one Relatie, of one Octaaf, not a rank a thing keeps."
 
 At this Octaaf:
 
@@ -355,6 +355,8 @@ On 21 October 2026 the Speelgoed's §VI gained a first section, What a binding h
 On 2 November 2026 the Speelgoed's chapter numbers came to restart in every Schrift, so references to its later Schriften now name them: the former §XIV to §XXVII are *Formal Structure* §I to §XIV, the Octaaf chapters of the Weefsel read *Weefsel*, and De Berg to War read *Mensen en Parasieten*. Its §3.2, §3.6 and §3.8 quote the new wording of a gain, the Doem and Diepte.
 
 On 8 November 2026 the Lichaam, gone from the Speelgoed, is gone from this entry too: the Preface names what this Octaaf reads as one.
+
+On 30 November 2026 the God/Godin quotations were aligned with the rebuilt *Weefsel*, which now states that the title belongs to one Relatie in one Octaaf and that the prior Godin becomes a Lid of the next God. The Triniteit mapping remains Open.
 
 ---
 

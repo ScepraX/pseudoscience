@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Quantum Octaaf in Motion · PseudoScience Speelgoed</title>
+  <meta name="description"
+    content="A Surtalogi Instantie of the Quantum Octaaf: complex Eigens, entanglement, scattering, apparatus crossings, decoherence records, and electron–positron pair production above 2mc².">
+  <meta name="author" content="ScepraX">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://pseudoscience.earth/ParticlePhysics/">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../image.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../animations.css">
+  <link rel="stylesheet" href="particle-physics.css">
+  <script src="../animations.js" defer></script>
+  <script type="module" src="particle-physics.js"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-zero">0</span>The Oracle</a>
+    <nav><span data-animation-switch data-current="particles"></span><a href="../index.html#m-running-a-veld">Formal
+        Structure §I Running a Veld</a></nav>
+  </header>
+
+  <main>
+    <h1>The Quantum Octaaf in Motion</h1>
+    <p class="lede">A Surtalogi Instantie of <a href="../Scrolls/The%20Quantum%20Octaaf.html">The Quantum
+        Octaaf</a>. Its Eigen is phase-bearing before decoherence; an entangled Duo is definite as one; a meeting
+      scatters as Doorgang, Weigering or Doorbraak; the apparatus, not the particle, supplies the energy of its
+      measurement Vonk; copied records become Rouw; and a Start above 2mc² makes an electron with a positron, never
+      one alone. This is a correspondence and constraint test, not a Standard Model solver.</p>
+
+    <section class="stage" aria-label="The Quantum Octaaf running as a Surtalogi Veld">
+      <div class="detector-shell">
+        <div class="controls">
+          <button type="button" id="play">Pause</button>
+          <span class="speed-group" role="group" aria-label="Speed">
+            <button type="button" data-particle-speed="1" aria-pressed="true">1×</button>
+            <button type="button" data-particle-speed="4" aria-pressed="false">4×</button>
+            <button type="button" data-particle-speed="16" aria-pressed="false">16×</button>
+            <button type="button" data-particle-speed="64" aria-pressed="false">64×</button>
+          </span>
+          <button type="button" id="replay" title="Open this layout again; its looks draw Vervorming anew">Replay</button>
+          <button type="button" id="new-field">New opening</button>
+          <button type="button" id="pair-production" title="Write enough Energie into the pair field to exceed 2mc²">Create e− + e+</button>
+          <button type="button" id="arm-detector" title="Restore the metastable detector to Balans">Arm detector</button>
+          <span class="small" id="pace" aria-live="polite"></span>
+          <span class="small" id="seed"></span>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="particle-detector" role="img"
+            aria-label="The Quantum Octaaf as a Surtalogi Veld. Complex Eigens, entangled Duos, scattering, measurement crossings, decoherence records and pair production are drawn from the running state. The panel beside it describes the selected system."></canvas>
+          <div class="hud" aria-hidden="true">
+            <span><b id="hud-particles">0</b> systems</span>
+            <span><b id="hud-interactions">0</b> entangled Duos</span>
+            <span><b id="hud-vertices">0</b> measurements</span>
+          </div>
+        </div>
+
+        <div class="view-options" role="group" aria-label="Detector layers">
+          <label><input type="checkbox" id="show-tracks" checked> Tracks</label>
+          <label><input type="checkbox" id="show-interactions" checked> Interactions</label>
+          <label><input type="checkbox" id="show-signals" checked> Signals</label>
+          <label><input type="checkbox" id="show-events" checked> Vonken & Starts</label>
+          <label><input type="checkbox" id="show-labels" checked> Labels</label>
+        </div>
+
+        <div class="sliders">
+          <label>Apparatus supply <input id="s-supply" type="range" min="0" max="1.5" step="0.05" value="0.8"><output
+              id="s-supply-v"></output></label>
+          <label>Entangled pairs at opening <input id="s-pairs" type="range" min="1" max="4" step="1" value="2"><output
+              id="s-pairs-v"></output></label>
+          <label>Reach <input id="s-reach" type="range" min="0.15" max="0.7" step="0.01" value="0.44"><output
+              id="s-reach-v"></output></label>
+          <label>Vervorming × <input id="s-noise" type="range" min="0.5" max="2" step="0.05" value="1"><output
+              id="s-noise-v"></output></label>
+        </div>
+        <p class="hint">Click a system or Duo to read it. Select a quantum system to ask the apparatus for a
+          measurement. Create e− + e+ writes a Start above the 1.022 MeV threshold. Drawn Plaatsen form a chamber map;
+          they are not hidden particle trajectories.
+          <span id="pending"></span></p>
+        <p class="reduced" id="reduced" hidden>Paused because your system asks for reduced motion. Press Play to let
+          the detector run.</p>
+      </div>
+
+      <aside class="panel" aria-label="Detector readout">
+        <section class="card">
+          <h2>Quantum detector</h2>
+          <table id="detector-stats"></table>
+        </section>
+
+        <section class="card selected-card" id="selected-card">
+          <h2 id="p-title">Select a quantum system</h2>
+          <p class="state" id="p-state">Choose a system or Duo to read its Eigen, entanglement and copied record.</p>
+          <table id="p-values"></table>
+          <div class="chip-row" id="p-links"></div>
+          <div class="button-row">
+            <button type="button" id="p-write" hidden>Write a Schrift</button>
+            <button type="button" id="p-clear" hidden>Clear selection</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Event tape</h2>
+          <ol id="event-log" reversed></ol>
+        </section>
+      </aside>
+
+      <section class="key">
+        <h2>How to read the Quantum Octaaf</h2>
+        <ul class="legend">
+          <li><i class="key-mark particle"></i><span>A rotating phase ring is a complex Eigen before a record has
+              made one branch definite. It shows the Octaaf's scope beyond the real-valued observed Eigen.</span></li>
+          <li><i class="key-mark interaction"></i><span>A gold Duo is an entangled pair: definite as one Relatie,
+              with no definite pointer outcome on either Lid. Its Echoes still obey Vertraging.</span></li>
+          <li><i class="key-mark signal"></i><span>A moving train is a scattering event. <b>O</b> passes,
+              <b>P</b> reflects, and <b>Y</b> is reactive: Doorbraak. Their displayed outcome weights account to one;
+              this is a correspondence, not a full unitary S-matrix solver.</span></li>
+          <li><i class="key-mark vertex"></i><span>The large apparatus is a Drempel in Balans. A Vonk flips it to one
+              record and spends Energie from its own metastable store, then it must reset.</span></li>
+          <li><i class="key-mark shower"></i><span>A Start opens an electron and a positron together above 2mc².
+              Below 1.022 MeV no pair is made; their conserved charge sums to zero.</span></li>
+          <li><i class="key-mark rouw"></i><span>Small persistent rings are recent views of Rouw. The total record is
+              compressed by branch and never falls as old rings leave the drawing.</span></li>
+          <li><i class="key-mark warmth"></i><span>The dotted enclosure holds u₁, u₂ and d as the proton's irreducible
+              Trio. Quarks are not drawn as free particles outside a colourless whole.</span></li>
+        </ul>
+      </section>
+    </section>
+
+    <h2>What this Instantie keeps, and what stays open</h2>
+    <ul class="notes">
+      <li>Surtalogi's <code>Veld</code> owns the event schedule. This page supplies a Quantum Octaaf
+        <code>Wet</code>; the canvas only reads it and emits Schriften.</li>
+      <li>The complex two-component Eigen and its phase are explicit in the Wet before a record. After measurement,
+        the read Eigen is one real pointer branch, matching the scope constraint in the Quantum Octaaf §3.1.</li>
+      <li>An entangled Duo is read at the pair's scale as one definite Relatie. On a member's measurement its partner
+        records the correlated outcome, but no particle message crosses; every drawn signal still pays its Vertraging.
+        This is the Speelgoed repair recorded in §3.2.</li>
+      <li>Every scattering looks at the same 0.48 / 0.34 / 0.18 open split for Doorgang / Weigering / Doorbraak.
+        These page values are not constants of quantum mechanics. What the test checks is the structure: the three
+        outcome weights always total one, the Quantum Octaaf's Telraam. It does not claim that three sampled classes
+        constitute a full unitary S-matrix.</li>
+      <li>The detector is metastable. A crossing spends its own store, leaves a permanent copied record, and waits
+        in Balans to re-arm. The page does not take the record Energie from the measured system (§3.4).</li>
+      <li>Pair production is charged and paired: the action writes 1.063 MeV here, above 2 × 0.511 MeV, and the Wet
+        creates e− and e+ together. Elementary particles are not made to end merely because a field is read (§2.2);
+        the electron and the proton do not “die” with the page's event tape.</li>
+      <li>The Born rule, which branch is selected from squared amplitudes, is an open problem, not derived here.
+        Vervorming draws the branch for this running, and replay can part from the previous run (§5, item 1).</li>
+      <li>Not attempted here: Gamow tunnelling and its rates, a Hamiltonian value for Trouw, the monogamy dynamics
+        of Gewenning, a survival amplitude or Zeno/anti-Zeno experiment, and Tijd. These stay open or belong to a
+        different, narrower Instantie in the Quantum Octaaf.</li>
+    </ul>
+
+    <footer>PseudoScience Speelgoed by Mark Joseph Antonius Knippenberg / ScepraX. <a href="../index.html">Back to
+        the Oracle</a>.</footer>
+  </main>
+</body>
+
+</html>

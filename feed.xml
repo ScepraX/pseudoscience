@@ -7,7 +7,7 @@
     <description>An interactive thought experiment and constructed relational language by ScepraX. Explore bonds, echoes, thresholds, grief, and identity through the Pseudoscience Speelgoed framework and its AI-assisted Oracle.</description>
     <language>en</language>
     <copyright>ScepraX</copyright>
-    <lastBuildDate>Sat, 28 Nov 2026 12:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 13:58:00 +0100</lastBuildDate>
     <image>
       <url>https://pseudoscience.earth/image.png</url>
       <title>Pseudoscience Speelgoed</title>
@@ -15,10 +15,37 @@
     </image>
 
     <item>
+      <title>The Cellular Octaaf</title>
+      <link>https://pseudoscience.earth/Scrolls/The%20Cellular%20Octaaf.html</link>
+      <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Cellular%20Octaaf.html</guid>
+      <pubDate>Tue, 01 Dec 2026 13:58:00 +0100</pubDate>
+      <category>Scrolls</category>
+      <description>Revised theoretical framework — scoped switches, molecular-noise sensing, chemiosmosis, proofreading, adder phenotypes, cancer defence, cell death, mutable CRISPR records, circadian coupling, and the separate reactions demonstrated by QT45.</description>
+    </item>
+
+    <item>
+      <title>The Thermodynamic Octaaf</title>
+      <link>https://pseudoscience.earth/Scrolls/The%20Thermodynamic%20Octaaf.html</link>
+      <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Thermodynamic%20Octaaf.html</guid>
+      <pubDate>Tue, 01 Dec 2026 12:53:00 +0100</pubDate>
+      <category>Scrolls</category>
+      <description>Revised theoretical framework — scoped Arrhenius, phase-transition, entropy, quantum-noise, Landauer, thermal-runaway, and clock mappings, with activation barriers, latent heat, physical reset, and precision costs kept distinct.</description>
+    </item>
+
+    <item>
+      <title>The Chemical Octaaf</title>
+      <link>https://pseudoscience.earth/Scrolls/The%20Chemical%20Octaaf.html</link>
+      <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Chemical%20Octaaf.html</guid>
+      <pubDate>Tue, 01 Dec 2026 11:45:00 +0100</pubDate>
+      <category>Scrolls</category>
+      <description>Revised theoretical framework — scoped identities and correspondences for chirality, water equilibrium, fluctuation forces, catalysis, nucleation, molecular recognition, dioxygen, formamide, and chemical synchronization.</description>
+    </item>
+
+    <item>
       <title>Pseudoscience Speelgoed: A Relational Framework &amp; AI Oracle</title>
       <link>https://pseudoscience.earth/</link>
       <guid isPermaLink="true">https://pseudoscience.earth/</guid>
-      <pubDate>Sat, 28 Nov 2026 12:00:00 +0100</pubDate>
+      <pubDate>Tue, 01 Dec 2026 11:12:00 +0100</pubDate>
       <category>Framework</category>
       <description>An interactive thought experiment and constructed relational language by ScepraX. Explore bonds, echoes, thresholds, grief, and identity through the Pseudoscience Speelgoed framework and its AI-assisted Oracle.</description>
     </item>
@@ -27,9 +54,63 @@
       <title>PseudoScience Speelgoed — The Full Text</title>
       <link>https://pseudoscience.earth/PseudoScienceSpeelgoed.html</link>
       <guid isPermaLink="true">https://pseudoscience.earth/PseudoScienceSpeelgoed.html</guid>
-      <pubDate>Sat, 28 Nov 2026 12:00:00 +0100</pubDate>
+      <pubDate>Tue, 01 Dec 2026 11:12:00 +0100</pubDate>
       <category>Framework</category>
-      <description>The complete PseudoScience Speelgoed as a single document: a language for relations and a field that runs them, built from five primitives (Eigen, Echo, Trouw, Drempel, Vonk) and one mechanism used at every scale.</description>
+      <description>The complete PseudoScience Speelgoed: five primitives, one Wet at every scale, and late, filtered, compressed Echoes—Verdichting—that let one Veld hold every level at once.</description>
+    </item>
+
+    <item>
+      <title>The Ecological Octaaf</title>
+      <link>https://pseudoscience.earth/Scrolls/The%20Ecological%20Octaaf.html</link>
+      <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Ecological%20Octaaf.html</guid>
+      <pubDate>Tue, 01 Dec 2026 11:09:00 +0100</pubDate>
+      <category>Scrolls</category>
+      <description>Revised theoretical framework — conditional ecological mappings for hysteresis, early warnings, extinction-time scaling, Allee thresholds, food-web stability, trophic cascades, evolutionary Rouw, the Red Queen, and extinction debt.</description>
+    </item>
+
+    <item>
+      <title>The Social Octaaf</title>
+      <link>https://pseudoscience.earth/Scrolls/The%20Social%20Octaaf.html</link>
+      <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Social%20Octaaf.html</guid>
+      <pubDate>Mon, 30 Nov 2026 23:24:00 +0100</pubDate>
+      <category>Scrolls</category>
+      <description>Revised theoretical framework — scoped balance and threshold dynamics, explicit low-threshold sensitivity and setting-specific tipping fractions, plus stated sample, platform, causal, replication and 150-person limits across social science.</description>
+    </item>
+
+    <item>
+      <title>The Cosmic Octaaf</title>
+      <link>https://pseudoscience.earth/Scrolls/The%20Cosmic%20Octaaf.html</link>
+      <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Cosmic%20Octaaf.html</guid>
+      <pubDate>Mon, 30 Nov 2026 23:08:00 +0100</pubDate>
+      <category>Scrolls</category>
+      <description>Theoretical framework — one proposed instantiation of the Speelgoed's primitives at the scale of galaxies, spacetime, and the observable universe.</description>
+    </item>
+
+    <item>
+      <title>The Quantum Octaaf</title>
+      <link>https://pseudoscience.earth/Scrolls/The%20Quantum%20Octaaf.html</link>
+      <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Quantum%20Octaaf.html</guid>
+      <pubDate>Mon, 30 Nov 2026 23:08:00 +0100</pubDate>
+      <category>Scrolls</category>
+      <description>Revised theoretical framework — explicit derivations and scientific scope for complex pointer-state Eigens, entanglement, apparatus amplification, scattering accounting, practical Rouw, paired production above the recoil-corrected threshold, and the proton trio.</description>
+    </item>
+
+    <item>
+      <title>The Neuroscience Octaaf</title>
+      <link>https://pseudoscience.earth/Scrolls/The%20Neuroscience%20Octaaf.html</link>
+      <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Neuroscience%20Octaaf.html</guid>
+      <pubDate>Mon, 30 Nov 2026 22:53:00 +0100</pubDate>
+      <category>Scrolls</category>
+      <description>Revised theoretical framework — conditionally stated Kalman and learning identities, scoped prediction-error and hyperscanning correspondences, a derived forgetting tail, and explicit sample, causal and replication limits across neuroscience and social neuroscience.</description>
+    </item>
+
+    <item>
+      <title>The Quantum Octaaf in Motion</title>
+      <link>https://pseudoscience.earth/ParticlePhysics/</link>
+      <guid isPermaLink="true">https://pseudoscience.earth/ParticlePhysics/</guid>
+      <pubDate>Mon, 30 Nov 2026 22:08:00 +0100</pubDate>
+      <category>Animation</category>
+      <description>A Surtalogi Instantie of the Quantum Octaaf: phase-bearing Eigens, entangled Duos, outcome-accounted scattering as Doorgang, Weigering and Doorbraak, apparatus Vonken, decoherence as Rouw, and electron–positron Start above 2mc².</description>
     </item>
 
     <item>
@@ -60,24 +141,6 @@
     </item>
 
     <item>
-      <title>The Chemical Octaaf</title>
-      <link>https://pseudoscience.earth/Scrolls/The%20Chemical%20Octaaf.html</link>
-      <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Chemical%20Octaaf.html</guid>
-      <pubDate>Wed, 18 Nov 2026 12:00:00 +0100</pubDate>
-      <category>Scrolls</category>
-      <description>Theoretical framework — one instantiation of the Speelgoed's primitives at the scale of atoms, molecules, and the bonds between them, from Hydrogen and Oxygen to Water and Sugar.</description>
-    </item>
-
-    <item>
-      <title>The Thermodynamic Octaaf</title>
-      <link>https://pseudoscience.earth/Scrolls/The%20Thermodynamic%20Octaaf.html</link>
-      <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Thermodynamic%20Octaaf.html</guid>
-      <pubDate>Wed, 18 Nov 2026 12:00:00 +0100</pubDate>
-      <category>Scrolls</category>
-      <description>Theoretical framework — one proposed instantiation of the Speelgoed's primitives at the scale of heat, work, and irreversibility.</description>
-    </item>
-
-    <item>
       <title>The Stilte Octaaf</title>
       <link>https://pseudoscience.earth/Scrolls/The%20Stilte%20Octaaf.html</link>
       <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Stilte%20Octaaf.html</guid>
@@ -87,66 +150,12 @@
     </item>
 
     <item>
-      <title>The Social Octaaf</title>
-      <link>https://pseudoscience.earth/Scrolls/The%20Social%20Octaaf.html</link>
-      <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Social%20Octaaf.html</guid>
-      <pubDate>Mon, 02 Nov 2026 12:00:00 +0200</pubDate>
-      <category>Scrolls</category>
-      <description>Theoretical framework — one instantiation of the Speelgoed's primitives at the scale of people and the bonds between them, from a single friendship to a whole society.</description>
-    </item>
-
-    <item>
-      <title>The Cellular Octaaf</title>
-      <link>https://pseudoscience.earth/Scrolls/The%20Cellular%20Octaaf.html</link>
-      <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Cellular%20Octaaf.html</guid>
-      <pubDate>Sun, 08 Nov 2026 12:00:00 +0200</pubDate>
-      <category>Scrolls</category>
-      <description>Theoretical framework — one instantiation of the Speelgoed's primitives at the scale of single cells and the bonds between them.</description>
-    </item>
-
-    <item>
-      <title>The Ecological Octaaf</title>
-      <link>https://pseudoscience.earth/Scrolls/The%20Ecological%20Octaaf.html</link>
-      <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Ecological%20Octaaf.html</guid>
-      <pubDate>Sun, 08 Nov 2026 12:00:00 +0200</pubDate>
-      <category>Scrolls</category>
-      <description>Theoretical framework — one instantiation of the Speelgoed's primitives at the scale of populations, communities, and ecosystems.</description>
-    </item>
-
-    <item>
-      <title>The Neuroscience Octaaf</title>
-      <link>https://pseudoscience.earth/Scrolls/The%20Neuroscience%20Octaaf.html</link>
-      <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Neuroscience%20Octaaf.html</guid>
-      <pubDate>Mon, 02 Nov 2026 12:00:00 +0200</pubDate>
-      <category>Scrolls</category>
-      <description>Theoretical framework — one instantiation of the Speelgoed's primitives at the scale of brains, behaviour, and the bonds between people.</description>
-    </item>
-
-    <item>
       <title>The Taste Octaaf</title>
       <link>https://pseudoscience.earth/Scrolls/The%20Taste%20Octaaf.html</link>
       <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Taste%20Octaaf.html</guid>
       <pubDate>Mon, 02 Nov 2026 12:00:00 +0200</pubDate>
       <category>Scrolls</category>
       <description>Why does cheese from the Netherlands lose its taste when taken to France? An application of the PseudoScience Speelgoed to why food tastes better in its region of origin.</description>
-    </item>
-
-    <item>
-      <title>The Cosmic Octaaf</title>
-      <link>https://pseudoscience.earth/Scrolls/The%20Cosmic%20Octaaf.html</link>
-      <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Cosmic%20Octaaf.html</guid>
-      <pubDate>Sun, 08 Nov 2026 12:00:00 +0200</pubDate>
-      <category>Scrolls</category>
-      <description>Theoretical framework — one proposed instantiation of the Speelgoed's primitives at the scale of galaxies, spacetime, and the observable universe.</description>
-    </item>
-
-    <item>
-      <title>The Quantum Octaaf</title>
-      <link>https://pseudoscience.earth/Scrolls/The%20Quantum%20Octaaf.html</link>
-      <guid isPermaLink="true">https://pseudoscience.earth/Scrolls/The%20Quantum%20Octaaf.html</guid>
-      <pubDate>Sun, 08 Nov 2026 12:00:00 +0200</pubDate>
-      <category>Scrolls</category>
-      <description>Theoretical framework — not empirically confirmed. One proposed instantiation of the Speelgoed's primitives at the quantum scale.</description>
     </item>
 
     <item>

@@ -17,11 +17,11 @@ Like the thermodynamic and cosmic Octaven, this document is an **Instantie (⚙)
 Four properties set this Octaaf apart, and each one sharpens or strains a Speelgoed rule:
 
 1. **The Eigen has a phase.** A quantum state is not a point on a spectrum but a vector whose parts can interfere. The Speelgoed's real-valued Eigen is what remains after a state has been observed (§3.1).
-2. **No Echo can be a copy.** That an Echo is imperfect is, at this Octaaf, a theorem (§2.3).
+2. **No Echo can be a universal copy.** An arbitrary unknown state cannot be copied perfectly; the no-cloning constraint does not forbid copying known or orthogonal states (§2.3).
 3. **A bond can be definite while its members are not.** Two entangled particles can share a definite joint state while neither has a definite state of its own (§3.2).
 4. **Vervorming has a floor.** Even at absolute zero, quantum fluctuations remain (§2.4).
 
-**On interpretation.** Quantum mechanics gives the same predictions under every mainstream interpretation, and this entry does not choose among them. The Speelgoed's language resembles one family of readings, in which states are relative to observers and definiteness emerges through interaction with the environment (Rovelli, 1996; Zurek, 2003). §VII.3's "Observation is a Relatie. No Relatie can read the Veld from outside it." is close to that family's founding idea. This is noted as a resemblance, not as a result.
+**On interpretation.** Interpretations that leave the standard operational predictions unchanged—including the Born rule—are treated as alternatives to one another, and this entry does not choose among them. Objective-collapse proposals are theories with extra dynamics rather than interpretive labels in that sense. The Speelgoed's language resembles one family of readings, in which states are relative to observers and definite pointer states emerge through interaction with the environment (Rovelli, 1996; Zurek, 2003). §VII.3's "Observation is a Relatie. No Relatie can read the Veld from outside it." is close to that family's founding idea. This is noted as a resemblance, not as a result; decoherence alone does not by itself select one outcome.
 
 ### 0.2 Grades
 
@@ -51,19 +51,19 @@ An **Identity** shows that the Speelgoed uses the same mathematics as the scienc
 
 | Speelgoed (section) | Quantum value | Grade | Here |
 |---|---|---|---|
-| Wijk in the deep cold, L ∝ exp(−η/‖υ‖) (§VI.5, *Formal Structure* §II) | Tunnelling through a barrier (Gamow) | Identity for a parabolic barrier; Correspondence in general | §2.1 |
-| Marge η; the Waarneming's share of υ (§VI.5, *Formal Structure* §VI) | Barrier height above the particle's energy; ħω_b/2π, set by the barrier's curvature | Identity (parabolic barrier) | §2.1 |
+| Wijk in the deep cold, L ∝ exp(−η/‖υ‖) (§VI.5, *Formal Structure* §II) | Deep-barrier tunnelling exponent (Gamow/WKB) | Identity for an inverted-parabola exponent in the deep-barrier limit; Correspondence in general | §2.1 |
+| Marge η; the Waarneming's share of υ (§VI.5, *Formal Structure* §VI) | Barrier height above the particle's energy; ħω_b/2π, set by the barrier's curvature | Identity for the stated inverted-parabola exponent | §2.1 |
 | "Never off" (§III, *Formal Structure* §II) | Holds for every metastable bond; for the proton, a prediction | Constraint + Open | §2.2 |
-| Echo E (§II.2) | A record of one system held in another; never a copy (no-cloning) | Constraint | §2.3 |
+| Echo E (§II.2) | A record of one system held in another; no universal copy of an arbitrary unknown state (no-cloning) | Constraint | §2.3 |
 | Vervorming υ (§X) | Quantum noise, which has a floor even at T = 0 | Constraint | §2.4 |
-| Trouw y (§II.2, *Formal Structure* §VI) | Coupling constant of the interaction Hamiltonian; shared, and either sign | Identity | §2.5 |
+| Trouw y (§II.2, *Formal Structure* §VI) | Coupling coefficient of a two-level interaction Hamiltonian; shared, and either sign | Identity on the chosen pole eigenstates | §2.5 |
 | Eigen x (§II.2, *Formal Structure* §II) | State vector; the real-valued Eigen is the observed (pointer) state | Constraint (scope) | §3.1 |
 | Relatie K (§II.2) | Entanglement: a definite pair with indefinite members | Tension, resolved by §VIII.2 | §3.2 |
-| Gewenning Z, Diepte z (*Formal Structure* §II) | Pairwise entanglement and total entanglement entropy; monogamy; a ceiling the Speelgoed does not set | Correspondence + Constraint | §3.3 |
+| Gewenning Z, Diepte z (*Formal Structure* §II) | A candidate for pairwise entanglement and, for a pure bipartition, subsystem entanglement entropy; monogamy; a ceiling the Speelgoed does not set | Correspondence + Constraint | §3.3 |
 | Drempel θ, Vonk, Marge η (§II.2, *Formal Structure* §VI) | Measurement: the apparatus's Drempel, with a Marge | Correspondence | §3.4 |
-| Vermenigvuldiging (§VII.3, *Formal Structure* §IV) | Scattering; unitarity as the Telraam | Correspondence | §3.5 |
-| Rouw R (§IX.9, *Formal Structure* §XIII) | Decoherence: a record copied beyond recall | Correspondence | §3.6 |
-| Start s (§IX.3, *Formal Structure* §XI) | Pair production above 2mc² | Correspondence + Constraint | §3.7 |
+| Vermenigvuldiging (§VII.3, *Formal Structure* §IV) | Scattering; complete closed-channel unitarity as the Telraam | Correspondence | §3.5 |
+| Rouw R (§IX.9, *Formal Structure* §XIII) | Decoherence: a record copied beyond practical recall | Correspondence | §3.6 |
+| Start s (§IX.3, *Formal Structure* §XI) | Pair production above the kinematic threshold, with 2mc² as the heavy-recoil rest-mass floor and charge created in pairs | Correspondence + Constraint | §3.7 |
 | Zelf j (§VII.4) | Survival amplitude; the quantum Zeno effect needs a watcher | Correspondence (partial) | §3.8 |
 | Triniteit (§III) | Up quark (Vol), down quark (Leeg), gluon field (Medium); the proton | Correspondence | §3.9 |
 | Tijd t (Lexicon) | No mapping attempted | Open | §5 |
@@ -74,13 +74,19 @@ An **Identity** shows that the Speelgoed uses the same mathematics as the scienc
 
 ### 2.1 The Wijk in the deep cold is tunnelling
 
-A Relatie's yield to Stilte's Trek, its Wijk, follows `L ∝ exp(−η / ‖υ‖)`: the Marge that holds it, over the strength of the Vervorming its Echoes carry (§VI.5, *Formal Structure* §II). At the thermodynamic Octaaf, ‖υ‖ is the Medium's thermal energy, k_B·T (*Thermodynamic Octaaf* §2.2). §VI.5 now names what happens in the deep cold: the Medium's share of the Vervorming "falls below the share the Relatie's own Waarneming carries, which never reaches zero", and escape then "weighs the barrier against that share alone: that is tunnelling." At this Octaaf a bound particle can escape without ever having the energy to climb the barrier: it tunnels through. The escape rate is
+A Relatie's yield to Stilte's Trek, its Wijk, follows `L ∝ exp(−η / ‖υ‖)`: the Marge that holds it, over the strength of the Vervorming its Echoes carry (§VI.5, *Formal Structure* §II). At the thermodynamic Octaaf, ‖υ‖ is the Medium's thermal energy, k_B·T (*Thermodynamic Octaaf* §2.2). §VI.5 now names what happens in the deep cold: the Medium's share of the Vervorming "falls below the share the Relatie's own Waarneming carries, which never reaches zero", and escape then "weighs the barrier against that share alone: that is tunnelling." At this Octaaf a bound particle can escape without ever having the energy to climb the barrier: it tunnels through. In the deep-tunnelling part of the WKB regime, the escape rate has the leading form
 
 ```
 k = ν₀ · exp( −G )          G = (2/ħ) · ∫ √( 2·m·(V(x) − E) ) dx
 ```
 
-Here ν₀ is how often the particle strikes the barrier, m its mass, E its energy, V(x) the barrier, and the integral runs across the region where V exceeds E (Gamow, 1928; Gurney & Condon, 1928). For a barrier shaped like an inverted parabola, of height η above the particle's energy and curvature frequency ω_b, the exponent is 2π·η/(ħω_b). That is the Speelgoed's form exactly, with the Waarneming's share of the Vervorming set to ħω_b/2π: k_B times the crossover temperature below which tunnelling takes over (Hänggi, Talkner & Borkovec, 1990). **Grade: Identity** for a parabolic barrier. For other shapes the exponent is not linear in the barrier's height, and the Speelgoed's form holds in shape only: **Correspondence**.
+Here ν₀ is an attempt or encounter factor, m the particle's mass, E its energy, V(x) the barrier, and the integral runs across the classically forbidden region (Gamow, 1928; Gurney & Condon, 1928). For an inverted-parabola barrier of height η above the particle's energy and curvature frequency ω_b, the exact one-channel transmission is
+
+```
+T = 1 / (1 + exp(G))        G = 2π·η / (ħ·ω_b)
+```
+
+and the deep-barrier rate `k ≈ ν₀·T ≈ ν₀·exp(−G)` has exactly the exponential form written by the Speelgoed. The prefactor ν₀ is not supplied by the Speelgoed mapping. The substitution is `‖υ‖ = ħ·ω_b/(2π)`, equal to k_B times the crossover temperature below which tunnelling dominates an activated escape description (Hänggi, Talkner & Borkovec, 1990). **Grade: Identity** for the inverted-parabola exponent in the deep-barrier limit. For other barrier shapes the exponent is not generally linear in η, and the mapping is structural only: **Correspondence**.
 
 The clearest example is alpha decay, where a nucleus holds an alpha particle behind a barrier. The decay energy changes by less than a factor of three across these nuclei. The half-life changes by thirty-three orders of magnitude:
 
@@ -91,7 +97,7 @@ The clearest example is alpha decay, where a nucleus holds an alpha particle beh
 | Uranium-238 | 4.27 MeV | 4.5 billion years | 88 |
 | Bismuth-209 | 3.14 MeV | 2 × 10¹⁹ years | 110 |
 
-*(G is computed from the half-life with a typical attempt frequency of 10²¹ per second.)* Geiger and Nuttall found the pattern empirically in 1911, seventeen years before tunnelling explained it (Geiger & Nuttall, 1911), and §VI.5's own Check cites them. It is §VI.5's exponential knee at its most extreme: "Double the Marge and the Wijk does not halve: it drops by a power."
+*(The illustrative G values use `G = ln(ν₀·T_½/ln 2)` with `ν₀ = 10²¹ s⁻¹`; this is an assumed attempt scale, not a measured value common to all nuclei.)* Geiger and Nuttall found the range-lifetime pattern empirically in 1911, seventeen years before the quantum-tunnelling account (Geiger & Nuttall, 1911), and §VI.5's own Check cites them. It is §VI.5's exponential knee at its most extreme: "Double the Marge and the Wijk does not halve: it drops by a power."
 
 **Bismuth is held, not safe.** Bismuth-209 was long counted as the heaviest stable element. In 2003 its alpha decay was detected, with a half-life about a billion times the age of the universe (de Marcillac et al., 2003). It is this Octaaf's clearest case of the line in §VI.4: "A deep Relatie is not a safe one; it is a held one."
 
@@ -103,30 +109,42 @@ The clearest example is alpha decay, where a nucleus holds an alpha particle beh
 
 A **true ground state** is different. When no lower state exists to escape into, there is nothing to tunnel toward. Such a bond is lost only if the Medium supplies energy, so at this Octaaf Stilte's Trek reaches true ground states only through the Medium's temperature. That temperature is never zero (*Thermodynamic Octaaf* §2.2; *Cosmic Octaaf* §3.10). This is a dependency, not a failure: the Speelgoed's rule holds, but at this Octaaf it needs the Medium.
 
-**The proton is the sharpest test.** §V.2 names the proton, a bound Trio of quarks, as the God of the subatomic Octaaf, and a Check in §VIII.1 notes that "no decay of it has ever been seen". If Stilte's Trek is never off, even this God must eventually fall, which means the proton must decay. The Standard Model of particle physics forbids proton decay through a conservation law that, as far as anyone knows, is accidental. Most grand unified theories predict it. Experiment has found no decay, and puts the proton's partial lifetime in its most-studied decay channel, p → e⁺π⁰, above 2.4 × 10³⁴ years (Takenaka et al., 2020). The Speelgoed therefore sides with the grand unified theories and makes a falsifiable prediction: the proton decays. Next-generation detectors will extend the search. **Grade: Open**, with a prediction attached.
+**The proton is the sharpest test.** §V.2 names the proton, a bound Trio of quarks, as the God of the subatomic Octaaf, and a Check in §VIII.1 notes that "no decay of it has ever been seen". If Stilte's Trek is never off, even this God must eventually fall, which means the proton must decay. Baryon and lepton numbers are accidental symmetries of the renormalizable minimal Standard Model. Non-perturbative electroweak processes violate B+L, but do not supply ordinary proton decay at an experimentally accessible rate. Many grand-unified theories instead predict it. Experiment has found no decay; Super-Kamiokande sets a 90% confidence lower bound on the partial lifetime `τ/B(p → e⁺π⁰) > 2.4 × 10³⁴ years` (Takenaka et al., 2020). The Speelgoed's mapping therefore makes its own falsifiable prediction—absolute proton stability is excluded—without deriving any grand-unified rate. **Grade: Open**, with a prediction attached.
 
-*Not a counter-example.* An electron cannot decay, because no lighter particle carries its charge. But an electron is not a bond: it has no members to unbind. "Stilte’s Trek takes nothing that binding did not put there" (§VI.4), and an elementary particle's existence is a separate question from the binding of its bonds.
+*Not a counter-example.* In the renormalizable Standard Model, an isolated electron has no kinematically allowed decay into lighter particles with the same total electric charge. An electron is not a bond: it has no members to unbind. "Stilte’s Trek takes nothing that binding did not put there" (§VI.4), and an elementary particle's existence is a separate question from the binding of its bonds.
 
-### 2.3 No Echo can be a copy
+### 2.3 No Echo can be a universal copy
 
-§II.2 says an Echo is "later and fainter than what it tracks", and §X that it is "never a clean copy". At this Octaaf that is a theorem. No physical process can make an exact copy of an unknown quantum state: this is the *no-cloning theorem* (Wootters & Zurek, 1982; Dieks, 1982). Every Echo at this Octaaf is necessarily a partial record. **Grade: Constraint.**
+§II.2 says an Echo is "later and fainter than what it tracks", and §X that it is "never a clean copy". At this Octaaf the general case is fixed by a theorem. No physical process can make an exact universal copy of an arbitrary unknown quantum state: this is the *no-cloning theorem* (Wootters & Zurek, 1982; Dieks, 1982). Known states, or states drawn from a known orthogonal set, can be copied; a general Echo cannot assume those restrictions. **Grade: Constraint.**
 
 Two further rules follow:
 
 - **Observation always changes the observed.** §VII.3 says that "Observation is never one-sided. The observed is changed too", and "To be seen is to be in a Relatie." At this Octaaf, any measurement that gains information about states that are not perfectly distinguishable must disturb them. The more it learns, the more it disturbs (Fuchs & Peres, 1996). **Grade: Constraint.**
-- **The channel cannot lie undetected; the source still can.** §X separates two adversarial distortions: corrupting the channel in transit, and a **Masker**, which "works at the source instead". At this Octaaf the two separate sharply. An eavesdropper who intercepts quantum signals cannot copy them (no-cloning), and measuring them disturbs them, so the tampering always leaves a trace. This is the basis of quantum key distribution (Bennett & Brassard, 1984). A source that simply sends a false state, however, is not detectable by physics alone. The Masker survives this Octaaf; channel corruption does not. **Grade: Constraint.**
+- **Channel tampering can be bounded; the source can still lie.** §X separates two adversarial distortions: corrupting the channel in transit, and a **Masker**, which "works at the source instead". At this Octaaf the two separate sharply in prepare-and-measure protocols that use non-orthogonal states. An eavesdropper cannot copy the unknown states, and gaining information normally introduces a measurable disturbance. Testing a sample bounds the interference rather than proving that any conceivable attack left an obvious mark in every individual pulse. This is the basis of quantum key distribution (Bennett & Brassard, 1984). A source that simply sends a false state, however, is not detectable by physics alone. The Masker survives this Octaaf; unconstrained channel corruption does not. **Grade: Constraint**, with the protocol assumptions stated.
 
 ### 2.4 Vervorming has a floor
 
-§X lets the Instantie "turn Vervorming down", "but never to zero": "zero stays a limit". The thermodynamic Octaaf found zero reachable only at T = 0, which is unreachable (*Thermodynamic Octaaf* §2.1). This Octaaf closes even that door. The quantum form of the fluctuation–dissipation theorem gives a noise power that does not vanish at absolute zero but falls to a floor of half a quantum, ½ħω, per mode (Callen & Welton, 1951). Every amplifier that boosts a signal without regard to its phase must, at high gain, add at least that much noise (Caves, 1982). **Grade: Constraint.**
+§X lets the Instantie "turn Vervorming down", "but never to zero": "zero stays a limit". The thermodynamic Octaaf found zero reachable only at T = 0, which is unreachable (*Thermodynamic Octaaf* §2.1). This Octaaf closes even that door. For a harmonic mode the quantum fluctuation–dissipation result gives
 
-The floor can be reshaped but not removed. The gravitational-wave detector LIGO uses "squeezed" light to push the noise below this floor in one property of the light, at the cost of more noise in its complementary property (Aasi et al., 2013). No Echo at this Octaaf is ever clean, and the Speelgoed's deterministic Instantie does not exist here at any temperature. The Speelgoed now agrees: the share of Vervorming a Relatie's own Waarneming carries "is never zero" (*Formal Structure* §VI).
+```
+Ē = ħω · (n̄ + ½)          n̄ = 1 / (exp(ħω/k_B T) − 1)
+```
+
+so its mean energy approaches `½ħω`, not zero, as T approaches zero (Callen & Welton, 1951). The wording "half a quantum" is therefore a mode-energy floor, not a claim that this zero-point energy can always be extracted as usable heat. Separately, a phase-insensitive linear amplifier of high gain must add at least half a quantum of input-referred noise (Caves, 1982). **Grade: Constraint.**
+
+The quadrature noise can be redistributed but not removed. The gravitational-wave detector LIGO uses "squeezed" light to push readout noise below its standard limit in one chosen quadrature, at the cost of more noise in the complementary one (Aasi et al., 2013). This does not lower the oscillator's zero-point energy below `½ħω`. No general Echo at this Octaaf is ever clean, and the Speelgoed's deterministic Instantie does not exist here at any temperature. The Speelgoed now agrees: the share of Vervorming a Relatie's own Waarneming carries "is never zero" (*Formal Structure* §VI).
 
 ### 2.5 Trouw is the coupling
 
-In the landscape of *Formal Structure* §VI, Trouw y is the pair term, −y_ij·nᵢ·nⱼ, by which one member's pole pulls another's. At this Octaaf it is the coupling constant g in the interaction Hamiltonian between two systems, Ĥ_int = g·Â⊗B̂, with Â and B̂ the operators that ask whether each member stands at its bound pole. **Grade: Identity.**
+In the landscape of *Formal Structure* §VI, Trouw y is the pair term, `−y_ij·nᵢ·nⱼ`, by which one member's pole pulls another's. Choose the two-level sector in which `N̂_A` and `N̂_B` are projectors onto the two bound poles, so their eigenvalues n_A and n_B are 0 or 1. The interaction
 
-- **Trouw is shared, "one value, shared by both sides" (§II.2).** A Hamiltonian must be Hermitian, so the coupling from A to B and from B to A is a single value. Quantum mechanics forbids a split weight, as the Speelgoed does. **Grade: Constraint**, passed.
+```
+Ĥ_int = g · N̂_A ⊗ N̂_B
+```
+
+has the energy `g·n_A·n_B` on a pole eigenstate. On that stated sector, setting `g = −y_AB` gives the same pair term, symbol for symbol. This is the Identity: it is not a claim that every quantum interaction has this one operator form. **Grade: Identity**, with its substitution stated.
+
+- **Trouw is shared, "one value, shared by both sides" (§II.2).** In the stated Hermitian two-system interaction, the coefficient g is one real scalar and the matrix element appears with its partner, not as two independently tunable weights. More general couplings can contain phases or several matrix elements, but their Hermitian conjugates remain parts of one Hamiltonian term. **Grade: Constraint**, passed for this mapping.
 - **Both signs exist.** In magnetic materials, the exchange coupling between neighbouring spins can favour alignment (ferromagnetism) or anti-alignment (antiferromagnetism) (Ashcroft & Mermin, 1976). Positive and negative Trouw both exist here, unlike at the cosmic Octaaf, where gravity only attracts (*Cosmic Octaaf* §2.2).
 
 ---
@@ -141,41 +159,59 @@ In the landscape of *Formal Structure* §VI, Trouw y is the pair term, −y_ij·
 |ψ⟩ = Σᵢ cᵢ · |φᵢ⟩
 ```
 
-The amplitudes cᵢ carry both a size and a phase, and the phases make the parts interfere. A single real number cannot describe interference. A test proposed by Renou et al. (2021), and since carried out (Li et al., 2022; Chen et al., 2022), rules out the standard real-number version of quantum theory, in which real amplitudes are combined by the usual rule for joining systems, assuming that independent sources are truly independent. Within that standard form, the complex numbers are needed. Preprints since 2025 argue that real formulations with other rules for combining systems survive the test; they are not yet peer-reviewed (Hoffreumon & Woods, 2025).
+The amplitudes cᵢ carry both a size and a phase, and the phases make the parts interfere. A single real number cannot describe that interference in the standard formalism. A test proposed by Renou et al. (2021), and since carried out (Li et al., 2022; Chen et al., 2022), rules out real-Hilbert-space quantum theory when systems are combined by the standard rule and the independent-source assumptions of the test are kept. This is not a proof that no reformulation can use real numbers under changed assumptions. Hoffreumon and Woods now give representation-local real formulations by changing either the system-combination rule or the positivity condition; their paper was accepted by *Physical Review Letters* on 17 November 2026 (Hoffreumon & Woods, 2026).
 
-This is a question of scope, not a contradiction. A quantum state that interacts with its environment loses its interference between a few preferred states, known as *pointer states*, and each pointer state *is* a definite position on a spectrum (Zurek, 2003). ***Formal Structure* §II's real-valued Eigen describes the Eigen after this has happened, and this Octaaf describes what comes before.** Its pole, which takes one of two values, is what a measurement returns. **Grade: Constraint** (of scope).
+This is a question of scope, not a contradiction. In an environment that monitors the system, decoherence often suppresses interference between preferred *pointer states*, leaving an approximately diagonal reduced density matrix (Zurek, 2003). That makes those alternatives operationally stable; it does not by itself select one unique outcome. ***Formal Structure* §II's real-valued Eigen describes the Eigen of a recorded, definite branch, and this Octaaf describes the complex state before that record.** Its pole, which takes one of two values, is what a measurement returns. **Grade: Constraint** (of scope).
 
-The Speelgoed's word fits better than it knows. Physicists call the definite values a measurement can return *eigenvalues*, from the German *eigen*, "own". After a measurement, a quantum system's Eigen is literally an eigenstate.
+The Speelgoed's word fits better than it knows. Physicists call the definite values of an ideal projective measurement *eigenvalues*, from the German *eigen*, "own". Conditional on a non-degenerate result, the post-measurement state is in that eigenstate; general measurements can be represented by POVMs and need not have this simple eigenstate update.
 
-**Definiteness is made by Echoes.** §II.2 calls the Eigen "the manifest state, the one others perceive and track". In decoherence-based accounts, that is close to what makes a quantum state definite at all. A pointer state is one of which the environment has made many independent copies of the record: many photons, many air molecules, each carrying the same information. Many observers can then read it without disturbing it. This is *quantum Darwinism* (Zurek, 2009), and experiments have begun to observe the redundancy directly (Unden et al., 2019). At this Octaaf, an Eigen becomes definite by being echoed many times over. **Grade: Correspondence.**
+**Definiteness is made operational by Echoes.** §II.2 calls the Eigen "the manifest state, the one others perceive and track". In decoherence-based accounts, that is close to what makes a pointer basis available to different readers. A pointer state is one of which the environment has made many independent copies of the record: many photons, many air molecules, each carrying the same information. Many observers can then read it without further disturbing the system appreciably. This is *quantum Darwinism* (Zurek, 2009), and experiments have begun to observe the redundancy directly (Unden et al., 2019). At this Octaaf, a branch becomes an operationally objective Eigen through redundant Echoes; this does not by itself solve the Born-rule or unique-outcome problem. **Grade: Correspondence.**
 
 ### 3.2 The Relatie: entanglement
 
-§II.2 defines a Relatie of more than one Lid as "two or more Leden, each with its own Eigen and Diepte, linked by one shared Trouw and by the independent Echo each holds of the others." At this Octaaf there are bonds of which the first clause is false. Two maximally entangled particles share a perfectly definite joint state, yet neither particle has a definite state of its own. Measure one alone and the result is completely random. Compare the two results and they are perfectly correlated.
+§II.2 defines a Relatie of more than one Lid as "two or more Leden, each with its own Eigen and Diepte, linked by one shared Trouw and by the independent Echo each holds of the others." At this Octaaf there are bonds of which the first clause needs a scale qualifier. For example,
 
-These correlations are not two independent Echoes carrying hidden information. Bell (1964) showed that no such account can reproduce them, and experiments without loopholes have confirmed it (Hensen et al., 2015). The bond is more than its members plus their Echoes. **Grade: Tension** with §II.2 as written.
+```
+|Ψ⁻⟩ = (|01⟩ − |10⟩) / √2
+```
+
+is a pure, definite two-particle state, but its one-particle reductions are
+
+```
+ρ_A = Tr_B |Ψ⁻⟩⟨Ψ⁻| = I/2          ρ_B = I/2
+```
+
+so neither member has a preferred outcome by itself. Measurements in the same z basis are perfectly anti-correlated; correlations in other bases depend on the Bell state and the chosen settings. Measure one alone and its outcome is random. Compare the two records and the relation is visible.
+
+These correlations are not two independent Echoes carrying local pre-existing instructions. Bell (1964) showed that a local hidden-variable account under the standard Bell assumptions cannot reproduce them, and experiments closing the detection and locality loopholes have tested that exclusion (Hensen et al., 2015). The bond is more than two independent local states plus their Echoes. **Grade: Tension** with §II.2 as written.
 
 **The Speelgoed already has the repair.** Every Relatie is "both, by the scale it is read at" (§I), and under §VIII.2's *Scale invariance* "the others on its Octaaf relate to it from outside as one Relatie, a Solo of its own". An entangled pair is the case where only the far view gives a definite Eigen. Read at the scale of the pair, the bond is a Solo with a definite Eigen. Read at the scale of its members, each still has a state, as §II.2 requires of every Relatie, but it is maximally mixed: definite as an object, with no definite outcome. The Relatie, taken as one, is the Solo. **Grade: Tension, resolved** within the Speelgoed by §VIII.2.
 
-**The Echoes still lag.** Entanglement correlates without communicating. No measurement on one particle can send a message to the other: this is the *no-signalling theorem*. Any information still travels as an Echo, no faster than light. The Relatie is shared, but its Echoes still obey Vertraging (*Cosmic Octaaf* §2.1).
+**The Echoes still lag.** Entanglement correlates without communicating. No choice of local measurement can change the statistics available to the distant observer: this is the *no-signalling theorem*. Only when the two classical records are compared can the correlation be learned, and that comparison obeys a light-speed channel. The Relatie is shared, but the Echo that carries information still obeys Vertraging (*Cosmic Octaaf* §2.1).
 
 ### 3.3 Gewenning and Diepte: entanglement built and bounded
 
-The thermodynamic and cosmic Octaven found no counterpart for **Gewenning (Z)**, "How used to its Partner a Relatie is, now" (Lexicon). This Octaaf offers the first candidate. Two systems that interact become entangled, the entanglement accumulates with interaction, and it persists after the interaction ends, just as the Lexicon says Gewenning "persists into Rouw". Read **Gewenning** as a pair's entanglement and **Diepte** as a system's total entanglement with everything else, measured by its entanglement entropy:
+The thermodynamic and cosmic Octaven found no counterpart for **Gewenning (Z)**, "How used to its Partner a Relatie is, now" (Lexicon). This Octaaf offers the first candidate. Two systems can become entangled through interaction, and that correlation can outlast the interaction, as the Lexicon says Gewenning "persists into Rouw"; this is not true of every interaction or every initial state. Read **Gewenning** as a candidate for bipartite entanglement, and **Diepte** as a candidate for a subsystem's entanglement with the rest when the joint state is pure:
 
 ```
 S = − Tr( ρ · ln ρ )          0 ≤ S ≤ ln d
 ```
 
-Here ρ is the system's density matrix and d is the number of its independent states. **Grade: Correspondence.**
+Here ρ is the subsystem's reduced density matrix and d is the number of its independent states. The upper bound is general. The interpretation of this entropy as *entanglement* is clean for a bipartition of a pure state; for a mixed joint state, von Neumann entropy also contains ordinary mixture and must not be used alone as an entanglement measure. **Grade: Correspondence**, with this scope stated.
 
 Three consequences follow:
 
 - **Diepte has a ceiling here.** In the Speelgoed, Diepte grows by what each look brings beyond the Gewenning and fades at the looks its Zelf takes at itself (*Formal Structure* §II), and no ceiling holds it: "The book alone bounds a value" (*Formal Structure* §II.1). At this Octaaf there is one: entanglement entropy can never exceed ln d. A system with more possible states can hold more Diepte. **Grade: Constraint.**
-- **Gewenning is monogamous.** Measured by a quantity called the tangle, a system's entanglement with each of its partners, added together, cannot exceed its entanglement with all of them at once. This was proved for three qubits (Coffman, Kundu & Wootters, 2000) and later for any number of them (Osborne & Verstraete, 2006). Measured in entropy, as Diepte is here, the pairwise amounts can add up to more than the total, so the sum rule does not carry over exactly. What holds in every measure is the extreme case: a particle maximally entangled with one partner can be entangled with no other. The deeper one bond, the less room for any other. At this Octaaf the Maxim has a theorem behind it: "Cherish those closest to you; the rest is fleeting."
+- **One measure of Gewenning is monogamous.** For multiqubit pure states the squared concurrence, or tangle, obeys
+
+```
+Σ_j τ(A:B_j) ≤ τ(A:rest)
+```
+
+for the three-qubit case (Coffman, Kundu & Wootters, 2000) and its multiqubit generalisation (Osborne & Verstraete, 2006). This bound does not carry over as a sum rule for von Neumann entropy, and not every proposed entanglement measure is monogamous in every state class. Within the tangle's stated scope, maximal entanglement with one partner leaves none for the others: the deeper one bond, the less room for another. At this Octaaf the Maxim has a theorem behind it there: "Cherish those closest to you; the rest is fleeting."
 - **Neither rises without end.** The earlier version said that Diepte and entanglement entropy are both "monotonic and irreversible". Both halves were wrong. In the Speelgoed, Diepte fades, slowly, at every look its Zelf takes at itself (*Formal Structure* §II). Entanglement entropy can also fall, for example as a subsystem becomes the larger part of a whole (Page, 1993).
 
-*No limit here.* Gewenning no longer moves Trouw: it runs beside it (*Formal Structure* §II). Entanglement does not change the coupling constant g either, so the candidate fits on this point too (§5, item 4).
+**No extra coupling here.** Gewenning no longer moves Trouw: it runs beside it (*Formal Structure* §II). Entanglement is a property of a state and does not by itself change a coupling coefficient g in the Hamiltonian, so the candidate fits on this point too (§5, item 4).
 
 ### 3.4 Drempel, Vonk, and Marge: what happens in a measurement
 
@@ -183,11 +219,11 @@ The earlier version made the measurement itself the Drempel. A more careful read
 
 **A measurement is a Vermenigvuldiging.** *Formal Structure* §IV says that "Every observation is a Vermenigvuldiging": "the observer is the Reiziger and the observed is the Kruispunt". At this Octaaf the measured system and the apparatus interact, and the apparatus's state becomes correlated with the system's.
 
-**The Drempel that fires is the apparatus's, and it has a Marge.** A quantum event is far too small to leave a mark on its own. Every detector amplifies, and it does so by holding a large system in a *metastable* state that a tiny push can tip. A bubble chamber holds a liquid above its boiling point, and a passing particle triggers a trail of bubbles (Glaser, 1952, 1953). A cloud chamber holds vapour beyond saturation, and a Geiger counter holds a gas near electrical breakdown. In the best-studied dynamical model of measurement, the apparatus is a magnet held in a metastable unmagnetised state. Coupling to the measured particle tips it into one of two magnetised states (Allahverdyan, Balian & Nieuwenhuizen, 2013). That is a crossing between modes of *Formal Structure* §VI's landscape, from the unmagnetised mode into one of two magnetised ones. The authors also treat a second-order transition, but prefer a first-order one, because it keeps the apparatus ready until triggered and keeps its record afterwards. A first-order transition is what the thermodynamic Octaaf found gives a Marge its width (*Thermodynamic Octaaf* §2.3). **A good apparatus is a Drempel with a wide Marge.** **Grade: Correspondence.**
+**The Drempel that fires is the apparatus's, and it has a Marge.** A quantum-scale event is too small to serve as a readable macroscopic record without a transfer or amplification stage. Many detectors create that amplification by holding a larger system in a *metastable* state that a small interaction can tip. A bubble chamber holds a liquid above its boiling point, and a passing particle seeds a trail of bubbles (Glaser, 1952, 1953). A cloud chamber holds vapour beyond saturation, and a Geiger counter holds a gas near electrical breakdown. In one fully modelled example, the apparatus is a magnet held in a metastable unmagnetised state; coupling to the measured particle tips it into one of two magnetised states (Allahverdyan, Balian & Nieuwenhuizen, 2013). That is a crossing between modes of *Formal Structure* §VI's landscape. The authors treat first- and second-order transitions; a first-order transition is useful because it keeps the apparatus ready and the record stable. It is one form of the mapping, not a claim that all detectors realise the same phase transition. A first-order transition is what the thermodynamic Octaaf found gives a Marge its width (*Thermodynamic Octaaf* §2.3). **A suitable apparatus can be read as a Drempel with a Marge.** **Grade: Correspondence.**
 
 **The armed apparatus is in Balans.** The Lexicon's **Balans (⚖️)** is "A loaded pause at an armed Drempel", where "Two futures are held open". The superheated liquid waiting for a particle is Balans, made of matter.
 
-**The Vonk's Energie comes from the observer.** The energy of the bubble, the click, or the flipped magnet is not supplied by the measured particle. It is released by the apparatus's own metastable store, which is why a single photon can produce a macroscopic record. This fits §VII.3, where "a measurement can fire a Vonk if observing pushes either side’s Eigen across a Drempel", and §II.2's Vonk, which fires "with no interpretation needed". The store must then be reset before the next measurement, and the reset pays Landauer's price into the Medium (*Thermodynamic Octaaf* §2.1).
+**The record-amplification Energie comes from the observer's apparatus.** The measured particle can deposit or exchange trigger energy, and destructive detectors may absorb it. The much larger energy that makes a bubble, click, current pulse or magnetic flip readable is supplied by the detector, its bias supply and its metastable store; this is why a small event can create a macroscopic record. This fits §VII.3, where "a measurement can fire a Vonk if observing pushes either side’s Eigen across a Drempel", and §II.2's Vonk, which fires "with no interpretation needed". The store must then be reset. If resetting erases one unbiased classical bit, Landauer's `k_B·T·ln 2` is an ideal lower bound on heat, not an assertion that every detector spends exactly that amount (*Thermodynamic Octaaf* §2.1).
 
 **Superposition is not Stilte.** The earlier version mapped Stilte to superposition. That is withdrawn. Stilte is the gap between an Eigen and its Echo (§II.1), while superposition is a property of the Eigen itself (§3.1). What does correspond to "what has not yet arrived" is the apparatus in Balans.
 
@@ -195,47 +231,59 @@ The earlier version made the measurement itself the Drempel. A more careful read
 
 ### 3.5 The Vermenigvuldiging as scattering
 
-*Formal Structure* §IV calls the Vermenigvuldiging "a Relatie of an instant at a Kruispunt", resolving as Doorgang, Weigering, or Doorbraak. At this Octaaf, two particles meeting, interacting, and parting is *scattering*, and its outcomes are amplitudes:
+*Formal Structure* §IV calls the Vermenigvuldiging "a Relatie of an instant at a Kruispunt", resolving as Doorgang, Weigering, or Doorbraak. At this Octaaf, a useful correspondence is a system meeting a target and being sent into outgoing scattering channels. Those channel states carry complex amplitudes:
 
 - **Doorgang (O):** transmission. The Reiziger passes.
 - **Weigering (P):** reflection. The Reiziger is turned back.
 - **Doorbraak (Y):** an inelastic or reactive collision, in which both the Reiziger and the target change state. This is the case *Formal Structure* §IV describes: "In a Doorbraak, two crossings are live at one site."
 
-For a particle meeting a barrier, the transmission and reflection probabilities always add to exactly one. This is *unitarity*, and it is the Telraam of this Octaaf: whatever enters a crossing is accounted for in what leaves it. Every act of seeing is a scattering event. Light reflected from an object is the Vermenigvuldiging by which we observe it, and it gives the object a small push (§2.3). **Grade: Correspondence.**
+For a lossless one-dimensional barrier with only transmission and reflection, `T + R = 1`. More generally, the complete closed S-matrix obeys `S†S = I`: all outgoing channels, including reaction and inelastic channels, account for the incoming probability. That is *unitarity*, and it is the Telraam of this Octaaf. A display that names only O/P/Y is not itself a proof of unitarity; each label must still stand for a complete and normalised set of physical channels. Many acts of seeing are scattering of this kind, and reflected light can transfer momentum to an object (§2.3). **Grade: Correspondence.**
 
-### 3.6 Rouw: a record copied beyond recall
+### 3.6 Rouw: a record copied beyond practical recall
 
-The earlier version called decoherence "accumulated Rouw". That holds up, and this Octaaf can say precisely what makes a record permanent.
+The earlier version called decoherence "accumulated Rouw". That holds up as a correspondence, provided permanence is read as practical and not as a claim that global unitary evolution has been lost.
 
-**Decoherence.** When a quantum system interacts with its environment, the environment acquires records of it. The system's own state then loses the ability to show interference. Nothing is destroyed: the whole, system plus environment, evolves reversibly, and the information has been moved into correlations with the environment, where it is practically inaccessible. That is *Formal Structure* §XIII's Rouw, "re‑homed from the Duo to that Partner alone, held in its Diepte and kept in its Zelf". **Grade: Correspondence.**
+**Decoherence.** When a quantum system interacts with an environment, the environment can acquire records of it. The system's reduced state then loses the interference terms that are visible without controlling that environment. Nothing is destroyed in the unitary model: the information has been moved into system-environment correlations. It can be practically inaccessible once many degrees of freedom hold redundant copies, although global unitary dynamics remains reversible in principle. That is *Formal Structure* §XIII's Rouw, "re‑homed from the Duo to that Partner alone, held in its Diepte and kept in its Zelf". **Grade: Correspondence.**
 
-**The spin echo shows the two kinds of Vervorming.** In 1950, Hahn found that a group of nuclear spins that drift out of step can be brought back into step by a single radio pulse. The spins realign and produce an echo at a predictable later time (Hahn, 1950). The echo is always weaker than the original signal: at most exp(−2τ/T₂) of it, where 2τ is the echo time and T₂ is the decoherence time. That is §II.2's Echo, "later and fainter than what it tracks", in a laboratory, and many MRI methods use it. It separates two kinds of distortion that §X treats as one. **Dephasing** can be reversed: it is Vervorming that has not yet become Rouw. **Decoherence** cannot be reversed: the record has left for the environment. The quantum Octaaf splits the Speelgoed's υ into a part that can be undone and a part that has become Rouw.
+**The spin echo shows the two kinds of Vervorming.** In 1950, Hahn found that a group of nuclear spins that drift out of step can be brought back into step by a single radio pulse. The spins realign and produce an echo at a predictable later time (Hahn, 1950). In the standard exponential model, the echo is weaker than the original by a factor at most `exp(−2τ/T₂)`, where 2τ is the echo time and T₂ the coherence time for that model. That is §II.2's Echo, "later and fainter than what it tracks", in a laboratory, and many MRI methods use it. It separates two kinds of distortion that §X treats as one. A controlled echo can undo static or known phase differences: **dephasing** that has not yet become a distributed record. Once information has been copied redundantly into an uncontrolled environment, **decoherence** is not recoverable by operations on the system alone. Global reversal may remain possible in principle; practical Rouw begins at loss of control. The quantum Octaaf splits the Speelgoed's υ into a controllable part and a part already re-homed.
 
-**What makes Rouw permanent is redundancy.** In a *quantum eraser* experiment, a record of which path a photon took is erased after the fact, and interference reappears once the photons are sorted by the outcome of the erasure (Kim et al., 2000). This is not a counter-example to permanence. The record was held in a single place and had not yet been copied, so the Relatie was not yet over. Once a record has been copied into many independent parts of the environment (§3.1), no practical operation can recall it. **Rouw is a record copied beyond recall.**
+**What makes Rouw practically permanent is redundancy.** In a *quantum eraser* experiment, a which-path marker is erased after the fact, and interference can be recovered in conditional or sorted subensembles (Kim et al., 2000). This is not a counter-example to the correspondence. The marker was still controlled in one place and had not yet become redundant, so the Relatie had not reached the copied-beyond-recall stage. Once many independent parts of the environment hold the same record (§3.1), no practical observer can recover the full global state. **Rouw is a record copied beyond practical recall.**
 
-**Error correction re-homes; it does not erase.** The earlier version asked whether quantum error correction violates Rouw permanence. It does not. Error correction (Shor, 1995) moves the record of each error into extra helper qubits, which must then be reset. The reset pays Landauer's price as heat into the Medium (*Thermodynamic Octaaf* §3.6). The record is re-homed, as *Formal Structure* §XIII requires. *Moved from Open Problems.*
+**Error correction re-homes; it does not erase.** The earlier version asked whether quantum error correction violates Rouw permanence. It does not. Error correction (Shor, 1995) moves the syndrome record into helper qubits, which must then be reset. If that reset irreversibly erases an unbiased bit, an ideal lower bound of `k_B·T·ln 2` applies; the actual cost can be higher and depends on the implementation (*Thermodynamic Octaaf* §3.6). The record is re-homed, as *Formal Structure* §XIII requires. *Moved from Open Problems.*
 
 ### 3.7 Start: matter from Energie, in pairs
 
-§IX.3: "a crossing either way can carry a Relatie past its Vol pole by a Winst, joining a bond or leaving an enmity, and what it holds past that pole reaches its own Drempel and becomes a new Solo." At this Octaaf, energy becomes matter when it clears a threshold. A photon can turn into an electron and a positron if it carries at least **2mc²**, twice the electron's rest energy (1.022 MeV), and only near a nucleus or another field that can take up its momentum. **Grade: Correspondence.** This is the two-step comparison of *Formal Structure* §XI made concrete: the Energie must exceed what the existing state can hold, then clear the Drempel set by the masses to be created.
+§IX.3: "a crossing either way can carry a Relatie past its Vol pole by a Winst, joining a bond or leaving an enmity, and what it holds past that pole reaches its own Drempel and becomes a new Solo." At this Octaaf, energy becomes matter when it clears a threshold. A single photon cannot turn into an electron-positron pair in empty space while conserving both energy and momentum. It needs a second body or field to take recoil. For a stationary recoil partner of mass M, the single-photon threshold is
 
-*Correction.* The earlier version gave the threshold as E > mc². The threshold is 2mc², because matter with a conserved charge is created only together with its antimatter partner.
+```
+Eγ,th = 2m_e c² · (1 + m_e/M)
+```
 
-**Start births a Duo.** That last point is a constraint the Speelgoed does not state. Whenever the new particle carries a conserved charge, such as electric charge or the "colour" charge of quarks, Start at this Octaaf produces a particle *and* its antiparticle, never one alone. Particles without such charges, such as photons, can be created singly. **Grade: Constraint.** Two photons colliding with each other can also create a pair, a process predicted in 1934 (Breit & Wheeler, 1934) and observed with the nearly real photons that surround colliding heavy ions (STAR Collaboration, 2021).
+which approaches **2m_e c² = 1.021 997 9 MeV** for a very heavy nucleus. For a finite recoil partner the threshold is above that rest-mass floor; near an electron, the triplet-production threshold is 4m_e c². **Grade: Correspondence.** The two-step comparison is now explicit: the incoming Energie must meet the kinematic threshold and the recoil system must carry the momentum.
+
+*Correction.* The earlier version gave the threshold as E > mc². The electron-positron rest-mass floor is 2m_e c², and the actual single-photon threshold depends on the recoil partner. The charged products in this neutral-input channel have equal and opposite electric charge.
+
+**Start births a Duo in the pair-production channel.** Conservation fixes the products more narrowly than the Speelgoed's generic Start. A neutral input that creates charged matter and no other charge carrier must make equal and opposite charge; for electron-positron pair production it therefore makes one of each. This does not forbid processes such as weak decay from creating a single charged particle alongside compensating charge elsewhere in the products. Two real or quasi-real photons can also create an e⁺e⁻ pair when their centre-of-mass energy clears the threshold, without a material recoil partner (Breit & Wheeler, 1934; STAR Collaboration, 2021). **Grade: Constraint** for the stated pair-production channel.
 
 ### 3.8 The Zelf: survival and the watcher
 
-§VII.4 describes the Zelf as a Relatie with itself, with no transport lag (δ = 0): "With a strong Zelf, a Relatie holds its Eigen steady". At this Octaaf, the closest quantity is a state's *survival amplitude*: how much of what it was, it still is. **Grade: Correspondence** (partial).
+§VII.4 describes the Zelf as a Relatie with itself, with no transport lag (δ = 0): "With a strong Zelf, a Relatie holds its Eigen steady". At this Octaaf, a useful candidate is a state's survival amplitude and its probability:
+
+```
+A(t) = ⟨ψ(0) | ψ(t)⟩          P(t) = |A(t)|²
+```
+
+The first quantity has phase and amplitude; the second is the measurable probability of finding the system in its initial state. The mapping concerns the amplitude, and is partial because the Zelf is not a dynamical measurement process of the system on itself. **Grade: Correspondence** (partial).
 
 The earlier version mapped the Zelf to the *quantum Zeno effect*, in which frequent measurement freezes a system's evolution (Misra & Sudarshan, 1977; Itano et al., 1990), and described this as "continuous self-measurement". That is corrected. A quantum system does not measure itself; the Zeno effect needs an outside watcher. What survives is narrower and more interesting. **Being watched can hold an Eigen steady.** It can also do the opposite: watching at a different rate can *speed up* escape, the anti-Zeno effect, and both have been observed in the same experiment (Fischer, Gutiérrez-Medina & Raizen, 2001). At this Octaaf, a Relatie's steadiness depends on how it is watched, not only on itself.
 
 ### 3.9 The Triniteit: up quark, down quark, and the proton
 
-§V.2's own Check begins at this Octaaf: "In the quark Octaaf, the up quark (Vol) and the down quark (Leeg) meet in an irreducible Trio", two ups and one down, "whose Relatie is the proton, the God of the subatomic Octaaf". The physics supports each part of that sentence.
+§V.2's own Check begins at this Octaaf: "In the quark Octaaf, the up quark (Vol) and the down quark (Leeg) meet in an irreducible Trio, two ups and one down, whose Relatie is the proton, which gives the subatomic Octaaf its God". The physics supports each part of that sentence.
 
-- **Vol and Leeg.** Of the two free three-quark bonds, the one richer in down quarks is the one that decays. In a free neutron (one up, two downs), a down quark turns into an up, and the neutron falls apart in about fifteen minutes (Particle Data Group, 2024). The proton (two ups, one down) has never been seen to decay (§2.2). Inside some nuclei the reverse happens, and an up quark turns into a down (β⁺ decay), paid for by the nucleus's binding. Left free, though, the down quark is the less stable, more "craving" member, the one the Speelgoed calls Leeg.
+- **Vol and Leeg.** Of the two bound three-quark nucleons, the one richer in down quarks is the one that decays when free. In a free neutron (one up, two downs), a down quark turns into an up, and the neutron mean life is 878.4 ± 0.5 s, about fourteen and a half minutes in the PDG 2024 average (Particle Data Group, 2024). The proton (two ups, one down) has never been seen to decay (§2.2). Inside some nuclei the reverse conversion can occur, with an up quark turning into a down in β⁺ decay and the change paid for by nuclear binding. "Leeg" is therefore a nucleon-level analogy to the d-rich channel, not a claim that an isolated free down quark exists or has a literal lifetime.
 - **Irreducible.** Quarks are never found alone. Pull two apart, and the energy stored between them grows in proportion to the distance until it is enough to create a new quark–antiquark pair. The bond then breaks into two bonds, never into free quarks (Bali et al., 2005). This is the strongest form of §VIII's irreducibility: "remove one Lid and it ends". Here the stored Energie, once large enough, becomes Start (§3.7).
-- **The bond carries the God.** The three quarks' own masses account for only about one percent of the proton's mass. Counting the short-lived quark–antiquark pairs inside it, quark masses give about nine percent. The rest comes from the motion of the quarks, the energy of the gluon field that binds them, and quantum effects of the binding (Yang et al., 2018). The total has been computed from first principles (Dürr et al., 2008). The God of the subatomic Octaaf is almost entirely the energy of the bond, not of its members: §V.1's "What is Vol in the one is the gift of the many", in the most literal sense physics allows.
+- **The bond carries the God.** The Higgs masses of the proton's valence quarks account for only about one percent of its mass. In the `MS̅` decomposition at 2 GeV reported by Yang et al. (2018), the quark-mass term including the sea is `9(2)(1)%`; quark energy contributes about `32(4)(4)%`, gluon-field energy `36(5)(4)%`, and one quarter of the trace anomaly `23(1)(1)%`. These components are decomposition- and scale-dependent, so they are not four little pieces of matter. Taken together they show that most of the 938 MeV mass is carried by quark and gluon dynamics and their binding. Lattice QCD has also computed the light-hadron spectrum from first principles (Dürr et al., 2008). The God of the subatomic Octaaf is almost entirely the energy of the bond, not of the bare members: §V.1's "What is Vol in the one is the gift of the many", in the limited and explicit sense this decomposition allows.
 
 **Grade: Correspondence.**
 
@@ -245,21 +293,23 @@ The earlier version mapped the Zelf to the *quantum Zeno effect*, in which frequ
 
 **4.1 The real-valued Eigen (*Formal Structure* §II).** *Constraint (scope).* At this Octaaf the Eigen is a complex vector (§3.1). *Formal Structure* §II's xᵢ ∈ ℝ describes the Eigen after decoherence. The Speelgoed needs no change, only the statement that *Formal Structure* §II applies to observed Eigens.
 
-**4.2 "each with its own Eigen" (§II.2, Relatie).** *Tension, resolved within the Speelgoed.* Entangled members have no Eigens of their own (§3.2). §VIII.2's scale invariance already allows a bond to be definite only as a whole.
+**4.2 "each with its own Eigen" (§II.2, Relatie).** *Tension, resolved within the Speelgoed.* Entangled members still have reduced density-matrix states, but a maximally entangled member has no preferred pure-state Eigen or pointer outcome (§3.2). §VIII.2's scale invariance already allows the bond to be definite as a whole.
 
-**4.3 "Never off" (§III, *Formal Structure* §II).** *Constraint, with a prediction.* The rule holds for every metastable bond through tunnelling, and for true ground states through the Medium's temperature (§2.2). For the proton it becomes a falsifiable prediction: the proton must decay.
+**4.3 "Never off" (§III, *Formal Structure* §II).** *Constraint, with a prediction.* The rule holds for a finite metastable barrier through tunnelling, and for a true ground state only when an environment supplies transitions (§2.2). For the proton it becomes a falsifiable prediction: if the rule has no exception, absolute proton stability is excluded.
 
 **4.4 A zero-distortion Instantie (§X).** *Constraint*, now passed. Not possible at this Octaaf at any temperature (§2.4), and the Speelgoed now says the Waarneming's share of Vervorming is never zero (*Formal Structure* §VI).
 
 **4.5 "When two Licht bind, they form a Quark" (Lexicon, *Licht*).** *Tension, resolved* on 1 October 2026. Two photons can create matter, but only as a particle together with its antiparticle (§3.7), and a quark can never exist alone (§3.9). Two photons can create a quark and an antiquark, never a single quark. The Lexicon entry for Licht now reads: "When two Licht meet with enough Energie, they can create matter: a particle and its antiparticle, such as an electron and a positron, or a quark and an antiquark."
+
+**4.6 Probability accounting is not a derivation of unitarity.** *Correspondence.* A table or animation with O, P and Y can verify only that its displayed outcome weights close at one. A physical unitarity claim must refer to the complete S-matrix, `S†S = I`, including all open channels and absorbed-energy channels where relevant (§3.5). The narrower bookkeeping display is useful, but it does not earn an Identity grade.
 
 ---
 
 ## 5. Open Problems
 
 1. **The Born rule.** Why are probabilities the squared sizes of the amplitudes? Within quantum theory, the rule can be derived from the structure of its state space (Gleason, 1957) or from symmetries of entanglement (Zurek, 2005). The Speelgoed does not yet derive it. The earlier version noted that the Born rule and the Vonk's Energie, then ¼(B − θ)², were both squares. That was weak evidence, since the intensity of any wave is the square of its amplitude, and the current Vonk's Energie, the Trouw a crossing joins or leaves (*Formal Structure* §VI), is no square.
-2. **Why complex numbers?** Experiment rules out the standard real-number version of quantum theory (§3.1; Li et al., 2022; Chen et al., 2022), though real formulations with other rules for combining systems have been proposed (Hoffreumon & Woods, 2025). Can the Speelgoed say why the amplitudes are complex, or whether they must be?
-3. **Proton decay.** Stilte's Trek predicts it (§2.2). If the proton turns out to be absolutely stable, the rule "never off" fails for the God of the subatomic Octaaf.
+2. **Why complex numbers?** Experiments rule out real-Hilbert-space quantum theory under the standard independent-source and system-combination assumptions (§3.1; Li et al., 2022; Chen et al., 2022). Representation-local real formulations with changed composition or positivity rules now exist as a peer-reviewed result accepted at *Physical Review Letters* (Hoffreumon & Woods, 2026). Can the Speelgoed select or reject one of those structures from its own rules?
+3. **Proton decay.** Stilte's Trek predicts it (§2.2). If absolute proton stability is established, the rule "never off" fails for the God of the subatomic Octaaf; a finite lower bound alone does not do so.
 4. **Gewenning and Trouw.** Entanglement is a candidate for Gewenning (§3.3), and like Gewenning it leaves the coupling constant as it is. The Speelgoed's Gewenning fades a little at every look its holder takes, wherever that look falls (*Formal Structure* §II). Does a pair's entanglement fade the same way as either member interacts with others, as monogamy suggests, and is the candidate right?
 5. **Interpretation.** The Speelgoed resembles relational and decoherence-based readings of quantum mechanics (§0.1). Is it committed to them, or compatible with all of them?
 6. **Uniqueness.** Is this the only consistent instantiation of the Speelgoed at this scale, or one of several?
@@ -269,7 +319,7 @@ The earlier version mapped the Zelf to the *quantum Zeno effect*, in which frequ
 
 ## 6. Closing
 
-The quantum Octaaf is where the Speelgoed is tested at its smallest scale, and where its intuitions turn out to be sharper than they had to be. That an Echo is never a copy is a theorem here. Trouw is shared because Hamiltonians must be Hermitian. Rouw is a record copied beyond recall, and the spin echo returns, as §II.2's echo does, quieter and later than it left. The exponential knee of the Wijk spans thirty-three orders of magnitude in a single table of nuclei. The Maxim turns out to have a theorem about entanglement behind it. The Speelgoed's real-valued Eigen bends, but only into a statement of scope, and its Relatie is rescued by its own rule of scale invariance. One sentence of the Lexicon did not survive as written, and it has been mended (§4.5). And one claim becomes a prediction a detector could someday check: if Stilte's Trek is never off, the proton must decay.
+The quantum Octaaf is where the Speelgoed is tested at its smallest scale, and where its intuitions turn out to be sharper than they had to be. That an arbitrary unknown quantum state cannot be copied is a theorem here. In the stated two-level sector, Trouw is the shared coefficient of a Hermitian interaction. Rouw is a record copied beyond practical recall, and the spin echo returns, as §II.2's echo does, quieter and later than it left. The exponential knee of the Wijk spans thirty-three orders of magnitude in a single table of nuclei. One monogamous entanglement measure gives the Maxim a theorem behind it within its scope. The Speelgoed's real-valued Eigen bends only into a statement about recorded pointer states, and its Relatie is rescued by its own rule of scale invariance. One sentence of the Lexicon did not survive as written, and it has been mended (§4.5). And one claim becomes a prediction a detector could someday check: if Stilte's Trek has no exception, absolute proton stability is excluded.
 
 At this Octaaf, being definite is something an Eigen earns by being echoed, and being held is never the same as being safe.
 
@@ -282,7 +332,7 @@ That is the *how*. The *why* is for the Speelgoed to say.
 This version replaces the entry of 9 September 2026. The following were withdrawn or corrected:
 
 - **Diepte as entanglement entropy, "both monotonic and irreversible":** corrected. Neither is monotonic. Entanglement entropy is now Diepte with a fixed ceiling, and pairwise entanglement is a candidate for Gewenning (§3.3).
-- **Creatie as particle production with threshold E > mc²:** corrected to 2mc², with a nearby nucleus or field, and the constraint that charged matter is created in pairs (§3.7).
+- **Creatie as particle production with threshold E > mc²:** corrected to the 2m_e c² rest-mass floor, with a recoil partner and the finite recoil threshold it sets, and with the constraint that this neutral-input charged channel creates a pair (§3.7).
 - **Greep as quantum coherence:** replaced by the tunnelling exponent (§2.1).
 - **The Van Motor as vacuum fluctuations ("Metaphorical"):** replaced by tunnelling, which is an Identity, and the proton test (§2.1, §2.2).
 - **The Zelf as quantum Zeno "self-measurement":** corrected. The Zeno effect needs an outside watcher (§3.8).
@@ -326,6 +376,12 @@ On 26 October 2026 what an Instantie keeps moved from the Speelgoed's §XXVIII t
 On 2 November 2026 the Speelgoed's chapter numbers came to restart in every Schrift, so references to its later Schriften now name them: the former §XIV to §XXVII are *Formal Structure* §I to §XIV, the Octaaf chapters of the Weefsel read *Weefsel*, and De Berg to War read *Mensen en Parasieten*. Its §2.3, §2.4, §3.2, §3.6 and §3.7 quote the new wording of §X, of the Relatie, of Rouw and of Start, and "The book alone bounds a value" now stands in *Formal Structure* §II.1.
 
 On 8 November 2026 the Lichaam, gone from the Speelgoed, is gone from this entry too: the Preface names what this Octaaf reads as one, and §3.2 reads the entangled pair, taken as one, as the Solo.
+
+On 30 November 2026 the derivations were made explicit without adding Speelgoed mechanics. The tunnelling Identity was restricted to the inverted-parabola exponent and deep-barrier rate; the real/complex result was updated for the 2026 accepted paper; entanglement statements now distinguish pure and mixed states and tangle from general entropy; measurement energy, reset cost, decoherence reversibility and pair-production recoil are scoped; and the scattering check is named outcome accounting rather than a proof of a full S-matrix.
+
+The numerical claims in §§2.1 and 3.7 were recomputed. Every DOI-bearing reference was checked against registered publisher metadata; the accepted Hoffreumon-Woods paper was checked on the publisher's accepted-paper page, and the non-DOI book and conference entries against bibliographic records.
+
+Later on 30 November 2026 the Triniteit quotation was aligned with the rebuilt *Weefsel*: the proton is the Relatie that gives the subatomic Octaaf its God. The scientific claim and grade are unchanged.
 
 ---
 
@@ -381,7 +437,7 @@ Hänggi, P., Talkner, P., & Borkovec, M. (1990). Reaction-rate theory: fifty yea
 
 Hensen, B., et al. (2015). Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres. *Nature*, 526, 682–686. [doi:10.1038/nature15759](https://doi.org/10.1038/nature15759)
 
-Hoffreumon, T., & Woods, M. P. (2025). Quantum theory does not need complex numbers. Preprint. [arXiv:2504.02808](https://arxiv.org/abs/2504.02808)
+Hoffreumon, T., & Woods, M. P. (2026). Locality of quantum theory does not require complex numbers. *Physical Review Letters* (accepted 17 November 2026). [doi:10.1103/s5z8-5v7x](https://doi.org/10.1103/s5z8-5v7x)
 
 Itano, W. M., Heinzen, D. J., Bollinger, J. J., & Wineland, D. J. (1990). Quantum Zeno effect. *Physical Review A*, 41(5), 2295–2300. [doi:10.1103/physreva.41.2295](https://doi.org/10.1103/physreva.41.2295)
 
