@@ -7,12 +7,21 @@
     <description>An interactive thought experiment and constructed relational language by ScepraX. Explore bonds, echoes, thresholds, grief, and identity through the Pseudoscience Speelgoed framework and its AI-assisted Oracle.</description>
     <language>en</language>
     <copyright>ScepraX</copyright>
-    <lastBuildDate>Tue, 01 Dec 2026 21:26:00 +0100</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 12:52:00 +0100</lastBuildDate>
     <image>
       <url>https://pseudoscience.earth/image.png</url>
       <title>Pseudoscience Speelgoed</title>
       <link>https://pseudoscience.earth/</link>
     </image>
+
+    <item>
+      <title>The Quantum Octaaf in Motion</title>
+      <link>https://pseudoscience.earth/ParticlePhysics/</link>
+      <guid isPermaLink="true">https://pseudoscience.earth/ParticlePhysics/</guid>
+      <pubDate>Wed, 02 Dec 2026 12:52:00 +0100</pubDate>
+      <category>Animation</category>
+      <description>A refined Surtalogi Instantie of the Quantum Octaaf: animated phase-bearing Eigens, distinct entanglement and pair relations, delay-bearing scattering trains, apparatus Vonken, decoherence as Rouw, and electron–positron Start above 2mc².</description>
+    </item>
 
     <item>
       <title>The Immunological Octaaf</title>
@@ -120,15 +129,6 @@
       <pubDate>Mon, 30 Nov 2026 22:53:00 +0100</pubDate>
       <category>Scrolls</category>
       <description>Revised theoretical framework — conditionally stated Kalman and learning identities, scoped prediction-error and hyperscanning correspondences, a derived forgetting tail, and explicit sample, causal and replication limits across neuroscience and social neuroscience.</description>
-    </item>
-
-    <item>
-      <title>The Quantum Octaaf in Motion</title>
-      <link>https://pseudoscience.earth/ParticlePhysics/</link>
-      <guid isPermaLink="true">https://pseudoscience.earth/ParticlePhysics/</guid>
-      <pubDate>Mon, 30 Nov 2026 22:08:00 +0100</pubDate>
-      <category>Animation</category>
-      <description>A Surtalogi Instantie of the Quantum Octaaf: phase-bearing Eigens, entangled Duos, outcome-accounted scattering as Doorgang, Weigering and Doorbraak, apparatus Vonken, decoherence as Rouw, and electron–positron Start above 2mc².</description>
     </item>
 
     <item>

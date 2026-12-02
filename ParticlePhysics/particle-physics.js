@@ -41,6 +41,7 @@ const state = {
   speed: Number(opening.get("speed")) || 1,
   seed: 0,
   selection: null,
+  hover: null,
   show: {
     tracks: true,
     interactions: true,
@@ -58,6 +59,7 @@ let fieldNumber = Number(opening.get("field")) || 0;
 let tracks = new Map();
 let effects = [];
 let motes = [];
+let signals = [];
 let eventLog = [];
 let panelAt = 0;
 let paceMean = 1;
@@ -66,6 +68,7 @@ let supplyTimer = 0;
 let logDirty = false;
 let last = performance.now();
 let haltedShown = false;
+let labelBoxes = [];
 
 function rgba(color, alpha) {
   return `rgba(${color},${Math.max(0, Math.min(1, alpha)).toFixed(3)})`;
@@ -137,8 +140,10 @@ function openField(replay = false) {
   tracks = new Map();
   effects = [];
   motes = [];
+  signals = [];
   eventLog = [];
   state.selection = null;
+  state.hover = null;
   logDirty = true;
   haltedShown = false;
   controls.seed.textContent = `opening ${state.seed}`;
@@ -216,12 +221,32 @@ function makeEffect(owner, kind, label, color = GOLD) {
   if (effects.length > 72) effects.shift();
 }
 
+function makeSignal(from, to, outcome) {
+  if (!from || !to) return;
+  const start = pointOf(from);
+  const end = pointOf(to);
+  const delay = clamp(field.delta(to, from), 0.26, 0.9);
+  signals.push({
+    x0: start.x,
+    y0: start.y,
+    x1: end.x,
+    y1: end.y,
+    outcome,
+    delay,
+    age: 0,
+    max: delay + 0.95,
+    phase: from.id * 0.73 + to.id * 0.41
+  });
+  if (signals.length > 28) signals.shift();
+}
+
 function consumeEvents() {
   const events = field.events.splice(0);
   for (const event of events) {
     switch (event.kind) {
       case "scattering":
-        makeEffect(event.owner, "scatter", event.outcome, WHITE);
+        makeSignal(event.owner, event.other, event.outcome);
+        makeEffect(event.other, "scatter", "", event.outcome === "Doorbraak" ? GOLDB : WHITE);
         addLog(`${event.owner?.name || "A system"} meets ${event.other?.name || "the apparatus"}: ${event.outcome}. The displayed outcome weights account to ${fmt(event.accounting ?? 1, 3)}.`);
         break;
       case "measurement":
@@ -274,6 +299,24 @@ function halo(text, x, y) {
   ctx.fillText(text, x, y);
 }
 
+function clearHalo(text, x, y) {
+  const halfWidth = ctx.measureText(text).width / 2 + 5;
+  let placedY = y;
+  for (let attempt = 0; attempt < 7; attempt += 1) {
+    const direction = attempt % 2 ? -1 : 1;
+    placedY = clamp(y + direction * Math.ceil(attempt / 2) * 14, 12, cssH - 5);
+    const overlaps = labelBoxes.some((box) =>
+      x + halfWidth > box.x0 &&
+      x - halfWidth < box.x1 &&
+      placedY + 3 > box.y0 &&
+      placedY - 11 < box.y1
+    );
+    if (!overlaps) break;
+  }
+  labelBoxes.push({ x0: x - halfWidth, x1: x + halfWidth, y0: placedY - 11, y1: placedY + 3 });
+  halo(text, x, placedY);
+}
+
 function drawMedium() {
   ctx.fillStyle = "#000";
   ctx.fillRect(0, 0, cssW, cssH);
@@ -290,21 +333,33 @@ function drawMedium() {
   const sweep = field.t * 0.31;
   ctx.lineWidth = 1;
   ctx.setLineDash([2, 7]);
-  ctx.strokeStyle = rgba(GOLD, 0.1);
-  for (const part of [0.18, 0.34, 0.5]) {
+  for (const [index, part] of [0.18, 0.34, 0.5].entries()) {
+    ctx.strokeStyle = rgba(GOLD, 0.085 + index * 0.025);
+    ctx.lineDashOffset = -(sweep + index * 0.9) * (index % 2 ? -10 : 10);
     ctx.beginPath();
     ctx.ellipse(centerX, centerY, radius * part, radius * part, 0, 0, Math.PI * 2);
     ctx.stroke();
   }
   ctx.setLineDash([]);
+  ctx.lineDashOffset = 0;
 
-  for (let index = 0; index < 48; index += 1) {
-    const angle = index / 48 * Math.PI * 2 + sweep * 0.08;
-    const length = index % 4 === 0 ? 8 : 3;
+  for (let index = 0; index < 64; index += 1) {
+    const angle = index / 64 * Math.PI * 2 + sweep * 0.08;
+    const major = index % 8 === 0;
+    const length = major ? 8 : index % 4 === 0 ? 5 : 2.5;
     ctx.strokeStyle = rgba(GOLD, index % 4 === 0 ? 0.22 : 0.1);
     ctx.beginPath();
     ctx.moveTo(centerX + Math.cos(angle) * radius * 0.47, centerY + Math.sin(angle) * radius * 0.47);
     ctx.lineTo(centerX + Math.cos(angle) * (radius * 0.47 + length), centerY + Math.sin(angle) * (radius * 0.47 + length));
+    ctx.stroke();
+  }
+
+  for (let index = 0; index < 3; index += 1) {
+    const start = sweep * (index % 2 ? -0.72 : 0.58) + index * 2.1;
+    ctx.strokeStyle = rgba(index === 1 ? GOLDB : GOLD, 0.09 + index * 0.025);
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, radius * (0.2 + index * 0.145), start, start + 0.55);
     ctx.stroke();
   }
 
@@ -355,10 +410,11 @@ function drawGroups() {
   if (!state.show.interactions) return;
   ctx.save();
   ctx.setLineDash([3, 6]);
-  ctx.strokeStyle = rgba(GOLD, 0.44);
   for (const group of field.groups()) {
     const hull = outline(group.members);
     if (hull.length < 3) continue;
+    ctx.lineDashOffset = -field.t * 8 - group.members.length;
+    ctx.strokeStyle = rgba(GOLD, 0.38 + Math.sin(field.t * 1.4) * 0.08);
     ctx.beginPath();
     hull.forEach((point, index) => {
       if (index === 0) ctx.moveTo(point[0], point[1]);
@@ -371,7 +427,7 @@ function drawGroups() {
       ctx.font = `italic 11px ${SERIF}`;
       ctx.textAlign = "center";
       ctx.fillStyle = rgba(GOLD, 0.75);
-      halo(group.name, clamp(top[0], 36, cssW - 36), Math.max(14, top[1] - 7));
+      clearHalo(group.name, clamp(top[0], 36, cssW - 36), Math.max(14, top[1] - 7));
     }
   }
   ctx.restore();
@@ -380,13 +436,13 @@ function drawGroups() {
 function drawTracks() {
   if (!state.show.tracks) return;
   ctx.save();
-  ctx.lineWidth = 1.1;
   for (const node of field.nodes) {
     const points = tracks.get(node.name) ?? [];
     for (let index = 1; index < points.length; index += 1) {
       const age = clamp((field.t - points[index].t) / 8, 0, 1);
       const color = node.pointer === 1 ? GOLDB : WHITE;
       ctx.strokeStyle = rgba(color, (1 - age) * 0.46);
+      ctx.lineWidth = 0.6 + (1 - age) * 0.8;
       ctx.beginPath();
       ctx.moveTo(points[index - 1].x, points[index - 1].y);
       ctx.lineTo(points[index].x, points[index].y);
@@ -399,6 +455,7 @@ function drawTracks() {
 function drawDuo(duo) {
   if (!state.show.interactions || !duo.a || !duo.b) return;
   const selected = state.selection?.type === "duo" && state.selection.item === duo;
+  const hovered = state.hover?.type === "duo" && state.hover.item === duo;
   const dx = duo.b.x - duo.a.x;
   const dy = duo.b.y - duo.a.y;
   const distance = Math.hypot(dx, dy) || 1;
@@ -410,21 +467,46 @@ function drawDuo(duo) {
   const y0 = duo.a.y + uy * duo.a.r;
   const x1 = duo.b.x - ux * duo.b.r;
   const y1 = duo.b.y - uy * duo.b.r;
-  const strength = clamp(duo.coherence, 0, 1);
+  const entangled = duo.role === "entanglement";
+  const strength = entangled ? clamp(duo.coherence, 0, 1) : 0;
+  const pulse = strength > 0 ? 0.5 + Math.sin(field.t * 3.1 + duo.id) * 0.5 : 0;
 
   ctx.save();
   ctx.setLineDash(strength > 0 ? [] : [3, 5]);
-  ctx.strokeStyle = rgba(strength > 0 ? GOLD : WHITE, 0.22 + 0.62 * strength + duo.flash * 0.18);
-  ctx.lineWidth = 1 + 2.8 * strength;
+  ctx.strokeStyle = rgba(strength > 0 ? GOLD : WHITE, 0.08 + 0.14 * strength);
+  ctx.lineWidth = 6 + 3 * strength;
+  ctx.beginPath();
+  ctx.moveTo(x0, y0);
+  ctx.lineTo(x1, y1);
+  ctx.stroke();
+  ctx.strokeStyle = rgba(strength > 0 ? GOLD : WHITE, 0.24 + 0.62 * strength + duo.flash * 0.18);
+  ctx.lineWidth = 1 + 2.3 * strength + (hovered ? 0.8 : 0);
   ctx.beginPath();
   ctx.moveTo(x0, y0);
   ctx.lineTo(x1, y1);
   ctx.stroke();
   ctx.setLineDash([]);
 
-  if (selected) {
+  if (strength > 0) {
+    for (const lane of [-1, 1]) {
+      ctx.strokeStyle = rgba(lane > 0 ? GOLDB : WHITE, 0.16 + 0.26 * strength);
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      for (let step = 0; step <= 36; step += 1) {
+        const amount = step / 36;
+        const wave = Math.sin(amount * Math.PI * 3.5 - field.t * (2.4 + strength) + lane) * Math.sin(amount * Math.PI);
+        const x = x0 + (x1 - x0) * amount + nx * (lane * 1.8 + wave * 2.5);
+        const y = y0 + (y1 - y0) * amount + ny * (lane * 1.8 + wave * 2.5);
+        if (step === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+  }
+
+  if (selected || hovered) {
     ctx.strokeStyle = rgba(GOLDB, 0.96);
-    ctx.lineWidth = 1.4;
+    ctx.lineWidth = selected ? 1.4 : 1;
     for (const [x, y, sign] of [[x0, y0, 1], [x1, y1, -1]]) {
       ctx.beginPath();
       ctx.moveTo(x + nx * 8 + ux * sign * 5, y + ny * 8 + uy * sign * 5);
@@ -437,19 +519,22 @@ function drawDuo(duo) {
 
   if (state.show.signals && strength > 0) {
     const delay = field.delta(duo.b, duo.a);
-    const packets = clamp(Math.round(3 + delay * 7), 3, 7);
+    const packets = clamp(Math.round(1.5 + delay * 4), 2, 5);
     for (let lane = 0; lane < 2; lane += 1) {
       const from = lane ? duo.b : duo.a;
       const to = lane ? duo.a : duo.b;
       const offset = lane ? -2.4 : 2.4;
       for (let packet = 0; packet < packets; packet += 1) {
         const phase = (field.t / Math.max(delay, 0.12) + packet / packets + lane * 0.41) % 1;
-        const x = from.x + (to.x - from.x) * phase + nx * offset;
-        const y = from.y + (to.y - from.y) * phase + ny * offset;
-        ctx.fillStyle = rgba(packet === 0 ? GOLDB : WHITE, 0.58 + 0.34 * strength);
-        ctx.beginPath();
-        ctx.arc(x, y, packet === 0 ? 2.05 : 1.45, 0, Math.PI * 2);
-        ctx.fill();
+        for (let tail = 3; tail >= 0; tail -= 1) {
+          const tailPhase = (phase - tail * 0.018 + 1) % 1;
+          const x = from.x + (to.x - from.x) * tailPhase + nx * offset;
+          const y = from.y + (to.y - from.y) * tailPhase + ny * offset;
+          ctx.fillStyle = rgba(packet === 0 ? GOLDB : WHITE, (0.18 + 0.62 * strength) * (1 - tail * 0.2));
+          ctx.beginPath();
+          ctx.arc(x, y, tail === 0 ? 2.15 : 1.15, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
     }
   }
@@ -459,47 +544,122 @@ function drawDuo(duo) {
   ctx.strokeStyle = rgba(strength > 0 ? GOLDB : WHITE, 0.72);
   ctx.lineWidth = 1;
   ctx.beginPath();
-  ctx.arc(middleX, middleY, 3 + 5 * strength, 0, Math.PI * 2);
+  ctx.arc(middleX, middleY, 3 + 5 * strength + pulse * 1.4, 0, Math.PI * 2);
   ctx.stroke();
   ctx.restore();
 }
 
-function drawLooks() {
+function drawSignals() {
   if (!state.show.signals) return;
   ctx.save();
-  for (let index = field.looks.length - 1; index >= 0; index -= 1) {
-    const look = field.looks[index];
-    const age = field.t - look.t;
-    if (age > 0.65) break;
-    const alpha = (1 - age / 0.65) * 0.6;
-    ctx.strokeStyle = rgba(look.outcome === "Doorbraak" ? GOLDB : WHITE, alpha);
-    ctx.lineWidth = look.outcome === "Doorbraak" ? 1.5 : 1;
+  for (const signal of signals) {
+    const progress = clamp(signal.age / signal.delay, 0, 1);
+    const after = clamp((signal.age - signal.delay) / (signal.max - signal.delay), 0, 1);
+    const alpha = 1 - signal.age / signal.max;
+    const color = signal.outcome === "Doorbraak" ? GOLDB : WHITE;
+    const dx = signal.x1 - signal.x0;
+    const dy = signal.y1 - signal.y0;
+    const length = Math.hypot(dx, dy) || 1;
+    const ux = dx / length;
+    const uy = dy / length;
+
+    ctx.strokeStyle = rgba(color, alpha * 0.28);
+    ctx.lineWidth = signal.outcome === "Doorbraak" ? 1.4 : 1;
     ctx.setLineDash([1, 5]);
-    ctx.lineDashOffset = -field.t * 20;
+    ctx.lineDashOffset = -signal.age * 24;
     ctx.beginPath();
-    ctx.moveTo(look.to.x, look.to.y);
-    ctx.lineTo(look.from.x, look.from.y);
+    ctx.moveTo(signal.x0, signal.y0);
+    ctx.lineTo(signal.x1, signal.y1);
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.lineDashOffset = 0;
-    ctx.beginPath();
-    ctx.arc(look.to.x, look.to.y, 4 + age * 12, 0, Math.PI * 2);
-    ctx.stroke();
+
+    if (progress < 1) {
+      for (let tail = 5; tail >= 0; tail -= 1) {
+        const amount = clamp(progress - tail * 0.022, 0, 1);
+        const x = signal.x0 + dx * amount;
+        const y = signal.y0 + dy * amount;
+        ctx.fillStyle = rgba(color, alpha * (1 - tail * 0.14));
+        ctx.beginPath();
+        ctx.arc(x, y, tail === 0 ? 2.5 : 1.25, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else {
+      const x = signal.x1;
+      const y = signal.y1;
+      ctx.strokeStyle = rgba(color, alpha * (1 - after));
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(x, y, 4 + after * 18, 0, Math.PI * 2);
+      ctx.stroke();
+
+      if (signal.outcome === "Doorgang") {
+        const pass = 8 + after * 44;
+        const headX = x + ux * pass;
+        const headY = y + uy * pass;
+        ctx.strokeStyle = rgba(GOLDB, alpha * (1 - after));
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(headX, headY);
+        ctx.stroke();
+        ctx.fillStyle = rgba(GOLDB, alpha * (1 - after));
+        ctx.beginPath();
+        ctx.arc(headX, headY, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (signal.outcome === "Weigering") {
+        const reflected = 8 + after * 34;
+        const headX = x - ux * reflected;
+        const headY = y - uy * reflected;
+        ctx.strokeStyle = rgba(WHITE, alpha * (1 - after));
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(headX, headY);
+        ctx.stroke();
+        ctx.fillStyle = rgba(WHITE, alpha * (1 - after));
+        ctx.beginPath();
+        ctx.arc(headX, headY, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.strokeStyle = rgba(GOLDB, alpha * (1 - after));
+        for (let ray = 0; ray < 8; ray += 1) {
+          const angle = ray / 8 * Math.PI * 2 + signal.phase;
+          const inner = 5 + after * 6;
+          const outer = 11 + after * 30;
+          ctx.beginPath();
+          ctx.moveTo(x + Math.cos(angle) * inner, y + Math.sin(angle) * inner);
+          ctx.lineTo(x + Math.cos(angle) * outer, y + Math.sin(angle) * outer);
+          ctx.stroke();
+        }
+      }
+
+      if (state.show.labels && after > 0.12) {
+        const mark = signal.outcome === "Doorgang" ? "O" : signal.outcome === "Weigering" ? "P" : "Y";
+        ctx.font = `italic 13px ${SERIF}`;
+        ctx.textAlign = "center";
+        ctx.fillStyle = rgba(color, alpha);
+        clearHalo(mark, clamp(x, 18, cssW - 18), Math.max(14, y - 16 - after * 12));
+      }
+    }
   }
   ctx.restore();
 }
 
 function drawNode(node) {
   const selected = state.selection?.type === "node" && state.selection.item === node;
+  const hovered = state.hover?.type === "node" && state.hover.item === node;
   const radius = Math.max(2, node.r);
   const definite = node.pointer !== null;
   const p0 = node.outcomeProbabilities?.[0] ?? 0;
   const p1 = node.outcomeProbabilities?.[1] ?? 0;
   const color = definite ? (node.pointer ? GOLDB : WHITE) : GOLD;
+  const active = selected || hovered;
+  const breath = 0.86 + Math.sin(field.t * 1.7 + node.id) * 0.14;
 
   ctx.save();
   const glow = ctx.createRadialGradient(node.x, node.y, radius * 0.4, node.x, node.y, radius * 4.2);
-  glow.addColorStop(0, rgba(color, node.flash > 0 ? 0.4 : 0.22));
+  glow.addColorStop(0, rgba(color, node.flash > 0 ? 0.46 : (active ? 0.32 : 0.18 + breath * 0.07)));
   glow.addColorStop(1, rgba(color, 0));
   ctx.fillStyle = glow;
   ctx.beginPath();
@@ -520,35 +680,64 @@ function drawNode(node) {
   }
 
   ctx.fillStyle = node.role === "apparatus" ? "#000" : rgba(GOLD, node.role === "confined" ? 0.34 : 0.18);
-  ctx.strokeStyle = rgba(selected ? GOLDB : color, selected ? 1 : 0.9);
-  ctx.lineWidth = selected ? 2 : 1.1;
+  ctx.strokeStyle = rgba(active ? GOLDB : color, active ? 1 : 0.9);
+  ctx.lineWidth = selected ? 2 : hovered ? 1.55 : 1.1;
   ctx.beginPath();
   ctx.arc(node.x, node.y, radius, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
 
   if (node.amplitudes) {
-    const phase = (node.phase || 0) + field.t * 0.34;
-    ctx.strokeStyle = rgba(definite ? color : GOLDB, 0.58 + 0.3 * node.coherence);
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.arc(node.x, node.y, radius + 5, phase, phase + Math.PI * 0.62 + p0 * 0.4);
-    ctx.stroke();
-    ctx.strokeStyle = rgba(WHITE, 0.36);
-    ctx.beginPath();
-    ctx.arc(node.x, node.y, radius + 8, -phase, -phase + Math.PI * 0.45 + p1 * 0.4);
-    ctx.stroke();
+    const phase = (node.phase || 0) + field.t * (0.34 + (node.tijd || 1) * 0.12);
+    for (let branch = 0; branch < 2; branch += 1) {
+      const probability = branch ? p1 : p0;
+      if (probability < 0.001) continue;
+      const ringRadius = radius + 5 + branch * 4;
+      const direction = branch ? -1 : 1;
+      const start = definite ? (branch ? Math.PI * 0.5 : -Math.PI * 0.5) : direction * phase + branch * Math.PI;
+      const span = Math.PI * (0.38 + probability * 0.72);
+      const branchColor = branch ? WHITE : GOLDB;
+      ctx.strokeStyle = rgba(definite ? color : branchColor, 0.45 + 0.38 * probability);
+      ctx.lineWidth = 0.8 + probability * 0.65;
+      ctx.setLineDash(definite ? [] : [5, 3]);
+      ctx.lineDashOffset = branch ? field.t * 9 : -field.t * 9;
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, ringRadius, start, start + span * direction, direction < 0);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.lineDashOffset = 0;
+      const pointAngle = start + span * direction;
+      ctx.fillStyle = rgba(branchColor, 0.5 + probability * 0.4);
+      ctx.beginPath();
+      ctx.arc(
+        node.x + Math.cos(pointAngle) * ringRadius,
+        node.y + Math.sin(pointAngle) * ringRadius,
+        1.25 + probability,
+        0,
+        Math.PI * 2
+      );
+      ctx.fill();
+    }
   }
 
   if (node.role === "apparatus") {
     const armed = node.apparatus?.armed;
-    ctx.strokeStyle = rgba(armed ? GOLD : WHITE, 0.8);
+    const stored = node.apparatus ? clamp(node.apparatus.stored / node.apparatus.capacity, 0, 1) : 0;
+    const start = -Math.PI / 2;
+    ctx.strokeStyle = rgba(armed ? GOLD : WHITE, 0.22);
     ctx.lineWidth = 1.4;
-    if (!armed) ctx.setLineDash([1.5, 2.5]);
     ctx.beginPath();
     ctx.arc(node.x, node.y, node.R + 4, 0, Math.PI * 2);
     ctx.stroke();
+    ctx.strokeStyle = rgba(armed ? GOLDB : WHITE, armed ? 0.82 : 0.5);
+    ctx.lineWidth = 2;
+    ctx.setLineDash(armed ? [8, 5] : [1.5, 2.5]);
+    ctx.lineDashOffset = field.t * (armed ? 7 : -12);
+    ctx.beginPath();
+    ctx.arc(node.x, node.y, node.R + 4, start, start + Math.PI * 2 * stored);
+    ctx.stroke();
     ctx.setLineDash([]);
+    ctx.lineDashOffset = 0;
     ctx.font = `10px ${SERIF}`;
     ctx.textAlign = "center";
     ctx.fillStyle = rgba(armed ? GOLDB : WHITE, 0.8);
@@ -559,6 +748,14 @@ function drawNode(node) {
     ctx.strokeStyle = rgba(WHITE, 0.72 * node.lookPulse);
     ctx.beginPath();
     ctx.arc(node.x, node.y, radius + 5 + (1 - node.lookPulse) * 16, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  if (node.flash > 0) {
+    ctx.strokeStyle = rgba(GOLDB, node.flash * 0.72);
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(node.x, node.y, node.R + 5 + (1 - node.flash) * 22, 0, Math.PI * 2);
     ctx.stroke();
   }
 
@@ -577,15 +774,20 @@ function drawNode(node) {
     const suffix = node.role === "apparatus" ? " · D" : node.rouwCount ? ` · R${node.rouwCount}` : "";
     ctx.font = `11px ${SERIF}`;
     ctx.textAlign = "center";
-    ctx.fillStyle = rgba(WHITE, selected ? 0.98 : 0.65);
+    ctx.fillStyle = rgba(WHITE, active ? 0.98 : 0.65);
     let y = node.y + node.R + 12;
     if (y > cssH - 5) y = node.y - node.R - 5;
-    halo(`${node.name}${suffix}`, node.x, y);
+    clearHalo(`${node.name}${suffix}`, node.x, y);
   }
   ctx.restore();
 }
 
 function stepEffects(dt) {
+  const signalDt = dt * clamp(state.speed, 1, 8);
+  for (let index = signals.length - 1; index >= 0; index -= 1) {
+    signals[index].age += signalDt;
+    if (signals[index].age >= signals[index].max) signals.splice(index, 1);
+  }
   for (let index = effects.length - 1; index >= 0; index -= 1) {
     effects[index].life -= dt;
     if (effects[index].life <= 0) effects.splice(index, 1);
@@ -612,24 +814,26 @@ function drawEffects() {
   for (const effect of effects) {
     const progress = 1 - effect.life / effect.max;
     const alpha = 1 - progress;
-    const radius = 4 + progress * 52 * (effect.kind === "start" ? 1.4 : 1);
+    const radius = 4 + progress * 52 * (effect.kind === "start" ? 1.4 : effect.kind === "measurement" ? 0.84 : 1);
     ctx.strokeStyle = rgba(effect.color, alpha * 0.9);
-    ctx.lineWidth = 1.15;
+    ctx.lineWidth = effect.kind === "measurement" ? 1.45 : 1.15;
     ctx.beginPath();
     ctx.arc(effect.x, effect.y, radius, 0, Math.PI * 2);
     ctx.stroke();
-    for (let ray = 0; ray < (effect.kind === "start" ? 16 : 10); ray += 1) {
-      const angle = ray / (effect.kind === "start" ? 16 : 10) * Math.PI * 2 + effect.phase;
+    const rays = effect.kind === "start" ? 16 : effect.kind === "measurement" ? 6 : 10;
+    for (let ray = 0; ray < rays; ray += 1) {
+      const angle = ray / rays * Math.PI * 2 + effect.phase;
+      const inner = effect.kind === "measurement" ? radius * 0.44 : radius * 0.28;
       ctx.beginPath();
-      ctx.moveTo(effect.x + Math.cos(angle) * radius * 0.28, effect.y + Math.sin(angle) * radius * 0.28);
+      ctx.moveTo(effect.x + Math.cos(angle) * inner, effect.y + Math.sin(angle) * inner);
       ctx.lineTo(effect.x + Math.cos(angle) * radius * 0.62, effect.y + Math.sin(angle) * radius * 0.62);
       ctx.stroke();
     }
-    if (state.show.labels) {
+    if (state.show.labels && effect.label) {
       ctx.font = `italic 12px ${SERIF}`;
       ctx.textAlign = "center";
       ctx.fillStyle = rgba(effect.color, alpha);
-      halo(effect.label, clamp(effect.x, 40, cssW - 40), Math.max(14, effect.y - radius - 7));
+      clearHalo(effect.label, clamp(effect.x, 40, cssW - 40), Math.max(14, effect.y - radius - 7));
     }
   }
   for (const mote of motes) {
@@ -650,12 +854,13 @@ function drawEffects() {
 
 function draw(dt) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  labelBoxes = [];
   stepEffects(dt);
   drawMedium();
   drawGroups();
   drawTracks();
   for (const duo of field.duos) drawDuo(duo);
-  drawLooks();
+  drawSignals();
   for (const node of field.nodes) drawNode(node);
   drawEffects();
 
@@ -829,7 +1034,15 @@ function wireButton(element, action) {
 canvas.addEventListener("pointermove", (event) => {
   if (event.pointerType !== "mouse") return;
   const [x, y] = at(event);
-  canvas.style.cursor = field.nodeAt(x, y) || field.duoAt(x, y) ? "pointer" : "default";
+  const node = field.nodeAt(x, y);
+  const duo = node ? null : field.duoAt(x, y);
+  state.hover = node ? { type: "node", item: node } : duo ? { type: "duo", item: duo } : null;
+  canvas.style.cursor = state.hover ? "pointer" : "default";
+});
+
+canvas.addEventListener("pointerleave", () => {
+  state.hover = null;
+  canvas.style.cursor = "default";
 });
 
 canvas.addEventListener("click", (event) => {
@@ -947,7 +1160,7 @@ function frame(now) {
     addLog(`The Quantum Octaaf halted: ${field.halted}`);
   }
   consumeEvents();
-  draw(realDt);
+  draw(state.running ? realDt : 0);
   updatePanel();
   requestAnimationFrame(frame);
 }
