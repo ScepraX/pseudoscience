@@ -26,6 +26,7 @@ import { BODIES, G, LIGHT } from "./solar-system-data.js";
 const LOOKS_PER_TURN = 600;
 const ZELF_EVERY = 8;                 // looks between two looks of a Zelf at itself
 const SPECTRUM = "Evenwicht";
+const TRAJECTORY_STRETCH = 600;
 
 function lookInterval(body, bodies) {
   let quickest = Infinity;
@@ -34,11 +35,12 @@ function lookInterval(body, bodies) {
     const r = Math.hypot(body.state.x - other.state.x, body.state.y - other.state.y, body.state.z - other.state.z);
     quickest = Math.min(quickest, 2 * Math.PI * Math.sqrt(r ** 3 / (G * (body.mass + other.mass))));
   }
-  return quickest / LOOKS_PER_TURN;
+  return Number.isFinite(quickest) ? quickest / LOOKS_PER_TURN : 3600;
 }
 
 export function declaration(bodies = BODIES) {
   return {
+    moment: 0,
     octaven: [{
       naam: "Zonnestelsel",
       wet: SpeelgoedWet,
@@ -99,6 +101,74 @@ export function declaration(bodies = BODIES) {
   };
 }
 
+const subtract = (a, b) => ({ x: a.x - b.x, y: a.y - b.y, z: a.z - b.z });
+const dot = (a, b) => a.x * b.x + a.y * b.y + a.z * b.z;
+const length = (vector) => Math.hypot(vector.x, vector.y, vector.z);
+const cross = (a, b) => ({
+  x: a.y * b.z - a.z * b.y,
+  y: a.z * b.x - a.x * b.z,
+  z: a.x * b.y - a.y * b.x
+});
+
+export function relativeState(reading, name, reference) {
+  return {
+    d: subtract(reading[name].plaats, reading[reference].plaats),
+    v: subtract(reading[name].koers, reading[reference].koers)
+  };
+}
+
+// Osculating two-body elements read from the live barycentric state. These
+// are diagnostics; Surtalogi, not this reduction, carries the course.
+export function orbitalElements(reading, body, parent) {
+  const { d: rVector, v } = relativeState(reading, body.naam, parent.naam);
+  const r = length(rVector);
+  const speed = length(v);
+  const mu = G * (body.mass + parent.mass);
+  if (!(r > 0) || !(mu > 0)) return null;
+  const rv = dot(rVector, v);
+  const momentum = cross(rVector, v);
+  const momentumSquared = dot(momentum, momentum);
+  const energy = speed * speed / 2 - mu / r;
+  const eccentricityVector = {
+    x: ((speed * speed - mu / r) * rVector.x - rv * v.x) / mu,
+    y: ((speed * speed - mu / r) * rVector.y - rv * v.y) / mu,
+    z: ((speed * speed - mu / r) * rVector.z - rv * v.z) / mu
+  };
+  const eccentricity = length(eccentricityVector);
+  const semiMajor = energy < 0 ? -mu / (2 * energy) : null;
+  const momentumMagnitude = length(momentum);
+  return {
+    r,
+    speed,
+    energy,
+    bound: energy < 0,
+    eccentricity,
+    eccentricityVector,
+    periapsis: momentumSquared / (mu * (1 + eccentricity)),
+    apoapsis: semiMajor === null ? null : semiMajor * (1 + eccentricity),
+    semiMajor,
+    period: semiMajor === null ? null : 2 * Math.PI * Math.sqrt(semiMajor ** 3 / mu),
+    inclination: momentumMagnitude > 0
+      ? Math.acos(Math.max(-1, Math.min(1, Math.abs(momentum.z) / momentumMagnitude)))
+      : null
+  };
+}
+
+export function accelerationFrom(pull) {
+  if (!pull) return null;
+  const at = pull.plaats;
+  const vector = { x: 0, y: 0, z: 0 };
+  for (const reached of pull.reached) {
+    const towards = subtract(reached.toward, at);
+    const r = length(towards);
+    if (!(r > 0)) continue;
+    vector.x += reached.bend * towards.x / r;
+    vector.y += reached.bend * towards.y / r;
+    vector.z += reached.bend * towards.z / r;
+  }
+  return { ...vector, magnitude: length(vector) };
+}
+
 export class SolarVeld {
   constructor(bodies = BODIES) {
     this.bodies = bodies;
@@ -113,11 +183,12 @@ export class SolarVeld {
 
   // Advance towards `target`, in short stretches, for at most `budget`
   // milliseconds; every event inside a stretch is taken at its own moment.
-  advanceTo(target, budget = 8) {
+  advanceTo(target, budget = 8, onStretch = null, stretch = TRAJECTORY_STRETCH) {
     const started = performance.now();
-    const stretch = 600;
     while (this.veld.moment < target) {
-      this.veld.advanceTo(Math.min(target, this.veld.moment + stretch));
+      const moment = Math.min(target, this.veld.moment + stretch);
+      this.veld.advanceTo(moment);
+      if (onStretch) onStretch(moment);
       if (performance.now() - started > budget) break;
     }
     // whether it reached the moment asked within its budget
@@ -136,8 +207,16 @@ export class SolarVeld {
     this.veld.write({ relatie: name, value: { koers } });
   }
 
-  read() {
-    return this.veld.read();
+  setActive(name, active) {
+    this.veld.write({ relatie: name, value: { courseActive: active } });
+  }
+
+  read(name = null) {
+    return name === null ? this.veld.read() : this.veld.read(name);
+  }
+
+  readBodies(names) {
+    return Object.fromEntries(names.map((name) => [name, this.veld.read(name)]));
   }
 
   pulls(names) {

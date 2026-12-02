@@ -231,8 +231,8 @@ where it stands and how it moves, as *Formal Structure* writes it (State
 variables, Plaats; Drempel and the Vonk, What the Medium adds):
 
 - between its Lid's looks a course keeps itself; at each look and each look of
-  its Zelf at itself, the Trek of every other Lid bends it over the time since
-  its last bend, alike for every Lid;
+  its Zelf at itself, the Trek of every other participating Lid bends it over
+  the time since its last bend, alike for every participating Lid;
 - the Trek of k bends a course at x by Dₖ·πₖₓ, Dₖ all the Energie within k
   (what it is made of, `massa`, with the Trouw its Relatie holds and the
   Warmte inside it) and πₖₓ = `trek` / r², never over less than the distance
@@ -261,8 +261,14 @@ and its looks at itself carry a Vervorming of their own, so no two runs are
 alike. `veld.pulls(names?)` is a Lezing of what bends each course, the
 Trek of every other with the Vertraging it crossed; it moves nothing.
 `veld.write({ relatie, value: { koers } })` is a Schrift on a course, a push
-from the host. The Veld keeps each course only as long as a signal from it can
-still be on its way.
+from the host. `veld.write({ relatie, value: { courseActive: false } })` takes
+that course out of Trek without ending its Relatie: it keeps coasting on its
+last koers, contributes no pull, and receives none. Writing `true` brings that
+same course back at its current Plaats without resetting the Veld. A
+participation change first bends every active course through the current
+moment under the old set, so an inclusion or exclusion cannot rewrite the
+earlier stretch. The Veld keeps each course only as long as a signal from it
+can still be on its way.
 
 The bend is the book's: a kick at each look over the time since the last, so
 how close a course follows a smooth orbit is set by how often its Lid looks.

@@ -1,11 +1,14 @@
 import { BODIES, EPOCH_JD, G } from "./solar-system-data.js";
-import { SolarVeld } from "./solar-system-veld.js";
+import {
+  accelerationFrom,
+  orbitalElements,
+  relativeState,
+  SolarVeld
+} from "./solar-system-veld.js";
 import { PAST } from "./solar-system-past.js";
 
 const AU_KM = 149597870.7;
 const byName = new Map(BODIES.map((body) => [body.naam, body]));
-const PRIMARIES = BODIES.filter((body) => body.parent === "Sun");
-const moonsOf = (name) => BODIES.filter((body) => body.parent === name && body.kind === "moon");
 const SPEEDS = [
   { label: "1 hour / s", seconds: 3600 },
   { label: "6 hours / s", seconds: 6 * 3600 },
@@ -19,6 +22,8 @@ const MAX_SCALE = 4e9;
 const FLIGHT = 1.1;           // seconds
 const TRAIL = 480;            // points kept per body
 const TRAIL_PER_TURN = 360;   // points per turn about its parent: a trail holds 1⅓ turns
+const LOCAL_TRAJECTORY_STRETCH = 240;
+const WIDE_TRAJECTORY_STRETCH = 600;
 const FRAME_BUDGET = 12;      // milliseconds of Veld work per frame
 const CARRIED_OVER = 1;       // seconds over which the pace the Veld carries is read
 
@@ -37,10 +42,11 @@ const state = {
   pushSize: 0.05,
   selected: "Sun",
   focus: null,
+  cameraMode: "overview",
   flight: null,
   camera: { x: 0, y: 0, scale: 20 },
   target: { x: 0, y: 0, scale: 20 },
-  show: { trails: true, labels: true, pulls: true },
+  show: { trails: true, guides: true, vectors: true, labels: true, pulls: true },
   width: 0,
   height: 0,
   ratio: 1,
@@ -51,14 +57,18 @@ const state = {
 
 // --- The Veld and what it says ----------------------------------------------------
 
-let sky = new SolarVeld();
+let activeNames = new Set(BODIES.map((body) => body.naam));
+const activeBodies = () => BODIES.filter((body) => activeNames.has(body.naam));
+const primaries = () => activeBodies().filter((body) => body.parent === "Sun");
+const moonsOf = (name) => activeBodies().filter((body) => body.parent === name && body.kind === "moon");
+
+let sky = new SolarVeld(BODIES);
 let reading = sky.read().relaties;
 const trails = new Map();
+const localTrails = new Map();
 const lastSample = new Map();
-
-function plaatsKm(name) {
-  return reading[name].plaats;
-}
+const lastLocalSample = new Map();
+const apsisReferences = new Map();
 
 // Positions on screen are read from the Veld, in au, seen from above.
 function at(name) {
@@ -67,16 +77,13 @@ function at(name) {
 }
 
 function relative(name, to) {
-  const p = reading[name];
-  const q = reading[to];
-  const d = { x: p.plaats.x - q.plaats.x, y: p.plaats.y - q.plaats.y, z: p.plaats.z - q.plaats.z };
-  const v = { x: p.koers.x - q.koers.x, y: p.koers.y - q.koers.y, z: p.koers.z - q.koers.z };
+  const { d, v } = relativeState(reading, name, to);
   return { d, v, r: Math.hypot(d.x, d.y, d.z), speed: Math.hypot(v.x, v.y, v.z) };
 }
 
-// Each trail is spaced by its own turn about its parent, as it opened from
-// JPL, so a planet whose moon sets the pace of its looks still keeps more
-// than a few hours of its path.
+// Live trails are barycentric Plaatsen, sampled often enough to show each
+// turn as a course rather than as one chord across it. The older one-turn
+// curves from JPL are separate orbit guides.
 const trailEvery = new Map(BODIES.filter((body) => body.parent).map((body) => {
   const parent = byName.get(body.parent);
   const r = Math.hypot(body.state.x - parent.state.x, body.state.y - parent.state.y, body.state.z - parent.state.z);
@@ -84,28 +91,56 @@ const trailEvery = new Map(BODIES.filter((body) => body.parent).map((body) => {
   return [body.naam, Math.max(60, turn / TRAIL_PER_TURN)];
 }));
 
-function sampleTrails() {
+function sampledBodies() {
+  const selected = byName.get(state.selected);
+  if (state.cameraMode === "body") return [];
+  if (state.cameraMode === "local" && selected?.parent) {
+    return [byName.get(selected.parent), ...moonsOf(selected.parent)].filter(Boolean);
+  }
+  return primaries();
+}
+
+function sampleTrails(names = sampledBodies().map((body) => body.naam)) {
   const now = sky.moment;
-  for (const body of BODIES) {
-    if (!body.parent) continue;
+  const points = sky.readBodies(names.filter((name) => activeNames.has(name)));
+  const selected = byName.get(state.selected);
+  const localParent = state.cameraMode === "local" ? selected?.parent : null;
+  const parentPoint = localParent ? points[localParent] : null;
+  for (const [name, point] of Object.entries(points)) {
+    const body = byName.get(name);
+    if (!body?.parent) continue;
     const every = trailEvery.get(body.naam);
-    if (now - (lastSample.get(body.naam) ?? -Infinity) < every) continue;
-    lastSample.set(body.naam, now);
-    const rel = relative(body.naam, body.parent);
-    const trail = trails.get(body.naam) ?? [];
-    trail.push({ x: rel.d.x / AU_KM, y: rel.d.y / AU_KM });
-    if (trail.length > TRAIL) trail.shift();
-    trails.set(body.naam, trail);
+    if (now - (lastSample.get(body.naam) ?? -Infinity) >= every) {
+      lastSample.set(body.naam, now);
+      const trail = trails.get(body.naam) ?? [];
+      trail.push({ x: point.plaats.x / AU_KM, y: point.plaats.y / AU_KM, t: now });
+      if (trail.length > TRAIL) trail.shift();
+      trails.set(body.naam, trail);
+    }
+    if (localParent && body.parent === localParent && parentPoint) {
+      if (now - (lastLocalSample.get(body.naam) ?? -Infinity) >= every) {
+        lastLocalSample.set(body.naam, now);
+        const local = localTrails.get(body.naam) ?? [];
+        local.push({
+          x: (point.plaats.x - parentPoint.plaats.x) / AU_KM,
+          y: (point.plaats.y - parentPoint.plaats.y) / AU_KM,
+          t: now
+        });
+        if (local.length > TRAIL) local.shift();
+        localTrails.set(body.naam, local);
+      }
+    }
   }
 }
 
 // Two bodies meet where they overlap. The Veld has no Relatie for a meeting
 // of bodies, so the page stops there and says so.
 function checkMeetings() {
-  for (let i = 0; i < BODIES.length; i += 1) {
-    for (let j = i + 1; j < BODIES.length; j += 1) {
-      const a = BODIES[i];
-      const b = BODIES[j];
+  const bodies = activeBodies();
+  for (let i = 0; i < bodies.length; i += 1) {
+    for (let j = i + 1; j < bodies.length; j += 1) {
+      const a = bodies[i];
+      const b = bodies[j];
       const r = relative(a.naam, b.naam).r;
       if (r < a.radius + b.radius) return [a.naam, b.naam];
     }
@@ -113,25 +148,106 @@ function checkMeetings() {
   return null;
 }
 
-// The trails open with where JPL gives each body over its last turn before
-// the Veld opened; from there on, every point is the Veld's.
+// The live trail opens at the current JPL state. The one-turn PAST curves
+// remain parent-relative guides, and are never presented as an inertial
+// trajectory the live Veld has carried.
 function openTrails() {
   trails.clear();
+  localTrails.clear();
   lastSample.clear();
-  for (const [name, points] of Object.entries(PAST)) {
-    trails.set(name, points.map(([x, y]) => ({ x, y })));
+  lastLocalSample.clear();
+  const points = sky.readBodies(activeBodies().map((body) => body.naam));
+  for (const [name, point] of Object.entries(points)) {
+    if (!byName.get(name).parent) continue;
+    trails.set(name, [{ x: point.plaats.x / AU_KM, y: point.plaats.y / AU_KM, t: sky.moment }]);
     lastSample.set(name, sky.moment);
   }
 }
 
+function openApsisReference(name) {
+  const body = byName.get(name);
+  if (!body?.parent || !reading[body.parent]) {
+    apsisReferences.delete(name);
+    return;
+  }
+  const elements = orbitalElements(reading, body, byName.get(body.parent));
+  if (elements) apsisReferences.set(name, elements);
+  else apsisReferences.delete(name);
+}
+
+function openApsisReferences() {
+  apsisReferences.clear();
+  for (const body of BODIES) openApsisReference(body.naam);
+}
+
 function restart() {
-  sky = new SolarVeld();
+  sky = new SolarVeld(BODIES);
+  for (const body of BODIES) {
+    if (!activeNames.has(body.naam)) sky.setActive(body.naam, false);
+  }
   reading = sky.read().relaties;
   openTrails();
+  openApsisReferences();
   state.met = null;
+  state.carried = { sim: 0, real: 0, rate: 0 };
+  state.behind = 0;
+  clockShown = "";
   $("toast").hidden = true;
   setPlaying(true);
   updatePanel(true);
+}
+
+function openBodySet(names) {
+  const next = new Set(names);
+  if (next.size === 0) {
+    toast("Keep at least one body in the Veld.");
+    return false;
+  }
+  const before = new Set(activeNames);
+  const changed = [];
+  for (const body of BODIES) {
+    const active = next.has(body.naam);
+    if (active === before.has(body.naam)) continue;
+    sky.setActive(body.naam, active);
+    changed.push({ name: body.naam, active });
+  }
+  activeNames = new Set(BODIES.filter((body) => next.has(body.naam)).map((body) => body.naam));
+  reading = sky.read().relaties;
+  const current = sky.moment;
+  for (const change of changed) {
+    trails.delete(change.name);
+    localTrails.delete(change.name);
+    lastSample.delete(change.name);
+    lastLocalSample.delete(change.name);
+    if (change.active && byName.get(change.name).parent) {
+      const point = reading[change.name];
+      trails.set(change.name, [{ x: point.plaats.x / AU_KM, y: point.plaats.y / AU_KM, t: current }]);
+      lastSample.set(change.name, current);
+      openApsisReference(change.name);
+      for (const child of BODIES) {
+        if (child.parent === change.name && activeNames.has(child.naam)) openApsisReference(child.naam);
+      }
+    }
+  }
+  if (!activeNames.has(state.selected)) {
+    state.selected = activeNames.has("Sun") ? "Sun" : activeBodies()[0].naam;
+  }
+  if (state.focus && !activeNames.has(state.focus)) {
+    state.focus = null;
+    state.cameraMode = "overview";
+    startFlight(clampScale(overviewScale()), { x: 0, y: 0 });
+  }
+  renderPicker();
+  renderBodyManager();
+  updatePanel(true);
+  if (changed.length === 0) {
+    toast("The running body set is unchanged.");
+    return true;
+  }
+  const removed = changed.filter((change) => !change.active).length;
+  const added = changed.length - removed;
+  toast(`${removed ? `${removed} removed` : ""}${removed && added ? " · " : ""}${added ? `${added} restored` : ""} in the running Veld; the moment did not reset.`);
+  return true;
 }
 
 // A push is a Schrift on the body's course, relative to the one it circles.
@@ -146,6 +262,7 @@ function push(kind) {
   const [unit, sign] = direction;
   sky.push(body.naam, { x: unit.x * size * sign, y: unit.y * size * sign, z: unit.z * size * sign });
   reading = sky.read().relaties;
+  openApsisReference(body.naam);
   toast(`${body.naam} pushed ${kind === "slower" || kind === "faster" ? kind : kind} by ${formatNumber(size, 3)} km/s.`);
 }
 
@@ -180,16 +297,30 @@ function fitScale(name) {
   const body = byName.get(name);
   const size = viewSize() / 2;
   if (body.kind === "star") return size / 1.75;
-  const moons = moonsOf(name);
+  if (body.kind !== "moon" && body.parent && activeNames.has(body.parent)) {
+    const parent = byName.get(body.parent);
+    const elements = orbitalElements(reading, body, parent);
+    const reach = Math.max(elements?.apoapsis ?? elements?.r ?? 1, elements?.r ?? 1) / AU_KM;
+    return size * 0.82 / reach;
+  }
+  const moons = body.kind === "moon" && activeNames.has(body.parent)
+    ? moonsOf(body.parent)
+    : moonsOf(name);
   if (moons.length > 0) {
-    const reach = Math.max(...moons.map((moon) => relative(moon.naam, name).r)) / AU_KM;
+    const host = body.kind === "moon" ? body.parent : name;
+    const reach = Math.max(...moons.map((moon) => relative(moon.naam, host).r)) / AU_KM;
     return size * 0.8 / reach;
   }
   return size * 0.8 / (body.radius * 40 / AU_KM);
 }
 
+function closeScale(name) {
+  const body = byName.get(name);
+  return clampScale(viewSize() * 0.34 / (body.radius / AU_KM));
+}
+
 function overviewScale() {
-  return viewSize() / 2 / 42;
+  return viewSize() / 2 / 52;
 }
 
 function worldToScreen(p) {
@@ -228,15 +359,42 @@ function startFlight(toScale, toPoint = null) {
 }
 
 function focusOn(name, { zoom = true } = {}) {
-  state.focus = name;
+  const body = byName.get(name);
+  if (!activeNames.has(name)) return;
+  const parentActive = body.parent && activeNames.has(body.parent);
+  state.cameraMode = !parentActive
+    ? "body"
+    : body.kind === "moon"
+      ? "local"
+      : "orbit";
   state.selected = name;
-  startFlight(zoom ? clampScale(fitScale(name)) : state.target.scale);
+  state.focus = state.cameraMode === "body" ? body.naam : body.parent ?? body.naam;
+  localTrails.clear();
+  lastLocalSample.clear();
+  if (state.cameraMode === "local") sampleTrails();
+  const scale = state.cameraMode === "body" ? closeScale(name) : fitScale(name);
+  startFlight(zoom ? clampScale(scale) : state.target.scale, at(state.focus));
+  renderPicker();
+  updatePanel(true);
+}
+
+function focusBody(name = state.selected) {
+  if (!activeNames.has(name)) return;
+  state.cameraMode = "body";
+  state.selected = name;
+  state.focus = name;
+  localTrails.clear();
+  lastLocalSample.clear();
+  startFlight(closeScale(name), at(name));
   renderPicker();
   updatePanel(true);
 }
 
 function overview() {
   state.focus = null;
+  state.cameraMode = "overview";
+  localTrails.clear();
+  lastLocalSample.clear();
   startFlight(clampScale(overviewScale()), { x: 0, y: 0 });
   renderPicker();
 }
@@ -279,9 +437,11 @@ function stepCamera(seconds, now) {
   const ease = 1 - Math.exp(-seconds * 8);
   c.scale = Math.exp(Math.log(c.scale) + (Math.log(t.scale) - Math.log(c.scale)) * ease);
   if (state.focus) {
-    const p = at(state.focus);
-    c.x = t.x = p.x;
-    c.y = t.y = p.y;
+    if (activeNames.has(state.focus)) {
+      const p = at(state.focus);
+      c.x = t.x = p.x;
+      c.y = t.y = p.y;
+    }
   } else {
     c.x += (t.x - c.x) * ease;
     c.y += (t.y - c.y) * ease;
@@ -297,8 +457,12 @@ function bodyPixels(body) {
 }
 
 function moonVisible(moon) {
+  if (moon.naam === state.selected) return true;
+  if (state.cameraMode === "body") return false;
+  if (state.cameraMode !== "local") return false;
+  if (state.focus && moon.parent !== state.focus) return false;
   const r = relative(moon.naam, moon.parent).r / AU_KM * state.camera.scale;
-  return r >= 9 || state.focus === moon.naam || state.selected === moon.naam;
+  return r >= 9;
 }
 
 function visibleBody(name) {
@@ -306,21 +470,65 @@ function visibleBody(name) {
   return body.kind !== "moon" || moonVisible(body);
 }
 
-function drawTrails() {
-  for (const body of BODIES) {
-    if (!body.parent || !visibleBody(body.naam)) continue;
-    const trail = trails.get(body.naam);
-    if (!trail || trail.length < 2) continue;
+function drawOrbitGuides() {
+  if (state.cameraMode === "body") return;
+  for (const body of activeBodies()) {
+    if (!body.parent || !PAST[body.naam] || !activeNames.has(body.parent)) continue;
+    if (state.cameraMode === "local") {
+      if (body.kind !== "moon" || body.parent !== state.focus) continue;
+    } else if (body.kind === "moon") {
+      continue;
+    }
+    const points = PAST[body.naam];
     const origin = at(body.parent);
-    const chosen = body.naam === state.selected || body.naam === state.focus;
+    const chosen = body.naam === state.selected;
     context.beginPath();
-    for (let k = 0; k < trail.length; k += 1) {
-      const s = worldToScreen({ x: origin.x + trail[k].x, y: origin.y + trail[k].y });
-      if (k === 0) context.moveTo(s.x, s.y);
+    for (let index = 0; index < points.length; index += 1) {
+      const s = worldToScreen({ x: origin.x + points[index][0], y: origin.y + points[index][1] });
+      if (index === 0) context.moveTo(s.x, s.y);
       else context.lineTo(s.x, s.y);
     }
+    context.setLineDash([body.naam === "Pluto" ? 6 : 2, 5]);
+    context.strokeStyle = chosen
+      ? "rgba(241, 210, 124, .62)"
+      : body.naam === "Pluto"
+        ? "rgba(212, 175, 55, .32)"
+        : "rgba(255, 255, 255, .12)";
+    context.lineWidth = chosen ? 1.2 : body.naam === "Pluto" ? 0.95 : 0.65;
+    context.stroke();
+    context.setLineDash([]);
+  }
+}
+
+function drawTrails() {
+  if (state.cameraMode === "body") return;
+  for (const body of activeBodies()) {
+    if (!body.parent || !visibleBody(body.naam)) continue;
+    if (state.cameraMode === "local" && body.parent !== state.focus) continue;
+    const local = body.kind === "moon" && state.cameraMode === "local" && body.parent === state.focus;
+    const trail = local ? localTrails.get(body.naam) : trails.get(body.naam);
+    if (!trail || trail.length < 2) continue;
+    const chosen = body.naam === state.selected || body.naam === state.focus;
+    const gap = Math.max(60, trailEvery.get(body.naam) * 5);
+    const origin = local ? at(body.parent) : null;
+    context.beginPath();
+    let connected = false;
+    for (let k = 0; k < trail.length; k += 1) {
+      if (k > 0 && trail[k].t - trail[k - 1].t > gap) connected = false;
+      const point = local
+        ? { x: origin.x + trail[k].x, y: origin.y + trail[k].y }
+        : trail[k];
+      const s = worldToScreen(point);
+      if (!connected) {
+        context.moveTo(s.x, s.y);
+        connected = true;
+      } else {
+        context.lineTo(s.x, s.y);
+      }
+    }
     const s = worldToScreen(at(body.naam));
-    context.lineTo(s.x, s.y);
+    if (sky.moment - trail[trail.length - 1].t > gap) context.moveTo(s.x, s.y);
+    else context.lineTo(s.x, s.y);
     context.strokeStyle = chosen ? "rgba(212, 175, 55, .55)" : "rgba(255, 255, 255, .16)";
     context.lineWidth = chosen ? 1.1 : 0.8;
     context.stroke();
@@ -333,6 +541,7 @@ function drawPulls() {
   const pulls = sky.pulls([state.selected])[state.selected];
   if (!pulls) return;
   const total = pulls.reached.reduce((sum, each) => sum + each.bend, 0);
+  if (!(total > 0)) return;
   const origin = worldToScreen(at(state.selected));
   const strongest = [...pulls.reached].sort((a, b) => b.bend - a.bend).slice(0, 6);
   for (const each of strongest) {
@@ -354,16 +563,18 @@ function drawPulls() {
 }
 
 function drawBodies() {
-  const sun = worldToScreen(at("Sun"));
-  const sunRadius = bodyPixels(byName.get("Sun"));
-  const glow = context.createRadialGradient(sun.x, sun.y, sunRadius * 0.6, sun.x, sun.y, sunRadius * 4);
-  glow.addColorStop(0, "rgba(241, 210, 124, .35)");
-  glow.addColorStop(1, "rgba(241, 210, 124, 0)");
-  context.fillStyle = glow;
-  context.beginPath();
-  context.arc(sun.x, sun.y, sunRadius * 4, 0, Math.PI * 2);
-  context.fill();
-  for (const body of BODIES) {
+  if (activeNames.has("Sun")) {
+    const sun = worldToScreen(at("Sun"));
+    const sunRadius = bodyPixels(byName.get("Sun"));
+    const glow = context.createRadialGradient(sun.x, sun.y, sunRadius * 0.6, sun.x, sun.y, sunRadius * 4);
+    glow.addColorStop(0, "rgba(241, 210, 124, .35)");
+    glow.addColorStop(1, "rgba(241, 210, 124, 0)");
+    context.fillStyle = glow;
+    context.beginPath();
+    context.arc(sun.x, sun.y, sunRadius * 4, 0, Math.PI * 2);
+    context.fill();
+  }
+  for (const body of activeBodies()) {
     if (!visibleBody(body.naam)) continue;
     const s = worldToScreen(at(body.naam));
     const radius = bodyPixels(body);
@@ -382,6 +593,96 @@ function drawBodies() {
   }
 }
 
+function arrow(from, vector, length, colour, label) {
+  const projected = Math.hypot(vector.x, vector.y);
+  if (!(projected > 0)) return;
+  const x = from.x + vector.x / projected * length;
+  const y = from.y - vector.y / projected * length;
+  const angle = Math.atan2(y - from.y, x - from.x);
+  context.beginPath();
+  context.moveTo(from.x, from.y);
+  context.lineTo(x, y);
+  context.moveTo(x, y);
+  context.lineTo(x - Math.cos(angle - Math.PI / 6) * 7, y - Math.sin(angle - Math.PI / 6) * 7);
+  context.moveTo(x, y);
+  context.lineTo(x - Math.cos(angle + Math.PI / 6) * 7, y - Math.sin(angle + Math.PI / 6) * 7);
+  context.strokeStyle = colour;
+  context.lineWidth = 1.35;
+  context.stroke();
+  context.font = `italic 12px ${getComputedStyle(document.body).fontFamily}`;
+  context.fillStyle = colour;
+  context.fillText(label, x + 6, y - 4);
+}
+
+function drawVectors() {
+  const body = byName.get(state.selected);
+  if (!activeNames.has(state.selected)) return;
+  const own = reading[state.selected];
+  const pulls = sky.pulls([state.selected])[state.selected];
+  const acceleration = accelerationFrom(pulls);
+  const origin = worldToScreen(at(state.selected));
+  const velocityLength = Math.min(86, Math.max(34, 28 + Math.log10(1 + Math.hypot(own.koers.x, own.koers.y, own.koers.z)) * 22));
+  arrow(origin, own.koers, velocityLength, "rgba(255, 255, 255, .82)", "v");
+  if (acceleration) {
+    const accelerationLength = Math.min(80, Math.max(32, 30 + Math.log10(1 + acceleration.magnitude * 1e6) * 10));
+    arrow(origin, acceleration, accelerationLength, "rgba(241, 210, 124, .86)", "a");
+  }
+  if (body.naam === "Sun") {
+    context.beginPath();
+    context.arc(origin.x, origin.y, 2.2, 0, Math.PI * 2);
+    context.fillStyle = "rgba(241, 210, 124, .8)";
+    context.fill();
+  }
+}
+
+function drawBodyApsides(body, name = false) {
+  if (!body?.parent || !activeNames.has(body.parent)) return;
+  const elements = apsisReferences.get(body.naam);
+  if (!elements?.bound || elements.apoapsis === null || !(elements.eccentricity > 0.0005)) return;
+  const parent = worldToScreen(at(body.parent));
+  const e = elements.eccentricity;
+  const ux = elements.eccentricityVector.x / e;
+  const uy = elements.eccentricityVector.y / e;
+  const from = {
+    x: parent.x + ux * elements.periapsis / AU_KM * state.camera.scale,
+    y: parent.y - uy * elements.periapsis / AU_KM * state.camera.scale
+  };
+  const to = {
+    x: parent.x - ux * elements.apoapsis / AU_KM * state.camera.scale,
+    y: parent.y + uy * elements.apoapsis / AU_KM * state.camera.scale
+  };
+  context.beginPath();
+  context.moveTo(from.x, from.y);
+  context.lineTo(to.x, to.y);
+  context.setLineDash([3, 5]);
+  context.strokeStyle = "rgba(212, 175, 55, .42)";
+  context.lineWidth = 0.9;
+  context.stroke();
+  context.setLineDash([]);
+  context.font = `11px ${getComputedStyle(document.body).fontFamily}`;
+  context.fillStyle = "rgba(241, 210, 124, .76)";
+  const labelApsis = (value) => elements.r > 0.05 * AU_KM
+    ? `${(value / AU_KM).toFixed(2)} au`
+    : `${formatNumber(value, 4)} km`;
+  for (const [point, text] of [
+    [from, `${name ? `${body.naam} ` : ""}q₀ ${labelApsis(elements.periapsis)}`],
+    [to, `${name ? `${body.naam} ` : ""}Q₀ ${labelApsis(elements.apoapsis)}`]
+  ]) {
+    context.beginPath();
+    context.arc(point.x, point.y, 2.2, 0, Math.PI * 2);
+    context.fill();
+    context.fillText(text, point.x + 6, point.y - 5);
+  }
+}
+
+function drawApsides() {
+  if (state.cameraMode === "body") return;
+  drawBodyApsides(byName.get(state.selected));
+  if (state.cameraMode === "overview" && state.selected !== "Pluto" && activeNames.has("Pluto")) {
+    drawBodyApsides(byName.get("Pluto"), true);
+  }
+}
+
 // Where each name stands on the canvas, so a click on it selects its body.
 let labelBoxes = [];
 
@@ -391,7 +692,7 @@ function drawLabels() {
   context.font = `12px ${getComputedStyle(document.body).fontFamily}`;
   context.textBaseline = "middle";
   const rank = (body) => ["star", "planet", "dwarf planet", "moon"].indexOf(body.kind);
-  const order = [...BODIES].sort((a, b) =>
+  const order = activeBodies().sort((a, b) =>
     (b.naam === state.selected) - (a.naam === state.selected) || rank(a) - rank(b)
   );
   for (const body of order) {
@@ -432,9 +733,12 @@ function draw() {
   context.setTransform(state.ratio, 0, 0, state.ratio, 0, 0);
   context.fillStyle = "#000";
   context.fillRect(0, 0, state.width, state.height);
+  if (state.show.guides) drawOrbitGuides();
   if (state.show.trails) drawTrails();
   if (state.show.pulls) drawPulls();
+  if (state.show.guides) drawApsides();
   drawBodies();
+  if (state.show.vectors) drawVectors();
   if (state.show.labels) drawLabels();
   drawScale();
 }
@@ -455,11 +759,16 @@ function formatNumber(value, digits = 3) {
   return value.toLocaleString("en", { maximumSignificantDigits: digits + 1 });
 }
 
+function formatVector(vector, digits = 3) {
+  return ["x", "y", "z"].map((axis) => formatNumber(vector[axis], digits)).join(" · ");
+}
+
 function formatSeconds(seconds) {
   if (seconds < 120) return `${formatNumber(seconds, 3)} s`;
   if (seconds < 7200) return `${formatNumber(seconds / 60, 3)} min`;
   if (seconds < 172800) return `${formatNumber(seconds / 3600, 3)} h`;
-  return `${formatNumber(seconds / 86400, 3)} days`;
+  if (seconds < 2 * 365.25 * 86400) return `${formatNumber(seconds / 86400, 3)} days`;
+  return `${formatNumber(seconds / (365.25 * 86400), 4)} years`;
 }
 
 function setFacts(element, rows) {
@@ -483,37 +792,54 @@ function updatePanel(force = false) {
   $("body-kind").textContent = body.kind === "star"
     ? "The star at the centre"
     : body.kind === "moon"
-      ? `Moon of ${body.parent}`
-      : `${body.kind === "planet" ? "Planet" : "Dwarf planet"} · ${moons || "no"} moon${moons === 1 ? "" : "s"} shown`;
-  const rows = [["Radius", `${formatNumber(body.radius, 4)} km`], ["Mass", `${formatNumber(body.mass, 4)} kg`]];
-  if (body.parent) {
-    const rel = relative(body.naam, body.parent);
+      ? activeNames.has(body.parent)
+        ? `Moon of ${body.parent}`
+        : `Moon · ${body.parent} is outside this Veld`
+      : `${body.kind === "planet" ? "Planet" : "Dwarf planet"} · ${moons || "no"} moon${moons === 1 ? "" : "s"} in the Veld`;
+  const own = reading[body.naam];
+  const pulls = sky.pulls([body.naam])[body.naam];
+  const acceleration = accelerationFrom(pulls);
+  const rows = [
+    ["Radius", `${formatNumber(body.radius, 4)} km`],
+    ["Mass", `${formatNumber(body.mass, 4)} kg`],
+    ["Speed · barycentric", `${formatNumber(Math.hypot(own.koers.x, own.koers.y, own.koers.z), 4)} km/s`],
+    ["Velocity · ICRF xyz", `${formatVector(own.koers, 3)} km/s`],
+    ["Gravity acceleration", `${formatNumber(acceleration?.magnitude ?? 0, 4)} km/s²`],
+    ["Acceleration · xyz", `${formatVector(acceleration ?? { x: 0, y: 0, z: 0 }, 3)} km/s²`]
+  ];
+  if (body.parent && activeNames.has(body.parent)) {
     const parent = byName.get(body.parent);
-    // The consumer's own reading of the motion: bound to its parent where
-    // its energy about it is negative.
-    const energy = rel.speed ** 2 / 2 - G * (parent.mass + body.mass) / rel.r;
-    rows.push([`From ${body.parent}`, rel.r > 0.05 * AU_KM ? `${(rel.r / AU_KM).toFixed(4)} au` : `${formatNumber(rel.r, 5)} km`]);
-    rows.push([`Speed about ${body.parent}`, `${formatNumber(rel.speed, 4)} km/s`]);
-    rows.push(["Orbit", energy < 0
-      ? `bound, a turn of ${formatSeconds(2 * Math.PI * Math.sqrt((G * (parent.mass + body.mass) / (-2 * energy)) ** 3 / (G * (parent.mass + body.mass))))}`
-      : "escaping"]);
+    const elements = orbitalElements(reading, body, parent);
+    rows.push([`From ${body.parent}`, elements.r > 0.05 * AU_KM ? `${(elements.r / AU_KM).toFixed(4)} au` : `${formatNumber(elements.r, 5)} km`]);
+    rows.push([`Speed about ${body.parent}`, `${formatNumber(elements.speed, 4)} km/s`]);
+    if (elements.bound) {
+      rows.push(["Osculating eccentricity", elements.eccentricity.toFixed(4)]);
+      const apsides = elements.r > 0.05 * AU_KM
+        ? `${formatNumber(elements.periapsis / AU_KM, 4)} · ${formatNumber(elements.apoapsis / AU_KM, 4)} au`
+        : `${formatNumber(elements.periapsis, 5)} · ${formatNumber(elements.apoapsis, 5)} km`;
+      rows.push(["Osculating q · Q", apsides]);
+      rows.push(["Orbit period", formatSeconds(elements.period)]);
+    } else {
+      rows.push(["Orbit", `unbound · e ${elements.eccentricity.toFixed(4)}`]);
+    }
+  } else if (body.parent) {
+    rows.push([body.kind === "moon" ? "Parent course" : "Solar primary", `${body.parent} is outside this Veld`]);
   }
   setFacts($("body-facts"), rows);
 
-  const pulls = sky.pulls([body.naam])[body.naam];
   const strongest = [...pulls.reached].sort((a, b) => b.bend - a.bend);
   const total = strongest.reduce((sum, each) => sum + each.bend, 0);
-  const own = reading[body.naam];
   const evenwicht = own.spectra.Evenwicht;
   const veldRows = [["Massa", `${formatNumber(pulls.massa, 4)} kg`]];
   for (const each of strongest.slice(0, 3)) {
-    veldRows.push([`Trek of ${each.other}`, `${(each.bend / total * 100).toFixed(each.bend / total > 0.1 ? 1 : 3)}%, ${formatSeconds(each.delay)} late`]);
+    const share = total > 0 ? each.bend / total : 0;
+    veldRows.push([`Trek of ${each.other}`, `${(share * 100).toFixed(share > 0.1 ? 1 : 3)}%, ${formatSeconds(each.delay)} late`]);
   }
   veldRows.push(["Looks", `every ${formatSeconds(sky.lookInterval(body.naam, own))}`]);
   veldRows.push(["Tijd", `${formatNumber(own.tijd, 4)} per s`]);
   veldRows.push(["Zelf", `${evenwicht.zelfPole === 1 ? "across" : "short"}, Trouw ${evenwicht.trouw.toFixed(3)}`]);
   setFacts($("veld-read"), veldRows);
-  $("push").hidden = !body.parent;
+  $("push").hidden = !body.parent || !activeNames.has(body.parent);
 }
 
 // --- Controls ---------------------------------------------------------------------
@@ -523,15 +849,57 @@ function renderPicker() {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = name;
-    button.setAttribute("aria-pressed", String(name === state.selected || name === state.focus));
+    button.setAttribute("aria-pressed", String(name === state.selected));
     if (small) button.classList.add("small");
     button.addEventListener("click", () => focusOn(name));
     return button;
   };
-  $("planets").replaceChildren(make("Sun"), ...PRIMARIES.map((body) => make(body.naam)));
+  const sun = activeNames.has("Sun") ? [make("Sun")] : [];
+  $("planets").replaceChildren(...sun, ...primaries().map((body) => make(body.naam)));
   const selected = byName.get(state.selected);
   const host = selected.kind === "moon" ? selected.parent : state.selected;
-  $("moons").replaceChildren(...moonsOf(host).map((moon) => make(moon.naam, true)));
+  const offered = new Set(moonsOf(host).map((moon) => moon.naam));
+  for (const moon of activeBodies()) {
+    if (moon.kind === "moon" && !activeNames.has(moon.parent)) offered.add(moon.naam);
+  }
+  $("moons").replaceChildren(...BODIES
+    .filter((moon) => offered.has(moon.naam))
+    .map((moon) => make(moon.naam, true)));
+  $("body-count").textContent = `${activeNames.size} bodies`;
+}
+
+function renderBodyManager() {
+  const host = $("body-options");
+  host.replaceChildren();
+  for (const primary of [byName.get("Sun"), ...BODIES.filter((body) => body.parent === "Sun")]) {
+    const group = document.createElement("fieldset");
+    const legend = document.createElement("legend");
+    const primaryLabel = document.createElement("label");
+    const primaryInput = document.createElement("input");
+    primaryInput.type = "checkbox";
+    primaryInput.value = primary.naam;
+    primaryInput.dataset.primary = primary.naam;
+    primaryInput.checked = activeNames.has(primary.naam);
+    primaryLabel.append(primaryInput, document.createTextNode(` ${primary.naam}`));
+    legend.append(primaryLabel);
+    group.append(legend);
+    const moons = BODIES.filter((body) => body.kind === "moon" && body.parent === primary.naam);
+    for (const moon of moons) {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.value = moon.naam;
+      input.dataset.moon = moon.naam;
+      input.checked = activeNames.has(moon.naam);
+      label.append(input, document.createTextNode(` ${moon.naam}`));
+      group.append(label);
+    }
+    host.append(group);
+  }
+}
+
+function selectedBodyNames() {
+  return [...$("body-options").querySelectorAll("input:checked")].map((input) => input.value);
 }
 
 // The pace asked for always shows; where this device cannot carry it, a note
@@ -582,7 +950,15 @@ function wireControls() {
   $("zoom-in").addEventListener("click", () => zoomBy(2));
   $("zoom-out").addEventListener("click", () => zoomBy(0.5));
   $("overview").addEventListener("click", overview);
-  for (const key of ["trails", "labels", "pulls"]) {
+  $("focus-body").addEventListener("click", () => focusBody());
+  $("body-manager-open").addEventListener("click", () => {
+    renderBodyManager();
+    $("body-manager").showModal();
+  });
+  $("body-manager-apply").addEventListener("click", () => {
+    if (openBodySet(selectedBodyNames())) $("body-manager").close();
+  });
+  for (const key of ["trails", "guides", "vectors", "labels", "pulls"]) {
     $(`show-${key}`).addEventListener("change", (event) => { state.show[key] = event.target.checked; });
   }
   for (const button of document.querySelectorAll("[data-push]")) {
@@ -672,7 +1048,11 @@ function wireControls() {
   };
   canvas.addEventListener("pointerup", release);
   canvas.addEventListener("pointercancel", release);
-  canvas.addEventListener("dblclick", (event) => zoomBy(2.5, { x: event.clientX, y: event.clientY }));
+  canvas.addEventListener("dblclick", (event) => {
+    const body = bodyAt(event.clientX, event.clientY);
+    if (body) focusBody(body);
+    else zoomBy(2.5, { x: event.clientX, y: event.clientY });
+  });
 }
 
 // The body under a point: its name where the point is on its label, else
@@ -687,7 +1067,7 @@ function bodyAt(x, y) {
   }
   let best = null;
   let bestDistance = Infinity;
-  for (const body of BODIES) {
+  for (const body of activeBodies()) {
     if (!visibleBody(body.naam)) continue;
     const s = worldToScreen(at(body.naam));
     const distance = Math.hypot(s.x - cx, s.y - cy) - bodyPixels(body);
@@ -712,7 +1092,13 @@ function frame(now) {
   last = now;
   if (state.playing && seconds > 0) {
     const before = sky.moment;
-    const reached = sky.advanceTo(before + SPEEDS[state.speed].seconds * seconds, FRAME_BUDGET);
+    const stretch = state.cameraMode === "local" ? LOCAL_TRAJECTORY_STRETCH : WIDE_TRAJECTORY_STRETCH;
+    const reached = sky.advanceTo(
+      before + SPEEDS[state.speed].seconds * seconds,
+      FRAME_BUDGET,
+      () => sampleTrails(),
+      stretch
+    );
     // how long it has kept falling short, and what it carried over the last second
     state.behind = sky.caughtUp ? 0 : state.behind + seconds;
     const carried = state.carried;
@@ -741,6 +1127,7 @@ function frame(now) {
 }
 
 openTrails();
+openApsisReferences();
 resize();
 window.addEventListener("resize", resize);
 if (window.matchMedia("(max-width: 720px)").matches) {
@@ -750,6 +1137,7 @@ if (window.matchMedia("(max-width: 720px)").matches) {
 state.camera.scale = state.target.scale = clampScale(EMBEDDED ? viewSize() / 2 / 1.7 : overviewScale());
 wireControls();
 setSpeed(EMBEDDED ? 4 : state.speed);
+renderBodyManager();
 renderPicker();
 updatePanel(true);
 updateClock();
@@ -760,11 +1148,16 @@ window.SolarSystemPage = {
   state,
   sky: () => sky,
   focusOn,
+  focusBody,
   overview,
+  activeBodies: () => activeBodies(),
+  openBodySet,
   zoomBy,
   setPlaying,
   push: (name, kind) => { focusOn(name, { zoom: false }); push(kind); },
   setSpeed,
   labels: () => labelBoxes.map((box) => ({ ...box })),
-  trails: () => trails
+  apsis: (name) => apsisReferences.has(name) ? { ...apsisReferences.get(name) } : null,
+  trails: () => trails,
+  localTrails: () => localTrails
 };

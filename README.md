@@ -13,6 +13,7 @@ It is a *Speelgoed*, a toy: a constructed language to think with, not a scientif
 - **The Oracle**: download it from the homepage and give it to any chat AI, then ask it about a relationship of your own.
 - **[The Veld in Motion](https://pseudoscience.earth/Veld/)**: the rules running live, a field of points that bind, drift apart and remember.
 - **[The Quantum Octaaf in Motion](https://pseudoscience.earth/ParticlePhysics/)**: a Surtalogi Wet for complex Eigens, entanglement, scattering, detector crossings, decoherence and paired Start above 2mc².
+- **[The Solar System as a Veld](https://pseudoscience.earth/SolarSystem/)**: JPL Horizons courses under Surtalogi gravity, with inertial trails, live velocity and acceleration, close body views, stable eccentric-orbit diagnostics and in-place body removal.
 - **[Surtalogi](Surtalogi/)**: the dependency-free JavaScript library for running a reusable event-driven Veld in other projects.
 - **[The Octaven](Scrolls/)**: the Speelgoed read against physics, chemistry, biology, neuroscience and more, each claim graded by how well it holds.
 

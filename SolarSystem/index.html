@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The Solar System as a Veld · PseudoScience Speelgoed</title>
   <meta name="description"
-    content="The Sun, its planets, Pluto and their major moons moved by the relations of a Surtalogi Veld: each body's Trek, read a Vertraging late across the Medium, translated into motion. Starting from JPL Horizons, with pushes of your own.">
+    content="A Surtalogi gravity Veld starting from JPL Horizons, with inertial trails, live velocity and acceleration vectors, eccentric Pluto orbit diagnostics, body selection, and pushes of your own.">
   <meta name="author" content="ScepraX">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="../favicon.ico" sizes="any">
@@ -25,6 +25,9 @@
     <nav data-animation-switch data-current="solar"></nav>
     <nav class="picker" id="planets" aria-label="Bodies"></nav>
     <nav class="picker moons" id="moons" aria-label="Moons"></nav>
+    <button type="button" id="body-manager-open" title="Add or remove bodies in the current Veld">
+      Veld <span id="body-count"></span>
+    </button>
   </header>
 
   <aside class="panel" id="panel" aria-live="polite">
@@ -33,6 +36,7 @@
     <div class="panel-body" id="panel-body">
       <h2 id="body-name">Sun</h2>
       <p class="kind" id="body-kind"></p>
+      <button type="button" id="focus-body" title="Follow this body's physical disc">View close</button>
       <dl class="facts" id="body-facts"></dl>
       <h3>In the Veld</h3>
       <dl class="facts" id="veld-read"></dl>
@@ -59,13 +63,35 @@
         π = G/r², read across the Vertraging r/c where the other's course has carried it since
         (<em>Formal Structure</em>, Plaats; <em>The Cosmic Octaaf</em>, §2.1–2.2). Each is a Relatie
         with a Zelf, whose looks at itself carry a Vervorming of their own, so no two runs are alike.
-        This page only reads and draws the Veld; a push is a Schrift on a course. It starts from JPL
-        Horizons, and trails are where the bodies went: over their last turn before it opened, as
-        JPL Horizons gives it, and since then as the Veld moved them. Bodies are points: the flattening of
-        Jupiter and Mars, which speeds their nearest moons, is not held.
+        This page only reads and draws the Veld; a push is a Schrift on a course. Solid trails are
+        barycentric trajectories carried by this opening. In a zoomed moon system the solid trail is
+        parent-relative, so the orbit can be read without the parent's own trip across the Solar System.
+        The dotted one-turn guides also come from JPL Horizons and are parent-relative: they orient a
+        local moon view, not replace the live path. White <em>v</em> is still barycentric velocity;
+        gold <em>a</em> is the net gravitational pull.
+        Pluto's guide and its opening q/Q reference show its eccentric orbit without twitching:
+        the line moves only when the body is pushed, restored or the Veld restarts. Bodies can leave
+        or re-enter this running Veld independently; an absent body's course coasts, no longer
+        contributing Trek, and resumes from where that course has carried it when restored.
+        Bodies are points: the flattening of Jupiter and Mars, which speeds their nearest moons, is
+        not held.
       </p>
     </div>
   </aside>
+
+  <dialog id="body-manager" aria-labelledby="body-manager-title">
+    <form method="dialog">
+      <h2 id="body-manager-title">Bodies in this Veld</h2>
+      <p>Apply changes to the current moment. Every box is independent: remove Earth but keep Moon,
+        or remove Sun but keep the planets. Removed bodies coast outside the gravity Veld and can
+        re-enter later without resetting time. Nothing is stored.</p>
+      <div id="body-options"></div>
+      <div class="dialog-actions">
+        <button value="cancel">Cancel</button>
+        <button type="button" id="body-manager-apply">Apply</button>
+      </div>
+    </form>
+  </dialog>
 
   <div class="toast" id="toast" role="status" hidden></div>
 
@@ -88,6 +114,8 @@
     </div>
     <div class="group toggles">
       <label><input type="checkbox" id="show-trails" checked> Trails</label>
+      <label><input type="checkbox" id="show-guides" checked> Guides</label>
+      <label><input type="checkbox" id="show-vectors" checked> v/a</label>
       <label><input type="checkbox" id="show-labels" checked> Labels</label>
       <label><input type="checkbox" id="show-pulls" checked> Pulls</label>
     </div>

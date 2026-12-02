@@ -47,7 +47,7 @@ export class SpeelgoedWet extends Wet {
     spectra: "multiple, each with its own Zin, Echoes, Gewenning and Diepte",
     topology: "seeded Solo/Duo graph",
     warmte: "kept inside each binding; no trade with the Medium outside it (g_◌)",
-    courses: "a Solo's Plaats held as its course where its Medium carries courses, bent by the Trek of every Lid at each of its looks",
+    courses: "a Solo's Plaats held as its course where its Medium carries courses, bent by the Trek of every participating Lid at each of its looks; a host can set course participation without ending the Relatie",
     forming: "a Duo forms where two Zins answer, its Trouw at y⁰, where the Octaaf declares vorming; otherwise the Veld halts with a refusal",
     einde: "a Relatie ends at a Vonk of its own that leaves it unable to hold; every Relatie it ends leaves its Rouw",
     scheiding: "a Duo parts where both withdraw their Zin, each while it still reads the other's aim",
@@ -133,6 +133,7 @@ export class SpeelgoedWet extends Wet {
         course: this.#octaaf.medium.course && declaration.leden.length === 0
           ? [{ t: moment, plaats: { ...declaration.plaats }, koers: { ...declaration.koers } }]
           : null,
+        courseActive: true,
         massa: declaration.massa ?? null,
         lastBend: moment,
         owed: {},
@@ -375,6 +376,7 @@ export class SpeelgoedWet extends Wet {
       ...(state.course ? {
         plaats: this.#plaatsOf(state),
         koers: { ...this.#courseOf(state).koers },
+        courseActive: state.courseActive,
         massa: this.#massa(state)
       } : {}),
       spectra,
@@ -476,6 +478,7 @@ export class SpeelgoedWet extends Wet {
     this.#statistics = { ...saved.statistics };
     this.#state = new Map(saved.state.map((state) => [state.naam, copy(state)]));
     for (const state of this.#state.values()) {
+      if (state.course && typeof state.courseActive !== "boolean") state.courseActive = true;
       if (state.leden.length === 2 && state.state === "live") {
         this.#pairByMembers.set([...state.leden].sort().join("\0"), state.naam);
       }
@@ -518,8 +521,9 @@ export class SpeelgoedWet extends Wet {
     const nearest = least * pace;
     const at = this.#plaatsOf(state);
     const reached = [];
+    if (!state.courseActive) return { at, reached };
     for (const other of this.#state.values()) {
-      if (other === state || !other.course || other.state !== "live") continue;
+      if (other === state || !other.course || !other.courseActive || other.state !== "live") continue;
       const { delay, toward } = readAcross(other.course, at, this.#now, pace, axes);
       let square = 0;
       for (const axis of axes) square += (toward[axis] - at[axis]) ** 2;
@@ -539,7 +543,7 @@ export class SpeelgoedWet extends Wet {
   #bend(state, runtime) {
     const elapsed = this.#now - state.lastBend;
     state.lastBend = this.#now;
-    if (!(elapsed > 0)) return;
+    if (!(elapsed > 0) || !state.courseActive) return;
     const axes = this.#octaaf.medium.axes;
     const { at, reached } = this.#reaching(state);
     // The Vertraging it read from each other is the farthest it reaches.
@@ -578,11 +582,15 @@ export class SpeelgoedWet extends Wet {
   // The greatest Vertraging in the Veld: each Lid keeps the greatest from
   // itself to any other, read again as its course is held anew.
   #farthest(state) {
+    if (!state.courseActive) {
+      state.farthest = 0;
+      return this.#greatestDelay();
+    }
     const axes = this.#octaaf.medium.axes;
     const here = this.#plaatsOf(state);
     let greatest = 0;
     for (const other of this.#state.values()) {
-      if (other === state || !other.course) continue;
+      if (other === state || !other.course || !other.courseActive) continue;
       const there = this.#plaatsOf(other);
       let square = 0;
       for (const axis of axes) square += (here[axis] - there[axis]) ** 2;
@@ -594,7 +602,9 @@ export class SpeelgoedWet extends Wet {
 
   #greatestDelay() {
     let most = 0;
-    for (const each of this.#state.values()) most = Math.max(most, each.farthest ?? 0);
+    for (const each of this.#state.values()) {
+      if (each.courseActive) most = Math.max(most, each.farthest ?? 0);
+    }
     return most;
   }
 
@@ -616,11 +626,25 @@ export class SpeelgoedWet extends Wet {
     };
     const plaats = vectorOf("plaats");
     const koers = vectorOf("koers");
-    if (!plaats && !koers) {
-      return runtime.refuse(`A Schrift on the course of ${state.naam} writes a plaats, a koers or both.`, {
+    const courseActive = value.courseActive;
+    if (courseActive !== undefined && typeof courseActive !== "boolean") {
+      return runtime.refuse(`A Schrift on ${state.naam} needs courseActive to be boolean.`, {
         relatie: state.naam,
         code: "INVALID_SCHRIFT"
       });
+    }
+    if (!plaats && !koers && courseActive === undefined) {
+      return runtime.refuse(`A Schrift on the course of ${state.naam} writes a plaats, a koers, or its participation.`, {
+        relatie: state.naam,
+        code: "INVALID_SCHRIFT"
+      });
+    }
+    const beforeActive = state.courseActive;
+    const participationChanges = courseActive !== undefined && courseActive !== beforeActive;
+    if (participationChanges) {
+      for (const other of this.#state.values()) {
+        if (other.course) this.#bend(other, runtime);
+      }
     }
     const last = this.#courseOf(state);
     const next = { plaats: plaats ?? this.#plaatsOf(state), koers: koers ?? { ...last.koers } };
@@ -631,9 +655,19 @@ export class SpeelgoedWet extends Wet {
       });
     }
     const before = { plaats: this.#plaatsOf(state), koers: { ...last.koers } };
+    if (participationChanges) {
+      state.courseActive = courseActive;
+      state.lastBend = this.#now;
+    }
     this.#holdCourse(state, next.plaats, next.koers);
-    runtime.emit("change", { relatie: state.naam, what: { quantity: "Plaats", before: before.plaats, after: next.plaats } });
-    runtime.emit("change", { relatie: state.naam, what: { quantity: "koers", before: before.koers, after: next.koers } });
+    if (plaats) runtime.emit("change", { relatie: state.naam, what: { quantity: "Plaats", before: before.plaats, after: next.plaats } });
+    if (koers) runtime.emit("change", { relatie: state.naam, what: { quantity: "koers", before: before.koers, after: next.koers } });
+    if (participationChanges) {
+      runtime.emit("change", {
+        relatie: state.naam,
+        what: { quantity: "courseActive", before: beforeActive, after: courseActive }
+      });
+    }
     return true;
   }
 
