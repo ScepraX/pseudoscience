@@ -38,23 +38,29 @@ export class EventQueue {
       });
     }
     const queue = new EventQueue();
+    const sequences = new Set();
     for (const item of state.items) {
       if (
         !Number.isFinite(item.t) ||
         !Number.isInteger(item.prio) ||
         !Number.isInteger(item.sequence) ||
-        typeof item.name !== "string"
+        !Number.isFinite(item.rank ?? 0) ||
+        typeof item.name !== "string" ||
+        typeof item.kind !== "string" ||
+        sequences.has(item.sequence)
       ) {
         throw new PersistenceError("Invalid event queue entry.", {
           code: "INVALID_EVENT_QUEUE"
         });
       }
-      queue.push({ ...item }, item.sequence);
+      sequences.add(item.sequence);
+      queue.#items.push({ ...item, rank: item.rank ?? 0 });
     }
-    queue.#nextSequence = Math.max(
-      state.nextSequence,
-      ...queue.#items.map((item) => item.sequence + 1)
+    queue.#nextSequence = queue.#items.reduce(
+      (next, item) => Math.max(next, item.sequence + 1),
+      state.nextSequence
     );
+    queue.#rebuild();
     return queue;
   }
 
@@ -99,27 +105,7 @@ export class EventQueue {
     const last = items.pop();
     if (items.length > 0) {
       items[0] = last;
-      let index = 0;
-      for (;;) {
-        const left = index * 2 + 1;
-        const right = left + 1;
-        let smallest = index;
-        if (
-          left < items.length &&
-          compareEvents(items[left], items[smallest]) < 0
-        ) {
-          smallest = left;
-        }
-        if (
-          right < items.length &&
-          compareEvents(items[right], items[smallest]) < 0
-        ) {
-          smallest = right;
-        }
-        if (smallest === index) break;
-        [items[index], items[smallest]] = [items[smallest], items[index]];
-        index = smallest;
-      }
+      this.#siftDown(0);
     }
     return first;
   }
@@ -164,9 +150,27 @@ export class EventQueue {
   }
 
   #rebuild() {
+    for (let index = (this.#items.length >> 1) - 1; index >= 0; index -= 1) {
+      this.#siftDown(index);
+    }
+  }
+
+  #siftDown(index) {
     const items = this.#items;
-    this.#items = [];
-    for (const item of items) this.push(item, item.sequence);
+    for (;;) {
+      const left = index * 2 + 1;
+      const right = left + 1;
+      let smallest = index;
+      if (left < items.length && compareEvents(items[left], items[smallest]) < 0) {
+        smallest = left;
+      }
+      if (right < items.length && compareEvents(items[right], items[smallest]) < 0) {
+        smallest = right;
+      }
+      if (smallest === index) return;
+      [items[index], items[smallest]] = [items[smallest], items[index]];
+      index = smallest;
+    }
   }
 }
 

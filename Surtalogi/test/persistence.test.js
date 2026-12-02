@@ -42,3 +42,29 @@ test("save data is frozen and serialisable JSON", () => {
   assert.equal(JSON.parse(json).format, "surtalogi.veld");
 });
 
+test("loading refuses an event queue that repeats a sequence", () => {
+  const saved = Veld.open(makeDeclaration()).save();
+  const duplicate = JSON.parse(JSON.stringify(saved));
+  duplicate.queue.items.push({ ...duplicate.queue.items[0] });
+  assert.throws(
+    () => Veld.load(duplicate, { wetten: [SpeelgoedWet] }),
+    (error) => error.code === "INVALID_EVENT_QUEUE"
+  );
+});
+
+test("loading owns nested future event payloads", () => {
+  const veld = Veld.open(makeDeclaration());
+  veld.write({
+    at: 5,
+    relatie: "A",
+    spectrum: "Band",
+    value: { nested: 1 }
+  });
+  const saved = JSON.parse(JSON.stringify(veld.save()));
+  const loaded = Veld.load(saved, { wetten: [SpeelgoedWet] });
+  const future = saved.queue.items.find((event) => event.kind === "schrift");
+  future.carries.nested = 99;
+  const loadedFuture = loaded.save().queue.items.find((event) => event.kind === "schrift");
+  assert.equal(loadedFuture.carries.nested, 1);
+});
+

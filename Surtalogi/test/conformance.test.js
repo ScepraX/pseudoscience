@@ -17,6 +17,116 @@ function wetState(veld, name) {
   return veld.save().wetten.General.state.find((state) => state.naam === name);
 }
 
+function strangerRoom() {
+  const declaration = makeDeclaration();
+  declaration.relaties = declaration.relaties.filter((relation) => relation.leden.length === 0);
+  declaration.octaven[0].vorming = {
+    y0: 0.4,
+    drempel: 0.6,
+    leeg: 0.3,
+    waarden: {
+      t0: 1,
+      lam0: 3,
+      ups: 0.3,
+      upsR: 0.03,
+      lean: 0.4,
+      gR: 0.5,
+      thetaA: 0.01,
+      etaA: 0.05,
+      thetaPi: 0.01
+    }
+  };
+  for (const relation of declaration.relaties) {
+    relation.waarden.thetaA = 1e6;
+    relation.waarden.thetaPi = 0.1;
+    relation.spectra.Band.eigen = 0.9;
+    relation.spectra.Band.drempel = 0.6;
+    relation.spectra.Band.leeg = 0.7;
+    relation.spectra.Band.trouw = 0.3;
+    relation.spectra.Band.zelfEigen = 0.3;
+    relation.spectra.Band.zelfEcho = 0.9;
+  }
+  declaration.relaties.find((relation) => relation.naam === "C").plaats = { x: 10, y: 10 };
+  return declaration;
+}
+
+test("§XIX: reach lookup keeps far strangers out, then notices a moved Plaats", () => {
+  const records = [];
+  const veld = Veld.open(strangerRoom(), {
+    logger: { record: (record) => records.push(record) }
+  });
+  veld.advanceTo(0.4);
+  const before = wetState(veld, "A").owed;
+  assert.ok(Object.prototype.hasOwnProperty.call(before, "B"));
+  assert.equal(Object.prototype.hasOwnProperty.call(before, "C"), false);
+  for (const quantity of ["Echo", "Gewenning", "Diepte"]) {
+    assert.ok(records.some((record) =>
+      record.kind === "change" &&
+      record.relatie === "A" &&
+      record.other === "B" &&
+      record.what.quantity === quantity &&
+      record.madeBy.kind === "look"
+    ), `no ${quantity} change recorded for a Vreemdeling`);
+  }
+
+  veld.write({ relatie: "C", value: { plaats: { x: 0.2, y: 0.2 } } });
+  veld.advanceTo(0.85);
+  assert.ok(Object.prototype.hasOwnProperty.call(wetState(veld, "A").owed, "C"));
+});
+
+test("§XIX: a static look with nothing new waits instead of polling", () => {
+  const declaration = makeDeclaration();
+  declaration.relaties = declaration.relaties.filter((relation) => relation.leden.length === 0).slice(0, 2);
+  for (const relation of declaration.relaties) {
+    relation.waarden.thetaPi = 0.5;
+    relation.waarden.lam0 = 10;
+    relation.spectra.Band = {
+      eigen: 0.9,
+      drempel: 0.6,
+      leeg: 0.7,
+      trouw: 0.3,
+      zelfEigen: 0.3,
+      zelfEcho: 0.9,
+      joined: true
+    };
+  }
+  declaration.relaties[1].plaats = { x: 10, y: 10 };
+  const veld = Veld.open(declaration);
+  veld.advanceTo(1);
+  let saved = veld.save();
+  assert.equal(saved.queue.items.some((event) => event.kind === "look"), false);
+  veld.write({ relatie: "B", value: { plaats: { x: 0.1, y: 0.1 } } });
+  saved = veld.save();
+  assert.ok(saved.queue.items.some((event) =>
+    event.kind === "look" && event.relatie === "A"
+  ));
+});
+
+test("supported capabilities name the mechanisms the Wet actually runs", () => {
+  const capabilities = Veld.open(makeDeclaration()).read().octaven.General.snapshot.capabilities;
+  assert.match(capabilities.start, /newborn/i);
+  assert.match(capabilities.reinkarnatie, /Zelf-Rouw/i);
+  assert.match(capabilities.nesting, /unsupported/i);
+});
+
+test("§XIX: an unindexable finite Plaats falls back without hanging", () => {
+  const declaration = makeDeclaration();
+  declaration.relaties = declaration.relaties.filter((relation) => relation.leden.length === 0).slice(0, 1);
+  declaration.octaven[0].medium.reach = Number.MIN_VALUE;
+  declaration.relaties[0].plaats = { x: Number.MAX_VALUE, y: Number.MAX_VALUE };
+  const veld = Veld.open(declaration);
+  veld.advanceTo(0.1);
+  assert.equal(veld.read().relaties.A.plaats.x, Number.MAX_VALUE);
+
+  const impossible = makeDeclaration();
+  impossible.relaties = impossible.relaties.filter((relation) => relation.leden.length === 0).slice(0, 2);
+  impossible.relaties[1].plaats = { x: Number.MAX_VALUE, y: Number.MAX_VALUE };
+  assert.throws(
+    () => Veld.open(impossible),
+    (error) => error.code === "INVALID_MEDIUM"
+  );
+});
+
 test("§VI: Energie counts each Trouw once, a Duo's as the bond of its two sides", () => {
   const declaration = makeDeclaration();
   for (const relatie of declaration.relaties.slice(0, 3)) {
@@ -91,9 +201,9 @@ test("§I.1: a crossing replans no look of an unrelated Relatie", () => {
     ),
     false
   );
+  assert.equal(wetState(veld, "B").nextLook, null);
   const b = declaration.relaties[1].waarden;
   for (const [kind, interval] of [
-    ["look", 1 / (b.lam0 * b.t0)],
     ["zelf look", 1 / b.t0]
   ]) {
     const moments = records

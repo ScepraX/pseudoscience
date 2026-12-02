@@ -10,6 +10,7 @@ import { assertAcyclicMembers, validateOpening } from "./declarations.js";
 
 const SAVE_FORMAT = "surtalogi.veld";
 const SAVE_VERSION = 1;
+const PULL_CACHE_LIMIT = 8;
 const CORE_RECORD_KINDS = new Set([
   "look",
   "zelf look",
@@ -143,6 +144,15 @@ function relationReference(relatie) {
   return typeof relatie === "string" ? relatie : relatie?.naam ?? null;
 }
 
+function setOwn(object, name, value) {
+  Object.defineProperty(object, name, {
+    value,
+    enumerable: true,
+    configurable: true,
+    writable: true
+  });
+}
+
 function eventName(event) {
   return [event.relatie, event.spectrum, event.kind].filter(Boolean).join(":");
 }
@@ -226,6 +236,9 @@ export class Veld {
   #provenance = null;
   #halted = null;
   #born = new Set();
+  #snapshotCache = null;
+  #readCache = new Map();
+  #pullCache = new Map();
 
   constructor(declaration, options = {}) {
     this.#records = new RecordBus(options.logger ?? null);
@@ -323,6 +336,7 @@ export class Veld {
         code: "INVALID_SAVE"
       });
     }
+    saved = jsonCopy(saved, "saved Veld");
     if (
       !Number.isFinite(saved.moment) ||
       saved.moment < 0 ||
@@ -382,6 +396,10 @@ export class Veld {
       return this.#refuse(
         `Veld.advanceTo requires a finite moment at or after ${this.#moment}.`
       );
+    }
+    const next = this.#queue.peek();
+    if (moment !== this.#moment || (next !== null && next.t <= moment)) {
+      this.#invalidateReads();
     }
 
     this.#processing = true;
@@ -455,21 +473,25 @@ export class Veld {
     this.#assertHostBoundary();
     this.#assertNotHalted();
     if (!Array.isArray(commands)) return this.#refuse("writeMany needs a list of Schriften.");
-    const scheduled = [];
-    for (const command of commands) {
+    const prepared = commands.map((command) => {
       if (!command || typeof command !== "object") {
         return this.#refuse("A Schrift must be an object.");
       }
+      return {
+        kind: "schrift",
+        at: this.#moment,
+        relatie: command.relatie,
+        spectrum: command.spectrum ?? null,
+        carries: jsonCopy(command.value, "Schrift value"),
+        payload: jsonCopy(command, "Schrift"),
+        octaaf: this.#relationOctaaf(command.relatie)
+      };
+    });
+    const scheduled = [];
+    for (const command of prepared) {
       this.#schedule(
-        {
-          kind: "schrift",
-          at: this.#moment,
-          relatie: command.relatie,
-          spectrum: command.spectrum ?? null,
-          carries: jsonCopy(command.value, "Schrift value"),
-          payload: {}
-        },
-        this.#relationOctaaf(command.relatie),
+        command,
+        command.octaaf,
         { quiet: true }
       );
       scheduled.push(command.relatie);
@@ -482,12 +504,32 @@ export class Veld {
   // reads one. A fresh reading: changing it changes nothing in the Veld.
   pulls(names = null) {
     this.#assertHostBoundary();
+    if (names !== null && !Array.isArray(names)) {
+      return this.#refuse("A Trek reading needs a list of Relatie names, or no list.");
+    }
+    if (names !== null) {
+      for (const name of names) this.#relatieDeclaration(name);
+    }
+    const key = names === null ? "*" : JSON.stringify(names);
+    const cached = this.#pullCache.get(key);
+    if (cached !== undefined) {
+      this.#pullCache.delete(key);
+      this.#pullCache.set(key, cached);
+      return cached;
+    }
     const out = {};
     for (const { instance, runtime } of this.#wetten.values()) {
       if (typeof instance.pulls !== "function") continue;
-      Object.assign(out, instance.pulls(runtime, names));
+      for (const [name, reading] of Object.entries(instance.pulls(runtime, names))) {
+        setOwn(out, name, reading);
+      }
     }
-    return out;
+    const reading = deepFreeze(jsonCopy(out, "Trek read"));
+    this.#pullCache.set(key, reading);
+    while (this.#pullCache.size > PULL_CACHE_LIMIT) {
+      this.#pullCache.delete(this.#pullCache.keys().next().value);
+    }
+    return reading;
   }
 
   covenant(command) {
@@ -523,43 +565,54 @@ export class Veld {
       );
     }
     if (name !== null) {
+      if (this.#readCache.has(name)) return this.#readCache.get(name);
       const declaration = this.#relatieDeclaration(name);
       const { instance, runtime } = this.#wetten.get(declaration.octaaf);
-      return deepFreeze(jsonCopy(
+      const reading = deepFreeze(jsonCopy(
         instance.read(name, runtime, moment),
         `${name} read model`
       ));
+      this.#readCache.set(name, reading);
+      return reading;
     }
     return this.snapshot();
   }
 
   snapshot() {
     this.#assertHostBoundary();
+    if (this.#snapshotCache !== null) return this.#snapshotCache;
     const relaties = {};
     const octaven = {};
     for (const [name, octaaf] of this.#octaven) {
       const { instance, runtime } = this.#wetten.get(name);
-      octaven[name] = {
+      setOwn(octaven, name, {
         medium: jsonCopy(octaaf.medium, `${name} Medium`),
         snapshot: jsonCopy(
           instance.snapshot(runtime),
           `${name} snapshot`
         )
-      };
+      });
     }
     for (const name of this.#relations.keys()) {
       const declaration = this.#relations.get(name);
       const { instance, runtime } = this.#wetten.get(declaration.octaaf);
-      relaties[name] = jsonCopy(
+      const cached = this.#readCache.get(name);
+      const reading = cached ?? jsonCopy(
         instance.read(name, runtime, this.#moment),
         `${name} read model`
       );
+      setOwn(relaties, name, reading);
     }
-    return deepFreeze({
+    const snapshot = deepFreeze({
       moment: this.#moment,
       octaven,
       relaties
     });
+    this.#snapshotCache = snapshot;
+    for (const [name, reading] of Object.entries(relaties)) {
+      this.#readCache.set(name, snapshot.relaties[name] ?? reading);
+    }
+    return snapshot;
   }
 
   save() {
@@ -581,7 +634,7 @@ export class Veld {
     );
     const wetten = {};
     for (const [name, { instance }] of this.#wetten) {
-      wetten[name] = jsonCopy(instance.save(), `${name} Wet state`);
+      setOwn(wetten, name, jsonCopy(instance.save(), `${name} Wet state`));
     }
     return deepFreeze({
       format: SAVE_FORMAT,
@@ -868,6 +921,12 @@ export class Veld {
         `The schedule holds ${next.kind} in the past at ${next.t}; the Veld stands at ${this.#moment}.`
       );
     }
+  }
+
+  #invalidateReads() {
+    this.#snapshotCache = null;
+    this.#readCache.clear();
+    this.#pullCache.clear();
   }
 
   #openingError(message, cause) {

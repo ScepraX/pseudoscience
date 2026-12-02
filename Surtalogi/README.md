@@ -50,6 +50,8 @@ checked chapter by chapter in
 | §VI, the Vonk and the supply | `vonkParts`, `learnTrouw`, `bindingEnergie` (each Trouw once); every part booked in the Warmte inside the binding that holds its Trouw |
 | §XVII, records and refusals | `RecordBus`, `madeBy` provenance, `OpeningRefusedError`, `HostRefusalError` |
 | §XVIII–XIX, exactness and bounded retained work | step-invariance, persistence and bounded-history tests |
+| §XV, one immutable host reading of one moment | `Veld.read` and `Veld.pulls` are frozen and memoised until an advance or event changes the Veld |
+| §XIX, reach-bounded work | static Solo Plaatsen are indexed by Medium stretch; ordinary look replans no longer scan the queue to remove an event that was already taken |
 
 `gapHelling` belongs to the reciprocation trajectories, which this Wet does
 not run; it is exported for Wetten that do.
@@ -105,6 +107,10 @@ At one simulated moment, Surtalogi orders events by:
 4. trajectory switches.
 
 Stable names and queue sequence resolve events that still stand level.
+
+`writeMany(commands)` checks the complete host batch, including every name and
+serialisable value, before it schedules the first Schrift. A refused command
+cannot leave an earlier member of that batch waiting at the current moment.
 
 ## Opening declaration
 
@@ -269,6 +275,17 @@ participation change first bends every active course through the current
 moment under the old set, so an inclusion or exclusion cannot rewrite the
 earlier stretch. The Veld keeps each course only as long as a signal from it
 can still be on its way.
+
+Host reads are memoised at the Veld's current moment. Repeated `read` and
+`pulls` calls return the same frozen model without rebuilding it; advancing to
+a new moment or taking an event invalidates that model. A Plaats read is
+therefore both consistent and cheap for an animation that asks several times
+for the same moment.
+
+A static Relatie with nothing in reach and no Rouw to look through stops
+planning ordinary looks; its Zelf-look remains. A Plaats Schrift or newborn
+wakes the static readers whose reach it opens. Course-bearing Relaties keep
+their look schedule for the Trek that bends them.
 
 The bend is the book's: a kick at each look over the time since the last, so
 how close a course follows a smooth orbit is set by how often its Lid looks.

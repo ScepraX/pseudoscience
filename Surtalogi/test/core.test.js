@@ -23,6 +23,68 @@ test("opening is the first record and public reads are immutable", () => {
   assert.equal(veld.read().relaties.A.naam, "A");
 });
 
+test("unchanged host Lezingen reuse one immutable reading and invalidate at the next moment", () => {
+  const veld = Veld.open(makeDeclaration());
+  const snapshot = veld.read();
+  assert.equal(veld.read(), snapshot);
+  assert.equal(veld.read("A"), snapshot.relaties.A);
+  const other = Veld.open(makeDeclaration());
+  const named = other.read("A");
+  assert.equal(other.read().relaties.A, named);
+  assert.throws(() => { snapshot.relaties.A.waarden.t0 = -1; }, TypeError);
+  const pulls = veld.pulls([]);
+  assert.equal(veld.pulls([]), pulls);
+  assert.ok(Object.isFrozen(pulls));
+  veld.advanceTo(0.01);
+  assert.notEqual(veld.read(), snapshot);
+  assert.notEqual(veld.read("A"), snapshot.relaties.A);
+
+  const standing = veld.read();
+  veld.write({ relatie: "A", at: veld.moment + 0.5, spectrum: "Band", value: 0.01 });
+  assert.equal(veld.read(), standing);
+  veld.advanceTo(veld.moment + 0.25);
+  assert.notEqual(veld.read(), standing);
+  veld.advanceTo(veld.moment + 0.25);
+  assert.notEqual(veld.read(), standing);
+  assert.throws(
+    () => veld.pulls(["Missing"]),
+    (error) => error instanceof HostRefusalError
+  );
+});
+
+test("Relatie and Spectrum names remain own data keys", () => {
+  const declaration = makeDeclaration();
+  declaration.relaties = declaration.relaties.filter((relation) => relation.leden.length === 0);
+  declaration.octaven[0].spectra = ["__proto__"];
+  declaration.relaties[1].naam = "__proto__";
+  for (const relation of declaration.relaties) {
+    relation.spectra = Object.fromEntries([["__proto__", relation.spectra.Band]]);
+    relation.waarden.thetaA = 1e6;
+    relation.waarden.thetaPi = 0.1;
+    relation.spectra.__proto__ = {
+      eigen: 0.9,
+      drempel: 0.6,
+      leeg: 0.7,
+      trouw: 0.3,
+      zelfEigen: 0.3,
+      zelfEcho: 0.9,
+      joined: true
+    };
+  }
+  const veld = Veld.open(declaration);
+  veld.advanceTo(0.4);
+  const read = veld.read();
+  assert.ok(Object.hasOwn(read.relaties, "__proto__"));
+  assert.equal(read.relaties.__proto__.naam, "__proto__");
+  assert.ok(Object.hasOwn(read.relaties.__proto__.spectra, "__proto__"));
+  assert.ok(Object.hasOwn(read.octaven, "General"));
+  assert.ok(JSON.stringify(read).includes('"__proto__"'));
+  const a = veld.save().wetten.General.state.find((state) => state.naam === "A");
+  assert.ok(Object.hasOwn(a.first, "__proto__"));
+  const loaded = Veld.load(veld.save(), { wetten: [declaration.octaven[0].wet] });
+  assert.ok(Object.hasOwn(loaded.read().relaties, "__proto__"));
+});
+
 test("missing open values and equal Plaatsen are refused", () => {
   const missing = makeDeclaration();
   const refusals = [];
@@ -42,6 +104,16 @@ test("missing open values and equal Plaatsen are refused", () => {
   assert.throws(
     () => Veld.open(equal),
     (error) => error instanceof OpeningRefusedError &&
+      error.code === "ZERO_VERTRAGING"
+  );
+
+  const moving = Veld.open(makeDeclaration());
+  assert.throws(
+    () => moving.write({
+      relatie: "B",
+      value: { plaats: { ...moving.read("A").plaats } }
+    }),
+    (error) => error instanceof HostRefusalError &&
       error.code === "ZERO_VERTRAGING"
   );
 });
@@ -69,6 +141,20 @@ test("a current Schrift is taken as an event and leaves its moment unchanged", (
   assert.ok(after.some((record) =>
     record.kind === "change" && record.what.quantity === "Eigen"
   ));
+});
+
+test("writeMany validates the whole host batch before it enters the schedule", () => {
+  const veld = Veld.open(makeDeclaration());
+  const before = veld.save().queue;
+  assert.throws(
+    () => veld.writeMany([
+      { relatie: "A", spectrum: "Band", value: 0.01 },
+      { relatie: "Missing", spectrum: "Band", value: 0.01 }
+    ]),
+    (error) => error instanceof HostRefusalError
+  );
+  assert.deepEqual(veld.save().queue, before);
+  assert.deepEqual(veld.read(), Veld.open(makeDeclaration()).read());
 });
 
 test("host reads during an event and writes to unknown Relaties are refused", () => {
