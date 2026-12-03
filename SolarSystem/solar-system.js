@@ -71,8 +71,6 @@ const activeBodies = () => BODIES.filter((body) => activeNames.has(body.naam));
 // The Sun's own planets, in the Veld or not: the top bar offers every one.
 const solarPlanets = () => BODIES.filter((body) => body.parent === "Sun");
 
-// The body a body circles now: its own parent while that one is in the Veld,
-// else the Sun while the Sun is. A moon whose planet has left circles the Sun.
 // A body as a sentence names it.
 const named = (name) => (name === "Sun" ? "the Sun" : name);
 
@@ -83,10 +81,72 @@ const ownTrail = new Map(BODIES.filter((body) => body.parent).map((body) => {
   return [body.naam, Math.max(60, 2 * Math.PI * Math.sqrt(r ** 3 / (G * (body.mass + parent.mass))) / TRAIL_PER_TURN)];
 }));
 
+// The body a body circles now, read from the Veld as it stands: of the bodies
+// heavier than it, the nearest it is bound to, their two-body energy below
+// zero. So a moon circles its planet and a planet the Sun; a moon whose planet
+// has gone circles the Sun, and a body slowed enough near Jupiter circles
+// Jupiter. A Lezing, read once for each reading: it moves nothing.
+let hosts = new Map();
+let hostsRead = null;
+
+function readHosts() {
+  const next = new Map();
+  const bodies = activeBodies();
+  for (const body of bodies) {
+    let best = null;
+    let nearest = Infinity;
+    for (const other of bodies) {
+      if (!(other.mass > body.mass)) continue;
+      const { d, v } = relativeState(reading, body.naam, other.naam);
+      const r = Math.hypot(d.x, d.y, d.z);
+      const energy = (v.x * v.x + v.y * v.y + v.z * v.z) / 2 - G * (body.mass + other.mass) / r;
+      if (energy < 0 && r < nearest) {
+        best = other.naam;
+        nearest = r;
+      }
+    }
+    next.set(body.naam, best);
+  }
+  return next;
+}
+
 function hostOf(body) {
-  if (!body?.parent) return null;
-  if (activeNames.has(body.parent)) return body.parent;
-  return activeNames.has("Sun") ? "Sun" : null;
+  if (!body) return null;
+  if (hostsRead !== reading) {
+    const next = readHosts();
+    const moved = [...next].filter(([name, host]) => hosts.has(name) && hosts.get(name) !== host).map(([name]) => name);
+    const changed = moved.length > 0 || next.size !== hosts.size;
+    hosts = next;
+    hostsRead = reading;
+    // a body that has come to circle another begins its trail anew about that
+    // one, sampled at that one's pace
+    for (const name of moved) {
+      trails.set(name, { host: next.get(name), points: [] });
+      lastSample.delete(name);
+    }
+    if (changed) measureTrails();
+  }
+  return hosts.get(body.naam) ?? null;
+}
+
+// What a push is read against: the body it circles, or, where it circles
+// none, the heavier body that pulls it most, so it can be slowed into an
+// orbit about that one. The heaviest body that circles none has none.
+function pushReference(body) {
+  const host = hostOf(body);
+  if (host) return host;
+  let best = null;
+  let most = 0;
+  for (const other of activeBodies()) {
+    if (!(other.mass > body.mass)) continue;
+    const r = relative(body.naam, other.naam).r;
+    const pull = other.mass / (r * r);
+    if (pull > most) {
+      best = other.naam;
+      most = pull;
+    }
+  }
+  return best;
 }
 
 // What the wide view shows: the planets, and every moon whose planet is gone.
@@ -330,10 +390,11 @@ function addBody(name) {
     : `${name} enters the Veld where JPL gave it at the epoch.`);
 }
 
-// A push is a Schrift on the body's course, relative to the one it circles.
+// A push is a Schrift on the body's course, relative to the one it circles,
+// or to the heavier one that pulls it most.
 function push(kind) {
   const body = byName.get(state.selected);
-  const host = hostOf(body);
+  const host = pushReference(body);
   if (!host) return;
   const rel = relative(body.naam, host);
   const along = rel.speed > 0 ? { x: rel.v.x / rel.speed, y: rel.v.y / rel.speed, z: rel.v.z / rel.speed } : { x: 0, y: 0, z: 0 };
@@ -343,7 +404,7 @@ function push(kind) {
   const [unit, sign] = direction;
   sky.push(body.naam, { x: unit.x * size * sign, y: unit.y * size * sign, z: unit.z * size * sign });
   reading = sky.read().relaties;
-  toast(`${body.naam} pushed ${kind === "slower" || kind === "faster" ? kind : kind} by ${formatNumber(size, 3)} km/s.`);
+  toast(`${body.naam} pushed ${kind} by ${formatNumber(size, 3)} km/s, about ${named(host)}.`);
 }
 
 let toastTimer = 0;
@@ -878,13 +939,15 @@ function updatePanel(force = false) {
   const body = byName.get(state.selected);
   $("body-name").textContent = body.naam;
   const moons = moonsOf(body.naam).length;
+  const circling = hostOf(body);
+  const circlingNow = circling && circling !== body.parent ? ` · now circling ${named(circling)}` : "";
   $("body-kind").textContent = body.kind === "star"
-    ? "The star at the centre"
+    ? `The star at the centre${circlingNow}`
     : body.kind === "moon"
       ? activeNames.has(body.parent)
-        ? `Moon of ${body.parent}`
-        : `Moon of ${body.parent}, which has left the Veld${hostOf(body) ? ` · now circling ${named(hostOf(body))}` : ""}`
-      : `${body.kind === "planet" ? "Planet" : "Dwarf planet"} · ${moons || "no"} moon${moons === 1 ? "" : "s"} in the Veld`;
+        ? `Moon of ${body.parent}${circlingNow}`
+        : `Moon of ${body.parent}, which has left the Veld${circlingNow}`
+      : `${body.kind === "planet" ? "Planet" : "Dwarf planet"} · ${moons || "no"} moon${moons === 1 ? "" : "s"} in the Veld${circlingNow}`;
   const own = reading[body.naam];
   const pulls = sky.pulls([body.naam])[body.naam];
   const acceleration = accelerationFrom(pulls);
@@ -913,8 +976,10 @@ function updatePanel(force = false) {
     } else {
       rows.push(["Orbit", `unbound · e ${elements.eccentricity.toFixed(4)}`]);
     }
-  } else if (body.parent) {
-    rows.push(["Circles", `nothing: ${body.parent} has left the Veld`]);
+  } else if (activeBodies().some((other) => other.mass > body.mass)) {
+    rows.push(["Circles", body.parent && !activeNames.has(body.parent)
+      ? `nothing: ${named(body.parent)} has left the Veld, and no heavier body holds it`
+      : "nothing: no heavier body holds it"]);
   }
   setFacts($("body-facts"), rows);
 
@@ -930,7 +995,9 @@ function updatePanel(force = false) {
   veldRows.push(["Tijd", `${formatNumber(own.tijd, 4)} per s`]);
   veldRows.push(["Zelf", `${evenwicht.zelfPole === 1 ? "across" : "short"}, Trouw ${evenwicht.trouw.toFixed(3)}`]);
   setFacts($("veld-read"), veldRows);
-  $("push").hidden = !host;
+  const reference = pushReference(body);
+  $("push").hidden = !reference;
+  if (reference) $("push-about").textContent = `about ${named(reference)}`;
   $("remove-body").disabled = activeNames.size === 1;
   $("remove-body").title = `Take ${body.naam} out of the Veld (Delete); the rest go on from where they stand`;
 }
@@ -1237,5 +1304,6 @@ window.SolarSystemPage = {
   setSpeed,
   labels: () => labelBoxes.map((box) => ({ ...box })),
   trails: () => trails,
-  orbit: (name) => projected(name)
+  orbit: (name) => projected(name),
+  host: (name) => hostOf(byName.get(name))
 };
