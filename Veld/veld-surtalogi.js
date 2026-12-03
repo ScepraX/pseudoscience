@@ -29,7 +29,7 @@ const whole = (trouw) => Math.max(1, Math.round(trouw / YQ)) * YQ;
 // No Octaaf document gives these numbers; they are characters of the page.
 export const DEFAULTS = {
   rho: 0.5, y0: 0.6, W: 0.3, reach: 0.35, sun: 0.6, ups: [0.255, 0.425],
-  nInit: 9, thetaNew: 0.6, kMed: 0.5, even: 3, capacity: 3, g: 0.4, takeUp: 0.2,
+  nInit: 9, thetaNew: 0.601, kMed: 0.5, even: 3, capacity: 3, g: 0.4, takeUp: 0.2,
   theta: [0.64, 0.84], vol: [0.1, 0.4], volNew: 0.2, D: [0.8, 1.2], t0: [0.8, 1.0],
   lam0: [3.0, 4.0], upsR: [0.02, 0.04], lean: [0.2, 0.6], gR: [0.3, 0.7],
   thetaA: [0.2, 0.28], etaA: [0.06, 0.1], thetaPi: [0.08, 0.12],
