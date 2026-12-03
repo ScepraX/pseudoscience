@@ -17,15 +17,11 @@ The package has two layers:
 The bundled Wet is not named for, or coupled to, any one page. A project
 provides every open value in its declaration.
 
-Three pages run on it. [`Veld/`](../Veld/) is the Veld in Motion: Solos whose
+Two pages run on it. [`Veld/`](../Veld/) is the Veld in Motion: Solos whose
 Zins reach for each other, Duos that form, bear newborns at a Start, and are
 held or part, Rouw, and the Veld's turning, in a Medium whose Warmte the viewer
 gives as its sun (`Veld/veld-surtalogi.js` declares it and reads it).
-[`ParticlePhysics/`](../ParticlePhysics/) is a custom `QuantumWet`: a
-phase-bearing Eigen, entangled Duos, scattering, apparatus crossings,
-decoherence records, and charged pair production, still scheduled and recorded
-by the Surtalogi Veld. [`SolarSystem/`](../SolarSystem/) runs Solos on courses
-bent by Trek. Serve the repository and open any of them.
+[`SolarSystem/`](../SolarSystem/) runs Solos on courses bent by Trek. Serve the repository and open any of them.
 
 ## Formal traceability
 

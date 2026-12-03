@@ -26,14 +26,6 @@
       embed: "Veld/?embed=1&speed=4&warm=40"
     },
     {
-      id: "particles",
-      href: "ParticlePhysics/",
-      title: "The Quantum Octaaf in Motion",
-      short: "Quantum",
-      still: "ParticlePhysics/still.jpg",
-      embed: "ParticlePhysics/?embed=1&speed=4&warm=24"
-    },
-    {
       id: "solar",
       href: "SolarSystem/",
       title: "The Solar System as a Veld",
