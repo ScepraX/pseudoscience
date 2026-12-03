@@ -23,7 +23,11 @@ import { open } from "../Surtalogi/src/index.js";
 import { SpeelgoedWet } from "../Surtalogi/src/wetten/speelgoed.js";
 import { BODIES, G, LIGHT } from "./solar-system-data.js";
 
-const LOOKS_PER_TURN = 600;
+// How often a body looks, a choice of this page: 300 times in the quickest
+// turn it makes with another. Over 90 days that keeps the size of every
+// orbit to within about 0.2% (Mercury's, the least kept; Phobos's to 0.02%),
+// at a third of the work of 600 looks a turn.
+const LOOKS_PER_TURN = 300;
 const ZELF_EVERY = 8;                 // looks between two looks of a Zelf at itself
 const SPECTRUM = "Evenwicht";
 const TRAJECTORY_STRETCH = 600;
@@ -33,14 +37,20 @@ function lookInterval(body, bodies) {
   for (const other of bodies) {
     if (other === body) continue;
     const r = Math.hypot(body.state.x - other.state.x, body.state.y - other.state.y, body.state.z - other.state.z);
-    quickest = Math.min(quickest, 2 * Math.PI * Math.sqrt(r ** 3 / (G * (body.mass + other.mass))));
+    quickest = Math.min(quickest, 2 * Math.PI * Math.sqrt(r ** 3 / (G * ((body.mass ?? 0) + (other.mass ?? 0)))));
   }
   return Number.isFinite(quickest) ? quickest / LOOKS_PER_TURN : 3600;
 }
 
-export function declaration(bodies = BODIES) {
+// A body enters the Veld with a state and a Massa: all the Energie within a
+// Lid is its Massa, and its Trek is never off (Formal Structure §III), so a
+// body whose mass no one has measured stays out rather than in at none.
+export const inVeld = (body) => Boolean(body.state) && body.mass !== null && body.mass !== undefined;
+
+export function declaration(bodies = BODIES, moment = 0) {
+  bodies = bodies.filter(inVeld);
   return {
-    moment: 0,
+    moment,
     octaven: [{
       naam: "Zonnestelsel",
       wet: SpeelgoedWet,
@@ -120,10 +130,11 @@ export function relativeState(reading, name, reference) {
 // Osculating two-body elements read from the live barycentric state. These
 // are diagnostics; Surtalogi, not this reduction, carries the course.
 export function orbitalElements(reading, body, parent) {
+  if (!reading[parent.naam]) return null;
   const { d: rVector, v } = relativeState(reading, body.naam, parent.naam);
   const r = length(rVector);
   const speed = length(v);
-  const mu = G * (body.mass + parent.mass);
+  const mu = G * ((body.mass ?? 0) + (parent.mass ?? 0));
   if (!(r > 0) || !(mu > 0)) return null;
   const rv = dot(rVector, v);
   const momentum = cross(rVector, v);
@@ -170,11 +181,28 @@ export function accelerationFrom(pull) {
 }
 
 export class SolarVeld {
-  constructor(bodies = BODIES) {
-    this.bodies = bodies;
-    this.declared = declaration(bodies);
+  constructor(bodies = BODIES, moment = 0) {
+    this.bodies = bodies.filter(inVeld);
+    this.declared = declaration(this.bodies, moment);
     this.paces = new Map(this.declared.relaties.map((r) => [r.naam, r.waarden.lam0]));
     this.veld = open(this.declared);
+  }
+
+  // A Veld opened at `moment` with each body where `standing` holds it, its
+  // Plaats and its koers: where a body set changes, a new Veld opens from
+  // where every body stands and how it moves, and none is moved by it.
+  static from(bodies, standing, moment) {
+    return new SolarVeld(bodies.map((body) => {
+      const now = standing[body.naam];
+      if (!now) return body;
+      return {
+        ...body,
+        state: {
+          x: now.plaats.x, y: now.plaats.y, z: now.plaats.z,
+          vx: now.koers.x, vy: now.koers.y, vz: now.koers.z
+        }
+      };
+    }), moment);
   }
 
   get moment() {
@@ -205,10 +233,6 @@ export class SolarVeld {
     const koers = { ...this.veld.read(name).koers };
     for (const axis of ["x", "y", "z"]) koers[axis] += delta[axis] ?? 0;
     this.veld.write({ relatie: name, value: { koers } });
-  }
-
-  setActive(name, active) {
-    this.veld.write({ relatie: name, value: { courseActive: active } });
   }
 
   read(name = null) {

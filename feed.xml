@@ -7,7 +7,7 @@
     <description>An interactive thought experiment and constructed relational language by ScepraX. Explore bonds, echoes, thresholds, grief, and identity through the Pseudoscience Speelgoed framework and its AI-assisted Oracle.</description>
     <language>en</language>
     <copyright>ScepraX</copyright>
-    <lastBuildDate>Wed, 02 Dec 2026 14:02:00 +0100</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 11:23:23 +0100</lastBuildDate>
     <image>
       <url>https://pseudoscience.earth/image.png</url>
       <title>Pseudoscience Speelgoed</title>
@@ -18,9 +18,18 @@
       <title>The Solar System as a Veld</title>
       <link>https://pseudoscience.earth/SolarSystem/</link>
       <guid isPermaLink="true">https://pseudoscience.earth/SolarSystem/</guid>
-      <pubDate>Wed, 02 Dec 2026 14:02:00 +0100</pubDate>
+      <pubDate>Thu, 03 Dec 2026 11:23:23 +0100</pubDate>
       <category>Animation</category>
-      <description>Refined JPL Horizons courses under Surtalogi gravity: stable fast-forward moon trails, explicit local and barycentric frames, live velocity and net acceleration, close body views, stable Pluto apsides, and independent in-place removal or return without resetting the current Veld.</description>
+      <description>The Sun, its planets, Pluto and every moon whose mass JPL gives, 53 bodies in one Surtalogi Veld opened from JPL Horizons: each moved by the Trek of every other, read a Vertraging late, with trajectories, velocity, acceleration and close views of each moon system. Choose a body set and a new Veld opens with it.</description>
+    </item>
+
+    <item>
+      <title>The Veld in Motion</title>
+      <link>https://pseudoscience.earth/Veld/</link>
+      <guid isPermaLink="true">https://pseudoscience.earth/Veld/</guid>
+      <pubDate>Thu, 03 Dec 2026 11:23:23 +0100</pubDate>
+      <category>Animation</category>
+      <description>A living Instantie of the PseudoScience Speelgoed, run as Schrift II writes it: looks, crossings and Schriften, each at its own moment. Echoes lag, every Vonk trades with the Medium's Warmte, and Rouw stays. Now run by Surtalogi, under a sun whose strength you set: as it shines stronger, colonies of Relaties form, bear and spread. Watch one Duo up close, read its landscape, and see the Telraam close at every Vonk.</description>
     </item>
 
     <item>
@@ -138,15 +147,6 @@
       <pubDate>Mon, 30 Nov 2026 22:53:00 +0100</pubDate>
       <category>Scrolls</category>
       <description>Revised theoretical framework — conditionally stated Kalman and learning identities, scoped prediction-error and hyperscanning correspondences, a derived forgetting tail, and explicit sample, causal and replication limits across neuroscience and social neuroscience.</description>
-    </item>
-
-    <item>
-      <title>The Veld in Motion</title>
-      <link>https://pseudoscience.earth/Veld/</link>
-      <guid isPermaLink="true">https://pseudoscience.earth/Veld/</guid>
-      <pubDate>Sat, 28 Nov 2026 12:00:00 +0100</pubDate>
-      <category>Animation</category>
-      <description>A living Instantie of the PseudoScience Speelgoed, run as Schrift II writes it: looks, crossings and Schriften, each at its own moment. Echoes lag, every Vonk trades with the Medium's Warmte, and Rouw stays. Now run by Surtalogi, under a sun whose strength you set: as it shines stronger, colonies of Relaties form, bear and spread. Watch one Duo up close, read its landscape, and see the Telraam close at every Vonk.</description>
     </item>
 
     <item>

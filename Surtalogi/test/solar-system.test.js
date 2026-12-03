@@ -15,6 +15,17 @@ const pair = (a, b) => {
   return { sky: new SolarVeld(bodies), a: bodies[0], b: bodies[1] };
 };
 
+test("every body in the data has a measured mass and a JPL state", () => {
+  assert.ok(BODIES.length > 30);
+  for (const candidate of BODIES) {
+    assert.ok(candidate.mass > 0, `${candidate.naam} holds a mass`);
+    assert.ok(candidate.state && Number.isFinite(candidate.state.x), `${candidate.naam} holds a state`);
+  }
+  for (const name of ["Moon", "Phobos", "Io", "Titan", "Miranda", "Triton", "Charon"]) {
+    assert.ok(body(name), `${name} is among the bodies`);
+  }
+});
+
 test("Pluto opens on its eccentric JPL orbit, not a circular guide", () => {
   const { sky, a: sun, b: pluto } = pair("Sun", "Pluto");
   const elements = orbitalElements(sky.read().relaties, pluto, sun);
@@ -59,21 +70,15 @@ test("a reduced body set and long moon run stay valid at fast-forward", () => {
   assert.deepEqual(Object.keys(after).sort(), [...names].sort());
 });
 
-test("a course can leave and re-enter the current Veld without resetting its moment", () => {
+test("every body of a Veld pulls every other for as long as it lives, and a body set opens a Veld of its own", () => {
   const sky = new SolarVeld(["Sun", "Earth", "Moon"].map(body));
   sky.advanceTo(86400, Infinity);
-  const moment = sky.moment;
-  const host = sky.veld;
-  sky.setActive("Earth", false);
-  assert.equal(sky.veld, host);
-  assert.equal(sky.moment, moment);
-  assert.equal(sky.read("Earth").courseActive, false);
-  assert.equal(sky.pulls(["Moon"]).Moon.reached.some((pull) => pull.other === "Earth"), false);
-  sky.setActive("Sun", false);
-  assert.equal(sky.pulls(["Earth"]).Earth.reached.length, 0);
-  sky.advanceTo(moment + 86400, Infinity);
-  sky.setActive("Earth", true);
-  assert.equal(sky.moment, moment + 86400);
-  assert.equal(sky.read("Earth").courseActive, true);
-  assert.equal(sky.pulls(["Moon"]).Moon.reached.some((pull) => pull.other === "Earth"), true);
+  const pulls = sky.pulls(["Sun", "Earth", "Moon"]);
+  for (const [name, others] of [["Sun", ["Earth", "Moon"]], ["Earth", ["Sun", "Moon"]], ["Moon", ["Sun", "Earth"]]]) {
+    for (const other of others) assert.ok(pulls[name].reached.some((pull) => pull.other === other), `${other} reaches ${name}`);
+  }
+  assert.equal(typeof sky.setActive, "undefined");
+  const without = new SolarVeld(["Sun", "Moon"].map(body));
+  assert.equal(without.moment, 0);
+  assert.equal(without.pulls(["Moon"]).Moon.reached.some((pull) => pull.other === "Earth"), false);
 });

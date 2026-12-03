@@ -267,14 +267,14 @@ and its looks at itself carry a Vervorming of their own, so no two runs are
 alike. `veld.pulls(names?)` is a Lezing of what bends each course, the
 Trek of every other with the Vertraging it crossed; it moves nothing.
 `veld.write({ relatie, value: { koers } })` is a Schrift on a course, a push
-from the host. `veld.write({ relatie, value: { courseActive: false } })` takes
-that course out of Trek without ending its Relatie: it keeps coasting on its
-last koers, contributes no pull, and receives none. Writing `true` brings that
-same course back at its current Plaats without resetting the Veld. A
-participation change first bends every active course through the current
-moment under the old set, so an inclusion or exclusion cannot rewrite the
-earlier stretch. The Veld keeps each course only as long as a signal from it
-can still be on its way.
+from the host. No Schrift takes a Lid out of the Trek: Trek is never off
+(Formal Structure §III), so every live Lid pulls every other and is pulled by
+each, and a Veld without some Lid is a new opening. Every Lid declares a
+`massa` above zero, since all the Energie within it is its Massa; an Instantie
+that knows no mass for a body leaves it out. Two Leden may stand at one Plaats:
+one Plaats keeps as many books as there are bindings there, and a pull from
+where a Lid stands bends nothing. The Veld keeps each course only as long as a
+signal from it can still be on its way.
 
 Host reads are memoised at the Veld's current moment. Repeated `read` and
 `pulls` calls return the same frozen model without rebuilding it; advancing to
@@ -282,15 +282,19 @@ a new moment or taking an event invalidates that model. A Plaats read is
 therefore both consistent and cheap for an animation that asks several times
 for the same moment.
 
-A static Relatie with nothing in reach and no Rouw to look through stops
-planning ordinary looks; its Zelf-look remains. A Plaats Schrift or newborn
-wakes the static readers whose reach it opens. Course-bearing Relaties keep
-their look schedule for the Trek that bends them.
+A Relatie looks towards one only where Stilte stands open, so a program polls
+for none (Formal Structure §XIX). A Relatie waits, planning no ordinary look,
+only while nothing is due to it: no course the Trek bends, no one it perceives,
+no Rouw, no Partner or remembered Vreemdeling whose Gewenning a look fades, and
+no aim a look could lose. Its Zelf-look remains, and a Plaats Schrift or a
+newborn wakes the readers whose reach it opens.
 
 The bend is the book's: a kick at each look over the time since the last, so
 how close a course follows a smooth orbit is set by how often its Lid looks.
-[`SolarSystem/`](../SolarSystem/) runs the Sun, its planets, Pluto and their
-major moons this way, the page only reading and drawing the Veld.
+[`SolarSystem/`](../SolarSystem/) runs the Sun, its planets, Pluto and every
+official satellite with an available JPL state this way; officially recognized
+satellites without an ephemeris remain explicit unavailable catalog entries.
+The page only reads and draws the Veld.
 
 An entry no listener or logger reads is numbered and handed to no one, so a
 Veld that runs many events unobserved spends nothing on its records.

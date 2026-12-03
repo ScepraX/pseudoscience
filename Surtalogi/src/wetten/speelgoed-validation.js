@@ -302,7 +302,6 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
   const byName = new Map(relaties.map((relatie) => [relatie.naam, relatie]));
   const pairByMembers = new Map();
   const signatures = new Set();
-  const places = new Set();
   for (const relatie of relaties) {
     rejectUnknownKeys(relatie.naam, relatie, [
       "naam",
@@ -474,13 +473,6 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
       const placeKey = octaaf.medium.axes
         .map((axis) => `${axis}:${plaats[axis]}`)
         .join("\0");
-      if (places.has(placeKey)) {
-        throw new OpeningRefusedError(
-          `${relatie.naam}.plaats coincides with another Lid; a Medium cannot carry a distinct reading at once.`,
-          { code: "ZERO_VERTRAGING" }
-        );
-      }
-      places.add(placeKey);
       if (course !== undefined) {
         const koers = requireObject(`${relatie.naam}.koers`, relatie.koers);
         requireKeys(`${relatie.naam}.koers`, koers, octaaf.medium.axes);
@@ -492,7 +484,8 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
             { code: "INVALID_KOERS" }
           );
         }
-        // What it is made of: a Lid given what it is made of holds its own.
+        // What it is made of: a Lid given what it is made of holds its own,
+        // and all the Energie within it is its Massa (What the Medium adds).
         finite(`${relatie.naam}.massa`, relatie.massa, { min: Number.MIN_VALUE });
       } else if (relatie.koers !== undefined || relatie.massa !== undefined) {
         throw new OpeningRefusedError(

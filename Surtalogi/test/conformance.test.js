@@ -74,6 +74,24 @@ test("§XIX: reach lookup keeps far strangers out, then notices a moved Plaats",
   assert.ok(Object.prototype.hasOwnProperty.call(wetState(veld, "A").owed, "C"));
 });
 
+test("§XIX: a Relatie that remembers one out of reach keeps looking, and its Gewenning of it fades", () => {
+  const veld = Veld.open(strangerRoom());
+  veld.advanceTo(0.4);
+  assert.ok(Object.prototype.hasOwnProperty.call(wetState(veld, "A").first, "B"));
+  veld.write({ relatie: "B", value: { plaats: { x: 50, y: -50 } } });
+  veld.advanceTo(1);
+  const then = wetState(veld, "A");
+  // a remembered Gewenning as it stands: what is kept, by the factor its
+  // looks have faded it since
+  const standing = (state) => state.first.B.spectra.Band.Z * (state.firstFade ?? 1);
+  const gewenning = standing(then);
+  assert.notEqual(then.nextLook, null);
+  veld.advanceTo(3);
+  const later = wetState(veld, "A");
+  assert.notEqual(later.nextLook, null);
+  assert.ok(standing(later) < gewenning, `${standing(later)} against ${gewenning}`);
+});
+
 test("§XIX: a static look with nothing new waits instead of polling", () => {
   const declaration = makeDeclaration();
   declaration.relaties = declaration.relaties.filter((relation) => relation.leden.length === 0).slice(0, 2);

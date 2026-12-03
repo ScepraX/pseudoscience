@@ -32,6 +32,8 @@ export const DEFAULTS = {
   speed: 1, fadeTime: 2.5
 };
 
+const RECORD_KINDS = ["look", "zelf look", "vonk", "wait", "forming", "einde", "scheiding", "start"];
+
 const pick = (range, unit) => range[0] + (range[1] - range[0]) * unit;
 const pos = (v) => (v > 0 ? v : 0);
 
@@ -149,7 +151,8 @@ export class Field {
   reset() {
     this.veld = open(this.declaration());
     this.records = [];
-    this.veld.onRecord((record) => this.records.push(record));
+    // only the kinds this page reads: the Veld builds no record nobody takes
+    for (const kind of RECORD_KINDS) this.veld.onRecord((record) => this.records.push(record), kind);
     this.t = 0;
     this.views = new Map();
     this.nodes = [];
@@ -163,7 +166,6 @@ export class Field {
       relaties: 0, eindes: 0, scheidingen: 0, partners: 0, starts: 0, born: 0,
       perfectus: 0, schriften: 0
     };
-    this.paid = new Map();
     this.carried = this.carry;
     this.left = 0;
     this.sync(0);
@@ -415,12 +417,6 @@ export class Field {
           }
           break;
         }
-        case "change":
-          if (what.quantity === "Warmte" && what.lack && owner) {
-            this.paid.set(owner.name, what.lack);
-            this.stats.paid += 1;
-          }
-          break;
         case "forming":
           if (what.birth) break;
           if (owner) {
@@ -433,7 +429,7 @@ export class Field {
           if (owner?.kind === "duo") {
             this.stats.eindes += 1;
             owner.state = "ended";
-            this.events.push({ kind: "end", duo: owner, cause: "einde", paid: this.paid.get(owner.name) ?? 0 });
+            this.events.push({ kind: "end", duo: owner, cause: "einde", paid: what.paid ?? 0 });
           } else if (owner) {
             for (const ended of what.ended ?? []) {
               if (ended === owner.name) continue;
@@ -453,7 +449,7 @@ export class Field {
           if (owner) {
             this.stats.scheidingen += 1;
             owner.state = "ended";
-            this.events.push({ kind: "end", duo: owner, cause: "scheiding", paid: this.paid.get(owner.name) ?? 0 });
+            this.events.push({ kind: "end", duo: owner, cause: "scheiding", paid: what.paid ?? 0 });
           }
           break;
         case "start": {

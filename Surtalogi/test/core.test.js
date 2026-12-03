@@ -99,23 +99,18 @@ test("missing open values and equal Plaatsen are refused", () => {
   assert.equal(refusals[0].kind, "refusal");
   assert.match(refusals[0].what.reason, /rho/);
 
+  // One Plaats keeps as many books as there are bindings there (Formal
+  // Structure §VI, From its Medium, and back): two Leden may stand at one.
   const equal = makeDeclaration();
   equal.relaties[1].plaats = { ...equal.relaties[0].plaats };
-  assert.throws(
-    () => Veld.open(equal),
-    (error) => error instanceof OpeningRefusedError &&
-      error.code === "ZERO_VERTRAGING"
-  );
+  const shared = Veld.open(equal);
+  assert.deepEqual(shared.read("B").plaats, shared.read("A").plaats);
+  shared.advanceTo(5);
 
   const moving = Veld.open(makeDeclaration());
-  assert.throws(
-    () => moving.write({
-      relatie: "B",
-      value: { plaats: { ...moving.read("A").plaats } }
-    }),
-    (error) => error instanceof HostRefusalError &&
-      error.code === "ZERO_VERTRAGING"
-  );
+  moving.write({ relatie: "B", value: { plaats: { ...moving.read("A").plaats } } });
+  assert.deepEqual(moving.read("B").plaats, moving.read("A").plaats);
+  moving.advanceTo(5);
 });
 
 test("a current Schrift is taken as an event and leaves its moment unchanged", () => {

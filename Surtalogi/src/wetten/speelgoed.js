@@ -48,6 +48,33 @@ function dictionary(value) {
   return Object.assign(Object.create(null), value ?? {});
 }
 
+// The Relaties a Wet holds, in the order they entered the Veld: the book's
+// order (Formal Structure §XIX, One moment, one order).
+class BookOrder extends Map {
+  #order = new Map();
+  #next = 0;
+
+  set(key, value) {
+    if (!this.#order.has(key)) this.#order.set(key, this.#next++);
+    return super.set(key, value);
+  }
+
+  delete(key) {
+    this.#order.delete(key);
+    return super.delete(key);
+  }
+
+  // The names given, in the book's order.
+  inOrder(names) {
+    if (names.size === 0) return [];
+    const present = [...names].filter((name) => this.has(name));
+    if (present.length > 1) present.sort((a, b) => this.#order.get(a) - this.#order.get(b));
+    return present;
+  }
+}
+
+const STALE_SWEEP = 4096;
+
 function sign(value) {
   return value > 0 ? 1 : value < 0 ? -1 : 0;
 }
@@ -60,7 +87,7 @@ export class SpeelgoedWet extends Wet {
     spectra: "multiple, each with its own Zin, Echoes, Gewenning and Diepte",
     topology: "seeded Solo/Duo graph",
     warmte: "kept inside each binding; a declared Medium field or outside supply is traded at crossings",
-    courses: "a Solo's Plaats held as its course where its Medium carries courses, bent by the Trek of every participating Lid at each of its looks; a host can set course participation without ending the Relatie",
+    courses: "a Solo's Plaats held as its course where its Medium carries courses, bent by the Trek of every Lid at each of its looks",
     forming: "a Duo forms where two Zins answer, its Trouw at y⁰, where the Octaaf declares vorming; otherwise the Veld halts with a refusal",
     einde: "a Relatie ends at a Vonk of its own that leaves it unable to hold; every Relatie it ends leaves its Rouw",
     scheiding: "a Duo parts where both withdraw their Zin, each while it still reads the other's aim",
@@ -76,7 +103,12 @@ export class SpeelgoedWet extends Wet {
   });
 
   #octaaf;
-  #state = new Map();
+  #state = new BookOrder();
+  // Relaties that may wait on Warmte for a crossing, or for a wear: a
+  // superset, kept as they begin to wait and pruned where they no longer do.
+  #hungry = new Set();
+  #wearWaiting = new Set();
+  #replans = 0;
   #pairByMembers = new Map();
   #noise;
   // Formal Structure §VI, The supply: the Warmte inside each binding, kept by
@@ -99,6 +131,7 @@ export class SpeelgoedWet extends Wet {
   #spatialCells = new Map();
   #spatialOverflow = new Set();
   #spatialDirty = true;
+  #gravitating = new Set();
   #gift = 0;
   #giftIn = new CompensatedSum();
   #takenUp = new CompensatedSum();
@@ -148,7 +181,6 @@ export class SpeelgoedWet extends Wet {
         course: this.#octaaf.medium.course && declaration.leden.length === 0
           ? [{ t: moment, plaats: { ...declaration.plaats }, koers: { ...declaration.koers } }]
           : null,
-        courseActive: true,
         massa: declaration.massa ?? null,
         lastBend: moment,
         owed: Object.create(null),
@@ -212,6 +244,7 @@ export class SpeelgoedWet extends Wet {
       this.#inside.set(state.naam, sum);
     }
     this.#openMedium(moment);
+    this.#rebuildGravitating();
     this.#maximumDelay = this.#computeMaximumDelay();
     if (!Number.isFinite(this.#maximumDelay)) {
       throw new OpeningRefusedError(
@@ -397,7 +430,6 @@ export class SpeelgoedWet extends Wet {
       ...(state.course ? {
         plaats: this.#plaatsOf(state),
         koers: { ...this.#courseOf(state).koers },
-        courseActive: state.courseActive,
         massa: this.#massa(state)
       } : {}),
       spectra,
@@ -501,7 +533,8 @@ export class SpeelgoedWet extends Wet {
     this.#ledger = sums(saved.ledger);
     this.#maximumDelay = saved.maximumDelay;
     this.#statistics = { ...saved.statistics };
-    this.#state = new Map(saved.state.map((state) => [state.naam, copy(state)]));
+    this.#state = new BookOrder();
+    for (const state of saved.state) this.#state.set(state.naam, copy(state));
     for (const state of this.#state.values()) {
       state.spectra = dictionary(state.spectra);
       state.owed = dictionary(state.owed);
@@ -512,11 +545,16 @@ export class SpeelgoedWet extends Wet {
         if (spectrum.sides) spectrum.sides = dictionary(spectrum.sides);
         if (spectrum.withdrawn) spectrum.withdrawn = dictionary(spectrum.withdrawn);
       }
-      if (state.course && typeof state.courseActive !== "boolean") state.courseActive = true;
       if (state.leden.length === 2 && state.state === "live") {
         this.#pairByMembers.set([...state.leden].sort().join("\0"), state.naam);
       }
     }
+    this.#rebuildGravitating();
+    this.#hungry = new Set([...this.#state.values()]
+      .filter((state) => state.state === "live" && this.#waitsOnWarmte(state)).map((state) => state.naam));
+    this.#wearWaiting = new Set([...this.#state.values()]
+      .filter((state) => state.state === "live" && Object.values(state.spectra).some((spectrum) => spectrum.wearWait))
+      .map((state) => state.naam));
   }
 
   // --- Courses -------------------------------------------------------------
@@ -538,16 +576,6 @@ export class SpeelgoedWet extends Wet {
     return plaatsOn(this.#courseOf(state), this.#now, this.#octaaf.medium.axes);
   }
 
-  #occupiedPlaats(owner, place) {
-    return [...this.#state.values()].find((state) => {
-      if (state === owner || state.state !== "live" || state.leden.length !== 0) {
-        return false;
-      }
-      const there = state.course ? this.#plaatsOf(state) : state.plaats;
-      return there && this.#octaaf.medium.axes.every((axis) => there[axis] === place[axis]);
-    }) ?? null;
-  }
-
   // All the Energie within a Lid: what it is made of, the Trouw its own
   // Relatie holds, and the Warmte inside it.
   #massa(state) {
@@ -565,9 +593,9 @@ export class SpeelgoedWet extends Wet {
     const nearest = least * pace;
     const at = this.#plaatsOf(state);
     const reached = [];
-    if (!state.courseActive) return { at, reached };
-    for (const other of this.#state.values()) {
-      if (other === state || !other.course || !other.courseActive || other.state !== "live") continue;
+    for (const name of this.#reachingSources()) {
+      const other = this.#state.get(name);
+      if (other === state || !other.course || other.state !== "live") continue;
       const { delay, toward } = readAcross(other.course, at, this.#now, pace, axes);
       let square = 0;
       for (const axis of axes) square += (toward[axis] - at[axis]) ** 2;
@@ -587,7 +615,7 @@ export class SpeelgoedWet extends Wet {
   #bend(state, runtime) {
     const elapsed = this.#now - state.lastBend;
     state.lastBend = this.#now;
-    if (!(elapsed > 0) || !state.courseActive) return;
+    if (!(elapsed > 0)) return;
     const axes = this.#octaaf.medium.axes;
     const { at, reached } = this.#reaching(state);
     // The Vertraging it read from each other is the farthest it reaches.
@@ -626,15 +654,12 @@ export class SpeelgoedWet extends Wet {
   // The greatest Vertraging in the Veld: each Lid keeps the greatest from
   // itself to any other, read again as its course is held anew.
   #farthest(state) {
-    if (!state.courseActive) {
-      state.farthest = 0;
-      return this.#greatestDelay();
-    }
     const axes = this.#octaaf.medium.axes;
     const here = this.#plaatsOf(state);
     let greatest = 0;
-    for (const other of this.#state.values()) {
-      if (other === state || !other.course || !other.courseActive) continue;
+    for (const name of this.#reachingSources()) {
+      const other = this.#state.get(name);
+      if (other === state || !other.course) continue;
       const there = this.#plaatsOf(other);
       let square = 0;
       for (const axis of axes) square += (here[axis] - there[axis]) ** 2;
@@ -646,10 +671,21 @@ export class SpeelgoedWet extends Wet {
 
   #greatestDelay() {
     let most = 0;
-    for (const each of this.#state.values()) {
-      if (each.courseActive) most = Math.max(most, each.farthest ?? 0);
-    }
+    for (const each of this.#state.values()) most = Math.max(most, each.farthest ?? 0);
     return most;
+  }
+
+  // Every live Lid that holds a course reaches every other with its Trek:
+  // Trek is never off (Formal Structure §III).
+  #rebuildGravitating() {
+    this.#gravitating.clear();
+    for (const state of this.#state.values()) {
+      if (state.course && state.state === "live") this.#gravitating.add(state.naam);
+    }
+  }
+
+  #reachingSources() {
+    return this.#octaaf.medium.course ? this.#gravitating : this.#state.keys();
   }
 
   // A Schrift on a course: its host writes how a Lid moves, or where it
@@ -670,35 +706,14 @@ export class SpeelgoedWet extends Wet {
     };
     const plaats = vectorOf("plaats");
     const koers = vectorOf("koers");
-    const courseActive = value.courseActive;
-    if (courseActive !== undefined && typeof courseActive !== "boolean") {
-      return runtime.refuse(`A Schrift on ${state.naam} needs courseActive to be boolean.`, {
+    if (!plaats && !koers) {
+      return runtime.refuse(`A Schrift on the course of ${state.naam} writes a plaats, a koers or both.`, {
         relatie: state.naam,
         code: "INVALID_SCHRIFT"
       });
-    }
-    if (!plaats && !koers && courseActive === undefined) {
-      return runtime.refuse(`A Schrift on the course of ${state.naam} writes a plaats, a koers, or its participation.`, {
-        relatie: state.naam,
-        code: "INVALID_SCHRIFT"
-      });
-    }
-    const beforeActive = state.courseActive;
-    const participationChanges = courseActive !== undefined && courseActive !== beforeActive;
-    if (participationChanges) {
-      for (const other of this.#state.values()) {
-        if (other.course) this.#bend(other, runtime);
-      }
     }
     const last = this.#courseOf(state);
     const next = { plaats: plaats ?? this.#plaatsOf(state), koers: koers ?? { ...last.koers } };
-    const occupied = this.#occupiedPlaats(state, next.plaats);
-    if (occupied) {
-      return runtime.refuse(
-        `${state.naam} cannot stand at ${occupied.naam}'s Plaats; a Medium cannot carry the same reading at once.`,
-        { relatie: state.naam, other: occupied.naam, code: "ZERO_VERTRAGING" }
-      );
-    }
     if (!(Math.hypot(...axes.map((axis) => next.koers[axis])) < this.#octaaf.medium.speed)) {
       return runtime.refuse(`${state.naam}: no koers reaches the Medium's pace.`, {
         relatie: state.naam,
@@ -706,23 +721,9 @@ export class SpeelgoedWet extends Wet {
       });
     }
     const before = { plaats: this.#plaatsOf(state), koers: { ...last.koers } };
-    if (participationChanges) {
-      state.courseActive = courseActive;
-      state.lastBend = this.#now;
-      if (courseActive) this.#ensureLook(state, runtime);
-      else if (state.rouw.length === 0 && this.#perceived(state).length === 0) {
-        this.#stopLook(state, runtime);
-      }
-    }
     this.#holdCourse(state, next.plaats, next.koers);
     if (plaats) runtime.emit("change", { relatie: state.naam, what: { quantity: "Plaats", before: before.plaats, after: next.plaats } });
     if (koers) runtime.emit("change", { relatie: state.naam, what: { quantity: "koers", before: before.koers, after: next.koers } });
-    if (participationChanges) {
-      runtime.emit("change", {
-        relatie: state.naam,
-        what: { quantity: "courseActive", before: beforeActive, after: courseActive }
-      });
-    }
     return true;
   }
 
@@ -739,15 +740,7 @@ export class SpeelgoedWet extends Wet {
       });
     }
     const before = { ...state.plaats };
-    const next = Object.fromEntries(axes.map((axis) => [axis, plaats[axis]]));
-    const occupied = this.#occupiedPlaats(state, next);
-    if (occupied) {
-      return runtime.refuse(
-        `${state.naam} cannot stand at ${occupied.naam}'s Plaats; a Medium cannot carry the same reading at once.`,
-        { relatie: state.naam, other: occupied.naam, code: "ZERO_VERTRAGING" }
-      );
-    }
-    state.plaats = next;
+    state.plaats = Object.fromEntries(axes.map((axis) => [axis, plaats[axis]]));
     this.#spatialDirty = true;
     this.#maximumDelay = this.#computeMaximumDelay();
     this.#wakeLookers(runtime);
@@ -795,14 +788,6 @@ export class SpeelgoedWet extends Wet {
     runtime.schedule({ kind, at, relatie: state.naam, version: state[field] });
   }
 
-  #stopLook(state, runtime) {
-    runtime.cancel(
-      (event) => event.relatie === state.naam && event.kind === "look"
-    );
-    state.lookVersion += 1;
-    state.nextLook = null;
-  }
-
   // A look comes one step of its Tijd after the last, and the first one step
   // after the opening: nothing in the schedule is drawn.
   #planLook(state, runtime, replace = false) {
@@ -814,16 +799,19 @@ export class SpeelgoedWet extends Wet {
     this.#scheduleLook(state, "zelf look", runtime.moment + 1 / state.tijd, runtime, replace);
   }
 
-  #perceived(state) {
-    if (state.waarden.thetaPi >= 1) return [];
-    return this.#perceivedCandidates(state).filter((other) =>
-      other !== state &&
-      other.state === "live" &&
-      other.leden.length === 0 &&
-      (!other.course || other.courseActive) &&
-      !state.leden.includes(other.naam) &&
-      this.#waarnemingReach(state, other) > state.waarden.thetaPi
-    );
+  // Formal Structure §XIX: a Relatie looks towards one only where Stilte
+  // stands open, so a program polls for none. A look is due while it has
+  // something to read or something its looks move: a course the Trek bends,
+  // one it perceives, a Rouw to look through, a Partner or a Vreemdeling it
+  // remembers, whose Gewenning fades at every look, or an aim it holds,
+  // which it loses at a look where its target has left its reach.
+  #looksAhead(state, perceived) {
+    return Boolean(state.course) ||
+      perceived.length > 0 ||
+      state.rouw.length > 0 ||
+      state.lidVan.length > 0 ||
+      Object.keys(state.first).length > 0 ||
+      Object.values(state.spectra).some((spectrum) => spectrum.aim !== null);
   }
 
   #ensureLook(state, runtime) {
@@ -833,20 +821,26 @@ export class SpeelgoedWet extends Wet {
     ) {
       return;
     }
-    if (
-      (state.course && state.courseActive) ||
-      state.rouw.length > 0 ||
-      this.#perceived(state).length > 0
-    ) {
-      this.#planLook(state, runtime);
-    }
+    if (this.#looksAhead(state, this.#perceived(state))) this.#planLook(state, runtime);
   }
 
+  // What a Plaats Schrift or a birth opens: the readers that waited look again.
   #wakeLookers(runtime, excluded = null) {
     for (const state of this.#state.values()) {
       if (excluded?.has(state.naam)) continue;
       this.#ensureLook(state, runtime);
     }
+  }
+
+  #perceived(state) {
+    if (state.waarden.thetaPi >= 1) return [];
+    return this.#perceivedCandidates(state).filter((other) =>
+      other !== state &&
+      other.state === "live" &&
+      other.leden.length === 0 &&
+      !state.leden.includes(other.naam) &&
+      this.#waarnemingReach(state, other) > state.waarden.thetaPi
+    );
   }
 
   // Formal Structure §I.1: a look falls where it falls on its Relatie's own
@@ -890,8 +884,17 @@ export class SpeelgoedWet extends Wet {
     spectrum.zelf.T = this.#octaaf.medium.tauM * state.tijd;
     spectrum.zelf.version += 1;
     spectrum.zelf.wait = this.#remainingWait(spectrum.zelf);
+    if (spectrum.motion.wait === "hunger" || spectrum.zelf.wait === "hunger") this.#hungry.add(state.naam);
     this.#planCrossing(state, spectrum, runtime);
     this.#planCrossing(state, spectrum, runtime, "zelf");
+  }
+
+  #staleCrossing(event) {
+    const owner = this.#state.get(event.relatie);
+    const spectrum = owner?.spectra[event.spectrum];
+    if (!spectrum || owner.state !== "live") return true;
+    const motion = event.carries === "zelf" ? spectrum.zelf : spectrum.motion;
+    return motion.version !== event.version;
   }
 
   #rememberMotion(state, spectrum, runtime) {
@@ -903,15 +906,17 @@ export class SpeelgoedWet extends Wet {
     }
   }
 
+  // Every crossing is planned on a version its motion has just taken, so the
+  // one planned before it is stale: its version no longer matches, and it is
+  // taken as nothing. Stale crossings are swept out of the schedule now and
+  // then, so it does not grow with them.
   #planCrossing(state, spectrum, runtime, which = "motion") {
     const motion = which === "zelf" ? spectrum.zelf : spectrum.motion;
-    runtime.cancel(
-      (event) =>
-        event.relatie === state.naam &&
-        event.spectrum === spectrum.naam &&
-        event.kind === "crossing" &&
-        event.carries === which
-    );
+    this.#replans += 1;
+    if (this.#replans >= STALE_SWEEP) {
+      this.#replans = 0;
+      runtime.cancel((event) => event.kind === "crossing" && this.#staleCrossing(event));
+    }
     const planned = which === "motion" && state.leden.length === 2
       ? weightedCrossingMoment(
           this.#weightedLeden(state, spectrum),
@@ -952,7 +957,8 @@ export class SpeelgoedWet extends Wet {
     if (state.course) this.#bend(state, runtime);
     // Formal Structure §II: every Gewenning i holds fades at every look it
     // takes, one rule at one event, recorded once.
-    if (state.lidVan.length > 0 || Object.keys(state.first).length > 0) {
+    const remembers = this.#remembers(state);
+    if (state.lidVan.length > 0 || remembers) {
       const kZ = this.#octaaf.waarden.kZ;
       for (const pairName of state.lidVan) {
         const pair = this.#state.get(pairName);
@@ -961,10 +967,9 @@ export class SpeelgoedWet extends Wet {
           side.Z = fadeGewenning(side.Z, kZ);
         }
       }
-      for (const kept of Object.values(state.first)) {
-        for (const reading of Object.values(kept.spectra)) {
-          if (reading.Z !== undefined) reading.Z = fadeGewenning(reading.Z, kZ);
-        }
+      if (remembers) {
+        state.firstFade = fadeGewenning(state.firstFade ?? 1, kZ);
+        if (state.firstFade < 1e-200) this.#settleFirst(state);
       }
       runtime.emit("change", {
         relatie: state.naam,
@@ -973,11 +978,8 @@ export class SpeelgoedWet extends Wet {
     }
     this.#rouwLooks(state, runtime);
     this.#readAim(state, perceived, runtime);
-    if ((state.course && state.courseActive) || state.rouw.length > 0 || perceived.length > 0) {
-      this.#planLook(state, runtime);
-    } else {
-      state.nextLook = null;
-    }
+    if (this.#looksAhead(state, perceived)) this.#planLook(state, runtime);
+    else state.nextLook = null;
     return lookedAt;
   }
 
@@ -1013,10 +1015,10 @@ export class SpeelgoedWet extends Wet {
     if (!(total > 0)) return null;
     let best = null;
     let bestDebt = -Infinity;
-    const nextOwed = Object.assign(Object.create(null), reader.owed);
+    const owed = reader.owed;
     for (const share of shares) {
-      const debt = (reader.owed[share.other.naam] ?? 0) + share.value / total;
-      nextOwed[share.other.naam] = debt;
+      const debt = (owed[share.other.naam] ?? 0) + share.value / total;
+      owed[share.other.naam] = debt;
       if (
         debt > bestDebt ||
         (debt === bestDebt && share.other.naam < best.other.naam)
@@ -1025,8 +1027,7 @@ export class SpeelgoedWet extends Wet {
         best = share;
       }
     }
-    nextOwed[best.other.naam] -= 1;
-    reader.owed = nextOwed;
+    owed[best.other.naam] -= 1;
     return best.other;
   }
 
@@ -1069,11 +1070,12 @@ export class SpeelgoedWet extends Wet {
       // A Vreemdeling's Gewenning and Diepte grow in the sign of y⁰.
       const y0 = this.#octaaf.vorming?.y0 ?? 0;
       const near = Math.exp(-((reading - kept.before) ** 2) / (2 * values.alpha ** 2));
-      const before = { Z: kept.Z, z: kept.z };
-      const Z = kept.Z;
-      kept.Z = growGewenning({ gewenning: Z, gain: values.gZ, signTrouw: sign(y0), reach, near });
+      const Z = this.#firstZ(reader, kept);
+      const before = { Z, z: kept.z };
+      const grown = growGewenning({ gewenning: Z, gain: values.gZ, signTrouw: sign(y0), reach, near });
+      this.#setFirstZ(reader, kept, grown);
       kept.z = growDiepte({ diepte: kept.z, gain: values.gz, signTrouw: sign(y0), reach, near, gewenning: Z });
-      this.#change(runtime, reader, spectrum, "Gewenning", before.Z, kept.Z, other.naam);
+      this.#change(runtime, reader, spectrum, "Gewenning", before.Z, grown, other.naam);
       this.#change(runtime, reader, spectrum, "Diepte", before.z, kept.z, other.naam);
       return;
     }
@@ -1150,6 +1152,30 @@ export class SpeelgoedWet extends Wet {
       this.#rememberFirst(reader, other, spectrumName, reading, runtime.moment, runtime);
     }
     this.#increment("compound look");
+  }
+
+  // Whether a Relatie remembers any Vreemdeling.
+  #remembers(state) {
+    for (const name in state.first) return true;
+    return false;
+  }
+
+  // A remembered Gewenning as it stands, and written back as it stands: what
+  // is kept is read against the factor every look since has faded it by.
+  #firstZ(reader, reading) {
+    return reading.Z * (reader.firstFade ?? 1);
+  }
+
+  #setFirstZ(reader, reading, value) {
+    reading.Z = value / (reader.firstFade ?? 1);
+  }
+
+  #settleFirst(state) {
+    const factor = state.firstFade ?? 1;
+    for (const kept of Object.values(state.first)) {
+      for (const reading of Object.values(kept.spectra)) reading.Z *= factor;
+    }
+    state.firstFade = 1;
   }
 
   #rememberFirst(reader, other, spectrum, echo, moment, runtime) {
@@ -1381,6 +1407,7 @@ export class SpeelgoedWet extends Wet {
     if (T > this.#insideOf(state.naam)) {
       this.#restore(spectrum, kept);
       spectrum.wearWait = { binding: state.naam, before, proposed, energie: T };
+      this.#wearWaiting.add(state.naam);
       runtime.emit("wait", {
         relatie: state.naam,
         spectrum: spectrum.naam,
@@ -1475,6 +1502,7 @@ export class SpeelgoedWet extends Wet {
     const waitAt = (cause, what) => {
       undo();
       motion.wait = cause;
+      if (cause === "hunger") this.#hungry.add(state.naam);
       motion.waitDirection = direction;
       motion.waitNeeds = what.needs ?? [];
       motion.x0 = motion.th;
@@ -1583,8 +1611,12 @@ export class SpeelgoedWet extends Wet {
       }
     }
     if (this.#moved.size > 0) {
-      for (const relation of this.#state.values()) {
-        if (relation.state !== "live") continue;
+      for (const name of this.#state.inOrder(this.#hungry)) {
+        const relation = this.#state.get(name);
+        if (relation.state !== "live" || !this.#waitsOnWarmte(relation)) {
+          this.#hungry.delete(name);
+          continue;
+        }
         for (const spectrum of Object.values(relation.spectra)) {
           for (const motion of [spectrum.motion, spectrum.zelf]) {
             if (
@@ -1612,19 +1644,24 @@ export class SpeelgoedWet extends Wet {
     this.#letGo(runtime);
   }
 
+  #waitsOnWarmte(state) {
+    return Object.values(state.spectra).some((spectrum) =>
+      spectrum.motion.wait === "hunger" || spectrum.zelf.wait === "hunger"
+    );
+  }
+
   #waitingWears() {
-    let count = 0;
-    for (const state of this.#state.values()) {
-      if (state.state !== "live") continue;
-      for (const spectrum of Object.values(state.spectra)) if (spectrum.wearWait) count += 1;
-    }
-    return count;
+    return this.#wearWaiting.size;
   }
 
   #retryWear(runtime) {
     const worn = [];
-    for (const state of this.#state.values()) {
-      if (state.state !== "live") continue;
+    for (const name of this.#state.inOrder(this.#wearWaiting)) {
+      const state = this.#state.get(name);
+      if (state.state !== "live" || !Object.values(state.spectra).some((spectrum) => spectrum.wearWait)) {
+        this.#wearWaiting.delete(name);
+        continue;
+      }
       for (const spectrum of Object.values(state.spectra)) {
         const wait = spectrum.wearWait;
         if (!wait) continue;
@@ -1724,7 +1761,7 @@ export class SpeelgoedWet extends Wet {
         const kept = reader.first[other.naam]?.spectra[spectrumName];
         return {
           echo: kept ? kept.echo : this.#valueAtPast(other, other.spectra[spectrumName], now - this.#delay(reader, other)),
-          Z: kept?.Z ?? 0,
+          Z: kept ? this.#firstZ(reader, kept) : 0,
           z: kept?.z ?? 0,
           lastLook: now
         };
@@ -1835,6 +1872,9 @@ export class SpeelgoedWet extends Wet {
     // standing apart takes what it lacks from the Relaties that meet it from
     // outside, the bonds its Leden hold with others, its newborns' among
     // them; where they cannot give all of it, it waits, bound.
+    // what its parting lacks, and so pays where it parts (Einde, What it takes)
+    const owed = state.leden.length === 2 ? this.#lack(state) : 0;
+    const paid = owed > ARITHMETIC_EPSILON * Math.max(1, Math.abs(this.#bindingBase.get(state.naam))) ? owed : 0;
     if (state.leden.length === 2 && !this.#payLack(state, runtime)) {
       runtime.emit("wait", {
         relatie: state.naam,
@@ -1867,7 +1907,7 @@ export class SpeelgoedWet extends Wet {
     }
     runtime.emit(cause, {
       relatie: state.naam,
-      what: { ended: [...names], parts }
+      what: { ended: [...names], parts, ...(paid > 0 ? { paid } : {}) }
     });
     for (const part of parts) this.#bookPart(part.binding, part.energie, runtime);
 
@@ -1903,6 +1943,7 @@ export class SpeelgoedWet extends Wet {
       runtime.cancel((event) => event.relatie === relation.naam);
       this.#ended.push({ naam: relation.naam, forgetAt: now + 1.25 * this.#maximumDelay + 1e-9 });
     }
+    this.#rebuildGravitating();
 
     for (const relation of this.#state.values()) {
       if (relation.carried && (names.has(relation.carried) || relation.carriedDuo && names.has(relation.carriedDuo))) {
@@ -2796,7 +2837,8 @@ export class SpeelgoedWet extends Wet {
   // εᵢ = nᵢ · ( y⁺_ii·n_ii + Σⱼ y⁺_ij·nⱼ ), each Trouw only once joined.
   #positiveHeld(state) {
     let value = 0;
-    for (const spectrum of Object.values(state.spectra)) {
+    for (const name of this.#octaaf.spectra) {
+      const spectrum = state.spectra[name];
       value += energyHeld({
         eigen: spectrum.motion.n,
         trouwZelf: spectrum.joined ? spectrum.trouw : 0,
@@ -2863,7 +2905,8 @@ export class SpeelgoedWet extends Wet {
 
   #greepZelf(state) {
     let hold = 0;
-    for (const spectrum of Object.values(state.spectra)) {
+    for (const name of this.#octaaf.spectra) {
+      const spectrum = state.spectra[name];
       if (spectrum.joined) hold += positivePart(spectrum.trouw);
     }
     return hold;
@@ -2960,8 +3003,7 @@ export class SpeelgoedWet extends Wet {
       if (
         state.state === "live" &&
         state.leden.length === 0 &&
-        state.course &&
-        state.courseActive
+        state.course
       ) {
         candidates.add(state);
       }
@@ -3130,10 +3172,15 @@ export class SpeelgoedWet extends Wet {
 
   #computeMaximumDelay() {
     let maximum = 0;
-    const roots = [...this.#state.values()].filter((state) => state.leden.length === 0);
-    for (const a of roots) {
-      for (const b of roots) {
-        if (a !== b) maximum = Math.max(maximum, this.#delay(a, b));
+    const readers = [...this.#state.values()].filter(
+      (state) => state.leden.length === 0 && state.state === "live"
+    );
+    const sources = this.#octaaf.medium.course
+      ? [...this.#gravitating].map((name) => this.#state.get(name))
+      : readers;
+    for (const reader of readers) {
+      for (const source of sources) {
+        if (reader !== source) maximum = Math.max(maximum, this.#delay(reader, source));
       }
     }
     return maximum;

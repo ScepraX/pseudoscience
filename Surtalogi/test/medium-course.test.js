@@ -75,6 +75,26 @@ test("a Medium that carries courses needs each Solo's koers and massa", () => {
 
   const tooFast = courseVeld([{ naam: "A", massa: 1, plaats: { x: 0, y: 0 }, koers: { x: C, y: 0 }, step: 1 }]);
   assert.throws(() => Veld.open(tooFast), (error) => error.code === "INVALID_KOERS");
+
+  // Trek is never off (Formal Structure §III), and all the Energie within a
+  // Lid is its Massa: no Lid holds none, and none is declared massless.
+  const empty = courseVeld([
+    { naam: "A", massa: 1e24, plaats: { x: 0, y: 0 }, koers: { x: 0, y: 0 }, step: 60 },
+    { naam: "Test", massa: 0, plaats: { x: 1e5, y: 0 }, koers: { x: 0, y: 1 }, step: 60 }
+  ]);
+  assert.throws(() => Veld.open(empty), OpeningRefusedError);
+  const flagged = courseVeld([
+    { naam: "A", massa: 1e24, plaats: { x: 0, y: 0 }, koers: { x: 0, y: 0 }, step: 60 },
+    { naam: "Test", massa: 1, plaats: { x: 1e5, y: 0 }, koers: { x: 0, y: 1 }, step: 60 }
+  ]);
+  flagged.relaties[1].massless = true;
+  assert.throws(() => Veld.open(flagged), OpeningRefusedError);
+  const both = Veld.open(courseVeld([
+    { naam: "A", massa: 1e24, plaats: { x: 0, y: 0 }, koers: { x: 0, y: 0 }, step: 60 },
+    { naam: "Test", massa: 1, plaats: { x: 1e5, y: 0 }, koers: { x: 0, y: 1 }, step: 60 }
+  ]));
+  assert.ok(both.pulls(["Test"]).Test.reached.some((pull) => pull.other === "A"));
+  assert.ok(both.pulls(["A"]).A.reached.some((pull) => pull.other === "Test"));
 });
 
 test("the Trek of k bends a course by Dₖ·πₖₓ, alike for every Lid, Dₖ all the Energie within k", () => {

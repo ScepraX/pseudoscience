@@ -3,13 +3,23 @@
 // no draw: each value is drawn by chance for the look that asks for it, and
 // nothing in a save or a record can draw it again.
 
+// Chance is fetched from the platform in batches; each word is used once,
+// by the draw that asks for it, and nothing of a batch is saved or recorded.
+const BATCH = 4096;
+const words = new Uint32Array(BATCH);
+let next = BATCH;
+
 function chanceUnit() {
   const crypto = globalThis.crypto;
   if (crypto && typeof crypto.getRandomValues === "function") {
-    const words = new Uint32Array(2);
-    crypto.getRandomValues(words);
+    if (next + 2 > BATCH) {
+      crypto.getRandomValues(words);
+      next = 0;
+    }
+    const high = words[next++];
+    const low = words[next++];
     // 53 random bits, strictly inside (0, 1).
-    return ((words[0] >>> 5) * 67_108_864 + (words[1] >>> 6) + 0.5) /
+    return ((high >>> 5) * 67_108_864 + (low >>> 6) + 0.5) /
       9_007_199_254_740_992;
   }
   let value = 0;
