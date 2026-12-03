@@ -219,7 +219,8 @@
           ring(d.b.x, d.b.y, d.b.r, d.b.r + L * 0.03, 0.8, WHITE, "ring");
           addLog(pair(d) + ": each reads the other's Zin on it, and a Relatie forms" +
             (ev.T > 0 ? ". Both stand across: Genus joins its first Trouw at once." : ", its first Trouw not yet joined."));
-          if (state.follow && (!state.sel || state.sel.state !== "live")) { state.sel = d; if (!state.selNode) updatePanel(true); }
+          // one that formed and ended within the frame is told, not followed
+          if (state.follow && d.state === "live" && d.e && (!state.sel || state.sel.state !== "live")) { state.sel = d; if (!state.selNode) updatePanel(true); }
           break;
         case "end":
           drainSparks(d, true);
@@ -245,10 +246,13 @@
             ring(c.x, c.y, 2, L * 0.09, 1.4, GOLDB, "rays");
             label("Start", c.x, c.y - 16, GOLDB);
           });
-          if (d) addLog("Start: " + pair(d) + " hold more than their Vol pole, and " + ev.nodes.map(nm).join(", ") +
-            (ev.nodes.length > 1 ? " are born, each bound to the two of them as one." : " is born, bound to the two of them as one."));
-          else addLog("Start: " + nm(ev.parent) + " holds more than its Vol pole, and " + ev.nodes.map(nm).join(", ") +
-            (ev.nodes.length > 1 ? " are born, each bound to it alone." : " is born, bound to it alone."));
+          var born = ev.newborns.map(function (n) { return "<b>" + esc(n) + "</b>"; }).join(", ");
+          var many = ev.newborns.length > 1;
+          if (d || (!ev.parent && ev.parentName.indexOf("–") >= 0)) addLog("Start: " + (d ? pair(d) : "<b>" + esc(ev.parentName) + "</b>") +
+            " hold more than their Vol pole, and " + born +
+            (many ? " are born, each bound to the two of them as one." : " is born, bound to the two of them as one."));
+          else addLog("Start: " + (ev.parent ? nm(ev.parent) : "<b>" + esc(ev.parentName) + "</b>") + " holds more than its Vol pole, and " + born +
+            (many ? " are born, each bound to it alone." : " is born, bound to it alone."));
           break;
         case "perfectus":
           ring(ev.node.x, ev.node.y, L * 0.07, 2, 2.2, WHITE, "ring");

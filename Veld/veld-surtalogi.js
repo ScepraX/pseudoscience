@@ -456,10 +456,14 @@ export class Field {
           const born = (what.newborns ?? []).map((name) => this.views.get(name)).filter(Boolean);
           this.stats.starts += 1;
           this.stats.born += born.length;
+          // a parent, or a newborn, may have formed and ended within one
+          // frame and so have no view: it is still told, by name
           this.events.push({
             kind: "start",
             duo: owner?.kind === "duo" ? owner : null,
-            parent: owner,
+            parent: owner ?? null,
+            parentName: r.relatie,
+            newborns: what.newborns ?? [],
             nodes: born
           });
           break;
