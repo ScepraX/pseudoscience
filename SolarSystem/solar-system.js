@@ -51,7 +51,6 @@ const state = {
   ratio: 1,
   carried: { sim: 0, real: 0, rate: 0 },
   behind: 0,
-  met: null
 };
 
 // --- The Veld and what it says ----------------------------------------------------
@@ -252,8 +251,7 @@ function sampleStretch() {
   sampleFrom(sky.readBodies([...need]), due);
 }
 
-// Two bodies meet where they overlap. The Veld has no Relatie for a meeting
-// of bodies, so the page stops there and says so.
+// Two bodies meet where they overlap.
 function checkMeetings() {
   const bodies = activeBodies().filter((body) => body.radius !== null);
   for (let i = 0; i < bodies.length; i += 1) {
@@ -289,7 +287,6 @@ function restart() {
   reading = sky.read().relaties;
   measureTrails();
   openTrails();
-  state.met = null;
   state.carried = { sim: 0, real: 0, rate: 0 };
   state.behind = 0;
   clockShown = "";
@@ -314,7 +311,6 @@ function reopen(standing, moment) {
     }
   }
   sampleTrails();
-  state.met = null;
   $("toast").hidden = true;
 }
 
@@ -349,6 +345,33 @@ function removeBody(name) {
   toast(moons.length > 0
     ? `${name} has left the Veld. Its ${moons.length === 1 ? "moon goes" : `${moons.length} moons go`} on from where ${moons.length === 1 ? "it stands" : "they stand"}, pulled by the rest.`
     : `${name} has left the Veld; the rest go on from where they stand.`);
+}
+
+// Where two bodies meet, the heavier takes in the lighter: the lighter leaves
+// the Veld, and its momentum joins the heavier's course, so the two go on as
+// one at the speed they shared; the heavier keeps the Massa it was measured
+// at. Everything else goes on from where it stands, as at any body taken out.
+function takeIn(a, b) {
+  const [heavy, light] = byName.get(a).mass >= byName.get(b).mass ? [a, b] : [b, a];
+  const standing = { ...sky.read().relaties };
+  const moment = sky.moment;
+  const m = byName.get(heavy).mass;
+  const n = byName.get(light).mass;
+  const h = standing[heavy].koers;
+  const l = standing[light].koers;
+  standing[heavy] = {
+    ...standing[heavy],
+    koers: { x: (m * h.x + n * l.x) / (m + n), y: (m * h.y + n * l.y) / (m + n), z: (m * h.z + n * l.z) / (m + n) }
+  };
+  activeNames.delete(light);
+  trails.delete(light);
+  lastSample.delete(light);
+  reopen(standing, moment);
+  if (state.selected === light) state.selected = heavy;
+  if (state.focus === light) state.focus = heavy;
+  renderPicker();
+  updatePanel(true);
+  toast(`${light} met ${named(heavy)} and was taken in by it; the rest go on.`);
 }
 
 // A body brought in enters on its JPL orbit about the body it circles,
@@ -402,9 +425,30 @@ function push(kind) {
   const size = rel.speed * state.pushSize;
   const direction = { slower: [along, -1], faster: [along, 1], inward: [out, -1], outward: [out, 1] }[kind];
   const [unit, sign] = direction;
-  sky.push(body.naam, { x: unit.x * size * sign, y: unit.y * size * sign, z: unit.z * size * sign });
+  // the body is pushed with all that circles it, its moons and theirs, so a
+  // planet's orbit changes and its moons go on circling it
+  const delta = { x: unit.x * size * sign, y: unit.y * size * sign, z: unit.z * size * sign };
+  const family = circling(body.naam);
+  for (const name of [body.naam, ...family]) sky.push(name, delta);
   reading = sky.read().relaties;
-  toast(`${body.naam} pushed ${kind} by ${formatNumber(size, 3)} km/s, about ${named(host)}.`);
+  const company = family.length === 0 ? "" : family.length === 1 ? " with its moon" : ` with its ${family.length} moons`;
+  toast(`${body.naam} pushed ${kind}${company} by ${formatNumber(size, 3)} km/s, about ${named(host)}.`);
+}
+
+// Every body that circles this one, and every body that circles those.
+function circling(name) {
+  const found = [];
+  const queue = [name];
+  while (queue.length > 0) {
+    const at = queue.shift();
+    for (const body of activeBodies()) {
+      if (hostOf(body) === at && !found.includes(body.naam) && body.naam !== name) {
+        found.push(body.naam);
+        queue.push(body.naam);
+      }
+    }
+  }
+  return found;
 }
 
 let toastTimer = 0;
@@ -1081,7 +1125,6 @@ function updateClock() {
 }
 
 function setPlaying(playing) {
-  if (playing && state.met) return;
   state.playing = playing;
   const button = $("play");
   button.textContent = playing ? "❚❚" : "▶";
@@ -1258,13 +1301,7 @@ function frame(now) {
     }
     reading = sky.read().relaties;
     sampleTrails();
-    const met = checkMeetings();
-    if (met) {
-      state.met = met;
-      setPlaying(false);
-      state.playing = false;
-      toast(`${met[0]} and ${met[1]} met. The Veld holds no Relatie for two bodies that meet, so the page stops here. Restart to begin again from JPL.`, true);
-    }
+    for (let met = checkMeetings(); met; met = checkMeetings()) takeIn(...met);
   }
   stepCamera(seconds, now);
   draw();
