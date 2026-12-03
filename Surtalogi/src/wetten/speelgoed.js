@@ -22,6 +22,8 @@ import {
   mediumYield,
   pole,
   positivePart,
+  quantaIn,
+  QUANTUM_HAIR,
   tijd,
   vonkParts,
   weightedCrossingMoment,
@@ -73,7 +75,25 @@ class BookOrder extends Map {
   }
 }
 
-const STALE_SWEEP = 4096;
+export const STALE_SWEEP = 4096;
+
+// Whole Quanta among shares: one to each first, then the rest by each share,
+// the largest remainders taking what the floors leave, the earlier first.
+function apportion(quanta, shares) {
+  const rest = quanta - shares.length;
+  const ideal = shares.map((share) => rest * share);
+  const counts = ideal.map((value) => Math.floor(value));
+  let left = rest - counts.reduce((sum, count) => sum + count, 0);
+  const order = ideal
+    .map((value, index) => ({ index, remainder: value - Math.floor(value) }))
+    .sort((a, b) => b.remainder - a.remainder || a.index - b.index);
+  for (const { index } of order) {
+    if (left <= 0) break;
+    counts[index] += 1;
+    left -= 1;
+  }
+  return counts.map((count) => count + 1);
+}
 
 function sign(value) {
   return value > 0 ? 1 : value < 0 ? -1 : 0;
@@ -145,6 +165,11 @@ export class SpeelgoedWet extends Wet {
     this.#octaaf = octaaf;
   }
 
+  // Its Quantum, y_q: the least Trouw a Vonk of its Relaties moves.
+  get #yq() {
+    return this.#octaaf.waarden.yq;
+  }
+
   validateOpening(runtime, relaties) {
     const result = validateSpeelgoedOpening(this.#octaaf, relaties);
     this.#pairByMembers = result.pairByMembers;
@@ -190,9 +215,11 @@ export class SpeelgoedWet extends Wet {
       for (const spectrumName of this.#octaaf.spectra) {
         // Schrift I §IV.3: a Veld that opens from a turning begins with the
         // old one's Rouw as its Trouw, shared evenly among its first Solos.
-        const carried = declaration.leden.length === 0 && solos > 0
+        // Each share is given in whole Quanta: the part below one stays in Stilte.
+        const share = declaration.leden.length === 0 && solos > 0
           ? (this.#octaaf.stilte?.[spectrumName] ?? 0) / solos
           : 0;
+        const carried = Math.sign(share) * quantaIn(share, this.#yq) * this.#yq;
         const values = { ...declaration.spectra[spectrumName], trouw: declaration.spectra[spectrumName].trouw + carried };
         const initialEigen = declaration.leden.length === 0 ? values.eigen : 0;
         const motion = eigenMotion(
@@ -1359,8 +1386,13 @@ export class SpeelgoedWet extends Wet {
 
   // Formal Structure §II, Trouw and Wijk: at its look at itself a Zelf reads
   // its Wijk, L̂ = L_◌·exp(−η̂/‖υ‖), L_◌ = 1 − exp(−Δt/(τ_◌·tᵢ)), and where ε
-  // holds its Trouw, Stilte's Trek wears it by that Wijk, booked in its
-  // binding; a wear that is a Winst waits where the Warmte cannot pay it.
+  // holds its Trouw, Stilte's Trek wears it a Quantum at a time: each of its
+  // Quanta is carried across where the Vervorming of that look, read on it,
+  // carries it over, at the share L̂. What holds many wears by that share,
+  // read as one; what holds one holds whole, or is carried across. The
+  // Quanta carried across are the parts of the look's Vonk, booked in its
+  // binding, and a look that carries none fires no Vonk; a wear that is a
+  // Winst waits where the Warmte cannot pay it.
   #wear(state, spectrum, elapsed, runtime) {
     const readAcross = spectrum.zelfEcho > spectrum.motion.th;
     const binding = this.#bindingRead(state, spectrum, readAcross ? 1 : undefined);
@@ -1399,7 +1431,10 @@ export class SpeelgoedWet extends Wet {
     });
     if (!this.#trouwHeld(state, spectrum) || spectrum.wijk === 0) return;
     const before = spectrum.trouw;
-    const proposed = (1 - spectrum.wijk) * before;
+    const held = Math.round(Math.abs(before) / this.#yq);
+    const worn = this.#noise.carried(held, spectrum.wijk);
+    if (worn === 0) return;
+    const proposed = Math.sign(before) * (held - worn) * this.#yq;
     const kept = this.#keep(spectrum);
     const energyBefore = this.#bindingEnergieOf(state, spectrum);
     this.#setTrouw(state, spectrum, proposed, runtime);
@@ -1469,7 +1504,7 @@ export class SpeelgoedWet extends Wet {
       }))
     });
     motion.n += direction;
-    this.#setTrouw(state, spectrum, learnTrouw(spectrum.trouw, parts, this.#octaaf.waarden.rho), runtime);
+    this.#setTrouw(state, spectrum, learnTrouw(spectrum.trouw, parts, this.#octaaf.waarden.rho, this.#yq), runtime);
     // A Trouw is joined at a crossing towards Naar that leaves both its sides
     // across: a Solo's by its Eigen or its Zelf, a Duo's by its sides alone.
     if (direction > 0) {
@@ -2156,9 +2191,15 @@ export class SpeelgoedWet extends Wet {
     const weights = leden.map((lid) => positivePart(lid.spectra[spectrumName].trouw));
     const total = weights.reduce((sum, weight) => sum + weight, 0);
     const shares = weights.map((weight) => (total > 0 ? weight / total : 1 / leden.length));
+    // What is handed comes in whole Quanta: each newborn its count's even
+    // part of the excess, and of that each parent at least one Quantum, the
+    // rest by its share, every Quantum of the excess handed.
+    const quanta = Math.round(borne / this.#yq);
     const newborns = [];
     for (let k = 0; k < count; k += 1) {
-      newborns.push(this.#bornOf(parent, leden, shares, spectrumName, borne / count, runtime));
+      const own = Math.floor(quanta / count) + (k < quanta % count ? 1 : 0);
+      const handed = apportion(own, shares).map((each) => each * this.#yq);
+      newborns.push(this.#bornOf(parent, leden, shares, spectrumName, handed, runtime));
     }
     runtime.emit("start", {
       relatie: parent.naam,
@@ -2167,7 +2208,7 @@ export class SpeelgoedWet extends Wet {
     });
   }
 
-  #bornOf(parent, leden, shares, spectrumName, excess, runtime) {
+  #bornOf(parent, leden, shares, spectrumName, handed, runtime) {
     const start = this.#octaaf.start;
     const vorming = this.#octaaf.vorming;
     const now = runtime.moment;
@@ -2259,7 +2300,7 @@ export class SpeelgoedWet extends Wet {
     // joined from its first moment. Each parent reads no pole of it until a
     // look of its own reads it.
     leden.forEach((lid, index) => {
-      const duo = this.#bindNewborn(lid, state, spectrumName, excess * shares[index], vorming, now, runtime);
+      const duo = this.#bindNewborn(lid, state, spectrumName, handed[index], vorming, now, runtime);
       if (lid === carrier) state.carriedDuo = duo;
     });
     this.#tijdAll(runtime, true, new Set([naam, ...state.lidVan, ...leden.map((lid) => lid.naam)]));
@@ -2408,20 +2449,42 @@ export class SpeelgoedWet extends Wet {
         }
       }
     }
-    const can = givers.reduce((sum, giver) => sum + giver.holds, 0);
-    if (can < lack) return false;
-    for (const giver of givers) {
-      const gives = lack * giver.holds / can;
-      const before = giver.spectrum.trouw;
-      this.#setTrouw(giver.pair, giver.spectrum, before * (1 - gives / giver.holds), runtime);
-      giver.pair.bore = (giver.pair.bore ?? 0) + gives;
-      this.#change(runtime, giver.pair, giver.spectrum, "Trouw", before, giver.spectrum.trouw);
+    // What each bond gives is a step in its Trouw, so it comes in whole Quanta:
+    // the lack is met by as many as cover it, each bond giving by its share
+    // and none more than it holds.
+    const yq = this.#yq;
+    const owed = Math.ceil(lack / yq - QUANTUM_HAIR);
+    const counts = givers.map((giver) => Math.round(giver.holds / yq));
+    const can = counts.reduce((sum, count) => sum + count, 0);
+    if (can < owed) return false;
+    const ideal = counts.map((count) => owed * count / can);
+    const gives = ideal.map((value) => Math.floor(value));
+    let left = owed - gives.reduce((sum, count) => sum + count, 0);
+    const order = ideal
+      .map((value, index) => ({ index, remainder: value - Math.floor(value) }))
+      .sort((a, b) => b.remainder - a.remainder || a.index - b.index);
+    for (const { index } of order) {
+      if (left <= 0) break;
+      if (gives[index] < counts[index]) {
+        gives[index] += 1;
+        left -= 1;
+      }
     }
-    this.#inside.get(state.naam).add(lack);
-    state.bore -= lack;
+    let given = 0;
+    givers.forEach((giver, index) => {
+      if (gives[index] === 0) return;
+      const before = giver.spectrum.trouw;
+      const part = gives[index] * yq;
+      this.#setTrouw(giver.pair, giver.spectrum, (Math.round(before / yq) - Math.sign(before) * gives[index]) * yq, runtime);
+      giver.pair.bore = (giver.pair.bore ?? 0) + part;
+      given += part;
+      this.#change(runtime, giver.pair, giver.spectrum, "Trouw", before, giver.spectrum.trouw);
+    });
+    this.#inside.get(state.naam).add(given);
+    state.bore -= given;
     runtime.emit("change", {
       relatie: state.naam,
-      what: { quantity: "Warmte", before: this.#insideOf(state.naam) - lack, after: this.#insideOf(state.naam), lack, from: givers.map((giver) => giver.pair.naam) }
+      what: { quantity: "Warmte", before: this.#insideOf(state.naam) - given, after: this.#insideOf(state.naam), lack, given, from: givers.map((giver) => giver.pair.naam) }
     });
     return true;
   }
@@ -2659,6 +2722,14 @@ export class SpeelgoedWet extends Wet {
         `${state.naam} produced non-finite Trouw on ${spectrum.naam}.`
       );
     }
+    // Formal Structure §II, Trouw: every Trouw is a whole number of Quanta.
+    const count = value / this.#yq;
+    if (Math.abs(count - Math.round(count)) > 1e-6 * Math.max(1, Math.abs(count))) {
+      throw new InvariantViolationError(
+        `${state.naam} would hold ${count} Quanta of Trouw on ${spectrum.naam}, not a whole number.`
+      );
+    }
+    value = Math.round(count) * this.#yq;
     const old = spectrum.trouw;
     spectrum.trouw = value;
     spectrum.leeg =

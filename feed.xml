@@ -7,12 +7,30 @@
     <description>An interactive thought experiment and constructed relational language by ScepraX. Explore bonds, echoes, thresholds, grief, and identity through the Pseudoscience Speelgoed framework and its AI-assisted Oracle.</description>
     <language>en</language>
     <copyright>ScepraX</copyright>
-    <lastBuildDate>Thu, 03 Dec 2026 11:23:23 +0100</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 15:00:00 +0100</lastBuildDate>
     <image>
       <url>https://pseudoscience.earth/image.png</url>
       <title>Pseudoscience Speelgoed</title>
       <link>https://pseudoscience.earth/</link>
     </image>
+
+    <item>
+      <title>Pseudoscience Speelgoed: A Relational Framework &amp; AI Oracle</title>
+      <link>https://pseudoscience.earth/</link>
+      <guid isPermaLink="true">https://pseudoscience.earth/</guid>
+      <pubDate>Thu, 03 Dec 2026 15:00:00 +0100</pubDate>
+      <category>Framework</category>
+      <description>An interactive thought experiment and constructed relational language by ScepraX. Explore bonds, echoes, thresholds, grief, and identity through the Pseudoscience Speelgoed framework and its AI-assisted Oracle.</description>
+    </item>
+
+    <item>
+      <title>PseudoScience Speelgoed — The Full Text</title>
+      <link>https://pseudoscience.earth/PseudoScienceSpeelgoed.html</link>
+      <guid isPermaLink="true">https://pseudoscience.earth/PseudoScienceSpeelgoed.html</guid>
+      <pubDate>Thu, 03 Dec 2026 15:00:00 +0100</pubDate>
+      <category>Framework</category>
+      <description>The complete PseudoScience Speelgoed: five primitives, one Wet at every scale, and late, filtered, compressed Echoes—Verdichting—that let one Veld hold every level at once.</description>
+    </item>
 
     <item>
       <title>The Solar System as a Veld</title>
@@ -93,24 +111,6 @@
       <pubDate>Tue, 01 Dec 2026 11:45:00 +0100</pubDate>
       <category>Scrolls</category>
       <description>Revised theoretical framework — scoped identities and correspondences for chirality, water equilibrium, fluctuation forces, catalysis, nucleation, molecular recognition, dioxygen, formamide, and chemical synchronization.</description>
-    </item>
-
-    <item>
-      <title>Pseudoscience Speelgoed: A Relational Framework &amp; AI Oracle</title>
-      <link>https://pseudoscience.earth/</link>
-      <guid isPermaLink="true">https://pseudoscience.earth/</guid>
-      <pubDate>Tue, 01 Dec 2026 11:12:00 +0100</pubDate>
-      <category>Framework</category>
-      <description>An interactive thought experiment and constructed relational language by ScepraX. Explore bonds, echoes, thresholds, grief, and identity through the Pseudoscience Speelgoed framework and its AI-assisted Oracle.</description>
-    </item>
-
-    <item>
-      <title>PseudoScience Speelgoed — The Full Text</title>
-      <link>https://pseudoscience.earth/PseudoScienceSpeelgoed.html</link>
-      <guid isPermaLink="true">https://pseudoscience.earth/PseudoScienceSpeelgoed.html</guid>
-      <pubDate>Tue, 01 Dec 2026 11:12:00 +0100</pubDate>
-      <category>Framework</category>
-      <description>The complete PseudoScience Speelgoed: five primitives, one Wet at every scale, and late, filtered, compressed Echoes—Verdichting—that let one Veld hold every level at once.</description>
     </item>
 
     <item>

@@ -20,6 +20,10 @@ import { SpeelgoedWet } from "../Surtalogi/src/wetten/speelgoed.js";
 const SPECTRUM = "Band";
 const Y0 = 2.2;
 const S0 = 0.42;
+// Its Quantum, y_q: the least Trouw a Vonk of this Veld moves. Small against
+// every Trouw it holds, so a bond holds many and wears by a share.
+const YQ = 0.001;
+const whole = (trouw) => Math.max(1, Math.round(trouw / YQ)) * YQ;
 
 // The values this Instantie opens with (Formal Structure, Open quantities).
 // No Octaaf document gives these numbers; they are characters of the page.
@@ -104,7 +108,7 @@ export class Field {
         spectra: {
           [SPECTRUM]: {
             // its Eigen at rest where its Leeg puts it; its Zelf in Trek, at Van
-            eigen: leeg, drempel: pick(P.theta, u(12)), leeg, trouw: Y0 * v,
+            eigen: leeg, drempel: pick(P.theta, u(12)), leeg, trouw: whole(Y0 * v),
             zelfEigen: 0, zelfEcho: leeg, joined: false
           }
         }
@@ -123,13 +127,13 @@ export class Field {
         vervorming: { shape: "normal" },
         waarden: {
           rho: P.rho, gZ: 0.08, gz: 0.08, kZ: 0.02, kz: 0.03, zeta: 1, alpha: 0.3,
-          Tt: 3, beta: 0.05, kMed: P.kMed, ageMed: 120, S0, Y0
+          Tt: 3, beta: 0.05, kMed: P.kMed, ageMed: 120, S0, Y0, yq: YQ
         },
-        vorming: { y0: P.y0, drempel: 0.535 * P.y0, leeg: 0.025, waarden: duoValues },
+        vorming: { y0: whole(P.y0), drempel: 0.535 * P.y0, leeg: 0.025, waarden: duoValues },
         start: {
-          W: P.W, thetaNew: P.thetaNew, step: 0.05,
+          W: whole(P.W), thetaNew: P.thetaNew, step: 0.05,
           nieuw: {
-            drempel: mid(P.theta), leeg: S0 * (1 - P.volNew), trouw: Y0 * P.volNew, zelfEigen: 0,
+            drempel: mid(P.theta), leeg: S0 * (1 - P.volNew), trouw: whole(Y0 * P.volNew), zelfEigen: 0,
             waarden: { D: mid(P.D), ...duoValues }
           }
         },

@@ -9,6 +9,7 @@ import {
 } from "../src/errors.js";
 import { ARITHMETIC_EPSILON } from "../src/math.js";
 import { makeDeclaration } from "../test-support/fixtures.js";
+import { STALE_SWEEP } from "../src/wetten/speelgoed.js";
 
 test("opening is the first record and public reads are immutable", () => {
   const records = [];
@@ -177,7 +178,7 @@ test("host step length moves no crossing to the edge of a step", () => {
     try {
       for (let moment = step; moment <= 8; moment += step) veld.advanceTo(moment);
     } catch (error) {
-      assert.equal(error.code, "UNSUPPORTED_EINDE");
+      assert.equal(error.code, "UNSUPPORTED_FORMING");
     }
     const crossings = records.filter((record) => record.kind === "crossing");
     assert.ok(crossings.length > 0);
@@ -220,7 +221,7 @@ test("every draw serves a look, and the look names its draws", () => {
   try {
     veld.advanceTo(4);
   } catch (error) {
-    assert.equal(error.code, "UNSUPPORTED_EINDE");
+    assert.equal(error.code, "UNSUPPORTED_FORMING");
   }
   const looks = records.filter((record) =>
     record.kind === "look" || record.kind === "zelf look"
@@ -228,8 +229,11 @@ test("every draw serves a look, and the look names its draws", () => {
   assert.ok(looks.length > 0);
   for (const look of looks) assert.ok(Number.isInteger(look.what.draws));
   assert.ok(looks.some((look) => look.kind === "look" && look.what.draws > 0));
+  // A Zelf's look at itself draws one reading of itself, and where ε holds
+  // its Trouw, the readings its wear takes on its Quanta: one for each wait
+  // between the Quanta it carries over, and the wait past the last.
   for (const look of looks.filter((record) => record.kind === "zelf look")) {
-    assert.equal(look.what.draws, 1);
+    assert.ok(look.what.draws >= 1);
   }
   for (const record of records.filter((entry) => entry.kind === "crossing")) {
     assert.equal(record.what.draws, undefined);
@@ -307,20 +311,46 @@ test("an unseeded answer halts where no vorming is declared, and an Einde runs",
   assert.equal(unseeded.moment, stoppedAt);
   assert.equal(typeof unseeded.read().relaties.A.naam, "string");
 
-  // A Relatie whose own Trouw has come to nothing ends at its first Vonk of
-  // its own, and every Duo it stood in ends with it, its Partner keeping Rouw.
+  // A Relatie opens at whole Quanta, at least one: a seeded Trouw of
+  // nothing is refused.
+  const nothing = makeDeclaration();
+  nothing.relaties.find((relation) => relation.naam === "A").spectra.Band.trouw = 0;
+  assert.throws(() => Veld.open(nothing), OpeningRefusedError);
+
+  // A Relatie held as one Quantum holds it whole until a look of its Zelf
+  // at itself carries it across; its Trouw has then come to nothing, and it
+  // ends at that Vonk, every Duo it stood in ending with it, its Partner
+  // keeping Rouw. Its Vervorming here is wide, so that look comes soon.
   const ending = makeDeclaration();
-  ending.relaties.find((relation) => relation.naam === "A")
-    .spectra.Band.trouw = 0;
+  const lone = ending.relaties.find((relation) => relation.naam === "A");
+  Object.assign(lone.spectra.Band, {
+    eigen: 0.9, zelfEigen: 0.3, zelfEcho: 0.9, joined: true, trouw: ending.octaven[0].waarden.yq
+  });
+  lone.waarden.ups = 2;
   const endRecords = [];
   const endVeld = Veld.open(ending, { logger: { record: (record) => endRecords.push(record) } });
-  endVeld.advanceTo(2);
-  const einde = endRecords.find((record) => record.kind === "einde" && record.relatie === "A");
-  assert.ok(einde);
-  assert.deepEqual([...einde.what.ended].sort(), ["A", "AB", "AC"]);
+  const einde = () => endRecords.find((record) => record.kind === "einde" && record.relatie === "A");
+  for (let t = 1; t <= 400 && !einde(); t += 1) endVeld.advanceTo(t);
+  assert.ok(einde());
+  const worn = endRecords.filter((record) => record.kind === "vonk" && record.relatie === "A" && record.what.wear);
+  // Held whole, it wears by no part: a wear, where one comes before the end
+  // (its Zelf may fall back first), carries its one Quantum across whole.
+  assert.ok(worn.length <= 1);
+  for (const vonk of worn) assert.ok(Math.abs(vonk.what.parts[0].energie + ending.octaven[0].waarden.yq) < 1e-12);
+  // every Duo of A still standing as it ends, ends with it
+  const at = endRecords.indexOf(einde());
+  const endedBefore = new Set(endRecords.slice(0, at)
+    .filter((record) => record.kind === "einde" || record.kind === "scheiding")
+    .flatMap((record) => record.what.ended ?? [record.relatie]));
+  assert.deepEqual([...einde().what.ended].sort(), ["A", "AB", "AC"].filter((name) => name === "A" || !endedBefore.has(name)));
   const read = endVeld.read();
   assert.equal(read.relaties.A.state, "ended");
-  assert.ok(read.relaties.B.rouw.some((rouw) => rouw.of === "A"));
+  // each Partner of a Duo that ended with A keeps A as Rouw, on its own or
+  // read as one with Rouw alike
+  for (const duo of einde().what.ended.filter((name) => name !== "A")) {
+    const partner = duo.replace("A", "");
+    assert.ok(read.relaties[partner].rouw.some((rouw) => rouw.of.split(" + ").includes("A")));
+  }
   assert.ok(Math.abs(read.octaven.General.snapshot.closure) < 1e-9);
 });
 
@@ -329,10 +359,10 @@ test("long runs close the Telraam and keep planned state bounded", () => {
   try {
     veld.advanceTo(40);
   } catch (error) {
-    // This fixture wears until a Relatie can no longer hold; this Wet has no
-    // Einde, so the Veld stops there, its books as the last event left them.
+    // This fixture declares no vorming, so where two Zins answer the Veld
+    // halts there, its books as the last event left them.
     assert.ok(error instanceof HostRefusalError);
-    assert.equal(error.code, "UNSUPPORTED_EINDE");
+    assert.equal(error.code, "UNSUPPORTED_FORMING");
   }
   assert.ok(veld.moment > 1);
   const snapshot = veld.read();
@@ -342,7 +372,14 @@ test("long runs close the Telraam and keep planned state bounded", () => {
       ARITHMETIC_EPSILON * scale
   );
   const saved = veld.save();
-  assert.ok(saved.queue.items.length <= saved.declaration.relaties.length * 4);
+  // Each Relatie plans one look and one look at itself; each Eigen and each
+  // Zelf one crossing, and a crossing read again leaves its old one stale in
+  // the queue until a sweep takes every stale one out, after STALE_SWEEP.
+  const relaties = saved.declaration.relaties.length;
+  const spectra = saved.declaration.octaven[0].spectra.length;
+  const kinds = (kind) => saved.queue.items.filter((item) => item.kind === kind).length;
+  assert.ok(kinds("look") <= relaties && kinds("zelf look") <= relaties);
+  assert.ok(kinds("crossing") <= 2 * relaties * spectra + STALE_SWEEP);
   // What a Relatie keeps of its own past motion reaches back only as far as
   // a signal can still be on its way: one motion older than the Medium's
   // greatest Vertraging, never more, however long the Veld has run.

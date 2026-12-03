@@ -14,7 +14,8 @@ export function makeDeclaration({ crossings = false, spectra = ["Band"] } = {}) 
     kMed: 0.03,
     ageMed: 120,
     S0: 0.42,
-    Y0: 2.2
+    Y0: 2.2,
+    yq: 0.01
   };
   const relationValues = (index) => ({
     D: 1 + index * 0.05,

@@ -13,7 +13,8 @@ const REQUIRED_OCTAAF_VALUES = Object.freeze([
   "kMed",
   "ageMed",
   "S0",
-  "Y0"
+  "Y0",
+  "yq"
 ]);
 
 const REQUIRED_LID_VALUES = Object.freeze([
@@ -58,6 +59,18 @@ function finite(path, value, { min = -Infinity, max = Infinity } = {}) {
     );
   }
   return value;
+}
+
+// Formal Structure, Axioms (The Quantum): what a Relatie opens at, is
+// handed or is given comes in whole Quanta of its Octaaf's y_q, at least one.
+function wholeQuanta(path, value, yq) {
+  const count = Math.abs(value) / yq;
+  if (Math.abs(count - Math.round(count)) > 1e-9 * Math.max(1, count) || Math.round(count) < 1) {
+    throw new OpeningRefusedError(
+      `${path} must be a whole number of Quanta of yq (${yq}), at least one: it is ${count} of them.`,
+      { code: "INVALID_SPEELGOED_VALUE" }
+    );
+  }
 }
 
 function requireObject(path, value) {
@@ -176,7 +189,7 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
   });
   for (const key of REQUIRED_OCTAAF_VALUES) {
     const lower =
-      key === "Tt" || key === "alpha" || key === "ageMed" || key === "Y0"
+      key === "Tt" || key === "alpha" || key === "ageMed" || key === "Y0" || key === "yq"
         ? Number.MIN_VALUE
         : 0;
     const upper = ["kZ", "kz"].includes(key) ? 1 : Infinity;
@@ -194,6 +207,22 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
   finite(`${octaaf.naam}.waarden.zeta`, octaaf.waarden.zeta, {
     min: Number.MIN_VALUE
   });
+  // Formal Structure, Axioms (The Quantum): the Trouw this Octaaf opens a
+  // Relatie at, the Vol pole a birth leaves its parent at and the Trouw a
+  // newborn holds with itself come in whole Quanta; and each θ_new of excess
+  // hands a newborn at least one Quantum from each of a Duo's two Leden.
+  const yq = octaaf.waarden.yq;
+  if (octaaf.vorming !== undefined) wholeQuanta(`${octaaf.naam}.vorming.y0`, octaaf.vorming.y0, yq);
+  if (octaaf.start !== undefined) {
+    wholeQuanta(`${octaaf.naam}.start.W`, octaaf.start.W, yq);
+    wholeQuanta(`${octaaf.naam}.start.nieuw.trouw`, octaaf.start.nieuw.trouw, yq);
+    if (octaaf.start.thetaNew < 2 * yq * (1 - 1e-9)) {
+      throw new OpeningRefusedError(
+        `${octaaf.naam}.start.thetaNew must be at least two Quanta of yq: each θ_new of excess hands its newborn at least one Quantum from each parent.`,
+        { code: "INVALID_SPEELGOED_VALUE" }
+      );
+    }
+  }
 
   requireKeys(
     `${octaaf.naam}.medium`,
@@ -424,6 +453,7 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
           values[key]
         );
       }
+      wholeQuanta(`${relatie.naam}.spectra.${spectrum}.trouw`, values.trouw, octaaf.waarden.yq);
       if (typeof values.joined !== "boolean") {
         throw new OpeningRefusedError(
           `${relatie.naam}.spectra.${spectrum}.joined must be boolean.`,

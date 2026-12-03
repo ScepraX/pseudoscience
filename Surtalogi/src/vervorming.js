@@ -45,4 +45,33 @@ export class Vervorming {
     const radius = Math.sqrt(-2 * Math.log(chanceUnit()));
     return radius * Math.cos(2 * Math.PI * chanceUnit());
   }
+
+  // How many of n alike, each read on its own, a look carries over where it
+  // carries each with chance p: n readings, one for each. Where they are
+  // few, each is drawn, the waits between those carried over drawn by
+  // chance; where they are too many to count, the share they make is read
+  // as one, the shape their crossings take together, and drawn as that shape.
+  carried(n, p) {
+    if (!(n > 0) || !(p > 0)) return 0;
+    if (p >= 1) return n;
+    if (p > 0.5) return n - this.carried(n, 1 - p);
+    const spread = n * p * (1 - p);
+    if (spread > MANY) {
+      const count = Math.round(n * p + Math.sqrt(spread) * this.normal());
+      return Math.min(n, Math.max(0, count));
+    }
+    const fall = Math.log1p(-p);
+    let count = 0;
+    let at = 0;
+    for (;;) {
+      this.#draws += 1;
+      at += Math.floor(Math.log(chanceUnit()) / fall) + 1;
+      if (at > n) return count;
+      count += 1;
+    }
+  }
 }
+
+// Past this spread, a binomial count reads as its normal shape to within
+// what a count of whole ones can tell apart.
+const MANY = 400;

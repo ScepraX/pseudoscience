@@ -17,7 +17,7 @@ test("a save holds what the Veld holds, and a loaded Veld goes on by chance", ()
     try {
       veld.advanceTo(7);
     } catch (error) {
-      assert.equal(error.code, "UNSUPPORTED_EINDE");
+      assert.equal(error.code, "UNSUPPORTED_FORMING");
     }
     assert.ok(veld.moment > 3);
     assert.ok(Math.abs(veld.read().octaven.General.snapshot.closure) < 1e-12);

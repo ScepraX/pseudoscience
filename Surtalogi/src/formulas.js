@@ -30,8 +30,27 @@ export function vonkParts({ direction, eigenTrouw, eigenZelfPole, partners }) {
   ]);
 }
 
-export function learnTrouw(trouw, parts, rho) {
-  return trouw + rho * parts.reduce((sum, part) => sum + part, 0);
+// Formal Structure §II, Trouw: ⌊ x ⌋_q = sgn( x ) · y_q · ⌊ | x | / y_q ⌋, a
+// step x in whole Quanta of y_q, towards nothing. A step read within a hair of
+// a whole number of Quanta is that number: what arithmetic loses is no part.
+export const QUANTUM_HAIR = 1e-9;
+
+export function quantaIn(value, yq) {
+  return Math.floor(Math.abs(value) / yq + QUANTUM_HAIR);
+}
+
+export function inWholeQuanta(step, yq) {
+  return Math.sign(step) * quantaIn(step, yq) * yq;
+}
+
+// Formal Structure §II, Trouw: y_KK ← y_KK + ⌊ ρ · ( T_KK + Σⱼ T_Kj ) ⌋_q, the
+// Trouw held as a whole number of Quanta before and after. Without y_q the
+// step is read whole, as the formula stands without its Quanta.
+export function learnTrouw(trouw, parts, rho, yq = 0) {
+  const step = rho * parts.reduce((sum, part) => sum + part, 0);
+  if (!(yq > 0)) return trouw + step;
+  const held = Math.round(trouw / yq);
+  return (held + Math.sign(step) * quantaIn(step, yq)) * yq;
 }
 
 export function tijd({

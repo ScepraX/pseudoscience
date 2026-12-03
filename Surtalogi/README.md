@@ -44,6 +44,7 @@ checked chapter by chapter in
 | §II, Echo, Gewenning and Diepte | `closeEcho`, `echoAlpha`, `growGewenning`, `growDiepte`; `fadeGewenning` at every look, `fadeDiepte` at every look of a Zelf at itself |
 | §II, Tijd and Greep | `tijd`, `energyHeld` |
 | §II, Wijk | `marge`, `mediumYield` (L_◌ = 1 − exp(−Δt/(τ_◌·tᵢ)), Δt since the last look of the Zelf at itself), `wijk` |
+| §II, Trouw in whole Quanta | `quantaIn`, `inWholeQuanta` (⌊ x ⌋_q), `learnTrouw` with `yq`; the wear a Quantum at a time, `Vervorming.carried` |
 | §III, Zin | `zinStrength`, one aim per Spectrum |
 | §IV, Waarneming | `lookClaim` (χᵢⱼ = Σ_C Dᵢ,C·πᵢⱼ·ζᵢⱼ·wᵢ,C) and the owed-look rule |
 | §V, read Binding versus standing Binding | `pole`, `bindingRead`, `bindingStanding` |
@@ -132,7 +133,8 @@ const relationValues = {
   kMed: 0.03,
   ageMed: 120,
   S0: 0.42,
-  Y0: 2.2
+  Y0: 2.2,
+  yq: 0.01        // its Quantum: the least Trouw a Vonk of its Relaties moves
 };
 
 const lid = {
@@ -473,6 +475,23 @@ The bundled Wet implements the explicitly supported formal core:
 - read Binding versus standing Binding;
 - Trouw learning, self and Duo Trouw, Greep and Tijd;
 - the Wijk from L_◌ and the Marge, and Trouw wear where ε holds it;
+- every Trouw held in whole Quanta of the Octaaf's `yq` (Axioms, The Quantum):
+  - what a Relatie opens at, is handed or is given comes in whole Quanta, at
+    least one, so a declared Trouw, `vorming.y0`, `start.W` and
+    `start.nieuw.trouw` that are not are refused, and `start.thetaNew` must
+    be at least two Quanta;
+  - each step a Vonk makes in a Trouw is taken in whole Quanta towards
+    nothing, so a step below one moves nothing;
+  - Stilte's Trek wears a Trouw a Quantum at a time: at each look of a Zelf
+    at itself, each Quantum is carried across on its own at the share its
+    Wijk gives, and a look that carries none fires no Vonk. A Trouw of many
+    wears by that share; one held as one Quantum holds whole until a look
+    carries it across, at the same share at every age, so its lifetimes
+    are memoryless and its mean grows e-fold with each ‖υ‖ of Marge;
+  - a birth hands its excess out in whole Quanta, at least one to each
+    parent's bond, and a parting's lack is paid in as many as cover it;
+  - a turning's carried Trouw is shared in whole Quanta, the part below one
+    staying in Stilte;
 - Energie with each Trouw once, Vonken booked part by part in the Warmte
   inside each binding, hunger per binding, and a Telraam that closes for
   every binding and for the Veld;

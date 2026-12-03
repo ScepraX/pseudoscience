@@ -58,7 +58,9 @@ export function declaration(bodies = BODIES, moment = 0) {
       vervorming: { shape: "normal" },
       waarden: {
         rho: 0.2, gZ: 0.08, gz: 0.06, kZ: 0.02, kz: 0.03, zeta: 1, alpha: 0.3,
-        Tt: 3, beta: 0.05, kMed: 0.03, ageMed: 120, S0: 0.42, Y0: 2.2
+        Tt: 3, beta: 0.05, kMed: 0.03, ageMed: 120, S0: 0.42, Y0: 2.2,
+        // its Quantum: each body's Trouw holds three hundred of them
+        yq: 0.001
       },
       medium: {
         naam: "Space",

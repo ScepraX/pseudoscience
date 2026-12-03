@@ -168,7 +168,7 @@ test("§VI: each part of a Vonk is booked in the binding that holds its Trouw", 
   try {
     veld.advanceTo(12);
   } catch (error) {
-    assert.equal(error.code, "UNSUPPORTED_EINDE");
+    assert.equal(error.code, "UNSUPPORTED_FORMING");
   }
   const vonken = records.filter((record) => record.kind === "vonk");
   assert.ok(vonken.length > 0);
@@ -336,7 +336,7 @@ test("§XVII: the opening records its declaration, and every change its making e
   try {
     veld.advanceTo(8);
   } catch (error) {
-    assert.equal(error.code, "UNSUPPORTED_EINDE");
+    assert.equal(error.code, "UNSUPPORTED_FORMING");
   }
   const bySequence = new Map(records.map((record) => [record.sequence, record]));
   const events = new Set(["opening", "look", "zelf look", "schrift", "crossing"]);
