@@ -125,7 +125,7 @@ In the Speelgoed, a Vonk fires on a *crossing*, not on a level: "Crossing a Drem
 
 ### III.7 The taste of home abroad is Rouw
 
-When a bond ends, the Speelgoed says its Echo does not disappear: "Rouw is permanent" (§IX.9). An emigrant's bond with the food of home does not end, but its everyday form does. What remains is an Echo carried without its usual Medium. The Speelgoed predicts two faces of this. The food of home, eaten abroad, can taste *more* meaningful, because it carries the relationship (Troisi & Gabriel 2011, Study 1). It can also taste *less* right, because the Medium that completed it is missing. Which face shows should depend on the eater's state, not on the food. The comfort-food replication failure (Ong, IJzerman & Leung 2015) is a reminder that such effects may vary by culture.
+When a bond ends, the Speelgoed says its Echo does not disappear: "Rouw is permanent" (§IX.10). An emigrant's bond with the food of home does not end, but its everyday form does. What remains is an Echo carried without its usual Medium. The Speelgoed predicts two faces of this. The food of home, eaten abroad, can taste *more* meaningful, because it carries the relationship (Troisi & Gabriel 2011, Study 1). It can also taste *less* right, because the Medium that completed it is missing. Which face shows should depend on the eater's state, not on the food. The comfort-food replication failure (Ong, IJzerman & Leung 2015) is a reminder that such effects may vary by culture.
 
 ---
 

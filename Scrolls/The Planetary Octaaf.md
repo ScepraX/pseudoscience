@@ -78,7 +78,7 @@ The equations of §2 and §3 take a small set of planetary quantities. Earth's v
 | Trouw y (§II.2; *Formal Structure* §II) | The overturning flow between two ocean basins, set by the basins' own difference | Correspondence | §3.1 |
 | Zelf (§VII.4) | The carbonate–silicate thermostat; the habitable zone | Correspondence | §3.2 |
 | Start (§IX.3; *Formal Structure* §XI) | The Moon from a giant impact | Correspondence | §3.3 |
-| Rouw and Diepte (§IX.9; §II.2) | The magnetic stripes of the sea floor; Venus's deuterium | Correspondence (measured) | §3.4 |
+| Rouw and Diepte (§IX.10; §II.2) | The magnetic stripes of the sea floor; Venus's deuterium | Correspondence (measured) | §3.4 |
 | Triniteit (§III) | Star, cold sky, and the air and ocean between them; a second engine inside | Correspondence | §3.5 |
 | Tijd (§IV.1; *Formal Structure* §II) | The rhythm of the ice ages, taken from the rhythms of Earth's orbit | Correspondence | §3.6 |
 
@@ -246,7 +246,7 @@ The cellular Octaaf found a Trouw whose value depends on which member leads, and
 
 ### 3.4 Rouw and Diepte: the magnetic stripes of the sea floor
 
-§IX.9: "An Echo always outlives its Relatie", and "Nothing arrives to update it, so it settles towards the last signal it received". *Formal Structure* §XIII says the same in the mechanism's terms: "the Rouw keeps that last signal".
+§IX.10: "An Echo always outlives its Relatie", and "Nothing arrives to update it, so it settles towards the last signal it received". *Formal Structure* §XIII says the same in the mechanism's terms: "the Rouw keeps that last signal".
 
 **The mechanism.** New ocean floor forms at the mid-ocean ridges, where lava rises, cools and spreads away on both sides. As the rock cools, its iron minerals lock in the direction of Earth's magnetic field at that moment. When the field reverses, the next rock to cool records the other direction. Vine and Matthews proposed that this explains the stripes of alternating magnetisation that run parallel to the ridges, mirrored on either side (Vine & Matthews 1963). The stripes became the decisive evidence that the sea floor spreads.
 
@@ -254,7 +254,7 @@ The cellular Octaaf found a Trouw whose value depends on which member leads, and
 
 **A record of what left.** Venus's heavy hydrogen (§2.3) is Rouw of another kind. Water photolysis and preferential escape of light hydrogen enrich what remains in deuterium. The roughly hundredfold enrichment led Donahue and colleagues to infer that at least 0.3% of a terrestrial ocean had once been outgassed there, under their reconstruction (Donahue et al. 1982). Much of any ancient inventory is no longer present; the surviving isotope ratio is an Echo whose transport and escape history still has to be modelled.
 
-**The record sinks.** Ocean floor does not remain accessible forever. It forms at ridges and returns into the mantle at subduction zones, so the surface magnetic record is continually removed from its oldest end (Müller et al. 2008). §IX.9 says "Rouw is permanent"; at this Octaaf, information can become dispersed or reworked in a reservoir from which it no longer remains a readable record (§4.3).
+**The record sinks.** Ocean floor does not remain accessible forever. It forms at ridges and returns into the mantle at subduction zones, so the surface magnetic record is continually removed from its oldest end (Müller et al. 2008). §IX.10 says "Rouw is permanent"; at this Octaaf, information can become dispersed or reworked in a reservoir from which it no longer remains a readable record (§4.3).
 
 ### 3.5 The Triniteit: star, cold sky, and the air between
 
@@ -288,7 +288,7 @@ The cellular Octaaf found a Trouw whose value depends on which member leads, and
 
 **4.2 A Trouw set by the pair's own difference (*Formal Structure* §II).** *Kept at this Octaaf.* In *Formal Structure* §II, Trouw changes only at its Relatie's own Vonken. The weight between two ocean basins is set at every moment by the difference between them (§3.1), and that dependence is what gives the ocean its two poles. Together with the rectifying junctions of the cellular Octaaf (*Cellular Octaaf* §4.1), this is now found at two Octaven. It is recorded here and not proposed for the Speelgoed.
 
-**4.3 A record that sinks (§IX.9).** *Open.* §IX.9 says "Rouw is permanent". At subduction zones the magnetic sea-floor record returns to the mantle, where later chemical, thermal and tectonic processes can rework it (§3.4). Information may be conserved in a broad physical sense without remaining a recoverable Rouw signal. The cellular and thermodynamic Octaven likewise found that a record can be lost to a subsystem or moved rather than simply annihilated (*Cellular Octaaf* §4.4; *Thermodynamic Octaaf* §3.6). Here the readable record crosses from the surface into the body of the planet.
+**4.3 A record that sinks (§IX.10).** *Open.* §IX.10 says "Rouw is permanent". At subduction zones the magnetic sea-floor record returns to the mantle, where later chemical, thermal and tectonic processes can rework it (§3.4). Information may be conserved in a broad physical sense without remaining a recoverable Rouw signal. The cellular and thermodynamic Octaven likewise found that a record can be lost to a subsystem or moved rather than simply annihilated (*Cellular Octaaf* §4.4; *Thermodynamic Octaaf* §3.6). Here the readable record crosses from the surface into the body of the planet.
 
 ---
 

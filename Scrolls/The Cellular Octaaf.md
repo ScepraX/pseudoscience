@@ -65,7 +65,7 @@ An **Identity** shows that the Speelgoed uses the same mathematics as the scienc
 | Masker (§X; Lexicon) | Viral RNA marked as "self" | Correspondence (measured) | §3.6 |
 | Parasiet (Lexicon; *Mensen en Parasieten* §IV) | Cancer: a member cell that defects behind the body's own signals | Correspondence (measured, partial) | §3.7 |
 | Einde and Doem (§IX.3; *Formal Structure* §XII; Lexicon) | Programmed cell death, inflammatory leakage and regulated recovery | Correspondence (contingent on clearance and pathway) | §3.8 |
-| Rouw and Diepte (§IX.9; §II.2) | CRISPR: records of ended infections, and the archive they build | Correspondence (measured) | §3.9 |
+| Rouw and Diepte (§IX.10; §II.2) | CRISPR: records of ended infections, and the archive they build | Correspondence (measured) | §3.9 |
 | Triniteit (§III) | Not assigned; QT45 demonstrates two key copying reactions, not a closed self-replication cycle or a cell | Open | §3.10 |
 | Tijd (§IV.1; *Formal Structure* §II) | Cell-autonomous circadian pace and tissue coupling in specified systems | Correspondence | §3.11 |
 
@@ -283,12 +283,12 @@ Barrangou and colleagues showed the principle directly. After a viral attack, ba
 
 **The record does not normally turn on its keeper.** A target is recognised not only by a spacer match but also by flanking-sequence or repeat-context rules, depending on CRISPR type (Mojica et al. 2009; Marraffini & Sontheimer 2010). These self-versus-non-self checks are important, but they are not one universal mechanism across every CRISPR system.
 
-**The mapping.** §IX.9: "An Echo always outlives its Relatie", and an ended Relatie's Trouw stays "feeding Diepte forever" (*Formal Structure* §XII). A spacer is a trace of viral DNA kept after a threat, analogous to **Rouw**. The array is **Diepte**, a stored set that can colour later recognition. The mapping is measured, but CRISPR records are mutable inherited sequences rather than immutable Echoes in the strongest sense. **Grade: Correspondence (measured, with a stated Tension).**
+**The mapping.** §IX.10: "An Echo always outlives its Relatie", and an ended Relatie's Trouw stays "feeding Diepte forever" (*Formal Structure* §XII). A spacer is a trace of viral DNA kept after a threat, analogous to **Rouw**. The array is **Diepte**, a stored set that can colour later recognition. The mapping is measured, but CRISPR records are mutable inherited sequences rather than immutable Echoes in the strongest sense. **Grade: Correspondence (measured, with a stated Tension).**
 
 Two features go beyond the Speelgoed as written:
 
 - **The record is inherited.** The array lies in the chromosome, so a daughter cell carries the records of infections it never met (§5, item 4).
-- **The record can be lost from the cell.** CRISPR arrays change both by adding spacers and by deleting or recombining them (Horvath et al. 2008). §IX.9 says "Rouw is permanent". At this Octaaf, a local biological archive can lose a spacer; any claim about microscopic information moving into the Medium is a different, finer statement (§4.4).
+- **The record can be lost from the cell.** CRISPR arrays change both by adding spacers and by deleting or recombining them (Horvath et al. 2008). §IX.10 says "Rouw is permanent". At this Octaaf, a local biological archive can lose a spacer; any claim about microscopic information moving into the Medium is a different, finer statement (§4.4).
 
 ### 3.10 The Triniteit: what this entry leaves open
 
@@ -326,7 +326,7 @@ Many eukaryotic cells carry circadian oscillator networks that return approximat
 
 **4.3 Passive sharpening trades lag for precision (*Formal Structure* §XIV).** *Constraint, in a passive counting model.* The Speelgoed leaves the pace τ and the noise share υ as separate open quantities. In the minimal receptor-counting model they are linked by integration time (§2.3). Active sensing and feedback can change the trade-off by spending additional resources. The Thermodynamic and Neuroscience Octaven find related, not identical, speed–precision boundaries (*Thermodynamic Octaaf* §2.1; *Neuroscience Octaaf* §2.1).
 
-**4.4 A local record that can be lost (§IX.9).** *Open.* CRISPR spacers are added, recombined and deleted (§3.9). §IX.9 says "Rouw is permanent", while a cell's sequence archive is not. The Thermodynamic Octaaf restricts microscopic information permanence to a global fine-grained description and does not assign a heat cost to coarse-graining alone (*Thermodynamic Octaaf* §3.6). At this Octaaf the spacer may disappear from a cell and its descendants; whether that is a quiet Rouw, a transfer to another holder or simply a loss outside the archive model remains open.
+**4.4 A local record that can be lost (§IX.10).** *Open.* CRISPR spacers are added, recombined and deleted (§3.9). §IX.10 says "Rouw is permanent", while a cell's sequence archive is not. The Thermodynamic Octaaf restricts microscopic information permanence to a global fine-grained description and does not assign a heat cost to coarse-graining alone (*Thermodynamic Octaaf* §3.6). At this Octaaf the spacer may disappear from a cell and its descendants; whether that is a quiet Rouw, a transfer to another holder or simply a loss outside the archive model remains open.
 
 **4.5 "Left alone, a Zelf slows" (§IV.1).** *Constraint, kept at this Octaaf.* *Formal Structure* §II adds where it goes: where no Relatie gives it Greep, "it runs on its own, t⁰ᵢ". At this Octaaf a cell cut off from its tissue does fall back to a pace of its own, but that pace may be faster or slower than the tissue's (§3.11). What it loses for certain is the shared phase and the precision of the whole.
 

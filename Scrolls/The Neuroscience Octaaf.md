@@ -63,7 +63,7 @@ An **Identity** shows that the Speelgoed uses the same mathematics as the scienc
 | Realisatie (§II.2) | Insight as a discrete neural event | Correspondence | §3.4 |
 | Diepte (§II.2, *Formal Structure* §II) | Slow integration of experience into priors | Correspondence | §3.5 |
 | Masker and the wearer's Verlies (§X; *Formal Structure* §X) | Expressive suppression: costs to wearer and partner | Correspondence (measured) | §3.6 |
-| Rouw (§IX.9) | Grief: continuing bonds, oscillation, and prolonged grief | Correspondence (measured) | §3.7 |
+| Rouw (§IX.10) | Grief: continuing bonds, oscillation, and prolonged grief | Correspondence (measured) | §3.7 |
 | Greep (§II.2, §VI.4) | Social integration and survival | Correspondence (observational) | §3.8 |
 | The Medium's Warmte (§VI.2; *Formal Structure* §VI) | The brain's energy use, dissipated as heat | Correspondence | §3.9 |
 | Stilte (§II.1) | Neural delay and the constructed present | Correspondence (mechanism contested) | §3.10 |
@@ -210,7 +210,7 @@ The Speelgoed says the wearer of a **Masker** "pays twice", that every Partner's
 
 ### 3.7 Rouw
 
-The Speelgoed says an Echo outlives its Relatie permanently, that "no later love overwrites an earlier grief", and that "A Relatie’s Zelf is, mechanically, the sediment of every Echo it has ever kept" (§IX.9). Grief research reached a similar position on its own. Older views held that healthy mourning means detaching from the dead. The influential "continuing bonds" view holds that the bereaved keep a lasting, changing bond with the deceased (Klass, Silverman & Nickman 1996). **Grade: Correspondence.**
+The Speelgoed says an Echo outlives its Relatie permanently, that "no later love overwrites an earlier grief", and that "A Relatie’s Zelf is, mechanically, the sediment of every Echo it has ever kept" (§IX.10). Grief research reached a similar position on its own. Older views held that healthy mourning means detaching from the dead. The influential "continuing bonds" view holds that the bereaved keep a lasting, changing bond with the deceased (Klass, Silverman & Nickman 1996). **Grade: Correspondence.**
 
 **Rouw in Zweven.** In the dual process model, healthy grieving moves back and forth between facing the loss and turning toward ongoing life. Getting stuck at either pole is the problem (Stroebe & Schut 1999). That oscillation is the Speelgoed's Zweven of the Zelf around its Rouw.
 

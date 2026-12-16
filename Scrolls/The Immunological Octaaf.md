@@ -76,7 +76,7 @@ The groundings use a small set of quantities. Their values vary with receptor, a
 | Drempel θ in context (§II.2; *Formal Structure* §II) | Productive T-cell activation assembled from kinetic proofreading, antigen dose, costimulation and coinhibition; activation and non-activation or anergy remain distinct outcomes | Correspondence (cell-, model- and assay-specific; Marge Open) | §2.1–§2.2 |
 | Start (§IX.3; *Formal Structure* §XI) | Clonal expansion after activation; many descendants inherit a receptor from a small precursor population, while relational overflow past Vol remains unmeasured | Correspondence (phenomenological; Vol Open) | §2.3 |
 | Vervorming υ (*Formal Structure* §II; §X) | Not assigned; somatic hypermutation changes a descendant's receptor Eigen, while no direct measurement of Echo-distortion is established | Open | §2.4 |
-| Rouw (§IX.9) | A no-longer-updating trace of a completed encounter, if such a trace can be separated from the live repertoire | Tension + Open | §2.5 |
+| Rouw (§IX.10) | A no-longer-updating trace of a completed encounter, if such a trace can be separated from the live repertoire | Tension + Open | §2.5 |
 | Trouw y (§II.2; *Formal Structure* §II) | Not assigned; receptor–ligand affinity is a pair quantity, but affinity and dose do not determine one relation-wide Trouw | Open | §3.1 |
 | Zelf (§VII.4) | Regulatory-T-cell suppression as an actively maintained negative loop of immune activation | Correspondence (partial) | §3.2 |
 | Diepte (§II.2) | The live memory repertoire and antigenic history through which a later encounter is read | Correspondence (human-cohort, compartment- and assay-specific) | §2.5, §3.3 |

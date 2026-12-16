@@ -62,7 +62,7 @@ An **Identity** shows that the Speelgoed uses the same mathematics as the scienc
 | Gewenning Z, Diepte z (*Formal Structure* §II) | A candidate for pairwise entanglement and, for a pure bipartition, subsystem entanglement entropy; monogamy; a ceiling the Speelgoed does not set | Correspondence + Constraint | §3.3 |
 | Drempel θ, Vonk, Marge η (§II.2, *Formal Structure* §VI) | Measurement: the apparatus's Drempel, with a Marge | Correspondence | §3.4 |
 | Vermenigvuldiging (§VII.3, *Formal Structure* §IV) | Scattering; complete closed-channel unitarity as the Telraam | Correspondence | §3.5 |
-| Rouw R (§IX.9, *Formal Structure* §XIII) | Decoherence: a record copied beyond practical recall | Correspondence | §3.6 |
+| Rouw R (§IX.10, *Formal Structure* §XIII) | Decoherence: a record copied beyond practical recall | Correspondence | §3.6 |
 | Start s (§IX.3, *Formal Structure* §XI) | Pair production above the kinematic threshold, with 2mc² as the heavy-recoil rest-mass floor and charge created in pairs | Correspondence + Constraint | §3.7 |
 | Zelf j (§VII.4) | Survival amplitude; the quantum Zeno effect needs a watcher | Correspondence (partial) | §3.8 |
 | Triniteit (§III) | Up quark (Vol), down quark (Leeg), gluon field (Medium); the proton | Correspondence | §3.9 |

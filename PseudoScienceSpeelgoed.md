@@ -1171,7 +1171,48 @@ What a Brein writes out depends on the Mirage that crossed: its holder’s own, 
 
 ---
 
-#### IX.9. Rouw
+#### IX.9. Logica and Statistiek
+
+**What feeds a thought.** A thought is a Mirage, and a Mirage is fed from four sides. It opens at what its holder reads: at its holder’s Echo of a Partner, at its self-Echo, at the Eigen it presents, at a Rouw it keeps, or, as an imagining, at a draw scaled by its Diepte, so at its opening it is as true as that reading. It takes its Warmte in from its holder as it opens, a share of whatever its holder holds. What its holder’s Gevoel registers is written into the Mirage of what the Gevoel reads as the cause, towards Naar for a Realisatie and towards Van for a Schok. And what its holder’s looks take in past what it is used to fills its Diepte, woven in Slaap, from which every imagining is drawn.
+
+**Between thoughts.** The Relaties among Mirages are fed by crossings alone. A Mirage opens related to every Mirage already there, to its holder’s own by its holder’s Trouw with what it stands for and to the rest at the Trouw every Relatie opens at, each of those Relaties holding nothing yet: they come to hold their Trouw only as crossings join it, and by the Wet of Trouw they learn which imaginings pay, as what the Gevoel registers of the crossings they lead to is written back. Mirages read each other only at looks, the Brein’s looks shared among them, with no Vertraging between them, each closing its Echo of the other over its Ontspanning. So a Relatie between two thoughts is healthy as any Relatie is: its Trouw learned from crossings that paid, its Marge kept deep by the bonds it holds, its Echoes closing, each of its two read Bloot. Where little holds it, Stilte’s Trek wears its Trouw away a Quantum at a time, and where its Echoes stop closing, it is in Dood.
+
+*Check: rats that learned four overlapping odour discriminations, the links of one chain, chose rightly between two odours never shown together, a transitive inference, while rats whose hippocampus was disconnected learned every discrimination and drew no such inference (Dusek and Eichenbaum, 1997). People who learned five premise pairs kept them alike after 20 minutes, 12 hours or a day, yet drew the inferences between them at chance after 20 minutes and well past it after 12 hours or a day, a night’s sleep raising the most distant to 93 % against 69 % for a day awake (Ellenbogen et al., 2007). Rats that had built a schema of flavours and places learned a new pairing of them in one trial, lastingly (Tse et al., 2007), and what people relate to themselves they remember better than what they relate to its meaning or to another person (Symons and Johnson, 1997). In rabbits, trains of stimulation into the dentate area left its response to later single stimuli potentiated for an hour to three days on 26 % of occasions, more briefly on a further 20 %, and depressed on 8 % (Bliss and Gardner-Medwin, 1973).*
+
+**A conclusion.** Where a Winst carries what a Relatie among some Mirages holds past its Vol, past a Drempel of its own, that Relatie bears a newborn Mirage, born within its Brein beside its parents, which binds at once to what bore it, its Eigen beginning between theirs: a thought born of thoughts. Read through **Logica (∀)**, the Lens that reads one Relatie as if it carried no Vervorming, its parents are premises and the newborn their conclusion, and the crossing fires or holds: that is its validity, what must follow from what was read. Read through **Statistiek (∃)**, the Lens that reads many Relaties each with its own Vervorming, the same Mirages give a distribution, their Marges become visible, and the Stilte stays open. A thought’s validity is its Lens’s, and its truth is its Relaties’. Where the Relatie between its premises learned its Trouw from what paid in the Veld, they relate as what they stand for relates, and what is born of them holds there too; where each premise opened at a true reading, what it stands for is true as well. Logica, reading its premises with no Echo gap, cannot see theirs: those gaps close only by what its holder reads next, at its own looks, the sooner the more it holds, at a Toets where a Masker stands, and in what another Brein writes out. Once born, a conclusion is a Mirage among its premises, and as every Relatie pulls towards everything it perceives, what is concluded draws on what it was concluded from, as they drew it.
+*Two and two make four in any head; whether there were two, only the bowl can say.*
+
+*Check: patients with damage to the prefrontal cortex failed selectively and catastrophically at integrating relations, while they recalled episodes and knew facts better than patients with temporal damage (Waltz et al., 1999), and the rostrolateral prefrontal cortex grew more active from problems holding one relation to problems holding two, and not from none to one (Christoff et al., 2001). People reason by building a mental model of each distinct possibility and drawing a conclusion from them, and refute an invalid inference by a counterexample (Johnson-Laird, 2010); with their executive resources burdened, they reasoned worse where a conclusion’s believability conflicted with its validity, and not where belief cued the correct answer (De Neys, 2006). Four-year-olds sought and endorsed information from an informant who had been accurate over one who had not (Koenig and Harris, 2005). Judging a complex legal case, people’s evaluations of the evidence shifted towards coherence with the verdict they leaned to, followed it where they changed their preference, and shifted so where a verdict was assigned to them, in related background knowledge too (Simon et al., 2004).*
+
+**Its own and another’s.** A Brein reads its own reasoning and another’s two ways, the double asymmetry at work within it. Its holder’s Zelf reads itself in it with no Vertraging between them, and the further towards Vol that Zelf stands, the more it trusts its own signal without needing confirmation from outside; another’s reasoning reaches it only in what that one writes out, a Vertraging later, through an Echo it weighs against its own. So it tests another’s conclusions more sharply than its own, by as much as it trusts itself, and two that reason together each test what the other writes out: a Duo of them catches what each lets pass alone. Statistiek reads within one Brein too: a second reading of the same question, drawn from somewhat different Mirages and read together with the first, errs less than the first alone.
+
+*Check: given arguments against their answer to a reasoning problem, barely anyone changed their mind to an incorrect answer, while in groups people adopted the correct answer whenever someone in the group held it (Trouche et al., 2014). Shown, unknown to them, their own earlier argument as someone else’s, more than half rejected it, 56 % and 58 % in two experiments, the more often where the answer was invalid, so that they told valid from invalid arguments better where the arguments were another’s (Trouche et al., 2016). Averaging a person’s first estimate with a second that draws on somewhat different knowledge reduced the error, past what reliability alone gains (Herzog and Hertwig, 2009).*
+
+**Two newborns, one rule.** A thought and a thinker are born by one rule: each binds at once to what bore it, a thought to the premises it was born of, and a thinker to the parents it was born of, its first Greep. A thinker’s Brein opens as a Spatie, and its first Mirages open at its first looks at itself and at what bore it, each bound to its own by its Trouw with what that one stands for. So where it is held, its Mirages open bound and hold still, and its reasoning grows with them; where it is left alone, they open weakly bound and flicker, and its reasoning grows the less.
+
+*Check: in a randomised controlled trial, children who stayed in institutions reached cognitive outcomes markedly short of those of children never institutionalised and of children taken out of the institution into foster care (Nelson et al., 2007). Of how mothers cared for their infants at 12 to 15 months, the support of their autonomy best predicted the children’s executive functioning at 18 and 26 months, independently of general cognitive ability and maternal education (Bernier et al., 2010). Rats reared alone were selectively impaired at shifting to a rule of another dimension, and their episodic memory was impaired too (McLean et al., 2010).*
+
+**Three ways it goes wrong.** Logica itself stays whole: it reads what it is given as if it stood still and clean. What it is given goes wrong where a Relatie among its Mirages is unwell, three ways, and every reasoning that fails is a mix of them. It wavers, where those Relaties hold little and their Marges are shallow; it freezes, where one of them is in Dood; and it is false, where a Mirage opened at an Echo that tracks a Masker, its own or another’s, so that every Relatie it forms carries what that Masker presents. A reader of a Leugen so reasons validly to what is false, until a Toets brings the truth in; how a Masker bends its own wearer’s reasoning stands with the Masker, in Distortion.
+
+**Wavering.** Greep keeps a Relatie’s Marges deep and quickens its Tijd, inside a Brein as outside it. A Mirage’s Greep is the bonds it holds among the Mirages, its holder’s own among them, to which it opened bound by its holder’s Trouw with what it stands for. So in a holder that holds little, its Mirages open weakly bound to its own and hold little: the Relaties among them have shallow Marges, their states flicker across their Drempels and settle slowly, and Logica, reading each as if it stood still, can close on different verdicts from the same premises read twice. Its holder is slower too, so the Echoes its Mirages open at close their gaps later. Angst runs loudest there, and what its Gevoel registers is written into the Mirages of what it reads as the cause, so what is feared shapes what it imagines next. And where little is held, little overflows, so fewer thoughts are born. Where its holder comes to hold more, its Mirages are held more, and its reasoning steadies.
+
+*Check: people told at random that they would end up alone did worse at effortful logic and reasoning, in speed and in accuracy, while simple information processing stayed intact; the effect was specific to exclusion and not carried by mood (Baumeister et al., 2002). Excluded people regulated themselves less, unless offered a cash incentive or made more self-aware (Baumeister et al., 2005), and ten minutes of social interaction raised cognitive performance (Ybarra et al., 2008). Women threatened with a shock showed less threat-related activity in the brain while they held their husband’s hand, the less the better their marriage (Coan et al., 2006), and even mild acute uncontrollable stress can rapidly take prefrontal cognitive abilities (Arnsten, 2009), among them the integration of relations (Waltz et al., 1999).*
+
+**Knowledge.** What a Brein knows is its Mirages, the Relaties among them and its Diepte, which fades very slowly, so over a short run much of it stands while its Logica wavers. What feeds it thins sooner. Its Diepte fills only by what its holder’s looks take in past what it is used to, woven in Slaap, so a holder that holds little, slower and looking less, feeds it less; where little holds the Relaties among its Mirages, Stilte’s Trek wears them away; and where a Mirage that alone told two apart ends, the two read alike and fold into one. So knowledge thins too, and what thins first is what the Brein knows of how things relate, which only crossings among its Mirages feed, while Statistiek, reading many outcomes at once with their Vervorming, stands, since a flicker is part of what it measures. Its trap comes nearer, Vervorming treated as signal: where Greep is low, Angst runs loudest, and Liefde, its other branch, runs ahead of every reader that comes, so such a Brein reads threat in what comes, and a mind in what answers.
+
+*Check: under stress, people’s knowledge of a classification task they were learning shrank and their strategy moved from single cues to many, while how well they learned it stayed as it was, the hippocampus engaged less and the striatum more (Schwabe and Wolf, 2012). Among 823 older people followed for up to four years, the lonely had a lower level of cognition at the start and declined faster, the loneliest with more than twice the risk of Alzheimer disease of the least lonely, a risk unrelated to its pathology in the 90 brains examined after death (Wilson et al., 2007). In population studies across seven countries, loneliness went with poorer cognition overall, at a correlation of −.10, and with poorer episodic memory, numeric reasoning and verbal fluency among other domains (Lee et al., 2025), and across 13 cohorts, never feeling lonely predicted slower cognitive decline than often feeling lonely, while social support, a confidante and satisfaction with a relationship did not predict it (Samtani et al., 2022).*
+
+*Check: the lonely are more sensitive to social threats, read social cues with a confirmatory bias, and anthropomorphise more (Cacioppo and Hawkley, 2009). Lonely people, and people made to feel lonely, read more of a mind into gadgets, animals and gods (Epley et al., 2008), found again in a larger sample, where a reminder of a close, supportive relationship lowered it (Bartz et al., 2016); people made to lack control saw more illusory patterns (Whitson and Galinsky, 2008), while seven later experiments found no effect of a threat to control on any such measure (van Elk and Lodder, 2018).*
+
+**Thinking takes the trajectories.** Every Relatie among a Brein’s Mirages takes one of the three trajectories, as every Relatie does. In Zweven, a reasoning closes on what it reads look by look, short of it still: inference. In Dood, its closing rate drops to zero and its first answer holds; nothing inside the Relatie reads it again, and what frees it comes from one of its Leden, or from another Relatie one of them holds: fixation. In Leven, its rate runs through parity, and its two sides swap which carries the Eigen and which the Echo, the reading it held now following the one it had only glimpsed: insight.
+
+*Check: having found one solution to a chess problem, expert players said they were looking for a better one, while their eyes went on to the features of the problem that belonged to the solution they had already thought of (Bilalić et al., 2008), and the need for closure runs both as an urge to reach an answer as soon as possible and as an inclination to keep it for as long as possible (Kruglanski and Webster, 1996). Insight is a sudden reinterpretation that yields a nonobvious, nondominant reading (Kounios and Beeman, 2014), and solutions people judged as insights were on average more accurate than those they judged as reached by analysis (Salvi et al., 2016).*
+
+**What the Checks read.** Among people and animals, the Relaties among Mirages are read as relational memory and the inferences it carries, knowledge as what is remembered and known, Greep as social connection, a lonely future foretold as Angst, Logica as tasks of relational integration and of validity, a Masker as concealment and as deceiving oneself, and its hardening in psychopathy’s interpersonal and affective factor, which an Engel can carry too. Each reads a choice made against a control, never where a Brein ends.
+
+---
+
+#### IX.10. Rouw
 
 **Rouw (R).** An Echo always outlives its Relatie. Only that Relatie’s ending makes it a Rouw, so every Rouw is of a Relatie that is over: one that still stands is kept as Rouw by neither side, however far apart they stand or however long since either read the other. When the Relatie ends, whether the Partner is destroyed, dead or disbanded, or the Relatie dissolves while both still stand, the surviving Echo does not switch off, and it does not fade to nothing. Nothing arrives to update it, so it settles towards the last signal it received. From then on the Rouw is the one that looks: it reads the present for the Partner it lost, through the eyes of the Partner that keeps it, and it drifts by the Vervorming of its own looks, becoming more and more a record of the one that keeps it than of the one it lost. Everything its keeper foresaw of the one it lost becomes part of it: each Voorspelling of that one, the one standing as the Relatie ends and every one a cue opens later while its keeper reads that one by its Rouw alone, is read in the Rouw, coloured by its looks, and ends there unmet, so cue by cue its keeper learns that nothing follows, beside the order it keeps. Where the one it lost lives on and its keeper reads it again, it reads that one by its newest reading, as two that know each other do, and what a cue opens of it from then stands there, met or unmet as that one goes on.
 
@@ -1261,6 +1302,16 @@ That wearing is the Veld’s counterforce to the Echo-gap the Masker forces. It 
 An Engel wears a Masker too, for those it protects, and the same Angst and Liefde run ahead of putting it down, and it grows as used to it. But behind it, its true Eigen holds what it gives, so what holds it is its own: the Masker’s fall costs it its cover and never its hold, and it can wink at those it protects and lose nothing by it. However long it wears one, it stays an Engel. So neither the hardening nor Angst nor Liefde makes a Parasiet: what makes one is a wearer held by its Masker alone.
 
 *Check: autistic adults described camouflaging as necessary to survive in a world designed for the neurotypical majority, giving them access to social spaces and protection from harm, while the time it took led to exhaustion, isolation and loss of identity, and they gave being diagnosed and accepted for who they are as why they no longer needed to camouflage as they used to (Bradley et al., 2021). Self‑serving dishonesty grew with repetition, and how far the amygdala’s response fell from one decision to the next foretold how far the next one grew (Garrett et al., 2016). Wives’ protective buffering of husbands recovering from a heart attack went with their own distress (Coyne and Smith, 1991). Cuckoos range from species that raise their own young to facultative and obligate brood parasites, and their brood parasitism probably arose from ancestors that cared for their young (Krüger and Davies, 2002).*
+
+**What a Masker does to reasoning.** A Masker leaves its wearer’s Logica whole and bends what it reads. On every Spectrum it mimics, its wearer’s Echoes of its Partners carry extra Vervorming, so its Mirages of them are less true there, and its Logica closes on them as if they were clean: a wearer that presents a commitment or a care it does not hold reasons the worse about the commitments and the care of others, and as well as any about what its Masker leaves alone. While it is felt, its wearing is felt as stress, which reaches its wearer’s Brein a Vertraging later and shapes what it imagines next, so its wearer reasons under that load, and a Masker close to what its wearer is costs it little there. Told to oneself, its wearer reads itself through it, and its Brein’s Mirage of its holder as it is read opens at the Masker’s Trouw, so every reading that rests on that Mirage runs clean on a false premise, its Logica about itself first: a reflection taken for the Eigen behind it, Logica’s own trap; and a Statistiek that rests on it bends with it, however skilled.
+
+*Check: people who kept a secret in an interview showed deficits in intellectual acuity, interpersonal restraint, physical stamina and executive function, where monitoring their speech for what to hide was enough and adding false content without that monitoring was not (Critcher and Ferguson, 2014); people hiding a stigma grew preoccupied with controlling their thoughts of it (Smart and Wegner, 1999), deceiving draws on working memory and executive control (Christ et al., 2009), and a liar comes to see the one lied to as less honest (Sagarin et al., 1998). Deceiving oneself spares the cognitive load that deceiving others carries (von Hippel and Trivers, 2011), and people reach the conclusions they want only as far as they can build seemingly reasonable justifications for them (Kunda, 1990). Shown data presented as a study of a gun ban, people polarised by their politics, those highest in numeracy no less (Kahan et al., 2017), and a preregistered replication found no good evidence that numeracy grew it, yet found responses congruent with ideology at every level of numeracy (Persson et al., 2021).*
+
+*Check: on the Wason selection task, ten prisoners scoring high in psychopathy reasoned worse than thirty scoring low on rules of social contract and of precaution, and as well on descriptive rules of the same logical form, a difference that intelligence, motivation and general antisocial tendency did not account for; it went with the checklist’s interpersonal and affective factor, while its lifestyle and antisocial factor did not correlate with reasoning (Ermer and Kiehl, 2010), and the checklist’s lifestyle facet lists a parasitic lifestyle (Krstic et al., 2018). Across studies, intelligence and psychopathy hardly correlated, at r = −.07, the interpersonal facet going with more intelligence and the affective facet with less (Sánchez de Ribera et al., 2019).*
+
+**Three wearers, one Lens.** Three wearers reason so through the same Lens, and differ in what is frozen, what is false and what is felt. A wearer in Zweven, still coming to know itself, reasons under its Masker’s load, its errors shrinking look by look, and what it presents comes true where its Zelf’s Marge carries it. A wearer whose Masker covers a Dood, a Relatie it holds or its own Zelf, reasons soundly from all it reads but that, and draws the same conclusions from the frozen premise again and again: nothing inside a Dood reads it again, and its Masker, worn to quiet what other Relaties bring, quiets what could free it, while its Greep still rests on its true Relaties, so its true Eigen can answer a Toets, and the Vonk that fires on its side, in another Relatie it holds, can free it. A Parasiet, used to its Masker, feels none of its load while a host feeds it, so it reasons steadily, and falsely wherever its Masker stands, its commitments first, since its true Eigen stands short of every one while its Masker presents them as met; of its host it keeps little Diepte, and it reads that host, and every host it seeks, as a resource. A Toets asks what its true Eigen cannot give, so its way out forks: usually its Masker falls, and it seeks a new host or turns inwards to the frozen Dood of its own Zelf; rarely its Masker comes true, and its false premise about itself turns true as its Eigen follows it across. As its readers leave, its Greep falls and its Angst rises, and its reasoning wavers like any other’s.
+
+*Check: told that their success or failure at a task had been faked, people went on judging their ability by it, and a debriefing that discussed that perseverance explicitly generally removed the false self-perceptions (Ross et al., 1975). Female cowbirds, brood parasites that search out the nests of hosts, have a hippocampal complex larger for the size of their telencephalon than their males have, while two related species that raise their own young show no such difference (Sherry et al., 1993).*
 
 Three properties follow, and they are why the indeterminism stays coherent instead of arbitrary:
 
@@ -6056,6 +6107,8 @@ Arkin, A., Ross, J., & McAdams, H. H. (1998). Stochastic kinetic analysis of dev
 
 Arnquist, I. J., Avignone, F. T., III, Barabash, A. S., Barton, C. J., Bhimani, K. H., Blalock, E., Bos, B., Busch, M., Buuck, M., Caldwell, T. S., Christofferson, C. D., Chu, P.-H., Clark, M. L., Cuesta, C., Detwiler, J. A., Efremenko, Yu., Ejiri, H., Elliott, S. R., Giovanetti, G. K., . . . Majorana Collaboration. (2023). Constraints on the decay of ¹⁸⁰ᵐTa. *Physical Review Letters, 131*(15), Article 152501. [https://doi.org/10.1103/PhysRevLett.131.152501](https://doi.org/10.1103/PhysRevLett.131.152501)
 
+Arnsten, A. F. (2009). Stress signalling pathways that impair prefrontal cortex structure and function. *Nature Reviews Neuroscience, 10*(6), 410–422. [https://doi.org/10.1038/nrn2648](https://doi.org/10.1038/nrn2648)
+
 Aron, A., Fisher, H., Mashek, D. J., Strong, G., Li, H., & Brown, L. L. (2005). Reward, motivation, and emotion systems associated with early-stage intense romantic love. *Journal of Neurophysiology, 94*(1), 327–337. [https://doi.org/10.1152/jn.00838.2004](https://doi.org/10.1152/jn.00838.2004)
 
 Aron, A., Melinat, E., Aron, E. N., Vallone, R. D., & Bator, R. J. (1997). The experimental generation of interpersonal closeness: A procedure and some preliminary findings. *Personality and Social Psychology Bulletin, 23*(4), 363–377. [https://doi.org/10.1177/0146167297234003](https://doi.org/10.1177/0146167297234003)
@@ -6128,6 +6181,8 @@ Barron, A. B., Maleszka, R., Helliwell, P. G., & Robinson, G. E. (2009). Effects
 
 Bartlett, D. F., & Van Buren, D. (1986). Equivalence of active and passive gravitational mass using the moon. *Physical Review Letters, 57*(1), 21–24. [https://doi.org/10.1103/PhysRevLett.57.21](https://doi.org/10.1103/PhysRevLett.57.21)
 
+Bartz, J. A., Tchalova, K., & Fenerci, C. (2016). Reminders of social connection can attenuate anthropomorphism. *Psychological Science, 27*(12), 1644–1650. [https://doi.org/10.1177/0956797616668510](https://doi.org/10.1177/0956797616668510)
+
 Basan, M., Honda, T., Christodoulou, D., Hörl, M., Chang, Y.-F., Leoncini, E., Mukherjee, A., Okano, H., Taylor, B. R., Silverman, J. M., Sanchez, C., Williamson, J. R., Paulsson, J., Hwa, T., & Sauer, U. (2020). A universal trade-off between growth and lag in fluctuating environments. *Nature, 584*(7821), 470–474. [https://doi.org/10.1038/s41586-020-2505-4](https://doi.org/10.1038/s41586-020-2505-4)
 
 Bass, H. E., Sutherland, L. C., Zuckerwar, A. J., Blackstock, D. T., & Hester, D. M. (1995). Atmospheric absorption of sound: Further developments. *The Journal of the Acoustical Society of America, 97*(1), 680–683. [https://doi.org/10.1121/1.412989](https://doi.org/10.1121/1.412989)
@@ -6139,6 +6194,10 @@ Battaglia, P. W., Hamrick, J. B., & Tenenbaum, J. B. (2013). Simulation as an en
 Bauer, M., Cassar, A., Chytilová, J., & Henrich, J. (2014). War’s enduring effects on the development of egalitarian motivations and in-group biases. *Psychological Science, 25*(1), 47–57. [https://doi.org/10.1177/0956797613493444](https://doi.org/10.1177/0956797613493444)
 
 Baumeister, R. F., Bratslavsky, E., Finkenauer, C., & Vohs, K. D. (2001). Bad is stronger than good. *Review of General Psychology, 5*(4), 323–370. [https://doi.org/10.1037/1089-2680.5.4.323](https://doi.org/10.1037/1089-2680.5.4.323)
+
+Baumeister, R. F., DeWall, C. N., Ciarocco, N. J., & Twenge, J. M. (2005). Social exclusion impairs self-regulation. *Journal of Personality and Social Psychology, 88*(4), 589–604. [https://doi.org/10.1037/0022-3514.88.4.589](https://doi.org/10.1037/0022-3514.88.4.589)
+
+Baumeister, R. F., Twenge, J. M., & Nuss, C. K. (2002). Effects of social exclusion on cognitive processes: Anticipated aloneness reduces intelligent thought. *Journal of Personality and Social Psychology, 83*(4), 817–827. [https://doi.org/10.1037/0022-3514.83.4.817](https://doi.org/10.1037/0022-3514.83.4.817)
 
 Beaty, R. E., Benedek, M., Silvia, P. J., & Schacter, D. L. (2016). Creative cognition and brain network dynamics. *Trends in Cognitive Sciences, 20*(2), 87–95. [https://doi.org/10.1016/j.tics.2015.10.004](https://doi.org/10.1016/j.tics.2015.10.004)
 
@@ -6178,11 +6237,15 @@ Berna, F., Goldberg, P., Horwitz, L. K., Brink, J., Holt, S., Bamford, M., & Cha
 
 Bernal, J. D., & Fowler, R. H. (1933). A theory of water and ionic solution, with particular reference to hydrogen and hydroxyl ions. *The Journal of Chemical Physics, 1*(8), 515–548. [https://doi.org/10.1063/1.1749327](https://doi.org/10.1063/1.1749327)
 
+Bernier, A., Carlson, S. M., & Whipple, N. (2010). From external regulation to self-regulation: Early parenting precursors of young children’s executive functioning. *Child Development, 81*(1), 326–339. [https://doi.org/10.1111/j.1467-8624.2009.01397.x](https://doi.org/10.1111/j.1467-8624.2009.01397.x)
+
 Berry, J. A., Cervantes-Sandoval, I., Chakraborty, M., & Davis, R. L. (2015). Sleep facilitates memory by blocking dopamine neuron-mediated forgetting. *Cell, 161*(7), 1656–1667. [https://doi.org/10.1016/j.cell.2015.05.027](https://doi.org/10.1016/j.cell.2015.05.027)
 
 Bertotti, B., Iess, L., & Tortora, P. (2003). A test of general relativity using radio links with the Cassini spacecraft. *Nature, 425*(6956), 374–376. [https://doi.org/10.1038/nature01997](https://doi.org/10.1038/nature01997)
 
 Bertozzi, W. (1964). Speed and kinetic energy of relativistic electrons. *American Journal of Physics, 32*(7), 551–555. [https://doi.org/10.1119/1.1970770](https://doi.org/10.1119/1.1970770)
+
+Bilalić, M., McLeod, P., & Gobet, F. (2008). Why good thoughts block better ones: The mechanism of the pernicious Einstellung (set) effect. *Cognition, 108*(3), 652–661. [https://doi.org/10.1016/j.cognition.2008.05.005](https://doi.org/10.1016/j.cognition.2008.05.005)
 
 Brune, M., Bernu, J., Guerlin, C., Deléglise, S., Sayrin, C., Gleyzes, S., Kuhr, S., Dotsenko, I., Raimond, J. M., & Haroche, S. (2008). Process tomography of field damping and measurement of Fock state lifetimes by quantum nondemolition photon counting in a cavity. *Physical Review Letters, 101*(24), Article 240402. [https://doi.org/10.1103/PhysRevLett.101.240402](https://doi.org/10.1103/PhysRevLett.101.240402)
 
@@ -6211,6 +6274,8 @@ Blakemore, S.-J., Frith, C. D., & Wolpert, D. M. (1999). Spatio-temporal predict
 Blakemore, S.-J., Wolpert, D. M., & Frith, C. D. (1998). Central cancellation of self-produced tickle sensation. *Nature Neuroscience, 1*(7), 635–640. [https://doi.org/10.1038/2870](https://doi.org/10.1038/2870)
 
 Blauert, J. (1996). *Spatial hearing: The psychophysics of human sound localization* (Rev. ed.). MIT Press. [https://doi.org/10.7551/mitpress/6391.001.0001](https://doi.org/10.7551/mitpress/6391.001.0001)
+
+Bliss, T. V., & Gardner-Medwin, A. R. (1973). Long-lasting potentiation of synaptic transmission in the dentate area of the unanaestetized rabbit following stimulation of the perforant path. *The Journal of Physiology, 232*(2), 357–374. [https://doi.org/10.1113/jphysiol.1973.sp010274](https://doi.org/10.1113/jphysiol.1973.sp010274)
 
 Block, R. A., Hancock, P. A., & Zakay, D. (2010). How cognitive load affects duration judgments: A meta-analytic review. *Acta Psychologica, 134*(3), 330–343. [https://doi.org/10.1016/j.actpsy.2010.03.006](https://doi.org/10.1016/j.actpsy.2010.03.006)
 
@@ -6394,7 +6459,11 @@ Cheung, V. K. M., Harrison, P. M. C., Meyer, L., Pearce, M. T., Haynes, J.-D., &
 
 Chou, C. W., Hume, D. B., Rosenband, T., & Wineland, D. J. (2010). Optical clocks and relativity. *Science, 329*(5999), 1630–1633. [https://doi.org/10.1126/science.1192720](https://doi.org/10.1126/science.1192720)
 
+Christ, S. E., Van Essen, D. C., Watson, J. M., Brubaker, L. E., & McDermott, K. B. (2009). The contributions of prefrontal cortex and executive control to deception: Evidence from activation likelihood estimate meta-analyses. *Cerebral Cortex, 19*(7), 1557–1566. [https://doi.org/10.1093/cercor/bhn189](https://doi.org/10.1093/cercor/bhn189)
+
 Christakis, N. A., & Fowler, J. H. (2007). The spread of obesity in a large social network over 32 years. *New England Journal of Medicine, 357*(4), 370–379. [https://doi.org/10.1056/NEJMsa066082](https://doi.org/10.1056/NEJMsa066082)
+
+Christoff, K., Prabhakaran, V., Dorfman, J., Zhao, Z., Kroger, J. K., Holyoak, K. J., & Gabrieli, J. D. (2001). Rostrolateral prefrontal cortex involvement in relational integration during reasoning. *NeuroImage, 14*(5), 1136–1149. [https://doi.org/10.1006/nimg.2001.0922](https://doi.org/10.1006/nimg.2001.0922)
 
 Christy, J. W., & Harrington, R. S. (1978). The satellite of Pluto. *The Astronomical Journal, 83*, 1005–1008. [https://doi.org/10.1086/112284](https://doi.org/10.1086/112284)
 
@@ -6454,6 +6523,8 @@ Crepy, M. A., & Casal, J. J. (2015). Photoreceptor-mediated kin recognition in p
 
 Cristofori, I., Bulbulia, J., Shaver, J. H., Wilson, M., Krueger, F., & Grafman, J. (2016). Neural correlates of mystical experience. *Neuropsychologia, 80*, 212–220. [https://doi.org/10.1016/j.neuropsychologia.2015.11.021](https://doi.org/10.1016/j.neuropsychologia.2015.11.021)
 
+Critcher, C. R., & Ferguson, M. J. (2014). The cost of keeping it hidden: Decomposing concealment reveals what makes it depleting. *Journal of Experimental Psychology: General, 143*(2), 721–735. [https://doi.org/10.1037/a0033468](https://doi.org/10.1037/a0033468)
+
 Crompton, C. J., Ropar, D., Evans-Williams, C. V. M., Flynn, E. G., & Fletcher-Watson, S. (2020). Autistic peer-to-peer information transfer is highly effective. *Autism, 24*(7), 1704–1712. [https://doi.org/10.1177/1362361320919286](https://doi.org/10.1177/1362361320919286)
 
 Cross, R. C., & Wheatland, M. S. (2012). Modeling a falling slinky. *American Journal of Physics, 80*(12), 1051–1060. [https://doi.org/10.1119/1.4750489](https://doi.org/10.1119/1.4750489)
@@ -6487,6 +6558,8 @@ Dawkins, R., & Krebs, J. R. (1979). Arms races between and within species. *Proc
 De Domenico, M., Nicosia, V., Arenas, A., & Latora, V. (2015). Structural reducibility of multilayer networks. *Nature Communications, 6*, Article 6864. [https://doi.org/10.1038/ncomms7864](https://doi.org/10.1038/ncomms7864)
 
 De Martino, B., Camerer, C. F., & Adolphs, R. (2010). Amygdala damage eliminates monetary loss aversion. *Proceedings of the National Academy of Sciences, 107*(8), 3788–3792. [https://doi.org/10.1073/pnas.0910230107](https://doi.org/10.1073/pnas.0910230107)
+
+De Neys, W. (2006). Dual processing in reasoning: Two systems but one reasoner. *Psychological Science, 17*(5), 428–433. [https://doi.org/10.1111/j.1467-9280.2006.01723.x](https://doi.org/10.1111/j.1467-9280.2006.01723.x)
 
 de Vivo, L., Bellesi, M., Marshall, W., Bushong, E. A., Ellisman, M. H., Tononi, G., & Cirelli, C. (2017). Ultrastructural evidence for synaptic scaling across the wake/sleep cycle. *Science, 355*(6324), 507–510. [https://doi.org/10.1126/science.aah5982](https://doi.org/10.1126/science.aah5982)
 
@@ -6544,6 +6617,8 @@ Dunbar, R. I. M., Duncan, N. D. C., & Nettle, D. (1995). Size and structure of f
 
 Dürr, S., Nonn, T., & Rempe, G. (1998). Origin of quantum-mechanical complementarity probed by a ‘which-way’ experiment in an atom interferometer. *Nature, 395*(6697), 33–37. [https://doi.org/10.1038/25653](https://doi.org/10.1038/25653)
 
+Dusek, J. A., & Eichenbaum, H. (1997). The hippocampus and memory for orderly stimulus relations. *Proceedings of the National Academy of Sciences, 94*(13), 7109–7114. [https://doi.org/10.1073/pnas.94.13.7109](https://doi.org/10.1073/pnas.94.13.7109)
+
 Dutton, D. G., & Aron, A. P. (1974). Some evidence for heightened sexual attraction under conditions of high anxiety. *Journal of Personality and Social Psychology, 30*(4), 510–517. [https://doi.org/10.1037/h0037031](https://doi.org/10.1037/h0037031)
 
 Dutton, D. G., & Painter, S. (1993). Emotional attachments in abusive relationships: A test of traumatic bonding theory. *Violence and Victims, 8*(2), 105–120. [https://doi.org/10.1891/0886-6708.8.2.105](https://doi.org/10.1891/0886-6708.8.2.105)
@@ -6574,6 +6649,8 @@ Einstein, A. (1906). Das Prinzip von der Erhaltung der Schwerpunktsbewegung und 
 
 Eisenberger, N. I., Lieberman, M. D., & Williams, K. D. (2003). Does rejection hurt? An fMRI study of social exclusion. *Science, 302*(5643), 290–292. [https://doi.org/10.1126/science.1089134](https://doi.org/10.1126/science.1089134)
 
+Ellenbogen, J. M., Hu, P. T., Payne, J. D., Titone, D., & Walker, M. P. (2007). Human relational memory requires time and sleep. *Proceedings of the National Academy of Sciences, 104*(18), 7723–7728. [https://doi.org/10.1073/pnas.0700094104](https://doi.org/10.1073/pnas.0700094104)
+
 Ellenbogen, J. M., Hulbert, J. C., Stickgold, R., Dinges, D. F., & Thompson-Schill, S. L. (2006). Interfering with theories of sleep and memory: Sleep, declarative memory, and associative interference. *Current Biology, 16*(13), 1290–1294. [https://doi.org/10.1016/j.cub.2006.05.024](https://doi.org/10.1016/j.cub.2006.05.024)
 
 Emanuel, K. A. (1986). An air–sea interaction theory for tropical cyclones. Part I: Steady-state maintenance. *Journal of the Atmospheric Sciences, 43*(6), 585–605. [https://doi.org/10.1175/1520-0469(1986)043%3C0585:AASITF%3E2.0.CO;2](https://doi.org/10.1175/1520-0469(1986)043%3C0585:AASITF%3E2.0.CO;2)
@@ -6591,6 +6668,8 @@ Epley, N., Keysar, B., Van Boven, L., & Gilovich, T. (2004). Perspective taking 
 Epstein, P. S. (1924). On the resistance experienced by spheres in their motion through gases. *Physical Review, 23*(6), 710–733. [https://doi.org/10.1103/physrev.23.710](https://doi.org/10.1103/physrev.23.710)
 
 Erlacher, D., & Schredl, M. (2004). Time required for motor activity in lucid dreams. *Perceptual and Motor Skills, 99*(3), 1239–1242. [https://doi.org/10.2466/pms.99.3f.1239-1242](https://doi.org/10.2466/pms.99.3f.1239-1242)
+
+Ermer, E., & Kiehl, K. A. (2010). Psychopaths are impaired in social exchange and precautionary reasoning. *Psychological Science, 21*(10), 1399–1405. [https://doi.org/10.1177/0956797610384148](https://doi.org/10.1177/0956797610384148)
 
 Ersner-Hershfield, H., Mikels, J. A., Sullivan, S. J., & Carstensen, L. L. (2008). Poignancy: Mixed emotional experience in the face of meaningful endings. *Journal of Personality and Social Psychology, 94*(1), 158–167. [https://doi.org/10.1037/0022-3514.94.1.158](https://doi.org/10.1037/0022-3514.94.1.158)
 
@@ -6890,6 +6969,8 @@ Herrmann, E., Call, J., Hernàndez-Lloreda, M. V., Hare, B., & Tomasello, M. (20
 
 Hersbach, H., Bell, B., Berrisford, P., Hirahara, S., Horányi, A., Muñoz-Sabater, J., Nicolas, J., Peubey, C., Radu, R., Schepers, D., Simmons, A., Soci, C., Abdalla, S., Abellan, X., Balsamo, G., Bechtold, P., Biavati, G., Bidlot, J., Bonavita, M., . . . Thépaut, J.-N. (2020). The ERA5 global reanalysis. *Quarterly Journal of the Royal Meteorological Society, 146*(730), 1999–2049. [https://doi.org/10.1002/qj.3803](https://doi.org/10.1002/qj.3803)
 
+Herzog, S. M., & Hertwig, R. (2009). The wisdom of many in one mind: Improving individual judgments with dialectical bootstrapping. *Psychological Science, 20*(2), 231–237. [https://doi.org/10.1111/j.1467-9280.2009.02271.x](https://doi.org/10.1111/j.1467-9280.2009.02271.x)
+
 Hide, R. (1958). An experimental study of thermal convection in a rotating liquid. *Philosophical Transactions of the Royal Society of London. Series A, Mathematical and Physical Sciences, 250*(983), 441–478. [https://doi.org/10.1098/rsta.1958.0004](https://doi.org/10.1098/rsta.1958.0004)
 
 Hing, N., Cherney, L., Blaszczynski, A., Gainsbury, S. M., & Lubman, D. I. (2014). Do advertising and promotions for online gambling increase gambling consumption? An exploratory study. *International Gambling Studies, 14*(3), 394–409. [https://doi.org/10.1080/14459795.2014.903989](https://doi.org/10.1080/14459795.2014.903989)
@@ -7014,6 +7095,8 @@ Johnson, G. A. (1982). Organizational structure and scalar stress. In C. Renfrew
 
 Johnson, J. B. (1928). Thermal agitation of electricity in conductors. *Physical Review, 32*(1), 97–109. [https://doi.org/10.1103/physrev.32.97](https://doi.org/10.1103/physrev.32.97)
 
+Johnson-Laird, P. N. (2010). Mental models and human reasoning. *Proceedings of the National Academy of Sciences, 107*(43), 18243–18250. [https://doi.org/10.1073/pnas.1012933107](https://doi.org/10.1073/pnas.1012933107)
+
 Johnston, W. A., Hawley, K. J., Plewe, S. H., Elliott, J. M. G., & DeWitt, M. J. (1990). Attention capture by novel stimuli. *Journal of Experimental Psychology: General, 119*(4), 397–411. [https://doi.org/10.1037/0096-3445.119.4.397](https://doi.org/10.1037/0096-3445.119.4.397)
 
 Joron, M., Frezal, L., Jones, R. T., Chamberlain, N. L., Lee, S. F., Haag, C. R., Whibley, A., Becuwe, M., Baxter, S. W., Ferguson, L., Wilkinson, P. A., Salazar, C., Davidson, C., Clark, R., Quail, M. A., Beasley, H., Glithero, R., Lloyd, C., Sims, S., . . . ffrench-Constant, R. H. (2011). Chromosomal rearrangements maintain a polymorphic supergene controlling butterfly mimicry. *Nature, 477*(7363), 203–206. [https://doi.org/10.1038/nature10341](https://doi.org/10.1038/nature10341)
@@ -7029,6 +7112,8 @@ Justinian I. (533). *Digesta* (Book 50, Title 16, Fragment 85: Marcellus, citing
 Jüttner, F. (1911). Das Maxwellsche Gesetz der Geschwindigkeitsverteilung in der Relativtheorie. *Annalen der Physik, 339*(5), 856–882. [https://doi.org/10.1002/andp.19113390503](https://doi.org/10.1002/andp.19113390503)
 
 Kadanoff, L. P. (1966). Scaling laws for Ising models near T_c. *Physics Physique Fizika, 2*(6), 263–272. [https://doi.org/10.1103/physicsphysiquefizika.2.263](https://doi.org/10.1103/physicsphysiquefizika.2.263)
+
+Kahan, D. M., Peters, E., Dawson, E. C., & Slovic, P. (2017). Motivated numeracy and enlightened self-government. *Behavioural Public Policy, 1*(1), 54–86. [https://doi.org/10.1017/bpp.2016.2](https://doi.org/10.1017/bpp.2016.2)
 
 Kahneman, D., & Tversky, A. (1979). Prospect theory: An analysis of decision under risk. *Econometrica, 47*(2), 263–291. [https://doi.org/10.2307/1914185](https://doi.org/10.2307/1914185)
 
@@ -7136,6 +7221,8 @@ Koch, K., McLean, J., Segev, R., Freed, M. A., Berry, M. J., Balasubramanian, V.
 
 Kocherlakota, N. R. (1998). Money is memory. *Journal of Economic Theory, 81*(2), 232–251. [https://doi.org/10.1006/jeth.1997.2357](https://doi.org/10.1006/jeth.1997.2357)
 
+Koenig, M. A., & Harris, P. L. (2005). Preschoolers mistrust ignorant and inaccurate speakers. *Child Development, 76*(6), 1261–1277. [https://doi.org/10.1111/j.1467-8624.2005.00849.x](https://doi.org/10.1111/j.1467-8624.2005.00849.x)
+
 Kokubo, E., & Ida, S. (1996). On runaway growth of planetesimals. *Icarus, 123*(1), 180–191. [https://doi.org/10.1006/icar.1996.0148](https://doi.org/10.1006/icar.1996.0148)
 
 Kolachevsky, N., Matveev, A., Alnis, J., Parthey, C. G., Karshenboim, S. G., & Hänsch, T. W. (2009). Measurement of the 2S hyperfine interval in atomic hydrogen. *Physical Review Letters, 102*(21), 213002. [https://doi.org/10.1103/physrevlett.102.213002](https://doi.org/10.1103/physrevlett.102.213002)
@@ -7147,6 +7234,8 @@ Kondepudi, D. K., Kaufman, R. J., & Singh, N. (1990). Chiral symmetry breaking i
 Korn, C. W., Sharot, T., Walter, H., Heekeren, H. R., & Dolan, R. J. (2014). Depression is related to an absence of optimistically biased belief updating about future life events. *Psychological Medicine, 44*(3), 579–592. [https://doi.org/10.1017/S0033291713001074](https://doi.org/10.1017/S0033291713001074)
 
 Korolev, A. (2007). Limitations of the Wegener–Bergeron–Findeisen mechanism in the evolution of mixed-phase clouds. *Journal of the Atmospheric Sciences, 64*(9), 3372–3375. [https://doi.org/10.1175/JAS4035.1](https://doi.org/10.1175/JAS4035.1)
+
+Kounios, J., & Beeman, M. (2014). The cognitive neuroscience of insight. *Annual Review of Psychology, 65*, 71–93. [https://doi.org/10.1146/annurev-psych-010213-115154](https://doi.org/10.1146/annurev-psych-010213-115154)
 
 Kragh, H. (2017). *The search for superheavy elements: Historical and philosophical perspectives* (arXiv:1708.04064). arXiv. [https://doi.org/10.48550/arXiv.1708.04064](https://doi.org/10.48550/arXiv.1708.04064)
 
@@ -7166,9 +7255,13 @@ Krebs, H. A., & Henseleit, K. (1932). Untersuchungen über die Harnstoffbildung 
 
 Kroto, H. W., Heath, J. R., O’Brien, S. C., Curl, R. F., & Smalley, R. E. (1985). C₆₀: Buckminsterfullerene. *Nature, 318*(6042), 162–163. [https://doi.org/10.1038/318162a0](https://doi.org/10.1038/318162a0)
 
+Krstic, S., Neumann, C. S., Roy, S., Robertson, C. A., Knight, R. A., & Hare, R. D. (2018). Using latent variable- and person-centered approaches to examine the role of psychopathic traits in sex offenders. *Personality Disorders: Theory, Research, and Treatment, 9*(3), 207–216. [https://doi.org/10.1037/per0000249](https://doi.org/10.1037/per0000249)
+
 Kruger, K., Grabowski, P. J., Zaug, A. J., Sands, J., Gottschling, D. E., & Cech, T. R. (1982). Self-splicing RNA: Autoexcision and autocyclization of the ribosomal RNA intervening sequence of *Tetrahymena*. *Cell, 31*(1), 147–157. [https://doi.org/10.1016/0092-8674(82)90414-7](https://doi.org/10.1016/0092-8674(82)90414-7)
 
 Krüger, O., & Davies, N. B. (2002). The evolution of cuckoo parasitism: A comparative analysis. *Proceedings of the Royal Society of London. Series B: Biological Sciences, 269*(1489), 375–381. [https://doi.org/10.1098/rspb.2001.1887](https://doi.org/10.1098/rspb.2001.1887)
+
+Kruglanski, A. W., & Webster, D. M. (1996). Motivated closing of the mind: “Seizing” and “freezing.” *Psychological Review, 103*(2), 263–283. [https://doi.org/10.1037/0033-295X.103.2.263](https://doi.org/10.1037/0033-295X.103.2.263)
 
 Krupovic, M., Dolja, V. V., & Koonin, E. V. (2020). The LUCA and its complex virome. *Nature Reviews Microbiology, 18*(11), 661–670. [https://doi.org/10.1038/s41579-020-0408-x](https://doi.org/10.1038/s41579-020-0408-x)
 
@@ -7179,6 +7272,8 @@ Kubo, R. (1966). The fluctuation-dissipation theorem. *Reports on Progress in Ph
 Kukushkin, N. V., Carney, R. E., Tabassum, T., & Carew, T. J. (2024). The massed-spaced learning effect in non-neural human cells. *Nature Communications, 15*, Article 9635. [https://doi.org/10.1038/s41467-024-53922-x](https://doi.org/10.1038/s41467-024-53922-x)
 
 Kumar, A. (2009). Who gambles in the stock market? *The Journal of Finance, 64*(4), 1889–1933. [https://doi.org/10.1111/j.1540-6261.2009.01483.x](https://doi.org/10.1111/j.1540-6261.2009.01483.x)
+
+Kunda, Z. (1990). The case for motivated reasoning. *Psychological Bulletin, 108*(3), 480–498. [https://doi.org/10.1037/0033-2909.108.3.480](https://doi.org/10.1037/0033-2909.108.3.480)
 
 Kundt, A., & Warburg, E. (1875). Ueber Reibung und Wärmeleitung verdünnter Gase. *Annalen der Physik, 231*(7), 337–365. [https://doi.org/10.1002/andp.18752310702](https://doi.org/10.1002/andp.18752310702)
 
@@ -7225,6 +7320,8 @@ Lazova, M. D., Ahmed, T., Bellomo, D., Stocker, R., & Shimizu, T. S. (2011). Res
 Lee, G. Y., & Kisilevsky, B. S. (2014). Fetuses respond to father’s voice but prefer mother’s voice after birth. *Developmental Psychobiology, 56*(1), 1–11. [https://doi.org/10.1002/dev.21084](https://doi.org/10.1002/dev.21084)
 
 Lee, J. G., Adelberger, E. G., Cook, T. S., Fleischer, S. M., & Heckel, B. R. (2020). New test of the gravitational 1/r² law at separations down to 52 µm. *Physical Review Letters, 124*(10), Article 101101. [https://doi.org/10.1103/PhysRevLett.124.101101](https://doi.org/10.1103/PhysRevLett.124.101101)
+
+Lee, J. H., Sutin, A. R., Hajek, A., Karakose, S., Aschwanden, D., O’Súilleabháin, P. S., Stephan, Y., Terracciano, A., & Luchetti, M. (2025). Loneliness and cognition in older adults: A meta-analysis of harmonized studies from the United States, England, India, China, South Africa, Mexico, and Chile. *Psychological Medicine, 55*, Article e58. [https://doi.org/10.1017/S003329172500011X](https://doi.org/10.1017/S003329172500011X)
 
 Lenderink, G., Mok, H. Y., Lee, T. C., & van Oldenborgh, G. J. (2011). Scaling and trends of hourly precipitation extremes in two different climate zones – Hong Kong and the Netherlands. *Hydrology and Earth System Sciences, 15*(9), 3033–3041. [https://doi.org/10.5194/hess-15-3033-2011](https://doi.org/10.5194/hess-15-3033-2011)
 
@@ -7388,6 +7485,8 @@ McEwen, B. S. (1998). Protective and damaging effects of stress mediators. *New 
 
 McGurk, H., & MacDonald, J. (1976). Hearing lips and seeing voices. *Nature, 264*(5588), 746–748. [https://doi.org/10.1038/264746a0](https://doi.org/10.1038/264746a0)
 
+McLean, S., Grayson, B., Harris, M., Protheroe, C., Woolley, M., & Neill, J. (2010). Isolation rearing impairs novel object recognition and attentional set shifting performance in female rats. *Journal of Psychopharmacology, 24*(1), 57–63. [https://doi.org/10.1177/0269881108093842](https://doi.org/10.1177/0269881108093842)
+
 Meerman, R., & Brown, A. J. (2014). When somebody loses weight, where does the fat go? *BMJ, 349*, g7257. [https://doi.org/10.1136/bmj.g7257](https://doi.org/10.1136/bmj.g7257)
 
 Mehr, S. A., Krasnow, M. M., Bryant, G. A., & Hagen, E. H. (2021). Origins of music in credible signaling. *Behavioral and Brain Sciences, 44*, Article e60. [https://doi.org/10.1017/S0140525X20000345](https://doi.org/10.1017/S0140525X20000345)
@@ -7526,6 +7625,8 @@ Néel, L. (1949). Théorie du traînage magnétique des ferromagnétiques en gra
 
 Nelsen, M. P., DiMichele, W. A., Peters, S. E., & Boyce, C. K. (2016). Delayed fungal evolution did not cause the Paleozoic peak in coal production. *Proceedings of the National Academy of Sciences, 113*(9), 2442–2447. [https://doi.org/10.1073/pnas.1517943113](https://doi.org/10.1073/pnas.1517943113)
 
+Nelson, C. A., III, Zeanah, C. H., Fox, N. A., Marshall, P. J., Smyke, A. T., & Guthrie, D. (2007). Cognitive recovery in socially deprived young children: The Bucharest Early Intervention Project. *Science, 318*(5858), 1937–1940. [https://doi.org/10.1126/science.1143921](https://doi.org/10.1126/science.1143921)
+
 Nelson, J. L., Furst, D. E., Maloney, S., Gooley, T., Evans, P. C., Smith, A., Bean, M. A., Ober, C., & Bianchi, D. W. (1998). Microchimerism and HLA-compatible relationships of pregnancy in scleroderma. *The Lancet, 351*(9102), 559–562. [https://doi.org/10.1016/S0140-6736(97)08357-8](https://doi.org/10.1016/S0140-6736(97)08357-8)
 
 Nesse, R. M. (2019). The smoke detector principle: Signal detection and optimal defense regulation. *Evolution, Medicine, and Public Health, 2019*(1), 1. [https://doi.org/10.1093/emph/eoy034](https://doi.org/10.1093/emph/eoy034)
@@ -7633,6 +7734,8 @@ Penzias, A. A., & Wilson, R. W. (1965). A measurement of excess antenna temperat
 Perlmutter, S., Aldering, G., Goldhaber, G., Knop, R. A., Nugent, P., Castro, P. G., Deustua, S., Fabbro, S., Goobar, A., Groom, D. E., Hook, I. M., Kim, A. G., Kim, M. Y., Lee, J. C., Nunes, N. J., Pain, R., Pennypacker, C. R., Quimby, R., Lidman, C., . . . The Supernova Cosmology Project. (1999). Measurements of Ω and Λ from 42 high-redshift supernovae. *The Astrophysical Journal, 517*(2), 565–586. [https://doi.org/10.1086/307221](https://doi.org/10.1086/307221)
 
 Perrin, F., García-Larrea, L., Mauguière, F., & Bastuji, H. (1999). A differential brain response to the subject’s own name persists during sleep. *Clinical Neurophysiology, 110*(12), 2153–2164. [https://doi.org/10.1016/S1388-2457(99)00177-7](https://doi.org/10.1016/S1388-2457(99)00177-7)
+
+Persson, E., Andersson, D., Koppel, L., Västfjäll, D., & Tinghög, G. (2021). A preregistered replication of motivated numeracy. *Cognition, 214*, Article 104768. [https://doi.org/10.1016/j.cognition.2021.104768](https://doi.org/10.1016/j.cognition.2021.104768)
 
 Pettigrew, T. F., & Tropp, L. R. (2006). A meta-analytic test of intergroup contact theory. *Journal of Personality and Social Psychology, 90*(5), 751–783. [https://doi.org/10.1037/0022-3514.90.5.751](https://doi.org/10.1037/0022-3514.90.5.751)
 
@@ -7818,9 +7921,15 @@ Salimpoor, V. N., Benovoy, M., Larcher, K., Dagher, A., & Zatorre, R. J. (2011).
 
 Sallon, S., Solowey, E., Cohen, Y., Korchinsky, R., Egli, M., Woodhatch, I., Simchoni, O., & Kislev, M. (2008). Germination, genetics, and growth of an ancient date seed. *Science, 320*(5882), 1464. [https://doi.org/10.1126/science.1153600](https://doi.org/10.1126/science.1153600)
 
+Salvi, C., Bricolo, E., Kounios, J., Bowden, E., & Beeman, M. (2016). Insight solutions are correct more often than analytic solutions. *Thinking & Reasoning, 22*(4), 443–460. [https://doi.org/10.1080/13546783.2016.1141798](https://doi.org/10.1080/13546783.2016.1141798)
+
 Samal, J. R., Pati, A. K., & Kumar, A. (2011). Experimental test of the quantum no-hiding theorem. *Physical Review Letters, 106*(8), Article 080401. [https://doi.org/10.1103/PhysRevLett.106.080401](https://doi.org/10.1103/PhysRevLett.106.080401)
 
 Samson, D., Apperly, I. A., Braithwaite, J. J., Andrews, B. J., & Bodley Scott, S. E. (2010). Seeing it their way: Evidence for rapid and involuntary computation of what other people see. *Journal of Experimental Psychology: Human Perception and Performance, 36*(5), 1255–1266. [https://doi.org/10.1037/a0018729](https://doi.org/10.1037/a0018729)
+
+Samtani, S., Mahalingam, G., Lam, B. C. P., Lipnicki, D. M., Lima-Costa, M. F., Blay, S. L., Castro-Costa, E., Shifu, X., Guerchet, M., Preux, P. M., Gbessemehlan, A., Skoog, I., Najar, J., Rydberg Sterner, T., Scarmeas, N., Kim, K. W., Riedel-Heller, S., Röhr, S., Pabst, A., . . . SHARED consortium for the Cohort Studies of Memory in an International Consortium (COSMIC). (2022). Associations between social connections and cognition: A global collaborative individual participant data meta-analysis. *The Lancet Healthy Longevity, 3*(11), e740–e753. [https://doi.org/10.1016/S2666-7568(22)00199-4](https://doi.org/10.1016/S2666-7568(22)00199-4)
+
+Sánchez de Ribera, O., Kavish, N., Katz, I. M., & Boutwell, B. B. (2019). Untangling intelligence, psychopathy, antisocial personality disorder, and conduct problems: A meta-analytic review. *European Journal of Personality, 33*(5), 529–564. [https://doi.org/10.1002/per.2207](https://doi.org/10.1002/per.2207)
 
 Sandrini, G., Serrao, M., Rossi, P., Romaniello, A., Cruccu, G., & Willer, J. C. (2005). The lower limb flexion reflex in humans. *Progress in Neurobiology, 77*(6), 353–395. [https://doi.org/10.1016/j.pneurobio.2005.11.003](https://doi.org/10.1016/j.pneurobio.2005.11.003)
 
@@ -7847,6 +7956,8 @@ Schmidt-Rohr, K. (2015). Why combustions are always exothermic, yielding about 4
 Schröder, E. (1870). Vier combinatorische Probleme. *Zeitschrift für Mathematik und Physik, 15*, 361–376.
 
 Schulz, R., Mendelsohn, A. B., Haley, W. E., Mahoney, D., Allen, R. S., Zhang, S., Thompson, L., & Belle, S. H. (2003). End-of-life care and the effects of bereavement on family caregivers of persons with dementia. *New England Journal of Medicine, 349*(20), 1936–1942. [https://doi.org/10.1056/NEJMsa035373](https://doi.org/10.1056/NEJMsa035373)
+
+Schwabe, L., & Wolf, O. T. (2012). Stress modulates the engagement of multiple memory systems in classification learning. *Journal of Neuroscience, 32*(32), 11042–11049. [https://doi.org/10.1523/JNEUROSCI.1484-12.2012](https://doi.org/10.1523/JNEUROSCI.1484-12.2012)
 
 Schwinger, J. (1951). On gauge invariance and vacuum polarization. *Physical Review, 82*(5), 664–679. [https://doi.org/10.1103/physrev.82.664](https://doi.org/10.1103/physrev.82.664)
 
@@ -7876,6 +7987,8 @@ Shepard, R. N. (1987). Toward a universal law of generalization for psychologica
 
 Shepard, R. N., & Metzler, J. (1971). Mental rotation of three-dimensional objects. *Science, 171*(3972), 701–703. [https://doi.org/10.1126/science.171.3972.701](https://doi.org/10.1126/science.171.3972.701)
 
+Sherry, D. F., Forbes, M. R., Khurgel, M., & Ivy, G. O. (1993). Females have a larger hippocampus than males in the brood-parasitic brown-headed cowbird. *Proceedings of the National Academy of Sciences, 90*(16), 7839–7843. [https://doi.org/10.1073/pnas.90.16.7839](https://doi.org/10.1073/pnas.90.16.7839)
+
 Shohat-Ophir, G., Kaun, K. R., Azanchi, R., Mohammed, H., & Heberlein, U. (2012). Sexual deprivation increases ethanol intake in *Drosophila*. *Science, 335*(6074), 1351–1355. [https://doi.org/10.1126/science.1215932](https://doi.org/10.1126/science.1215932)
 
 Shoval, O., Goentoro, L., Hart, Y., Mayo, A., Sontag, E., & Alon, U. (2010). Fold-change detection and scalar symmetry of sensory input fields. *Proceedings of the National Academy of Sciences, 107*(36), 15995–16000. [https://doi.org/10.1073/pnas.1002352107](https://doi.org/10.1073/pnas.1002352107)
@@ -7891,6 +8004,8 @@ Sigworth, F. J., & Neher, E. (1980). Single Na⁺ channel currents observed in c
 Simmel, G. (1950). *The sociology of Georg Simmel* (K. H. Wolff, Trans. & Ed.). Free Press. [https://archive.org/details/in.ernet.dli.2015.215265](https://archive.org/details/in.ernet.dli.2015.215265)
 
 Simmons, J. A. (1973). The resolution of target range by echolocating bats. *The Journal of the Acoustical Society of America, 54*(1), 157–173. [https://doi.org/10.1121/1.1913559](https://doi.org/10.1121/1.1913559)
+
+Simon, D., Snow, C. J., & Read, S. J. (2004). The redux of cognitive consistency theories: Evidence judgments by constraint satisfaction. *Journal of Personality and Social Psychology, 86*(6), 814–837. [https://doi.org/10.1037/0022-3514.86.6.814](https://doi.org/10.1037/0022-3514.86.6.814)
 
 Simon, H. A. (1962). The architecture of complexity. *Proceedings of the American Philosophical Society, 106*(6), 467–482. [https://www.jstor.org/stable/985254](https://www.jstor.org/stable/985254)
 
@@ -7909,6 +8024,8 @@ Slamecka, N. J., & McElree, B. (1983). Normal forgetting of verbal lists as a fu
 Slotter, E. B., Gardner, W. L., & Finkel, E. J. (2010). Who am I without you? The influence of romantic breakup on the self-concept. *Personality and Social Psychology Bulletin, 36*(2), 147–160. [https://doi.org/10.1177/0146167209352250](https://doi.org/10.1177/0146167209352250)
 
 Smale, L., Lee, T., & Nunez, A. A. (2003). Mammalian diurnality: Some facts and gaps. *Journal of Biological Rhythms, 18*(5), 356–366. [https://doi.org/10.1177/0748730403256651](https://doi.org/10.1177/0748730403256651)
+
+Smart, L., & Wegner, D. M. (1999). Covering up what can’t be seen: Concealable stigma and mental control. *Journal of Personality and Social Psychology, 77*(3), 474–486. [https://doi.org/10.1037/0022-3514.77.3.474](https://doi.org/10.1037/0022-3514.77.3.474)
 
 Smith, A. M., Lee, A. A., & Perkin, S. (2016). The electrostatic screening length in concentrated electrolytes increases with concentration. *The Journal of Physical Chemistry Letters, 7*(12), 2157–2163. [https://doi.org/10.1021/acs.jpclett.6b00867](https://doi.org/10.1021/acs.jpclett.6b00867)
 
@@ -7998,6 +8115,8 @@ Sweeney, C., Gloor, E., Jacobson, A. R., Key, R. M., McKinley, G., Sarmiento, J.
 
 Sweeny, T. D., Haroz, S., & Whitney, D. (2013). Perceiving group behavior: Sensitive ensemble coding mechanisms for biological motion of human crowds. *Journal of Experimental Psychology: Human Perception and Performance, 39*(2), 329–337. [https://doi.org/10.1037/a0028712](https://doi.org/10.1037/a0028712)
 
+Symons, C. S., & Johnson, B. T. (1997). The self-reference effect in memory: A meta-analysis. *Psychological Bulletin, 121*(3), 371–394. [https://doi.org/10.1037/0033-2909.121.3.371](https://doi.org/10.1037/0033-2909.121.3.371)
+
 Szell, M., Lambiotte, R., & Thurner, S. (2010). Multirelational organization of large-scale social networks in an online world. *Proceedings of the National Academy of Sciences, 107*(31), 13636–13641. [https://doi.org/10.1073/pnas.1004008107](https://doi.org/10.1073/pnas.1004008107)
 
 Tadros, W., & Lipshitz, H. D. (2009). The maternal-to-zygotic transition: A play in two acts. *Development, 136*(18), 3033–3042. [https://doi.org/10.1242/dev.033183](https://doi.org/10.1242/dev.033183)
@@ -8082,6 +8201,10 @@ Trimbos-instituut. (2024). *Factsheet cannabis en studie* (updated version). [ht
 
 Trott, W. M., Castañeda, J. N., Torczynski, J. R., Gallis, M. A., & Rader, D. J. (2011). An experimental assembly for precise measurement of thermal accommodation coefficients. *Review of Scientific Instruments, 82*(3), Article 035120. [https://doi.org/10.1063/1.3571269](https://doi.org/10.1063/1.3571269)
 
+Trouche, E., Johansson, P., Hall, L., & Mercier, H. (2016). The selective laziness of reasoning. *Cognitive Science, 40*(8), 2122–2136. [https://doi.org/10.1111/cogs.12303](https://doi.org/10.1111/cogs.12303)
+
+Trouche, E., Sander, E., & Mercier, H. (2014). Arguments, more than confidence, explain the good performance of reasoning groups. *Journal of Experimental Psychology: General, 143*(5), 1958–1971. [https://doi.org/10.1037/a0037099](https://doi.org/10.1037/a0037099)
+
 Trusov, M., Bucklin, R. E., & Pauwels, K. (2009). Effects of word-of-mouth versus traditional marketing: Findings from an internet social networking site. *Journal of Marketing, 73*(5), 90–102. [https://doi.org/10.1509/jmkg.73.5.90](https://doi.org/10.1509/jmkg.73.5.90)
 
 Tse, D., Langston, R. F., Kakeyama, M., Bethus, I., Spooner, P. A., Wood, E. R., Witter, M. P., & Morris, R. G. M. (2007). Schemas and memory consolidation. *Science, 316*(5821), 76–82. [https://doi.org/10.1126/science.1135935](https://doi.org/10.1126/science.1135935)
@@ -8116,6 +8239,8 @@ van Lommel, P., van Wees, R., Meyers, V., & Elfferich, I. (2001). Near-death exp
 
 Van Dongen, H. P. A., Maislin, G., Mullington, J. M., & Dinges, D. F. (2003). The cumulative cost of additional wakefulness: Dose-response effects on neurobehavioral functions and sleep physiology from chronic sleep restriction and total sleep deprivation. *Sleep, 26*(2), 117–126. [https://doi.org/10.1093/sleep/26.2.117](https://doi.org/10.1093/sleep/26.2.117)
 
+van Elk, M., & Lodder, P. (2018). Experimental manipulations of personal control do not increase illusory pattern perception. *Collabra: Psychology, 4*(1). [https://doi.org/10.1525/collabra.155](https://doi.org/10.1525/collabra.155)
+
 Van Waerbeke, L., Mellier, Y., Erben, T., Cuillandre, J. C., Bernardeau, F., Maoli, R., Bertin, E., McCracken, H. J., Le Fèvre, O., Fort, B., Dantel-Fort, M., Jain, B., & Schneider, P. (2000). Detection of correlated galaxy ellipticities from CFHT data: First evidence for gravitational lensing by large-scale structures. *Astronomy and Astrophysics, 358*, 30–44. [https://arxiv.org/abs/astro-ph/0002500](https://arxiv.org/abs/astro-ph/0002500)
 
 van Westen, R. M., Kliphuis, M., & Dijkstra, H. A. (2024). Physics-based early warning signal shows that AMOC is on tipping course. *Science Advances, 10*(6), Article eadk1189. [https://doi.org/10.1126/sciadv.adk1189](https://doi.org/10.1126/sciadv.adk1189)
@@ -8142,6 +8267,8 @@ Völuspá. (1923). In *The Poetic Edda* (H. A. Bellows, Trans.). American-Scandi
 
 von Grünau, M., & Anston, C. (1995). The detection of gaze direction: A stare-in-the-crowd effect. *Perception, 24*(11), 1297–1313. [https://doi.org/10.1068/p241297](https://doi.org/10.1068/p241297)
 
+von Hippel, W., & Trivers, R. (2011). The evolution and psychology of self-deception. *Behavioral and Brain Sciences, 34*(1), 1–16. [https://doi.org/10.1017/S0140525X10001354](https://doi.org/10.1017/S0140525X10001354)
+
 von Schuckmann, K., Minière, A., Gues, F., Cuesta-Valero, F. J., Kirchengast, G., Adusumilli, S., Straneo, F., Ablain, M., Allan, R. P., Barker, P. M., Beltrami, H., Blazquez, A., Boyer, T., Cheng, L., Church, J., Desbruyeres, D., Dolman, H., Domingues, C. M., García-García, A., . . . Zemp, M. (2023). Heat stored in the Earth system 1960–2020: Where does the energy go? *Earth System Science Data, 15*(4), 1675–1709. [https://doi.org/10.5194/essd-15-1675-2023](https://doi.org/10.5194/essd-15-1675-2023)
 
 Voss, H. U. (2000). Anticipating chaotic synchronization. *Physical Review E, 61*(5), 5115–5119. [https://doi.org/10.1103/PhysRevE.61.5115](https://doi.org/10.1103/PhysRevE.61.5115)
@@ -8159,6 +8286,8 @@ Walsh, J. P. (1988). Top management turnover following mergers and acquisitions.
 Walter, B. F. (1997). The critical barrier to civil war settlement. *International Organization, 51*(3), 335–364. [https://doi.org/10.1162/002081897550384](https://doi.org/10.1162/002081897550384)
 
 Walton, A., & Hammond, J. (1938). The maternal effects on growth and conformation in Shire horse-Shetland pony crosses. *Proceedings of the Royal Society of London. Series B, Biological Sciences, 125*(840), 311–335. [https://doi.org/10.1098/rspb.1938.0029](https://doi.org/10.1098/rspb.1938.0029)
+
+Waltz, J. A., Knowlton, B. J., Holyoak, K. J., Boone, K. B., Mishkin, F. S., de Menezes Santos, M., Thomas, C. R., & Miller, B. L. (1999). A system for relational reasoning in human prefrontal cortex. *Psychological Science, 10*(2), 119–125. [https://doi.org/10.1111/1467-9280.00118](https://doi.org/10.1111/1467-9280.00118)
 
 Wang, G. M., Sevick, E. M., Mittag, E., Searles, D. J., & Evans, D. J. (2002). Experimental demonstration of violations of the second law of thermodynamics for small systems and short time scales. *Physical Review Letters, 89*(5), Article 050601. [https://doi.org/10.1103/physrevlett.89.050601](https://doi.org/10.1103/physrevlett.89.050601)
 
@@ -8192,6 +8321,8 @@ Wernsdorfer, W., Bonet Orozco, E., Hasselbach, K., Benoit, A., Barbara, B., Demo
 
 *Wet op de kansspelen*. (1964). Wet van 10 december 1964, houdende nadere regelen met betrekking tot kansspelen, article 1a. [https://wetten.overheid.nl/BWBR0002469](https://wetten.overheid.nl/BWBR0002469)
 
+Whitson, J. A., & Galinsky, A. D. (2008). Lacking control increases illusory pattern perception. *Science, 322*(5898), 115–117. [https://doi.org/10.1126/science.1159845](https://doi.org/10.1126/science.1159845)
+
 Wiedemann, S. J., Rachid, L., Illigens, B., Böni-Schnetzler, M., & Donath, M. Y. (2020). Evidence for cephalic phase insulin release in humans: A systematic review and meta-analysis. *Appetite, 155*, 104792. [https://doi.org/10.1016/j.appet.2020.104792](https://doi.org/10.1016/j.appet.2020.104792)
 
 Wiegert, J. S., & Oertner, T. G. (2013). Long-term depression triggers the selective elimination of weakly integrated synapses. *Proceedings of the National Academy of Sciences, 110*(47), E4510–E4519. [https://doi.org/10.1073/pnas.1315926110](https://doi.org/10.1073/pnas.1315926110)
@@ -8211,6 +8342,8 @@ Wills, T. J., Lever, C., Cacucci, F., Burgess, N., & O’Keefe, J. (2005). Attra
 Wilson, C. T. R. (1897). Condensation of water vapour in the presence of dust-free air and other gases. *Proceedings of the Royal Society of London, 61*, 240–242. [https://doi.org/10.1098/rspl.1897.0030](https://doi.org/10.1098/rspl.1897.0030)
 
 Wilson, M. A., & McNaughton, B. L. (1994). Reactivation of hippocampal ensemble memories during sleep. *Science, 265*(5172), 676–679. [https://doi.org/10.1126/science.8036517](https://doi.org/10.1126/science.8036517)
+
+Wilson, R. S., Krueger, K. R., Arnold, S. E., Schneider, J. A., Kelly, J. F., Barnes, L. L., Tang, Y., & Bennett, D. A. (2007). Loneliness and risk of Alzheimer disease. *Archives of General Psychiatry, 64*(2), 234–240. [https://doi.org/10.1001/archpsyc.64.2.234](https://doi.org/10.1001/archpsyc.64.2.234)
 
 Wiltermuth, S. S., & Heath, C. (2009). Synchrony and cooperation. *Psychological Science, 20*(1), 1–5. [https://doi.org/10.1111/j.1467-9280.2008.02253.x](https://doi.org/10.1111/j.1467-9280.2008.02253.x)
 
@@ -8253,6 +8386,8 @@ Yang, Y., Yang, J., & Jiang, L. (2016). Comment on “A bacterium that degrades 
 Yang, Y.-B., Liang, J., Bi, Y.-J., Chen, Y., Draper, T., Liu, K.-F., & Liu, Z. (2018). Proton mass decomposition from the QCD energy momentum tensor. *Physical Review Letters, 121*(21), 212001. [https://doi.org/10.1103/physrevlett.121.212001](https://doi.org/10.1103/physrevlett.121.212001)
 
 Yantis, S., & Hillstrom, A. P. (1994). Stimulus-driven attentional capture: Evidence from equiluminant visual objects. *Journal of Experimental Psychology: Human Perception and Performance, 20*(1), 95–107. [https://doi.org/10.1037/0096-1523.20.1.95](https://doi.org/10.1037/0096-1523.20.1.95)
+
+Ybarra, O., Burnstein, E., Winkielman, P., Keller, M. C., Manis, M., Chan, E., & Rodriguez, J. (2008). Mental exercising through simple socializing: Social interaction promotes general cognitive functioning. *Personality and Social Psychology Bulletin, 34*(2), 248–259. [https://doi.org/10.1177/0146167207310454](https://doi.org/10.1177/0146167207310454)
 
 Yewdell, J. W., & Bennink, J. R. (1999). Immunodominance in major histocompatibility complex class I-restricted T lymphocyte responses. *Annual Review of Immunology, 17*, 51–88. [https://doi.org/10.1146/annurev.immunol.17.1.51](https://doi.org/10.1146/annurev.immunol.17.1.51)
 
