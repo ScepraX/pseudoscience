@@ -328,7 +328,7 @@ Many eukaryotic cells carry circadian oscillator networks that return approximat
 
 **4.4 A local record that can be lost (§IX.10).** *Open.* CRISPR spacers are added, recombined and deleted (§3.9). §IX.10 says "Rouw is permanent", while a cell's sequence archive is not. The Thermodynamic Octaaf restricts microscopic information permanence to a global fine-grained description and does not assign a heat cost to coarse-graining alone (*Thermodynamic Octaaf* §3.6). At this Octaaf the spacer may disappear from a cell and its descendants; whether that is a quiet Rouw, a transfer to another holder or simply a loss outside the archive model remains open.
 
-**4.5 "Left alone, a Zelf slows" (§IV.1).** *Constraint, kept at this Octaaf.* *Formal Structure* §II adds where it goes: where no Relatie gives it Greep, "it runs on its own, t⁰ᵢ". At this Octaaf a cell cut off from its tissue does fall back to a pace of its own, but that pace may be faster or slower than the tissue's (§3.11). What it loses for certain is the shared phase and the precision of the whole.
+**4.5 "Left alone, a Zelf loses the quickening of every bond it held across and runs on its own pace" (§IV.1).** *Constraint, kept at this Octaaf.* *Formal Structure* §II adds where it goes: where no Relatie gives it Greep, "it runs on its own, t⁰ᵢ". At this Octaaf a cell cut off from its tissue does fall back to a pace of its own, but that pace may be faster or slower than the tissue's (§3.11). What it loses for certain is the shared phase and the precision of the whole.
 
 ---
 
