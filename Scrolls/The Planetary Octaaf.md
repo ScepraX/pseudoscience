@@ -176,7 +176,7 @@ Earth's magnetic field is made by the motion of liquid iron in its outer core. A
 
 ### 2.5 Where gravity takes over
 
-§VIII.3 follows the residues of bonds up the Octaven and ends: "Where every charge that can cancel has cancelled, only pulls that need no net charge remain": the dispersion pull between neutral molecules, and gravity, "which is Trek itself and reaches furthest", and so rules the largest scales. The chemical Octaaf traced the first of these (*Chemical Octaaf* §2.4). This Octaaf is where gravity takes over.
+§VIII.3 follows the residues of bonds up the Octaven and ends: "Where all that can cancel has cancelled, only faint pulls between neighbours remain, and Trek itself, which reaches furthest and so rules the largest scales": the dispersion pull between neutral molecules, and gravity. The chemical Octaaf traced the first of these (*Chemical Octaaf* §2.4). This Octaaf is where gravity takes over.
 
 **The mechanism.** A small cold body can retain a shape supported by material strength. A larger body develops greater gravitational stress, so part of its solid can creep and relax topography. For a uniform-density sphere,
 
@@ -234,7 +234,7 @@ The cellular Octaaf found a Trouw whose value depends on which member leads, and
 
 ### 3.3 Start: the Moon from a giant impact
 
-§IX.3: "a crossing either way can carry a Relatie past its Vol pole by a Winst, joining a bond or leaving an enmity, and what it holds past that pole reaches its own Drempel and becomes a new Solo". *Formal Structure* §XI makes it a two-step comparison: an excess past the Relatie's Vol pole, held only "until the excess exceeds a Drempel of its own, θ_new: there it becomes a new Solo".
+§IV.3: "A Winst can carry a Relatie past its Vol. What it holds past that pole can reach a Drempel of its own, and so become a new Solo, bound at once to what bore it and born into every Relatie that one belongs to". *Formal Structure* §XI makes it a two-step comparison: an excess past the Relatie's Vol pole, held only "until the excess exceeds a Drempel of its own, θ_new: there it becomes a new Solo".
 
 **The mechanism.** A giant impact is the leading class of explanation, but the canonical Mars-sized impactor, multiple-impact and high-energy synestia variants remain active (Rufu, Aharonson & Perets 2017; Lock et al. 2018). In one simulated class, the impact places molten and vaporised rock into an orbiting disk (Canup & Asphaug 2001). Inside a Roche-scale region, tidal forces inhibit stable clumping; beyond it, disk material can accrete. For fluid bodies, the classical estimate is about 3 Earth radii for lunar-density material, `2.44R(ρ_planet/ρ_moon)^(1/3)` (computed for this entry). Particular N-body simulations can form one large Moon just outside that zone on an order-year timescale (Ida, Canup & Stewart 1997), but the rate and outcome depend on the disk angular momentum, thermodynamics and treatment of vapour.
 
@@ -266,7 +266,7 @@ The cellular Octaaf found a Trouw whose value depends on which member leads, and
 
 - **God: the star.** Sol is Vol: it gives light without needing anything back, as the cosmic Octaaf found for every star (*Cosmic Octaaf* §3.11).
 - **Godin: the cold sky.** Space takes in every photon the planet sends and returns almost nothing: the Lexicon's "principle of endless craving". §VI.2 already names what the planet sends it: "the faint infrared glow every planet returns to the dark".
-- **Medium: the air and the ocean.** They exist as a working climate only while light flows through them from source to sink. §VI.2: Warmte "leaves only towards its Godin, which takes it up". The physics adds that only the difference between source and sink does work; the Speelgoed no longer says so, and *Thermodynamic Octaaf* §4.5 takes that up.
+- **Medium: the air and the ocean.** They exist as a working climate only while light flows through them from source to sink. §VI.2: Warmte "leaves a Medium only towards the Godin of its Octaaf", and "Each Godin takes it up in its own way". The physics adds that only the difference between source and sink does work; the Speelgoed no longer says so, and *Thermodynamic Octaaf* §4.5 takes that up.
 
 **Grade: Correspondence**, as the thermodynamic Octaaf found for every engine (*Thermodynamic Octaaf* §3.11).
 
@@ -276,7 +276,7 @@ The cellular Octaaf found a Trouw whose value depends on which member leads, and
 
 ### 3.6 Tijd: the pacemaker of the ice ages
 
-§IV.1 says that "A Relatie’s own Tijd is inherited by its Leden while the Relatie holds." Earth's orbit has three families of slow rhythm: the precession of perihelion and axis, axial tilt and orbital eccentricity. In the past 450 kyr, Hays, Imbrie and Shackleton (1976) found climate variance concentrated near 23, 42 and 100 kyr and called the orbit a pacemaker. This is a correspondence of repeating pace, not a reading of Tijd as one universal clock. **Grade: Correspondence.**
+§IV.1 says that "A Relatie passes its Tijd on to its Leden, by the Greep it gives each." Earth's orbit has three families of slow rhythm: the precession of perihelion and axis, axial tilt and orbital eccentricity. In the past 450 kyr, Hays, Imbrie and Shackleton (1976) found climate variance concentrated near 23, 42 and 100 kyr and called the orbit a pacemaker. This is a correspondence of repeating pace, not a reading of Tijd as one universal clock. **Grade: Correspondence.**
 
 **Not a copy.** The late-Quaternary 100-kyr climate beat is stronger than a linear calculation from the direct eccentricity forcing would suggest: "an explanation of the correlation between climate and eccentricity probably requires an assumption of nonlinearity" (Hays et al. 1976). Orbital forcing can pace a nonlinear ice-sheet, ocean and carbon system without the climate response reproducing the forcing in amplitude or phase. The Lid answers an inherited rhythm through its own history, thresholds and memory.
 

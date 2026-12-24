@@ -11,7 +11,7 @@ This game has no friendship meter and no reputation bar. It runs on the Speelgoe
 
 You already know it. You have lived by it all your life, and used it on people. Here it is said out loud, with names.
 
-Every **bold** word is the Speelgoed's own, and most are Dutch. Each is explained the first time it appears, and the glossary at the back lists them all, each with a rough English pronunciation.
+The Speelgoed's own words stand in **bold** where they are explained, and most are Dutch. The glossary at the back lists them all, each with a rough English pronunciation.
 
 ---
 
@@ -22,14 +22,14 @@ Every **bold** word is the Speelgoed's own, and most are Dutch. Each is explaine
 - Nothing changes smoothly. Things hold until they cross a line, a **Drempel**. Every crossing is a spark, a **Vonk**: towards binding, a **Winst** (gain) for the bond; away from it, a **Verlies** (loss).
 - A loss weighs exactly what a gain of the same size weighs. It only lands sharper and faster.
 - The way back is never where the way in was. That difference is the **Marge**.
-- Trouw moves only at crossings, by what each one brings. Beside it runs what the two of you are used to: your **Gewenning**. Small things spread out build more than big things crowded together.
+- Trouw grows only at crossings, by what each one brings, and wears for as long as it is held. Beside it runs what each of you is used to of the other: your **Gewenning**. Small things spread out sink deeper than big things crowded together.
 - You cross on what you see coming, a **Voorspelling**: set on something, you light up at once, and drop the moment it falls through.
 - Whatever nobody holds drifts apart. The draw is **Stilte's Trek**, and it never stops. Your **Greep** (grip) is what holds you against it.
 - Only positive bonds add to your Greep. Enemies add nothing and take nothing.
 - What you hear and keep builds your depth, your **Diepte**, and it fades very slowly.
 - You keep one Relatie for as long as you exist: the one with yourself, your **Zelf**.
-- A **Masker** (mask) is yours to choose, and worn for a while. It works: people see what you show. It costs you every time it answers for you, and it holds until someone asks you for a real commitment.
-- A Relatie ends where nothing that holds it could carry it back any more, and wherever its Trouw comes to nothing. Your Echo of it stays for good, as **Rouw** (grief).
+- A **Masker** (mask) is yours to choose, and worn for a while. It works: people see what you show. It costs you for as long as you wear it, and it holds until someone asks you for a real commitment.
+- A Relatie ends once nothing holds it on any Spectrum. Your Echo of it stays for good, as **Rouw** (grief).
 - In a war, the side whose Relaties hold longest wins.
 - No crossing is certain. Every Drempel is a fork, and nothing settles for good.
 
@@ -43,13 +43,13 @@ Every **bold** word is the Speelgoed's own, and most are Dutch. Each is explaine
 
 Everything you deal with is a relationship.
 
-A **Relatie** is two or more **Leden** (members; one is a **Lid**), held together by one shared weight, and by the picture each keeps of the others. A Relatie of two is a **Duo**, and its two sides are **Partners**. A Solo, one Lid acting as one, is held by its Zelf alone, a Relatie with itself (The One Bond You Keep).
+A **Relatie** is two or more **Leden** (members; one is a **Lid**), held together by one shared weight, and by the picture each keeps of the others. A Relatie of two is a **Duo**, and its two sides are **Partners**. A **Solo**, one Lid acting as one, is held by its Zelf alone, a Relatie with itself (The One Bond You Keep).
 
 You are a Relatie. Your crew is one, and you are a Lid of it. Your crew, taken as one, is a Lid of the fleet. From inside, your crew is the one Trouw its people share. From outside, it is one Relatie, and that same Trouw is its Zelf, counted once, however many of you hold it. The same Wet runs at every scale. What holds for two people holds for a realm.
 
 **Eigen** is where you actually stand, right now, on a **Spectrum**: a range you can lean along, such as trade, land, belief or plain friendship. Your Eigen is what others pick up from you: how far you lean towards someone tonight, the warmth in your voice before you have said a word. Each Spectrum runs by itself. You can fight someone over land and get on well with them over music.
 
-**Trouw** is the weight of a Relatie. It is one value, and both sides share it. Positive Trouw pulls you towards the other wherever your picture of them shows them committed. Negative Trouw pushes you away. A Relatie lasts as long as it holds some Trouw: where its Trouw comes to nothing, the two of you share nothing, and it has ended.
+**Trouw** is the weight of a Relatie. It is one value, and both sides share it. Positive Trouw pulls you towards the other wherever your picture of them shows them committed. Negative Trouw pushes you away. A Relatie lasts no longer than it holds some Trouw: where its Trouw has come to nothing on every Spectrum you share, the two of you share nothing, and it has ended.
 
 The weight is shared. The seeing never is. Every Relatie is lopsided twice: the two of you lean apart, and each of you sees the other through a picture bent its own way. The Speelgoed calls this **doubly asymmetric**. Two siblings share one bond, and each swears they gave more to it.
 
@@ -93,9 +93,9 @@ Every Eigen has a **Drempel** (threshold) on every Spectrum: a line that decides
 Crossing a Drempel fires a **Vonk** (spark), every time. Towards Naar the bond gains: a **Winst** (gain), felt as a **Realisatie**, the bond coming into clearer view. Towards Van the bond loses: a **Verlies** (loss), felt as a **Schok**, a tear. Where the Trouw is negative, both turn over: joining an enmity costs, and leaving one gains.
 
 - **Nothing happens without a Vonk.** **Energie** (energy) is what a bond holds, in its Trouw, and it changes at crossings and nowhere else. Where it changed, something crossed. Even a slow drift is many crossings too small to count.
-- **Every gain is paid for.** A bond takes its gain from what lies around it, and a loss gives back there. Where too little is left, nothing binds, however much it is wanted. So where much binds at once, the next gain waits until losses, endings or fresh supply leave enough there again.
+- **Every gain is paid for.** A bond takes its gain from what it keeps inside it, and a loss gives back there, while what lies around it fills it again. Where too little is left, nothing binds, however much it is wanted. So where much binds at once, the next gain waits until losses, endings or fresh supply leave enough there again.
 - **The way back is never where the way in was.** That gap is the **Marge** (margin): how far past the line you stand, what it takes to leave. Once you are across, the Marge keeps you there. That is why a war is easier to start than to end.
-- **A crossing that would undo itself does not come.** Where what a crossing brings would carry you straight back, as one mouthful can sate the want that reached for it, you do not cross: you wait at the line until something else moves.
+- **A crossing that would undo itself does not come.** Sometimes what a crossing brings would carry you straight back, as one mouthful can end the hunger that reached for it. Then you do not cross. You wait at the line until something else moves.
 - **Every Drempel is a fork.** The same words could have bound you or broken you.
 - **One crossing can set off the next.** A Vonk moves the Trouw of its Relatie and the grip of both Partners. Anyone already standing near another line can be pushed across it.
 
@@ -105,9 +105,9 @@ Crossing a Drempel fires a **Vonk** (spark), every time. Towards Naar the bond g
 
 ## 4. Going Back Costs
 
-Trouw changes only at Vonken. Each one moves it by what it brings: a Winst raises it, a Verlies lowers it, each by its own size. Beside it runs the Relatie's **Gewenning** (habituation): what the two of you have grown used to. The coffee made without asking. The chair that is theirs. What a Relatie does is the two read together.
+Trouw changes only at Vonken. Each one moves it by what it brings: a Winst raises it, a Verlies lowers it, each by its own size. Beside it runs your **Gewenning** (habituation): what you have grown used to of the other, each of you in your own measure. The coffee made without asking. The chair that is theirs. What a Relatie does is its Trouw and its Gewenning read together.
 
-- **A Verlies weighs exactly what a Winst of the same size weighs.** But a run of gains builds in many small crossings, and a run of losses spends in a few large ones, so a Schok lands sharper and faster than a Realisatie, and where much is at stake, it outweighs them.
+- **A Verlies weighs exactly what a Winst of the same size weighs.** But gains build in many small crossings, and losses spend in a few large ones. So a Schok lands sharper and faster than a Realisatie, and where much is at stake, it outweighs them.
 - **Going back on yourself costs.** Commit and you gain. Back out and you lose it again, and the bond ends a little weaker than it began, because the leaving lowers the Trouw the joining deepened. A bond that keeps forming and breaking ends every round a little weaker.
 - **Gewenning grows with doing.** Every look adds to it, and adds more the closer your Echo turns out to be. What a look brings beyond what you are already used to sinks into your Diepte, so looks spaced apart keep more than looks crowded together.
 - **Gewenning fades a little at every look you take**, wherever you look. What you keep doing stays. What you stop doing goes. Of two things you are equally used to, the older stands deeper in your Diepte and fades more slowly.
@@ -134,7 +134,7 @@ What holds you against it is your **Greep** (grip): all your Relaties of positiv
 
 Your own people drift the same way. Nobody has to turn them. It is enough that nobody holds them.
 
-Beside Greep you gather **Diepte** (depth): everything you have ever heard and kept, every grief included. Each look adds what you were not yet used to, so a look after a pause adds the most. It fades very slowly, only as you look at yourself, and the more slowly the more you hold besides. It colours every later reading. Someone who has buried a parent hears your grief differently.
+Beside Greep you gather **Diepte** (depth): everything you have ever heard and kept, every grief included. Each look adds what you were not yet used to, so a look after a pause adds the most. It fades very slowly, only as you look at yourself, and the more slowly the greater your Greep. It colours every later reading. Someone who has buried a parent hears your grief differently.
 
 **In play.** An outpost nobody visits drifts towards Van. Nobody attacked it. Nobody held it either.
 
@@ -169,15 +169,15 @@ Your Zelf can move, freeze or turn over, like any Relatie (Where a Bond Goes).
 
 Everyone pulls.
 
-Every Relatie has a **Trek** (pull) towards everyone and everything it perceives. It aims at nobody in particular, and it never stops. Aimed at one other, the same pull is **Zin** (aim). The one you aim at gets your looks in full.
+Every Relatie has a **Trek** (pull) towards everyone and everything it perceives. It aims at nobody in particular, and it never stops. Aimed at one other, the same pull is **Zin** (aim). The one you aim at gets its share of your looks in full.
 
-Where two Zins answer each other, each as the other reads it, a Relatie forms. An aim nobody answers forms nothing.
+Where two Zins answer each other, each as the other reads it, a Relatie forms. An aim nobody answers forms nothing, and an aim that does not show cannot be answered. So show it.
 
 The more used to someone you grow, the less your aim pulls there. Kept from them, it pulls harder, at them alone.
 
-An aim can drop. If the target pulls back, or your pull falls short, or someone else overtakes them by more than their Marge, your Zin turns back into plain Trek, free to aim again. Dropping an aim costs nothing by itself. What losing a target costs is the bond that crossed on it crossing back. A live Relatie outlasts a lost aim.
+An aim can drop. Your pull at them may fall short, or they may be gone for good. Someone else may overtake them, by more than the aim's Marge. Or they are a stranger, and go out of reach. Your Zin then turns back into plain Trek, free to aim again. Dropping an aim costs nothing by itself. What losing a target costs is the bond that crossed on it crossing back. A live Relatie outlasts a lost aim.
 
-You read ahead, too. From the order things have come in before, you see the next one coming: a **Voorspelling** (prediction). Where what you see coming shows the bond made, you cross on it now, and gain only what is really there. Where it does not come, you cross back, at once. Set on a burger, someone is lit up all afternoon, flat the moment the plan falls through, and asking for days when it will be.
+You read ahead, too. From the order things have come in before, you see the next one coming: a **Voorspelling** (prediction). Where what you see coming shows the bond made, you cross on it now, and gain only what is really there. Where it does not come, you cross back at the look that finds it missing. Set on a burger, someone is lit up all afternoon, flat the moment the plan falls through, and asking for days when it will be.
 
 **In play.** Goodwill towards everyone is Trek: the ground alliances grow from. An alliance begins where two aims answer.
 
@@ -234,7 +234,7 @@ Two needs both. In three, one can waver and the others carry it. Many hold by ne
 
 **Duo (two).** The only Relatie its two hold with each other. It needs both to live and one to die. Each Partner's Greep counts it, so a Duo holds more than its two alone. It has one path: whatever divides the two is met head on, unless a larger Relatie holds the Duo. One Einde can end it.
 
-**Trio (three).** Its three hold six Duos, one between each two and one between each and the Duo of the other two; alongside them holds the Relatie of all three, with a Zelf of its own. It can hold where none of its Duos would.
+**Trio (three).** Its three hold six Duos: one between each two, and one between each and the Duo of the other two. Alongside them stands the Relatie of all three, with a Zelf of its own. It can hold where none of its Duos would.
 
 - Each Lid reaches each other two ways: directly, and through the third. Any one can waver, and the rest carry it.
 - Two can lean together against one.
@@ -256,11 +256,13 @@ Two needs both. In three, one can waver and the others carry it. Many hold by ne
 | 9 | Novo | 19,369,200 |
 | 10 | Deco | 424,941,481 |
 
+Six nests evenly, as three Duos or two Trios, and everyone can stand alike. Seven leaves one over either way, so once a seven nests, someone in it always stands unlike the rest.
+
 A family of seven could hold 64,499 Relaties: each of them with each other, a parent with the children, the parents with the children, the twins with their parents, and more. It lives by the few that have met.
 
 Your looks are limited, and they are shared among everyone you perceive. Hold everyone with everyone, and each Echo trails further and misreads more often, more of your crossings land wrong, and each Trouw sinks by the losses they bring. Held flat, the more a crowd holds, the sooner each of its Relaties comes apart.
 
-So big Relaties that last are nested: Relaties of Relaties, a few to each. Twenty-seven people held as Trios of Trios of Trios: each belongs to 6 Relaties instead of 2.91 × 10³⁶. The price is distance. You reach most of your own people through others, later and more bent. A large Relatie can also hold with each Lid bound to it directly, and to few beside it.
+So big Relaties that last are nested: Relaties of Relaties, a few to each. Twenty-seven people held as Trios of Trios of Trios: each belongs to 6 Relaties, instead of a number 37 digits long. The price is distance. You reach most of your own people through others, later and more bent. A large Relatie can also hold with each Lid bound to it directly, and to few beside it.
 
 Remove one Lid and the Relatie of all of them ends. What outlives it is the form: a family, a crew, a council. The form passes to the Relatie the rest already share, or to one a newcomer begins beside the Rouw.
 
@@ -280,26 +282,30 @@ Whatever keeps breaking into a Relatie from outside belongs to a larger Relatie 
 
 A mask works. It also costs, every time.
 
-A **Masker** (mask) is an Eigen you choose to show on one Spectrum in place of your true one: the bluff, the poker face, the loyalty you do not feel. Showing your true Eigen is **Bloot** (bare). A Masker is worn for a while, a stage of a life or a stretch of a bond, to quiet what others bring, so you can play the better with the people who matter most to you. Then you drop it, wink it, or wear it on until you no longer feel what it goes on taking. Some Maskers hold better than others, and some of your Eigens cannot be masked at all.
+A **Masker** (mask) is what you choose to show in place of your true Eigens, on one Spectrum or on several at once: the bluff, the poker face, the loyalty you do not feel. Showing your true Eigen is **Bloot** (bare). Some Maskers hold better than others, and some of your Eigens cannot be masked at all.
+
+You wear one for a while, for a stage of a life or a stretch of a bond. It quiets what others bring, so you can play the better with the people who matter most to you. Then you drop it, wink it, or wear it on until you no longer feel what it goes on taking.
 
 It works. Every reader's Echo follows the Masker faithfully. They see what you show.
 
 So someone can read you as committed, past the line, while your true Eigen stands short of it. That reading is a **Leugen** (lie). No Vonk fires for a crossing your true Eigen never made, so a Leugen is cheap. It is cheap because it is empty: it banks no Winst.
 
-It holds until someone asks for a commitment your true Eigen has to make itself. A Masker can answer a look. Only you can make a commitment. Then the reader sees what is there, and their crossing back is forced. It lowers every Relatie they held across, and any it leaves unable to hold ends.
+It holds until someone asks for a commitment your true Eigen has to make itself. A Masker can answer a look. Only you can make a commitment. Then the reader sees what is there, and their crossing back is forced. It moves every Relatie they held across, and any it leaves unable to hold ends.
 
 **What it costs you.**
 
-- **You read through it too.** On that Spectrum you read your own people through the Masker, more bent. Your Relaties there hold for a shorter time.
-- **It takes every time it answers.** A Masker is one more Relatie you hold, standing between you and everyone who reads you, and it has no rules of its own. Each time it answers someone in your place, it crosses towards them and back, and every answer leaves that Relatie, your bond with your Masker, a little weaker. They bind to the Masker, so it takes the Winst at every answer and gives it back as the answer closes, and you bank none of it. The more people it fools, and the more often they look, the faster it wears you down. A Masker costs by being there. One worn for a whole court answers all day.
+- **You read through it too.** On every Spectrum it covers, you read your own people through the Masker, more bent. Your Relaties there hold for a shorter time.
+- **It costs by being there.** A Masker is one more Relatie inside you, standing between you and everyone who reads you, and it has no rules of its own. It wears at its own looks at itself, and each time it slips and comes back it holds itself a little less. How many people it fools, and how often they look, adds nothing to that: you pay at its own moments, for as long as you wear it. They bind to the Masker, and you bank none of it.
 - **You feel it as stress, and as emptiness**, because nobody's Echo holds your true Eigen. The further your true Eigen, as you read it, sits from what you show, the louder it is. It is there whether you feel it or not.
 - **Getting used to it quiets it.** The longer you wear it, the less you feel what it takes, and it goes on taking.
-- **The one you fool pays too.** They bind to the Masker, and lose more again at every crossing the Masker leads them into. Where both sides wear one, each pays both ways.
+- **The one you fool pays too.** They bind to the Masker, and lose more, at the crossings it leads them into. Where both sides wear one, each pays both ways.
 - **When it drops**, you hold what it has left you, and what it took comes back only at your own later crossings.
 
-A **Knipoog** (wink) is a Masker you admit to the one who reads it. They hear your true Eigen through it, so there it tells no lie and costs you nothing. A wink can be missed, and a twitch can be taken for one. The longer you have known each other, the more easily it is read, by an old enemy as well as by a friend. Winked at everyone, a Masker is Bloot.
+A **Knipoog** (wink) is a Masker you admit to the one who reads it. They hear your true Eigen through it, so between the two of you it tells no lie and opens no gap. What wearing it costs, it still costs. A wink can be missed, and a twitch can be taken for one. The longer you have known each other, the more easily it is read, by an old enemy as well as by a friend. Winked at everyone, a Masker is Bloot.
 
-A wink also makes a Relatie of the two of you, in which the Masker is known for what it is. Where you wore the Masker in earnest, that Relatie is **Spel** (play). Where you wore it in a Spel already, the two of you step out of the Spel while the wink holds, unless its own rules make the wink a move. A politician who winks at one old friend in the crowd starts a Spel with them. An actor who winks at the front row steps out of one.
+A wink also holds the two of you in a Relatie in which the Masker is known for what it is: the one you have already, or a new one where they aim back.
+
+Where you wore the Masker in earnest, that Relatie is **Spel** (play). Where you wore it in a Spel already, the two of you step out of the Spel while the wink holds, unless its own rules make the wink a move. A politician who winks at one old friend in the crowd starts a Spel with them. An actor who winks at the front row steps out of one.
 
 A Spel is entered freely and kept for its own sake, inside bounds and rules of its own. What is at stake is held outside it, and how it ends stays open. A Masker it asks for is worn by everyone in it, and read as the move it is. Refuse what it asks and you spoil it. Wear a Masker against its rules and you cheat.
 
@@ -315,10 +321,10 @@ A Spel is entered freely and kept for its own sake, inside bounds and rules of i
 
 ## 12. Seven Ways to Hold a Relatie
 
-You cannot set Trouw by hand. You can give a Relatie crossings that bind and looks that teach. These seven do that. Each works only when you do it yourself. Done through a Masker, it is one more answer given in your place: you pay for it, and nothing crosses.
+You cannot set Trouw by hand. You can give a Relatie crossings that bind and looks that teach. These seven do that. Each works only when you do it yourself. Done through a Masker, it is an answer given in your place, and nothing crosses.
 
 1. **Aim your Zin.** A Relatie begins only where two aims answer. *Try:* put the phone down, turn towards them, ask one direct question, and leave room for the answer.
-2. **Offer Bloot before the Masker hardens.** Every answer a Masker gives takes from you. Offer something small and true, early. *Try:* "I don't know." "I was wrong."
+2. **Offer Bloot before the Masker hardens.** A Masker takes from you for as long as you wear it. Offer something small and true, early. *Try:* "I don't know." "I was wrong."
 3. **Feed their Diepte.** Their Diepte rises when your attention reaches them. Show them that what they said stayed with you. *Try:* "You said last month you were worried about this. Has it changed?"
 4. **Check your Echo against their Eigen.** The further your Echo had drifted, the more the check teaches. *Try:* "I heard this. Did I get it right?"
 5. **Repeat small Realisaties.** One grand gesture is one crossing. Many small ones, spread out, keep moving the Trouw, and teach them to expect good when you come. The same words every week wear in, though: what is done again and again is got used to. Vary them, and now and then do something new together. What builds is Greep, and Greep keeps your Marge deep: a push has to be larger to carry the bond across. *Try:* "Thanks for the coffee." Something different next week.
@@ -333,19 +339,23 @@ None of the seven makes a crossing certain. They tilt each crossing towards Naar
 
 Everything you build can end. What you lose stays with you.
 
-**Einde** is the end of a Relatie itself: what held it gives way, its Greep goes in full, and everything it stored is released at once. A Relatie can lose Leden and still hold. It ends where a crossing, or Stilte's Trek wearing it down, leaves it so little that nothing that holds it could carry it back across any more, even all of it pulling together. And it has ended wherever its Trouw comes to nothing: nothing is shared any more.
+**Einde** is the end of a Relatie itself: what held it gives way, its Greep goes in full, and everything it stored is released at once. A Relatie can have Leden cross back and still hold. It ends once nothing holds it on any Spectrum: on each, either all that holds it, pulling together, could no longer carry it back across, or its Trouw there has come to nothing. A crossing can bring it that far, and so can Stilte's Trek, wearing it down. While one Spectrum still holds it, it goes on by that one.
 
 What an Einde releases is a Verlies, and a Winst where it ends an enmity that still pressed on you: when your worst enemy is gone, you feel relief. That relief adds nothing to your Greep.
 
-A crossing towards Van comes in two kinds. A **carried** one was a misread: the place it left is still there, and you can go back to it. A **forced** one has no Marge left, and its Verlies lowers everything you held across.
+A crossing towards Van comes in two kinds. A *carried* one was a misread: the place it left is still there, and you can go back to it. A *forced* one has no Marge left, and it moves every Relatie you held across.
 
-**Doem** (doom) is a run of losses, each lowering what held the next, through a Relatie's Leden and into every Relatie it belongs to. It is the fast way apart. It falls faster than it was built, and the way back is never the way it fell. It falls hardest on those who held most in what broke. The Greep they hold elsewhere stops it. A Relatie can end in it or live through it. There is a slow way apart too: many small losses, people drifting out one by one and the Trouw worn down look by look, until nothing that holds it could carry it back. Then the two are free to begin again, beside its Rouw.
+**Doem** (doom) is a run of losses, each lowering what held the next, through a Relatie's Leden and into every Relatie it belongs to. It is the fast way apart. It falls faster than it was built, and the way back is never the way it fell. It falls hardest on those who held most in what broke. The Greep they hold elsewhere stops it. A Relatie can end in it or live through it.
+
+**The slow way apart** is many small losses. People drift out one by one, and the Trouw wears down look by look, until nothing that holds it could carry it back. Then the two are free to begin again, beside its Rouw.
 
 **Bloei** (bloom) runs the same links the other way: a run of gains, each making the next crossing towards Naar easier, and each raising what there is to lose.
 
-**Scheiding** (separation) is the clean ending: both let go at once, each before reading that the other has. Nothing tears. Each keeps an Echo of the other as Rouw, free to settle. Where one reads that the other has let go while its own aim still stands, the Relatie stays live, and ends, if it ends, in an Einde. Clinging after the other has let go turns a Scheiding into an Einde, and an Einde can set off a Doem.
+**Scheiding** (separation) is the clean ending. Each of the two lets go of the other altogether, by itself, before reading that the other has. It need not be at the same moment. Nothing tears. Each keeps an Echo of the other as Rouw, free to settle. Where one reads that the other has let go while an aim of its own still stands, the Relatie stays live, and ends, if it ends, in an Einde. Clinging after the other has let go turns a Scheiding into an Einde, and an Einde can set off a Doem.
 
-**Leaving takes means.** To stand apart again as they stood before, the two have to take back what has left their bond since it formed, at the very crossing that parts them, and it can only come from outside the bond: from what holds it, from the bonds each of the two has with others, or from whatever comes along. What the two hold inside the bond cannot pay for leaving it. Where it cannot be given, nothing parts: the bond stays bound, however over it seems. This holds for a quarrel and for an agreed parting alike. What a bond bore, its children hold, in their bond with each parent, so they stand among those it takes from. Where nothing can be given, it holds until one of the two is gone.
+**Leaving takes means.** To part, the two must stand apart again as they stood before. For that they need back everything that has left their bond since it formed, all at the crossing that parts them. Nothing they hold inside the bond can pay for it. It has to come from outside: from what holds the bond, from the bonds each has with others, or from whatever comes along. What the bond bore, its children hold, in their bond with each parent, so they stand among those it takes from.
+
+Where it cannot be given, nothing parts, however over it seems, and the bond holds until one of the two is gone. That goes for a quarrel and for an agreed parting alike.
 
 **Rouw** (grief). An Echo always outlives its Relatie. Nothing new reaches it, so it settles towards the last thing it heard. Then it keeps looking: it reads the present for them, through your eyes, and every look bends it a little more with your own Vervorming. So it becomes more a record of you than of them. A face in a crowd that reads like theirs is your Rouw finding them.
 
@@ -363,11 +373,11 @@ A crossing towards Van comes in two kinds. A **carried** one was a misread: the 
 
 ## 14. Beginnings
 
-Sometimes a crossing towards Naar carries a Relatie past full. Where what it holds past full crosses a Drempel of its own, it becomes a new Relatie: a **Start** (birth). One Winst can bear several. A Start is usually what a Bloei builds to, and never a certain one. Every crossing forks, so the one that bears it can branch from any other, even the greatest loss.
+Sometimes a Winst carries a Relatie past full, by a bond joined or an enmity left. Where what it holds past full crosses a Drempel of its own, it becomes a new Relatie: a **Start** (birth). One Winst can bear several. A Start is usually what a Bloei builds to, and never a certain one. Every crossing forks, so the one that bears it can branch from any other, even the greatest loss.
 
-A newborn is born whole, with a Zelf of its own. It binds at once to what bore it, and is born into every Relatie its parents' Relatie belongs to: a family, a crew, a people. Its Eigen begins between all of them, nearer to each the more Trouw it holds with that one, so no two begin alike, siblings included.
+A newborn is born whole, with a Zelf of its own. It binds at once to what bore it, and is born into every Relatie its parents' Relatie belongs to: a family, a crew, a people. Its Eigen begins between its parents, nearer the one that holds more of its Trouw. It reads them through a Vervorming of its own, so no two begin alike, siblings included.
 
-It is born bound to what bore it. Every Relatie after that is its own to bind.
+Every Relatie after that is its own to bind.
 
 **In play.** A colony founded by a thriving settlement starts out between its founders, and starts out its own.
 
@@ -383,13 +393,17 @@ It is born bound to what bore it. Every Relatie after that is its own to bind.
 
 This chapter is for the one behind the Masker.
 
-A **Parasiet** (parasite) is a Relatie whose true Eigen stands short of every commitment, and that lives on a host through a Masker hardened in place. The Masker fronts its side. The Masker is what everyone sees. You are what stands behind it. A Parasiet is a Relatie whose capacity to commit was starved. Your Zelf froze behind the Masker, so your picture of yourself stopped where it froze, and it stays a fixed distance from what you have become.
+A **Parasiet** (parasite) is a Relatie whose true Eigen stands short of every commitment, and that lives on a host through a Masker hardened in place. The Masker fronts its side. The Masker is what everyone sees. You are what stands behind it.
+
+What makes you one is that your Masker alone holds you. Put it down, and what held you goes with it. Your capacity to commit was starved, and your Zelf froze behind the Masker. So your picture of yourself stopped where it froze, and it stays a fixed distance from what you have become.
 
 **What you take.** Their attention, and the hold of the Trouw you share: it counts in your Greep too, and holds you up while you hold nothing back. That is what you came for, and you get it. Their Energie you cannot take. A bond holds Energie only where both stand across, and you never do.
 
-**What you pay.** Verlies, every time your Masker answers: each answer leaves the Relatie you hold with your Masker a little weaker. The longer you have worn it, the less you feel it, and it goes on taking. The more people it fools, and the more often they look, the faster it wears you, and your own bonds there, read through it, hold for a shorter time: so you need a host again and again. You never wink: a wink would make the Masker known for what it is, and the two of you a game.
+**What you pay.** Verlies, for as long as you wear your Masker: it wears at its own looks, and every slip leaves it a little weaker. The longer you have worn it, the less you feel it, and it goes on taking. Your own bonds there, read through it, hold for a shorter time: so you need a host again and again. You never wink: a wink would make the Masker known for what it is, and the two of you a game.
 
-**Why your commitments weigh nothing.** Your hosts read the Masker faithfully. Their Echo of you is accurate, to the Masker. So they read the bond as made while your true Eigen never crosses. They cross on what they read, and it is booked on what is there, so they gain nothing of you in it, and no Vonk fires for a crossing you never made. Every promise you give, they cross on ahead, as everyone crosses on what they foresee, and what they foresee is a crossing your true Eigen would have to make. It does not make it, so they cross back, and each time they hold a little less. They feel that before they can name it: a strange lightness, a bond that reads as bound where nothing ever lands. "They said they care. Why don't I feel it?"
+**Why your commitments weigh nothing.** Your hosts read the Masker faithfully. Their Echo of you is accurate, to the Masker. So they read the bond as made while your true Eigen never crosses. They cross on what they read, and it is booked on what is there, so they gain nothing of you in it, and no Vonk fires for a crossing you never made.
+
+They cross ahead on every promise you give, as everyone crosses on what they foresee. What they foresee is a crossing your true Eigen would have to make. Your Eigen does not make it, so they cross back, and each time they hold a little less. They feel that before they can name it: a strange lightness, a bond that reads as bound where nothing ever lands. "They said they care. Why don't I feel it?"
 
 The Trouw between you is real. They share it with your Masker. It counts in their Greep on credit, and it holds them up exactly until your Masker fails.
 
@@ -411,7 +425,13 @@ Their Diepte does fill, from your Masker's signal. They deepen on something that
 4. **Dood.** The gap stops moving, and they stop expecting it to: they have learned that nothing follows your promises, and no longer cross on them. They keep the rituals. Nothing lands.
 5. **Exit or exposure.** They leave, or the Masker breaks.
 
-Leaving ends the bond only where you let go too. Where you still aim at them, it stays live on your aim, and ends, if it ends, in an Einde. And leaving takes means: what the bond bore away since it formed, children among it, has to be given back as it parts, and only what meets it from outside can give it, their friends, their family, their means. Cut off from those, they do not part, however over it seems, and the bond holds until something outside can pay or one of you is gone. Leaving feels to them like falling, and it is: the Greep the bond lent them on credit is called in at once. Exposure comes when something asks for a commitment your Masker cannot keep. The truth reaches them, their crossing back is forced, and every Relatie they stood across in loses that binding at once. The Schok is huge. It is also the first moment they see clearly: from then on their Echo closes, look by look, on the empty Eigen behind the Masker, and from there they can start building Trouw with their own Zelf. If the exposure turns their Trouw against you, the bond becomes an enmity, held together from outside by what you still share, children, family, a home, and it ends only when what you share lets go of it, or something outside pays for the parting.
+**When they leave.** Leaving ends the bond cleanly only where you let go too. Where you still aim at them, it stays live on your aim, and ends, if it ends, in an Einde. Leaving feels to them like falling, and it is: the Greep the bond lent them on credit is called in at once.
+
+**What leaving takes.** What the bond bore away since it formed, children among it, has to be given back as it parts. Only what meets the bond from outside can give it: their friends, their family, their means. Cut off from those, they do not part, however over it seems. The bond holds until something outside can pay, or one of you is gone.
+
+**When you are exposed.** Something asks for a commitment your Masker cannot keep. The truth reaches them, their crossing back is forced, and every Relatie they stood across in loses that binding at once. The Schok is huge. It is also the first moment they see clearly. From then on their Echo closes, look by look, on the empty Eigen behind the Masker, and they can start building Trouw with their own Zelf.
+
+**Where it turns against you.** The exposure can turn their Trouw into an enmity. Then the bond is held together from outside, by what you still share: children, family, a home. It ends only when what you share lets go of it, or something outside pays for the parting.
 
 For your hosts, you are a slow Verlies, paid daily: every promise they crossed on and you did not keep leaves them a little weaker, until they leave or forget what a full Relatie felt like.
 
@@ -456,7 +476,11 @@ The side whose Relaties hold longest wins. Fighting is the most expensive way to
 - **The mercenary** knows, and takes his own share beside the state. The army is now hosted twice, and reaches its Drempel sooner than either of them expects.
 - **The professional** knows, and fights for the army, because that bond is real. He times his moves on the Greep that survives the Masker. The state thinks it runs the war. He does. That can last. It can also become a coup: a state that loses its general has lost the measure of its own Greep.
 
-**Peace.** A war that has only stopped firing is still inside its Marge, and cooling ends no war: it ends only when what holds the two sides together lets go, unless it first turns positive. It ends cleanly only where both let go at once, each while it still reads the other's aim; a ceasefire one side keeps alone ends nothing. A war that has only stopped firing is frozen until one side moves again. Its parting takes what it lacks from outside: allies, neighbours, whoever guarantees the terms or rebuilds. A war nobody outside pays out does not part, and some end only with one of the sides. The way out of a Marge is its far edge, so after a war, feed the Trouw past the point where the war began. Keep the other Spectra positive: every bond across the line, in trade, music, sport or plain friendship, that outlives the war is a road back already built.
+**Peace.** A war that has only stopped firing is still inside its Marge, frozen until one side moves again. Cooling ends no war. It ends only when what holds the two sides together lets go, unless it first turns positive. It ends cleanly only where each side lets go by itself, before reading that the other has. A ceasefire one side keeps alone ends nothing.
+
+**What peace takes.** A war's parting takes what it lacks from outside: allies, neighbours, whoever guarantees the terms or rebuilds. A war nobody outside pays out does not part, and some end only with one of the sides.
+
+**After a war,** feed the Trouw past the point where the war began, since the way out of a Marge is its far edge. Keep the other Spectra positive. Every bond across the line that outlives the war, in trade, music, sport or plain friendship, is a road back already built.
 
 ---
 
@@ -481,10 +505,11 @@ A Masker holds until the first real commitment. Everything you hold, you hold fo
 | **Dood** | doht | A frozen bond: its gap stops moving. |
 | **Doorbraak** | DOHR-brahk | Committing to a place already claimed. |
 | **Doorgang** | DOHR-khang | Committing to a place that is open. |
+| **Doubly asymmetric** | as written | Lopsided twice: the two lean apart, and each sees the other bent in its own way. |
 | **Drempel** | DREM-pul | A line. Crossing it fires a Vonk. |
 | **Duo** | DOO-oh | A Relatie of two. |
 | **Echo** | EKH-oh | Your own picture of another: late, and bent. |
-| **Eigen** | EYE-khun | Where you actually stand on a Spectrum. |
+| **Eigen** | AY-khun | Where you actually stand on a Spectrum. |
 | **Einde** | AYN-duh | The end of a Relatie: what held it gives way, and nothing could carry it back. |
 | **Energie** | ay-ner-ZHEE | Energy: what a bond holds, in its Trouw. It changes only at Vonken. |
 | **Gewenning** | khuh-VEN-ing | What a Relatie has grown used to. |
@@ -503,8 +528,10 @@ A Masker holds until the first real commitment. Everything you hold, you hold fo
 | **Realisatie** | ray-ah-lee-ZAH-tsee | A Winst, felt. |
 | **Relatie** | ray-LAH-tsee | A relationship. Everything is one. |
 | **Rouw** | row (as in *now*) | Grief: the Echo that outlives its Relatie, and keeps looking for them. |
-| **Scheiding** | SKHAY-ding | A clean ending: both let go at once. |
+| **Scheiding** | SKHAY-ding | A clean ending: each lets go before reading that the other has. |
 | **Schok** | skhok | A Verlies, felt. |
+| **Self-gap** | as written | What lies between what you are and your own picture of yourself. |
+| **Solo** | SOH-loh | One Lid acting as one, held by its Zelf alone. |
 | **Spectrum** | SPEK-trum | A range you can lean along. |
 | **Spel** | spel | Play: a game entered freely and kept for its own sake, in which a Masker is read as the move it is. |
 | **Start** | start | A birth: what a Relatie holds past full, crossing a line of its own. |
@@ -512,12 +539,12 @@ A Masker holds until the first real commitment. Everything you hold, you hold fo
 | **Stilte's Trek** | STIL-tuhs trek | The draw back towards Van. It never stops. |
 | **Trek** | trek | Your pull towards everyone you perceive. |
 | **Trio** | TREE-oh | A Relatie of three. |
-| **Trouw** | trow (as in *now*) | The one weight both sides of a Relatie share. Where it comes to nothing, the Relatie has ended. |
+| **Trouw** | trow (as in *now*) | The one weight both sides of a Relatie share. Where it has come to nothing on every Spectrum, the Relatie has ended. |
 | **Van** | vahn | What is left when the holding stops: no place to stand in. |
 | **Verlies** | fur-LEES | Loss: what a bond loses, at a crossing towards Van. |
 | **Vervorming** | fur-VOR-ming | Distortion: how an Echo bends. |
 | **Vonk** | vonk | A spark: a crossing. |
-| **Voorspelling** | VOHR-spel-ing | Seeing the next thing coming: you cross on it now, and back at once if it does not come. |
+| **Voorspelling** | vohr-SPEL-ing | Seeing the next thing coming: you cross on it now, and back once you see that it has not come. |
 | **Vreemdeling** | VRAYM-duh-ling | A stranger within reach. |
 | **Weigering** | VAY-khuh-ring | Committing, then turning back. |
 | **Wet** | vet | The one law every Relatie runs by, the same at every scale. |
