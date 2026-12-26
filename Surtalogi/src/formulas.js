@@ -2,6 +2,8 @@ import {
   eigenMotion,
   eigenValueAt,
   crossingMoment,
+  passingMoment,
+  sideAt,
   weightedCrossingMoment,
   positivePart
 } from "./math.js";
@@ -143,8 +145,10 @@ export function fadeGewenning(value, fade) {
   return (1 - fade) * value;
 }
 
-export function fadeDiepte(value, fade) {
-  return (1 - fade) * value;
+// Formal Structure §II, Gewenning and Diepte: z_ij ← ( 1 − κ_z ) · z_ij, κ_z
+// the less the greater its holder's Greep; slowing is by how much less.
+export function fadeDiepte(value, fade, greep = 0, slowing = 0) {
+  return (1 - fade / (1 + slowing * greep)) * value;
 }
 
 // Formal Structure §III, Zin: Dᵢ·π̂ᵢⱼ·ζᵢⱼ, with ζ falling as Ẑ + ẑ grows.
@@ -156,7 +160,8 @@ export function zinStrength({ trek, reach, gewenning, diepte, decay }) {
 
 // Formal Structure §IV, Waarneming: one Spectrum's term of
 // χᵢⱼ = Σ_C Dᵢ,C·πᵢⱼ·ζᵢⱼ·wᵢ,C, with Dᵢ,C in full where its Zin aims at j on C;
-// wᵢ,C = 1 where it aims at none on C, and J_ii / Jᵢ where it aims at another.
+// wᵢ,C = 1 where it aims at none on C, and J_ii / Jᵢ where it aims at another,
+// nothing where its Zelf gives it no Greep.
 export function lookClaim({
   trek,
   reach,
@@ -168,7 +173,7 @@ export function lookClaim({
   greep
 }) {
   if (aim === "this") return trek * reach;
-  const w = aim === "none" ? 1 : greep > 0 ? greepZelf / greep : 1;
+  const w = aim === "none" ? 1 : greepZelf > 0 ? greepZelf / greep : 0;
   return zinStrength({ trek, reach, gewenning, diepte, decay }) * w;
 }
 
@@ -181,6 +186,8 @@ export {
   eigenMotion,
   eigenValueAt,
   crossingMoment,
+  passingMoment,
+  sideAt,
   weightedCrossingMoment,
   positivePart
 };

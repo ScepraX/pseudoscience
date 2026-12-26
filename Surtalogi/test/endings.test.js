@@ -86,25 +86,90 @@ test("§XII, Einde: a Duo that can no longer hold ends, each Partner keeping its
   assert.ok(Math.abs(veld.read().octaven.General.snapshot.closure) < 1e-9);
 });
 
-test("§XIII: a Rouw is permanent, takes in nothing after the last signals, and leans its keeper's Zelf", () => {
-  const declaration = makeDeclaration();
-  declaration.octaven[0].vorming = structuredClone(VORMING);
-  const duo = declaration.relaties.find((relatie) => relatie.naam === "AB");
-  duo.spectra.Band.leeg = 0.1;
-  duo.spectra.Band.trouw = 0.2;
-  const records = [];
-  const veld = Veld.open(declaration, { logger: { record: (record) => records.push(record) } });
-  veld.advanceTo(3);
+test("§XIII: a Rouw never fades, takes in nothing of the present, and waits where no look reads it alike", () => {
+  // A and B end here and aim at none again, so each keeps the one Rouw.
+  const declaration = room(["A", "B", "AB"], (d) => {
+    for (const relatie of d.relaties) relatie.waarden.thetaA = 1e6;
+    const duo = d.relaties.find((relatie) => relatie.naam === "AB");
+    Object.assign(duo.spectra.Band, { leeg: 0.1, trouw: 0.2 });
+    duo.spectra.Band.zijden.A = { echo: 0.5, Z: 0.4, z: 0.7 };
+  });
+  const { veld, records } = run(declaration, 3);
   const ended = records.find((record) => record.kind === "einde" && record.relatie === "AB");
-  const kept = veld.read("A").rouw.find((rouw) => rouw.of.includes("B"));
-  assert.equal(kept.spectra.Band.trouw, 0.2);
-  assert.ok(kept.until > ended.moment);
-  veld.advanceTo(30);
-  const later = veld.read("A").rouw.find((rouw) => rouw.of.includes("B"));
-  assert.ok(later, "a Rouw is never let go");
+  assert.ok(ended);
+  const kept = veld.read("A").rouw;
+  assert.deepEqual(kept.map((rouw) => rouw.of), ["B"]);
+  assert.ok(Math.abs(kept[0].until - ended.moment - Math.hypot(0.3, 0.1) / 1.2) < 1e-12, "its last signal is still to come");
+  veld.advanceTo(40);
+  const [later, ...others] = veld.read("A").rouw;
+  assert.equal(others.length, 0);
+  // What it holds stands as the ending left it, however often its keeper has
+  // looked at others and at itself since.
+  for (const held of ["trouw", "Z", "z"]) assert.equal(later.spectra.Band[held], kept[0].spectra.Band[held]);
   assert.equal(later.spectra.Band.trouw, 0.2);
-  // An ended Relatie born at the opening stays declared, holding nothing.
+  assert.ok(later.spectra.Band.Z > 0.35 && later.spectra.Band.z > 0.6);
+  // Its Echo and its signal move only at a look that reads one alike with it.
+  const looked = (from) => records.filter((record) => record.kind === "look" && record.moment > from).length;
+  const before = looked(0);
+  veld.advanceTo(41);
+  if (looked(0) === before) assert.deepEqual(veld.read("A").rouw, [later]);
+  // An ended Relatie its opening declared stays declared, holding nothing.
   assert.equal(veld.read().relaties.AB.state, "ended");
+});
+
+test("§XII, Scheiding: two part where each lets go while it still reads the other's aim, and one alone parts nothing", () => {
+  // A and B aim at each other. C comes to stand beside A, and D beside B:
+  // each turns to its own newcomer before it can read that the other has.
+  const parting = (comers) => {
+    const declaration = room(["A", "B", "AB"], (d) => {
+      d.octaven[0].waarden.kMed = 0;
+      const [a, b, duo] = d.relaties;
+      const [c, e] = [a, b].map((relatie, index) => ({ ...structuredClone(relatie), naam: "CD"[index] }));
+      a.plaats = { x: 0, y: 0 };
+      b.plaats = { x: 0.8, y: 0 };
+      c.plaats = { x: -40, y: 0 };
+      e.plaats = { x: 40, y: 0 };
+      d.relaties = [a, b, c, e, duo];
+      for (const relatie of [a, b, c, e]) {
+        Object.assign(relatie.waarden, { ups: 1e-9, thetaPi: 0.1, thetaA: 0.05 });
+        Object.assign(relatie.spectra.Band, { eigen: 1.3, leeg: 1, trouw: 0.3, zelfEigen: 0.3, zelfEcho: 1.3 });
+      }
+      c.waarden.thetaA = 1e6;
+      e.waarden.thetaA = 1e6;
+      Object.assign(duo.spectra.Band, { trouw: 0.3, zelfEigen: 0.3, zelfEcho: 1.3 });
+      for (const lid of ["A", "B"]) duo.spectra.Band.zijden[lid] = { echo: 1.3, Z: 0, z: 0 };
+    });
+    const { veld, records } = run(declaration, 10);
+    assert.deepEqual(["A", "B"].map((name) => veld.read(name).spectra.Band.zin), ["B", "A"]);
+    veld.writeMany([
+      { relatie: "C", value: { plaats: { x: -0.1, y: 0 } } },
+      { relatie: "D", value: { plaats: { x: 0.9, y: 0 } } }
+    ].slice(0, comers));
+    veld.advanceTo(30);
+    return {
+      veld,
+      parted: records.filter((record) => record.kind === "scheiding"),
+      turned: records.filter((record) => record.moment > 10 && record.what.quantity === "Zin")
+    };
+  };
+
+  const both = parting(2);
+  assert.deepEqual(both.parted.map((record) => record.what.ended), [["AB"]]);
+  // They part as the later of the two lets go.
+  assert.deepEqual(both.turned.map((record) => record.relatie).sort(), ["A", "B"]);
+  assert.equal(both.parted[0].moment, both.turned[1].moment);
+  assert.deepEqual(["A", "B"].map((name) => both.veld.read(name).spectra.Band.zin), ["C", "D"]);
+  for (const [name, other] of [["A", "B"], ["B", "A"]]) {
+    assert.deepEqual(both.veld.read(name).rouw.map((rouw) => rouw.of), [other]);
+    assert.equal(both.veld.read(name).state, "live");
+  }
+
+  // Where C alone comes, A lets go by itself, B reads it and still aims, and
+  // their Relatie stands.
+  const one = parting(1);
+  assert.equal(one.parted.length, 0);
+  assert.deepEqual(["A", "B"].map((name) => one.veld.read(name).spectra.Band.zin), ["C", "A"]);
+  assert.equal(one.veld.read("AB").state, "live");
 });
 
 test("§XIII, Reïncarnatie: an ended Solo's Zelf-Rouw rests in the Medium, and a forming binds its share", () => {
@@ -130,12 +195,62 @@ test("§XIII, Reïncarnatie: an ended Solo's Zelf-Rouw rests in the Medium, and 
   assert.ok(resting.spectra.Band.trouw <= 0.2 + 1e-12);
 });
 
+test("§XII, Einde: one that has ended reads no one any more, while its last is still on its way", () => {
+  // A ends at the first look its quick Zelf takes at itself. What it left
+  // before that goes on reaching B for some three moments.
+  const declaration = room(["A", "B"], (d) => {
+    const a = d.relaties.find((relatie) => relatie.naam === "A");
+    Object.assign(a.waarden, { t0: 20, lam0: 1e-3 });
+    Object.assign(a.spectra.Band, { leeg: 0.1, trouw: 0.2 });
+    d.octaven[0].medium.speed = 0.1;
+  });
+  const { records } = run(declaration, 3);
+  const einde = records.find((record) => record.kind === "einde" && record.relatie === "A");
+  assert.ok(einde, "A cannot hold and must end");
+  const since = records.filter((record) => record.moment > einde.moment);
+  assert.ok(since.some((record) => record.kind === "look" && record.relatie === "B" && record.what.at === "A"));
+  assert.deepEqual(since.filter((record) => record.relatie === "A"), []);
+});
+
+test("§XIII: a Zelf that held unlike signs leaves a Zelf-Rouw of each, and a forming binds both", () => {
+  const declaration = makeDeclaration({ spectra: ["Band", "Pace"] });
+  declaration.octaven[0].vorming = structuredClone(VORMING);
+  declaration.octaven[0].medium.outside = 40;
+  declaration.relaties = declaration.relaties.slice(0, 3);
+  const [a, ...others] = declaration.relaties;
+  // A stands far off and can hold itself across on neither Spectrum, so it
+  // ends at the first look its quick Zelf takes at itself.
+  a.plaats = { x: 40, y: 40 };
+  a.waarden.t0 = 20;
+  Object.assign(a.spectra.Band, { leeg: 0.1, trouw: 0.2 });
+  Object.assign(a.spectra.Pace, { leeg: 0.1, trouw: -0.2 });
+  for (const relatie of others) {
+    relatie.waarden.thetaA = 1e-9;
+    relatie.waarden.ups = 1e-6;
+    for (const spectrum of Object.values(relatie.spectra)) spectrum.leeg = 0.8;
+  }
+  const { veld, records } = run(declaration, 8);
+  const einde = records.find((record) => record.kind === "einde" && record.relatie === "A");
+  assert.ok(einde);
+  const forming = records.find((record) => record.kind === "forming" && record.moment > einde.moment);
+  assert.ok(forming, "B and C form after A has ended");
+  assert.deepEqual(forming.what.zelfRouw, ["positive", "negative"]);
+  const share = forming.what.warmte / (40 + 20);
+  const [positive, negative] = veld.read(forming.relatie).rouw.map((rouw) => rouw.spectra);
+  assert.ok(Math.abs(positive.Band.trouw - 0.2 * share) < 1e-12);
+  assert.ok(Math.abs(negative.Pace.trouw + 0.2 * share) < 1e-12);
+  assert.deepEqual([positive.Pace.trouw, negative.Band.trouw], [0, 0]);
+});
+
 test("a Veld whose Relaties formed saves and loads with them", () => {
-  const { veld, records } = run(room(), 3);
-  const forming = records.find((record) => record.kind === "forming");
+  // Saved as it forms, before any Vonk of its own could end it.
+  const veld = Veld.open(room());
+  let forming = null;
+  veld.onRecord((record) => { forming ??= record; }, "forming");
+  while (!forming && veld.moment < 20) veld.advance(0.05);
   assert.ok(forming);
   const saved = veld.save();
-  assert.equal(saved.born.length >= 1, true);
+  assert.deepEqual(saved.born.map((relatie) => relatie.naam), [forming.relatie]);
   const loaded = Veld.load(JSON.parse(JSON.stringify(saved)), { wetten: [SpeelgoedWet] });
   assert.deepEqual(loaded.read(), veld.read());
   loaded.advanceTo(6);

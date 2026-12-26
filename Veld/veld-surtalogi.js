@@ -433,6 +433,7 @@ export class Field {
           if (owner?.kind === "duo") {
             this.stats.eindes += 1;
             owner.state = "ended";
+            owner.ended = "einde";
             this.events.push({ kind: "end", duo: owner, cause: "einde", paid: what.paid ?? 0 });
           } else if (owner) {
             for (const ended of what.ended ?? []) {
@@ -440,6 +441,7 @@ export class Field {
               const duo = this.views.get(ended);
               if (!duo) continue;
               duo.state = "ended";
+              duo.ended = "partner";
               this.stats.partners += 1;
               this.events.push({ kind: "end", duo, cause: "partner", departed: owner });
             }
@@ -453,6 +455,7 @@ export class Field {
           if (owner) {
             this.stats.scheidingen += 1;
             owner.state = "ended";
+            owner.ended = "scheiding";
             this.events.push({ kind: "end", duo: owner, cause: "scheiding", paid: what.paid ?? 0 });
           }
           break;

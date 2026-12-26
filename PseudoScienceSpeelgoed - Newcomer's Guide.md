@@ -323,7 +323,7 @@ A Spel is entered freely and kept for its own sake, inside bounds and rules of i
 
 You cannot set Trouw by hand. You can give a Relatie crossings that bind and looks that teach. These seven do that. Each works only when you do it yourself. Done through a Masker, it is an answer given in your place, and nothing crosses.
 
-1. **Aim your Zin.** A Relatie begins only where two aims answer. *Try:* put the phone down, turn towards them, ask one direct question, and leave room for the answer.
+1. **Aim your Zin.** A new Relatie begins where two aims answer. *Try:* put the phone down, turn towards them, ask one direct question, and leave room for the answer.
 2. **Offer Bloot before the Masker hardens.** A Masker takes from you for as long as you wear it. Offer something small and true, early. *Try:* "I don't know." "I was wrong."
 3. **Feed their Diepte.** Their Diepte rises when your attention reaches them. Show them that what they said stayed with you. *Try:* "You said last month you were worried about this. Has it changed?"
 4. **Check your Echo against their Eigen.** The further your Echo had drifted, the more the check teaches. *Try:* "I heard this. Did I get it right?"
@@ -437,13 +437,13 @@ For your hosts, you are a slow Verlies, paid daily: every promise they crossed o
 
 **How you are found.** Reading cannot find you. Their Echo follows your Masker faithfully, so, read against what you show, nothing is missing. What gives you away is what is absent: no crossing on your side where one should have been, promises that never come true, no mending from your side, a history kept by one, and a gap in giving that never moves.
 
-Then comes the test: a commitment small enough that they survive its failure, and large enough that your Masker cannot fake it. Someone who is only shy, hurt or slow makes the crossing, however late. You cannot. Nothing fires on your side, and the absence is the evidence.
+Then comes the test: a commitment small enough that they survive its failure, and large enough that your Masker cannot fake it. Someone who is only shy, hurt, slow or short of means for now makes the crossing, however late. You cannot. Nothing fires on your side, and the absence is the evidence. They need not be the first to ask: those you failed before can tell them.
 
 Every commitment you cannot keep is that test, failed in front of them. Whoever notices the pattern has found you.
 
-**How it ends.** When a Relatie with you ends, what you grieve is what they gave you. Then you look for a new host. Or you turn inwards and find the emptiness every Masker leaves, your true Eigen held by nobody's Echo, and your own Zelf frozen, unable to form a Bloot Relatie, because that capacity was starved long ago.
+**How it ends.** When a Relatie with you ends, what you grieve is what they gave you. Then you look for a new host. Or you turn inwards and find the emptiness a Masker leaves that winks at nobody, your true Eigen held by nobody's Echo, and your own Zelf frozen, forming no Bloot Relatie for as long as it stays so, because that capacity was starved long ago.
 
-Every Drempel has two sides. A Masker and an Eigen can trade places either way. Usually the Eigen steps forward and the Masker falls. Rarely, the Masker comes true: where your Zelf can carry what it shows, your true Eigen follows it across, and makes the crossings it only ever promised. Then the debt is paid instead of called in. It is rare. Nobody waits for it, and nobody can rule it out.
+Every Drempel has two sides. A Masker and an Eigen can trade places either way. Usually the Eigen steps forward and the Masker falls. Rarely, the Masker comes true: where your Zelf can carry what it shows, your true Eigen follows it across, and makes the crossings it only ever promised. Then the debt is paid instead of called in. And a crossing in another Relatie you hold can set your Zelf moving again: something you truly achieved, a new bond that lasts, an illusion you lost. Nobody should wait for either, and nobody can rule them out.
 
 ---
 
@@ -455,7 +455,7 @@ War runs on the same Wet as everything else: the same Relaties, between two side
 - **Easier to start than to end.** The push into war is smaller than the push out. That difference is the war's Marge. Putting back the old conditions leaves the war running.
 - **The deciding line is inside each side.** When general and army, or soldier and cause, are forced back across their Drempel and nothing that holds it could carry it back, that Relatie ends. The army still exists. It no longer holds. The side whose inside gives way first loses, and it gives way all at once: each fall forces the next, a Doem, so an army falls faster than it was built. Greep sets the clock.
 - **Fighting spends Greep.** A forced crossing back lowers the Trouw the crossing over deepened, so a bond broken and formed again ends every round a little weaker. Moving Eigens outrun the Echoes tracking them, so crossings land wrong, each a Verlies. Trouw sinks, Greep falls, and the clock runs faster. An army can lose a war without losing a battle.
-- **The enemy adds nothing to your Greep and takes nothing from it.** War costs what it takes from your own Relaties: the attention, the Energie, and the people lost, whose Rouw feeds Diepte and adds nothing to Greep. It pays only by turning positive, or by removing a threat. Its end is a gain, felt as relief, but no hold: it leaves a Rouw that leans each side away from the other.
+- **The enemy adds nothing to your Greep and takes nothing from it.** War costs what it takes from your own Relaties: the attention, the Energie, and the people lost, whose Rouw feeds Diepte and adds nothing to Greep. It can pay by turning positive, by removing a threat, or by what you take, for as long as you hold that down. Its end is a gain, felt as relief, but no hold: it leaves a Rouw that leans each side away from the other.
 
 The side whose Relaties hold longest wins. Fighting is the most expensive way to find out which side that is.
 
@@ -468,7 +468,7 @@ The side whose Relaties hold longest wins. Fighting is the most expensive way to
 - **Leave a cornered enemy a way out.** Cornered, it can leave only the hard way, so it holds longer, and every blow you land carries its soldiers towards what holds them: its Greep rises. Given a way out, it drifts towards Van on its own.
 - **Take the army whole.** Destroying it leaves Rouw in every survivor, colouring how they read you for life.
 - **Lead Bloot.** A general who wears a Masker gives his army an Echo of the Masker, and it reads itself as bound while it is not. At the first commitment the Masker cannot keep, every Schok lands at once, and the army's Greep goes with them.
-- **Bind before you need to.** Nothing built during a war holds like what was built before it.
+- **Bind before you need to.** What holds you when the pressure comes is what was bound before. A war binds too, but only those who stand in it side by side.
 
 **The Parasiet on the throne.** The hardest case is a state that is a Parasiet: a Masker of noble cause, spending its army to keep its own Greep. Everything the army does can be sound, and the war still serves nothing that survives the Masker. Such a state asks for commitments it cannot sustain, offensives it cannot supply and support that never arrives. Every one of those is a test it fails. Its generals come in three kinds:
 
@@ -476,9 +476,9 @@ The side whose Relaties hold longest wins. Fighting is the most expensive way to
 - **The mercenary** knows, and takes his own share beside the state. The army is now hosted twice, and reaches its Drempel sooner than either of them expects.
 - **The professional** knows, and fights for the army, because that bond is real. He times his moves on the Greep that survives the Masker. The state thinks it runs the war. He does. That can last. It can also become a coup: a state that loses its general has lost the measure of its own Greep.
 
-**Peace.** A war that has only stopped firing is still inside its Marge, frozen until one side moves again. Cooling ends no war. It ends only when what holds the two sides together lets go, unless it first turns positive. It ends cleanly only where each side lets go by itself, before reading that the other has. A ceasefire one side keeps alone ends nothing.
+**Peace.** A war that has only stopped firing is still inside its Marge, frozen until one side moves again. A war that has only cooled has not ended. While any of the hostility is left, it ends only when what holds the two sides together lets go, unless it first turns positive. It ends cleanly only where each side lets go by itself, before reading that the other has. A ceasefire one side keeps alone ends nothing.
 
-**What peace takes.** A war's parting takes what it lacks from outside: allies, neighbours, whoever guarantees the terms or rebuilds. A war nobody outside pays out does not part, and some end only with one of the sides.
+**What peace takes.** A war's parting takes what it lacks from outside: allies, neighbours, whoever guarantees the terms or rebuilds. What they only ask for gives it nothing. A war nobody outside pays out does not part, and some end only with one of the sides.
 
 **After a war,** feed the Trouw past the point where the war began, since the way out of a Marge is its far edge. Keep the other Spectra positive. Every bond across the line that outlives the war, in trade, music, sport or plain friendship, is a road back already built.
 

@@ -10,6 +10,8 @@ By Mark Joseph Antonius Knippenberg / ScepraX.
 
 §V.1 says that "a biosphere with no Warmte to take, neither what Sol’s Licht leaves there nor the Earth’s own, is a frozen Stilte", and §VI.2 names the Warmte a Winst takes: "Sol’s Licht warming the ground, where none of the ground’s Relaties keeps it". Between the living Octaven and the cosmic one sits the body that makes both of those sentences true: a planet. What this Octaaf reads as one is the planet as a whole. Its Relaties are the bonds that hold a planet together and keep it changing: between the planet and its star, between ice and open water, between ocean basins, between the core and its magnetic field, and between the planet and itself.
 
+**An Octaaf in name.** The Speelgoed counts no planet among its Octaven. *Weefsel* §XX calls rock "a level of nesting of the Atom Octaaf", and *Mensen en Parasieten* §IX reads the weather as "a level of nesting, as every Relatie is that holds no God and Godin of its own". This document uses the word for the scale it reads. The weather itself has that chapter of the Speelgoed; here stands what has been measured of the body it moves over.
+
 ### 0.1 What this document is
 
 Like the other Octaven, this document is an **Instantie (⚙)**. It supplies the open quantities of *Formal Structure* §XIV with values taken from science, then checks whether the shape the Speelgoed fixes survives. Where the two disagree, the disagreement is reported in §4 rather than smoothed over.
@@ -18,11 +20,11 @@ Earth is the worked example, because it is the planet measured best. But every g
 
 Five features set this Octaaf apart:
 
-1. **A planet's temperature is an Echo of its star.** The simplest climate model is the Echo filter of *Formal Structure* §II, and the weather is its Vervorming (§2.1).
-2. **Climate can have multiple poles.** Ice–albedo feedback gives energy-balance models hysteresis; Earth's geological record supports deep glaciations, with the degree of global ice still an interpretation (§2.2).
-3. **The second pole can be steam.** A water-rich planet can reach an outgoing-radiation ceiling, but the threshold depends on gravity, humidity, clouds and composition. One 3-D model finds a stable "steam Earth" branch as well as an ocean branch (§2.3).
-4. **Dynamo polarity has two symmetric signs.** Geodynamo reversals arise from nonlinear fluid dynamics, and a planetary field weakens when core power can no longer sustain it (§2.4).
-5. **Gravity can take over shape.** The potato-to-sphere transition depends on radius, density, temperature and material strength; it is a material-specific threshold, not one size for all bodies (§2.5).
+1. **A planet's temperature is an Echo.** The simplest climate model is the Echo filter of *Formal Structure* §II, and the weather is its Vervorming. The Earth's Echo now runs behind: it takes in more than it gives back (§2.1).
+2. **A climate can have more than one pole.** Ice brings cold, and cold brings ice. Rocks tell of a time when ice reached the tropics and stayed for some 57 million years (§2.2).
+3. **The other pole can be steam.** A planet with an ocean can shed only so much heat. What lies past that depends on gravity, clouds and air, and in one model a steam Earth would last under today's Sun (§2.3).
+4. **A compass has two poles that mirror each other.** The Earth's magnetic field has turned over many times, and it lasts only while something keeps the core moving (§2.4).
+5. **Gravity can take over shape.** Small bodies keep the shape they were broken into. Past a few hundred kilometres gravity makes them round, and where that happens depends on what they are made of (§2.5).
 
 ### 0.2 Grades
 
@@ -70,17 +72,18 @@ The equations of §2 and §3 take a small set of planetary quantities. Earth's v
 
 | Speelgoed (section) | Value at this Octaaf | Grade | Here |
 |---|---|---|---|
-| Echo filter: τ, δ, υ (*Formal Structure* §II) | Energy balance of a planet; the ocean as Ontspanning; weather as Vervorming | Identity (linearised) | §2.1 |
-| Drempel θ and Marge η (§II.2; *Formal Structure* §VI; Lexicon) | Ice and open water: multiple branches in a hysteretic climate model; deep Neoproterozoic glaciation | Correspondence (computed, measured) | §2.2 |
+| Echo filter: τ, δ, υ (*Formal Structure* §II) | Energy balance of a planet; the ocean as Ontspanning; weather as Vervorming; the Earth's energy imbalance as its Echo-gap | Identity (linearised) | §2.1 |
+| Drempel θ and Marge η (§II.2; *Formal Structure* §VI; Lexicon) | Ice and open water: multiple branches in a hysteretic climate model; a glaciation of some 57 million years | Correspondence (computed, measured) | §2.2 |
 | Drempel θ (§II.2) | The runaway greenhouse: a ceiling on outgoing heat; ocean Earth and steam Earth | Constraint + Correspondence | §2.3 |
 | Drempel, Wijk, Stilte's Trek "never off" (§III; *Formal Structure* §II; *Formal Structure* §VI) | The geodynamo: two symmetric signs, irregular reversals and a weakening field as the driving source fails | Constraint (symmetry) + Correspondence (measured) | §2.4 |
 | What a Relatie leaves over (§VIII.3) | The material- and temperature-dependent transition in which gravity relaxes a body's shape | Correspondence (computed) | §2.5 |
-| Trouw y (§II.2; *Formal Structure* §II) | The overturning flow between two ocean basins, set by the basins' own difference | Correspondence | §3.1 |
-| Zelf (§VII.4) | The carbonate–silicate thermostat; the habitable zone | Correspondence | §3.2 |
+| Trouw y (§II.2; *Formal Structure* §II) | The overturning flow between two ocean basins, set by the basins' own difference; its hysteresis in a full climate model | Correspondence | §3.1 |
+| Zelf (§VII.4) | The carbonate–silicate thermostat, and how far temperatures have wandered under it; the habitable zone | Correspondence (measured) | §3.2 |
 | Start (§IX.3; *Formal Structure* §XI) | The Moon from a giant impact | Correspondence | §3.3 |
 | Rouw and Diepte (§IX.10; §II.2) | The magnetic stripes of the sea floor; Venus's deuterium | Correspondence (measured) | §3.4 |
-| Triniteit (§III) | Star, cold sky, and the air and ocean between them; a second engine inside | Correspondence | §3.5 |
-| Tijd (§IV.1; *Formal Structure* §II) | The rhythm of the ice ages, taken from the rhythms of Earth's orbit | Correspondence | §3.6 |
+| Triniteit (§III; *Weefsel* §XX; *Mensen en Parasieten* §IX) | None of its own: a level of nesting between Sol and the dark, with the air and the sea between them and a second fire inside | Correspondence | §3.5 |
+| Tijd (§IV.1; *Formal Structure* §II) | The rhythm of the ice ages, taken from the rhythms of Earth's orbit, and changed once without them | Correspondence (measured) | §3.6 |
+| Life remakes the rock (*Weefsel* §XX) | Most kinds of mineral on Earth may be there because something lived | Correspondence (estimated) | §3.7 |
 
 ---
 
@@ -112,6 +115,8 @@ where F is a change in the energy arriving, λ the net feedback parameter (how m
 
 **The numbers.** A doubling of CO₂ gives an effective radiative forcing near 3.93 W/m², while the assessed equilibrium climate sensitivity is about 3 °C, with a likely range 2.5–4 °C (Forster et al. 2021). The ratio is an effective `λ` near 1.3 W/m² per K; AR6's process assessment gives a net feedback parameter of `−1.16` with a range `−1.81` to `−0.51` W/m² per K. For an ocean mixed layer 50–100 m deep over 71% of the globe, `τ = C/|λ|` is of order 4–8 years (computed for this entry). The deep ocean adds a multi-decadal to millennial tail. The light-travel delay is about eight minutes for Earth, far shorter than this thermal relaxation.
 
+**The gap is being measured.** The left side of the equation is the heat the planet is gaining, N = C·dT′/dt, so that N = λ·(x − E): the imbalance at the top of the air is the Echo-gap times λ. Satellites read it. In the first ten years of this century the Earth took in 0.5 ± 0.2 W/m² more than it gave back, and in the last ten years of the record 1.0 ± 0.2 (Loeb et al. 2024). With λ near 1.3 that is a gap of about 0.4 °C, and then of about 0.8 (computed for this entry): the warming still to come if everything that acts on the planet stood still. The Echo follows, and what it follows has been drawing away from it. *Mensen en Parasieten* §IX.2 says it of the planet's books: "what it does not give back, it keeps".
+
 **The weather is the Vervorming.** Hasselmann showed that a slow climate driven by fast, random weather behaves like this filter. The ocean adds up the weather's random pushes, and the result is slow, wandering variability even when nothing outside changes (Hasselmann 1976). §II.2: an Echo's "imperfection is load-bearing: every variation in the Veld enters through it". At this Octaaf that imperfection is why no two years are alike. **Grade: Identity.**
 
 **Other planets.** The relaxation `C/λ` is the linear response time for a particular heat reservoir and feedback regime. A planet with deep, well-coupled oceans can respond on longer scales; a dry planet with thin air can follow radiative forcing more quickly. The real response can have several timescales as heat moves through ocean and ice. Stellar flux S falls with the inverse square of distance and changes with the star's age (§3.2).
@@ -136,7 +141,7 @@ With ε = 0.62, this produces a warm branch near 288 K, a frozen branch near 246
 
 That model band has the **Marge** shape: "A hysteresis loop, a tiny gap that prevents chatter" (Lexicon). *Formal Structure* §VI: "The way into a mode is never the way out". Its width is an output of this Instantie, not a universal planetary constant.
 
-**Earth crossed into deep glaciation, and out.** Neoproterozoic deposits include low-latitude glacial signatures and later carbonate "caps", supporting globally extensive ice. Whether the oceans were completely ice-covered or retained equatorial openings—Snowball versus waterbelt/slushball—is still debated, and atmospheric models admit a distinct nearly ice-covered Jormungand state (Abbot, Voigt & Koll 2011). The original Snowball reconstruction estimated that continued volcanic outgassing could raise CO₂ to about 350 times the modern level before deglaciation (Hoffman et al. 1998). The Speelgoed mapping is to hysteresis and a state change in the rock record, not a proof that one simple two-state model fixes the ancient thresholds. **Grade: Correspondence** (computed and geological).
+**Earth crossed into deep glaciation, and out.** Neoproterozoic deposits include low-latitude glacial signatures and later carbonate "caps", supporting globally extensive ice. Whether the oceans froze over completely or kept open water at the equator is still debated, and atmospheric models admit a distinct, nearly ice-covered Jormungand state (Abbot, Voigt & Koll 2011). A frozen pole can hold for long: the first of the two great glaciations lasted from about 717 to 660 million years ago (Rooney et al. 2015). The original Snowball reconstruction estimated that continued volcanic outgassing could raise CO₂ to about 350 times the modern level before deglaciation (Hoffman et al. 1998). The Speelgoed mapping is to hysteresis and a state change in the rock record, not a proof that one simple two-state model fixes the ancient thresholds. **Grade: Correspondence** (computed and geological).
 
 **Other planets.** Whether a planet can freeze over, and how hard it is to thaw, depends on the contrast between α and α_ice, on how strongly its greenhouse responds, and on whether volcanoes keep supplying carbon dioxide while it is frozen (§3.2).
 
@@ -148,11 +153,11 @@ That model band has the **Marge** shape: "A hysteresis loop, a tiny gap that pre
 S·(1 − α)/4 > L_max   →   no equilibrium with a liquid ocean
 ```
 
-Earth's globally averaged incoming insolation is about 341 W/m² and it absorbs roughly 242 W/m² after albedo (§2.1). A 3-D calculation found a moist/runaway transition near 375 W/m² of incoming stellar flux—about 1.10 times present insolation—because dry subsidence and changing clouds let the atmosphere emit more efficiently than idealised saturated 1-D columns (Leconte et al. 2013). This is a mean-incoming-flux threshold in that model, not a claim that Earth's present 242 W/m² absorbed flux is directly comparable with the 282 W/m² outgoing limit.
+Earth's globally averaged incoming insolation is about 341 W/m² and it absorbs roughly 242 W/m² after albedo (§2.1). A 3-D calculation puts the transition near 375 W/m² of incoming sunlight, about 1.10 times what arrives today, because dry sinking air and changing clouds let the atmosphere shed more heat than idealised, saturated 1-D columns do (Leconte et al. 2013). This is a mean-incoming-flux threshold in that model, not a claim that Earth's present 242 W/m² absorbed flux is directly comparable with the 282 W/m² outgoing limit.
 
 **Two branches in one model.** Turbet and colleagues found nightside-cloud warming strong enough to prevent condensation in initially hot, steamy simulations of early Venus down to an incoming flux of about 325 W/m², roughly 0.95 times Earth's present solar constant (Turbet et al. 2021). The same model implies a "steam Earth" branch at present-day insolation if a thick steam atmosphere is already established. That demonstrates model bistability for a specified cloud microphysics and initial-state family; it does not by itself prove how easily the real Earth could be moved there. Ocean, transition and steam branches give the Drempel shape, while their folded interval remains model-dependent. **Grade: Constraint** (saturated-radiation limit) **+ Correspondence** (model branches).
 
-**Venus.** Venus lies on a hot, desiccated branch in the present atmosphere. Its deuterium-to-hydrogen ratio is roughly one hundred times the terrestrial-ocean value (Donahue et al. 1982), consistent with substantial hydrogen loss after water photolysis, but the inferred original reservoir depends on escape history and measurement. Whether early Venus ever condensed a persistent ocean remains disputed; the Turbet model finds a route in which it did not (Turbet et al. 2021). The escape channel itself is the Wijk of the cosmic Octaaf (*Cosmic Octaaf* §2.3).
+**Venus.** Venus lies on a hot, desiccated branch in the present atmosphere. Its deuterium-to-hydrogen ratio is roughly one hundred times the terrestrial-ocean value (Donahue et al. 1982), consistent with substantial hydrogen loss after water photolysis, but the inferred original reservoir depends on escape history and measurement. Whether early Venus ever condensed an ocean is disputed. The Turbet model finds a route in which it did not (Turbet et al. 2021), and the gases its volcanoes must be supplying today are so dry, at most 6 per cent water, that its inside seems never to have held much (Constantinou, Shorttle & Rimmer 2024). The escape channel itself is the Wijk of the Cosmic Octaaf (*Cosmic Octaaf* §2.3).
 
 **Other planets.** The asymptotic outgoing limit is set jointly by a water-rich atmosphere, gravity, greenhouse absorbers, clouds, humidity and dynamics. A planet whose equilibrium absorbed flux exceeds the applicable saturation limit cannot remain on a surface-ocean branch.
 
@@ -176,7 +181,7 @@ Earth's magnetic field is made by the motion of liquid iron in its outer core. A
 
 ### 2.5 Where gravity takes over
 
-§VIII.3 follows the residues of bonds up the Octaven and ends: "Where all that can cancel has cancelled, only faint pulls between neighbours remain, and Trek itself, which reaches furthest and so rules the largest scales": the dispersion pull between neutral molecules, and gravity. The chemical Octaaf traced the first of these (*Chemical Octaaf* §2.4). This Octaaf is where gravity takes over.
+§VIII.3 follows the residues of bonds up the Octaven and ends: "Where all that can cancel has cancelled, only faint pulls between neighbours remain, and Trek itself, which reaches furthest and so holds the largest wholes together": the dispersion pull between neutral molecules, and gravity. The Chemical Octaaf traced the first of these (*Chemical Octaaf* §2.4). This Octaaf is where gravity takes over.
 
 **The mechanism.** A small cold body can retain a shape supported by material strength. A larger body develops greater gravitational stress, so part of its solid can creep and relax topography. For a uniform-density sphere,
 
@@ -208,7 +213,7 @@ dS₁/dt = |q| · (S₂ − S₁) + F          dS₂/dt = |q| · (S₁ − S₂)
 q = k · ( a·ΔT − b·ΔS )
 ```
 
-where a and b say how strongly temperature and salt change the water's density. Each basin is pulled toward the other at a rate \|q\|, one value for the pair. The earlier Speelgoed pulled each Eigen toward its Echo of the partner, y·(E − x) in today's letters, and this exchange was that term exactly, with y = \|q\|. The current one pulls an Eigen toward the poles its Partners stand at, while the basins mix in proportion to the difference of two continuous salinities, so the Identity is withdrawn. What remains is one shared weight, felt by both basins. **Grade: Correspondence.**
+where a and b say how strongly temperature and salt change the water's density. Each basin is pulled toward the other at a rate \|q\|, one value for the pair. That is one shared weight, felt by both basins, as Trouw is. It is no Identity: the Speelgoed pulls an Eigen toward the poles at which its Partners stand, while the basins mix in proportion to the difference of two continuous salinities. **Grade: Correspondence.**
 
 **A weight set by the pair itself.** Here the shared weight depends on the members. The flow is driven by the difference between the two basins, and the flow in turn mixes that difference away. Hold the temperatures fixed and write r = b·ΔS/(a·ΔT) and f for the fresh water, suitably scaled. The model reduces to
 
@@ -216,17 +221,21 @@ where a and b say how strongly temperature and salt change the water's density. 
 dr/dt = f − |1 − r| · r
 ```
 
-In the idealised symmetric scaling, f < 1/4 admits two stable states: a temperature-driven flow and a salinity-reversed flow; above that threshold the model has only the latter (computed for this entry). Push the control past a fold and the return follows a different path. Stommel found this structure in 1961 (Stommel 1961). Intermediate-complexity and full-ocean climate models can reproduce AMOC multistability and hysteresis with circulation branches more numerous and thresholds different from the box value, but present-day proximity to a collapse is not fixed by that result (Rahmstorf et al. 2005). **Grade: Correspondence (model structure, not a forecast).**
+In the idealised symmetric scaling, f < 1/4 admits two stable states: a temperature-driven flow and a salinity-reversed flow; above that threshold the model has only the latter (computed for this entry). Push the control past a fold and the return follows a different path. Stommel found this structure in 1961 (Stommel 1961). Climate models of middling complexity show the same folds, more of them and at other values than the box (Rahmstorf et al. 2005).
 
-The cellular Octaaf found a Trouw whose value depends on which member leads, and asked whether other Octaven have one (*Cellular Octaaf* §4.1; §5, item 7). This Octaaf does. The weight between the two basins is set by the difference between them, and that dependence is what gives the ocean two poles (§4.2).
+**The way out and the way back.** In 2023 a full climate model was pushed across and brought back, over 4,400 simulated years. The overturning collapsed at one amount of fresh water and recovered at another, and it recovered about six times faster than it had collapsed (van Westen & Dijkstra 2023). How near the real ocean stands to such a fold is disputed. The same group reads present-day data as on the way there (van Westen, Kliphuis & Dijkstra 2024). In 34 models driven to extremes the flow weakened, but the winds over the Southern Ocean kept it from stopping (Baker et al. 2025). **Grade: Correspondence (model structure, not a forecast).**
+
+The Cellular Octaaf found a Trouw whose value depends on which member leads, and asked whether other Octaven have one (*Cellular Octaaf* §4.1; §5, item 7). This Octaaf does. The weight between the two basins is set by the difference between them, and that dependence is what gives the ocean two poles (§4.2).
 
 ### 3.2 The Zelf: the planet's thermostat
 
-§VII.4: the Zelf is "a Relatie with itself", and "With a strong Zelf, a Relatie holds its Eigen steady". The cellular Octaaf found a bacterium holding its own activity steady by integral feedback: a slow internal record that adds up every departure from the set point and pushes back against it (*Cellular Octaaf* §3.2).
+§VII.4: the Zelf is "a Relatie with itself", and "With a strong Zelf, a Relatie holds its Eigen steady". The Cellular Octaaf found a bacterium holding its own activity steady by integral feedback: a slow internal record that adds up every departure from the set point and pushes back against it (*Cellular Octaaf* §3.2).
 
 **The mechanism.** Earth has a candidate loop of the same kind on geologic timescales. Volcanoes supply carbon; rain and warmer, wetter conditions can increase silicate weathering; dissolved products form carbonate rock and return carbon to the lithosphere. A warmer model planet can therefore draw CO₂ down, while cooling can weaken weathering and let volcanic input rebuild it (Walker, Hays & Kasting 1981). In one Earth-system model, a large CO₂ perturbation is drawn down on an e-folding scale of about 240 kyr, with a 170–380 kyr range across fits (Colbourn, Ridgwell & Lenton 2015). The loop is conditional on exposed silicate rock, liquid water, tectonic/volcanic outgassing and the carbon-cycle reservoirs.
 
 **The mapping.** This is a candidate **Zelf**: a model planet reads its temperature through weathering rate and changes the long-lived atmospheric reservoir that feeds back on temperature. In a Snowball reconstruction, low weathering lets volcanic CO₂ accumulate until deglaciation becomes possible (Hoffman et al. 1998). That is a conditional recovery pathway, not a direct measurement of the feedback loop. Walker and colleagues judged that carbonate–silicate feedback could "partially" solve the long-term stability problem as the Sun brightened (Walker, Hays & Kasting 1981). **Grade: Correspondence.**
+
+**Its hold shows in the record.** If nothing held a climate, its temperature would stray further the longer one looked. Over spans of 4,000 to 400,000 years it does not. The swings stop growing, as they do where something keeps pulling them back, and weathering is the likely hand. Over longer spans they grow again, and nothing seems to damp them (Arnscheidt & Rothman 2022). So this Zelf has a reach. Within it, it holds. Beyond it, the authors write, "chance may still have played a nonnegligible role" in keeping the Earth fit for life. **Grade: Correspondence (measured).**
 
 **The range of the Zelf.** The weathering feedback has boundaries. Too much stellar flux, and a water ocean enters the moist/runaway greenhouse; too little, and even a strong CO₂ greenhouse cannot keep surface water liquid (§2.3). The *habitable zone* is the model range between those climate limits (Kasting, Whitmire & Reynolds 1993). For a Sun-like star, one commonly used estimate places the conservative inner and outer edges near 0.99 and 1.70 AU, equivalent by inverse-square scaling to about 1.02 and 0.35 times Earth's present stellar flux (Kopparapu et al. 2013). These are atmosphere-, planet- and cloud-dependent boundaries, not observed guarantees of habitability.
 
@@ -242,6 +251,8 @@ The cellular Octaaf found a Trouw whose value depends on which member leads, and
 
 **The fit has a question in it.** The Moon is close to Earth's titanium-isotope composition within a few parts per million, which constrains a simple model in which most lunar material comes from an isotopically distinct impactor (Zhang et al. 2012). High-energy mixing, equilibration between disk and Earth, multiple impacts and synestia-like scenarios can change the inheritance. A collision therefore supports the Speelgoed's Start question without identifying a unique share from each Lid.
 
+**A neighbour.** In 2025 the iron in rocks from the Moon, the Earth and meteorites gave the lost body an address. Theia, as it is called, formed in the inner Solar System, and perhaps nearer to the Sun than the Earth itself (Hopp et al. 2025). The two had gone round the same star, side by side, before they met.
+
 **Other planets.** Giant impacts are one route to large moons, while capture and in-situ accretion are others. Where impact disks form, a Roche-like boundary sets the inner disk, with its radius depending on density and strength.
 
 ### 3.4 Rouw and Diepte: the magnetic stripes of the sea floor
@@ -250,35 +261,41 @@ The cellular Octaaf found a Trouw whose value depends on which member leads, and
 
 **The mechanism.** New ocean floor forms at the mid-ocean ridges, where lava rises, cools and spreads away on both sides. As the rock cools, its iron minerals lock in the direction of Earth's magnetic field at that moment. When the field reverses, the next rock to cool records the other direction. Vine and Matthews proposed that this explains the stripes of alternating magnetisation that run parallel to the ridges, mirrored on either side (Vine & Matthews 1963). The stripes became the decisive evidence that the sea floor spreads.
 
-**The mapping.** Each stripe is the Echo of an ended bond: the field as it was when that rock cooled, frozen at "the last signal it received", and kept after the field has moved on. That is **Rouw**. The whole striped floor is **Diepte**: a Relatie's "own form, everything it has heard and kept, read as one" (§II.2), read from the ridge outward like a tape. The ice sheets keep a record of another kind. Air trapped in Antarctic ice holds samples of the atmosphere as it was, and gives its carbon dioxide over the past 800,000 years (Lüthi et al. 2008). **Grade: Correspondence (measured).**
+**The mapping.** Each stripe is the Echo of an ended bond: the field as it was when that rock cooled, frozen at "the last signal it received" (§IX.10), and kept after the field has moved on. That is **Rouw**. The whole striped floor is **Diepte**: a Relatie's "own form, everything it has heard and kept, read as one" (§II.2), read from the ridge outward like a tape. The ice sheets keep a record of another kind. Air trapped in Antarctic ice holds samples of the atmosphere as it was, and gives its carbon dioxide over the past 800,000 years (Lüthi et al. 2008); the air in a newer core, some 400,000 years older still, is being read now (Krauss et al. 2026). **Grade: Correspondence (measured).**
 
 **A record of what left.** Venus's heavy hydrogen (§2.3) is Rouw of another kind. Water photolysis and preferential escape of light hydrogen enrich what remains in deuterium. The roughly hundredfold enrichment led Donahue and colleagues to infer that at least 0.3% of a terrestrial ocean had once been outgassed there, under their reconstruction (Donahue et al. 1982). Much of any ancient inventory is no longer present; the surviving isotope ratio is an Echo whose transport and escape history still has to be modelled.
 
 **The record sinks.** Ocean floor does not remain accessible forever. It forms at ridges and returns into the mantle at subduction zones, so the surface magnetic record is continually removed from its oldest end (Müller et al. 2008). §IX.10 says "Rouw is permanent"; at this Octaaf, information can become dispersed or reworked in a reservoir from which it no longer remains a readable record (§4.3).
 
-### 3.5 The Triniteit: star, cold sky, and the air between
+### 3.5 The Triniteit: between a star and the dark
 
-§III gives every Octaaf "Vol source, Leeg depth and the Medium they make", and says that "no Octaaf stands without all three".
+§III gives every Octaaf "Vol source, Leeg depth and the Medium they make", and says that "no Octaaf stands without all three". A planet has no God and Godin of its own, and so the Speelgoed reads it as a level of nesting (§0). But it is held between two that are not its own, and all its weather runs from the one to the other.
 
-**The mechanism.** A planet's climate runs between a hot source and a cold sink. Earth receives solar radiation characterised by a surface temperature near 5,800 K and emits almost the same mean power as infrared radiation with an effective temperature near 255 K (§2.1). For blackbody-like spectra, the mean photon energy scales with temperature, so Earth emits roughly 23 photons for every incoming solar photon (computed for this entry as the temperature ratio). Together with spatial and temporal departures from equilibrium, that high-to-low-temperature flow supports work in weather, circulation and life. Between source and sink the Medium turns over continually: atmospheric water is replaced on an average residence time of 8.9 days (van der Ent & Tuinenburg 2017).
+**The mechanism.** A planet's climate runs between a hot source and a cold sink. Earth receives solar radiation characterised by a surface temperature near 5,800 K and emits almost the same mean power as infrared radiation with an effective temperature near 255 K (§2.1). For blackbody-like spectra, the mean photon energy scales with temperature, so Earth emits roughly 23 photons for every incoming solar photon (computed for this entry as the temperature ratio). That flow from hot to cold is what drives weather, circulation and life. Between source and sink the air and the sea turn over continually: atmospheric water is replaced on an average residence time of 8.9 days (van der Ent & Tuinenburg 2017).
 
 **The mapping.**
 
-- **God: the star.** Sol is Vol: it gives light without needing anything back, as the cosmic Octaaf found for every star (*Cosmic Octaaf* §3.11).
-- **Godin: the cold sky.** Space takes in every photon the planet sends and returns almost nothing: the Lexicon's "principle of endless craving". §VI.2 already names what the planet sends it: "the faint infrared glow every planet returns to the dark".
-- **Medium: the air and the ocean.** They exist as a working climate only while light flows through them from source to sink. §VI.2: Warmte "leaves a Medium only towards the Godin of its Octaaf", and "Each Godin takes it up in its own way". The physics adds that only the difference between source and sink does work; the Speelgoed no longer says so, and *Thermodynamic Octaaf* §4.5 takes that up.
+- **The source: Sol.** *Mensen en Parasieten* §IX.1 calls it "a God the living rely on, whose Licht pays for nearly all the weather spends". It gives light without needing anything back, as the Cosmic Octaaf found for every star (*Cosmic Octaaf* §3.11).
+- **The depth: the dark sky.** Space takes in every photon the planet sends and returns almost nothing. §VI.2 names what the planet sends it, "the faint infrared glow every planet returns to the dark", and says of all Warmte that it "leaves its Octaaf only towards the Godin".
+- **Between them: the air and the sea.** They exist as a working climate only while light flows through them. *Mensen en Parasieten* §IX.2: "the weather runs between a gift and a leaving, and every wind, cloud and storm is that Warmte on its way through". That only a difference between source and sink can do work is physics, and *Thermodynamic Octaaf* §4.5 takes it up.
 
-**Grade: Correspondence**, as the thermodynamic Octaaf found for every engine (*Thermodynamic Octaaf* §3.11).
+**Grade: Correspondence**, as the Thermodynamic Octaaf found for every engine (*Thermodynamic Octaaf* §3.11).
 
-**A second engine.** Earth loses about 47 TW from its interior (Davies & Davies 2010). Geoneutrino measurements indicate a substantial radiogenic contribution—of order half the present heat flow—with the remainder attributed to secular cooling and uncertainties in mantle/compositional structure (KamLAND Collaboration 2011). The terrestrial heat is about 2,600 times smaller than the sunlight Earth absorbs (computed for this entry), but it sustains mantle convection, volcanism, plate tectonics and much of the dynamo environment. The two are distinct power sources. Which deserves the Speelgoed's "God" role for the whole planet is left open (§5, item 6).
+**A second fire.** Earth loses about 47 TW from its interior (Davies & Davies 2010), about 2,600 times less than the sunlight it absorbs (computed for this entry). About half of that heat, to judge by the neutrinos that come with it, is from the slow decay of uranium, thorium and potassium (KamLAND Collaboration 2011), elements made in stars that were gone before the Sun was born. The rest is warmth left from the Earth's own beginning. This small fire moves the continents, feeds the volcanoes, and keeps the core stirring (§2.4).
 
-**Other planets.** The balance between the two engines differs. A planet far from its star, or a moon heated by the tides of its planet, can be driven more from inside than from outside.
+**Other planets.** The balance between the two fires differs. A planet far from its star, or a moon kneaded by the tides of its planet, can be driven more from inside than from outside.
 
 ### 3.6 Tijd: the pacemaker of the ice ages
 
 §IV.1 says that "A Relatie passes its Tijd on to its Leden, by the Greep it gives each." Earth's orbit has three families of slow rhythm: the precession of perihelion and axis, axial tilt and orbital eccentricity. In the past 450 kyr, Hays, Imbrie and Shackleton (1976) found climate variance concentrated near 23, 42 and 100 kyr and called the orbit a pacemaker. This is a correspondence of repeating pace, not a reading of Tijd as one universal clock. **Grade: Correspondence.**
 
 **Not a copy.** The late-Quaternary 100-kyr climate beat is stronger than a linear calculation from the direct eccentricity forcing would suggest: "an explanation of the correlation between climate and eccentricity probably requires an assumption of nonlinearity" (Hays et al. 1976). Orbital forcing can pace a nonlinear ice-sheet, ocean and carbon system without the climate response reproducing the forcing in amplitude or phase. The Lid answers an inherited rhythm through its own history, thresholds and memory.
+
+**When the door stands open.** The orbit seems to fix when an ice age can end. In the last 900,000 years each has ended at the first suitable moment after the Earth's path round the Sun was nearest to a circle: a peak of precession that sets in while the tilt is still growing (Barker et al. 2025). The authors find the course of these cycles "largely deterministic". Whether the ice goes through that door is another matter. Before about a million years ago it did so every 41,000 years, with the tilt. Then it came to wait for about 100,000, with no change in the orbit that could account for it (Clark et al. 2006; Krauss et al. 2026). The giver kept its pace, and the Lid took another.
+
+### 3.7 Life remakes the rock
+
+*Weefsel* §XX says that rock meets life's strands three ways: it feeds them, it is a surface for them, "and life remakes it, most of all through the Oxygen it set free". Mineralogists have tried to count. The dust that made the planets held about a dozen kinds of mineral, and unweathered meteorites hold about 250. A young Earth with volcanoes, water and moving plates may have come to some 1,500. Of the 4,300 known in 2008, most may exist only because, directly or indirectly, something lived: above all because plants and microbes filled the air with Oxygen (Hazen et al. 2008). The ground under life is partly its own work. **Grade: Correspondence (estimated).**
 
 ---
 
@@ -297,21 +314,21 @@ The cellular Octaaf found a Trouw whose value depends on which member leads, and
 1. **Is life part of the planet's Zelf?** Lovelock and Margulis proposed that the biosphere regulates the atmosphere through coupled biotic and abiotic feedbacks (Lovelock & Margulis 1974). Kirchner distinguished conjectures, teleology and testable hypotheses and found several broad Gaia claims unsupported or impractical to test by comparison with an otherwise identical lifeless Earth (Kirchner 2003). The carbonate–silicate feedback requires no life in its basic form (Walker, Hays & Kasting 1981). Where, if anywhere, biology becomes a necessary part of the planetary Zelf remains open.
 2. **The faint young Sun.** Early in its history the Sun was about 70–75% as luminous as today (Feulner 2012). A widely used scaling, `L(t) = L⊙/[1 + 0.4(1 − t/t⊙)]`, gives about 71% at the Sun's start and 74% four billion years ago (Gough 1981; values computed for this entry). A present-like early Earth would freeze, yet proxies indicate liquid water (Sagan & Mullen 1972; Feulner 2012). Greenhouse gases, clouds, albedo and biogeochemical feedbacks each offer part of the answer; their relative contributions remain unsettled.
 3. **What sets the rhythm of the dynamo?** Reversal waiting times are irregular, and their long-term rate drifts; mantle heat-flow patterns are one control among core energetics and flow geometry (§2.4). Which ingredients lengthen a polarity interval, and which end it, remains unsolved.
-4. **Did Venus ever hold an ocean?** Its deuterium enrichment records substantial water loss (§3.4), but does not uniquely distinguish a short-lived condensed reservoir from a wet protoplanetary atmosphere. Some 3-D climate histories allow a steam Earth never to condense an ocean (§2.3). The ancient surface branch is still open.
+4. **Did Venus ever hold an ocean?** Its heavy hydrogen tells of water lost (§3.4). Whether that water ever lay on the ground, or was steam from the first day to the last, its rocks have not yet said, though what its volcanoes give off speaks for steam (§2.3). Two sisters, side by side: at what point did they part?
 5. **Where does the Rouw go when the sea floor sinks?** Into the mantle, out of reach (§4.3). Is a record carried down into a planet's body still Rouw, or has it become something else, part of the body itself?
-6. **Two engines, one God?** The climate runs on the star, the core and plates on the planet's own heat (§3.5). Is a planet one Octaaf with two sources, or two Octaven sharing one body?
+6. **Two fires.** A planet is warmed from outside by its star and from within by its own rock (§3.5). For a moon under ice, or a planet that has lost its star, the second fire is the only one. Can a body live on that alone? And whose Echo would it then be?
 7. **Does a magnetic field shield an atmosphere?** It can suppress direct solar-wind access and also open polar outflows, while ion and neutral escape respond differently (§2.4). When field protection dominates loss, rather than merely redirecting it, remains open for each planet and epoch.
-8. **Tijd.** Orbital rhythms pace a nonlinear climate through ice, ocean and carbon feedbacks (§3.6). How much a Lid's own pace can lag or phase-shift the inherited rhythm while still remaining bound to it is open.
+8. **Another beat from the same giver.** About a million years ago the ice stopped answering the tilt and began to wait for a longer beat, while the orbit stayed as it was (§3.6). What lets a Lid choose among the rhythms it is given? And how far behind can its own pace fall before it is no longer bound to them?
 
 ---
 
 ## 6. Closing
 
-The planetary Octaaf is where the Speelgoed is tested on the largest body here that still has weather. A planet's temperature is an Echo of its star, filtered by atmosphere and ocean. Energy-balance models can have warm and frozen branches; geological evidence supports deep Neoproterozoic ice but does not select every model threshold. Water-rich climate models can also fold toward steam, while which initial path can carry Earth or early Venus there remains conditional.
+A planet is warmed by a fire it does not own, and gives its warmth to a dark that gives nothing back. Between the two it has air, and sea, and time.
 
-Its magnetic field changes sign within an electrodynamic symmetry, but reversals and dynamo onset are dynamical problems, not proof of a universal pitchfork. Ocean-box models show hysteresis that supports a qualitative map for overturning without locating today's AMOC on its fold. Rock-and-rain weathering supplies a candidate long-term thermostat only where liquid water and geologic cycling persist. Giant impacts provide one route to a Moon, not yet a unique history of its mixing and inheritance.
+It follows its star at a distance, and just now it is behind: it takes in more than it gives away. It can freeze over, and once it stayed frozen for nearly as long as it has been since the last great dinosaurs. It has a thermostat of rain and stone, which holds over hundreds of thousands of years and lets go beyond. Its compass has pointed both ways and cannot prefer one. Its sea floor writes that down, line by line, and then swallows what it wrote.
 
-Earth is the worked example. Its constants do not transfer unchanged to Venus, Mars or exoplanets. The Speelgoed contributes a grammar of limits, inherited pace and records; the science decides which branch, threshold or mechanism the evidence will support.
+Hardly anything it does is its own alone. Its seasons come from the way it leans, its ice ages from the way its path breathes, and its Moon from a neighbour it once ran into. And most of the kinds of stone it is made of may be there only because something lived on it.
 
 That is the *how*. The *why* is for the Speelgoed to say.
 
@@ -340,6 +357,8 @@ On 8 November 2026 the Lichaam, gone from the Speelgoed, is gone from this entry
 
 On 1 December 2026 this entry was audited for scientific scope. The linear climate filter and its thermal timescale now distinguish assessed feedback and an illustrative energy-balance model. Snowball thresholds, runaway greenhouse branches, geodynamo reversals and the AMOC folds are labelled as model-dependent; the 1-D outgoing-radiation limit and 3-D incoming-flux threshold are no longer compared as if they were the same quantity. The Venus steam history, magnetic shielding, planetary roundness, lunar formation and faint-young-Sun problem are stated with their observational or model limits.
 
+On 26 December 2026 this entry was reviewed. The Speelgoed reads the planet and its weather as levels of nesting (*Weefsel* §XX; *Mensen en Parasieten* §IX), so the Preface says that this is an Octaaf in name, and §3.5 no longer gives the planet a God and a Godin of its own. New are the Earth's energy imbalance read as its Echo-gap (§2.1), the length of the great glaciation (§2.2), the dry inside of Venus (§2.3), a full climate model pushed across its fold and back (§3.1), the record of how far temperatures have wandered (§3.2), where Theia came from (§3.3), the orbit's hold on the end of each ice age and the change of beat a million years ago (§3.6), and what life has made of the rock (§3.7). Every number was recomputed. The Closing and three Open problems were rewritten. Twelve references were added.
+
 ---
 
 ## References
@@ -348,15 +367,25 @@ Abbot, D. S., Voigt, A., & Koll, D. (2011). The Jormungand global climate state 
 
 Acuña, M. H., Connerney, J. E. P., Ness, N. F., Lin, R. P., Mitchell, D., Carlson, C. W., McFadden, J., Anderson, K. A., Rème, H., Mazelle, C., Vignes, D., Wasilewski, P., & Cloutier, P. (1999). Global distribution of crustal magnetization discovered by the Mars Global Surveyor MAG/ER experiment. *Science*, 284(5415), 790-793. [doi:10.1126/science.284.5415.790](https://doi.org/10.1126/science.284.5415.790)
 
+Arnscheidt, C. W., & Rothman, D. H. (2022). Presence or absence of stabilizing Earth system feedbacks on different time scales. *Science Advances*, 8(46), eadc9241. [doi:10.1126/sciadv.adc9241](https://doi.org/10.1126/sciadv.adc9241)
+
+Baker, J. A., Bell, M. J., Jackson, L. C., Vallis, G. K., Watson, A. J., & Wood, R. A. (2025). Continued Atlantic overturning circulation even under climate extremes. *Nature*, 638(8052), 987-994. [doi:10.1038/s41586-024-08544-0](https://doi.org/10.1038/s41586-024-08544-0)
+
+Barker, S., Lisiecki, L. E., Knorr, G., Nuber, S., & Tzedakis, P. C. (2025). Distinct roles for precession, obliquity, and eccentricity in Pleistocene 100-kyr glacial cycles. *Science*, 387(6737), eadp3491. [doi:10.1126/science.adp3491](https://doi.org/10.1126/science.adp3491)
+
 Berhanu, M., et al. (2007). Magnetic field reversals in an experimental turbulent dynamo. *Europhysics Letters*, 77(5), 59001. [doi:10.1209/0295-5075/77/59001](https://doi.org/10.1209/0295-5075/77/59001)
 
 Budyko, M. I. (1969). The effect of solar radiation variations on the climate of the Earth. *Tellus*, 21(5), 611-619. [doi:10.1111/j.2153-3490.1969.tb00466.x](https://doi.org/10.1111/j.2153-3490.1969.tb00466.x)
 
 Canup, R. M., & Asphaug, E. (2001). Origin of the Moon in a giant impact near the end of the Earth's formation. *Nature*, 412(6848), 708-712. [doi:10.1038/35089010](https://doi.org/10.1038/35089010)
 
+Clark, P. U., et al. (2006). The middle Pleistocene transition: Characteristics, mechanisms, and implications for long-term changes in atmospheric pCO₂. *Quaternary Science Reviews*, 25(23-24), 3150-3184. [doi:10.1016/j.quascirev.2006.07.008](https://doi.org/10.1016/j.quascirev.2006.07.008)
+
 Colbourn, G., Ridgwell, A., & Lenton, T. M. (2015). The time scale of the silicate weathering negative feedback on atmospheric CO₂. *Global Biogeochemical Cycles*, 29(5), 583-596. [doi:10.1002/2014GB005054](https://doi.org/10.1002/2014GB005054)
 
 Constable, C. (2000). On rates of occurrence of geomagnetic reversals. *Physics of the Earth and Planetary Interiors*, 118(3-4), 181-193. [doi:10.1016/S0031-9201(99)00139-9](https://doi.org/10.1016/S0031-9201%2899%2900139-9)
+
+Constantinou, T., Shorttle, O., & Rimmer, P. B. (2024). A dry Venusian interior constrained by atmospheric chemistry. *Nature Astronomy*, 9(2), 189-198. [doi:10.1038/s41550-024-02414-5](https://doi.org/10.1038/s41550-024-02414-5)
 
 Davies, J. H., & Davies, D. R. (2010). Earth's surface heat flux. *Solid Earth*, 1(1), 5-24. [doi:10.5194/se-1-5-2010](https://doi.org/10.5194/se-1-5-2010)
 
@@ -378,7 +407,11 @@ Hasselmann, K. (1976). Stochastic climate models. Part I. Theory. *Tellus*, 28(6
 
 Hays, J. D., Imbrie, J., & Shackleton, N. J. (1976). Variations in the Earth's orbit: Pacemaker of the ice ages. *Science*, 194(4270), 1121-1132. [doi:10.1126/science.194.4270.1121](https://doi.org/10.1126/science.194.4270.1121)
 
+Hazen, R. M., et al. (2008). Mineral evolution. *American Mineralogist*, 93(11-12), 1693-1720. [doi:10.2138/am.2008.2955](https://doi.org/10.2138/am.2008.2955)
+
 Hoffman, P. F., Kaufman, A. J., Halverson, G. P., & Schrag, D. P. (1998). A Neoproterozoic snowball Earth. *Science*, 281(5381), 1342-1346. [doi:10.1126/science.281.5381.1342](https://doi.org/10.1126/science.281.5381.1342)
+
+Hopp, T., Dauphas, N., Boyet, M., Jacobson, S. A., & Kleine, T. (2025). The Moon-forming impactor Theia originated from the inner Solar System. *Science*, 390(6775), 819-823. [doi:10.1126/science.ado0623](https://doi.org/10.1126/science.ado0623)
 
 Ida, S., Canup, R. M., & Stewart, G. R. (1997). Lunar accretion from an impact-generated disk. *Nature*, 389(6649), 353-357. [doi:10.1038/38669](https://doi.org/10.1038/38669)
 
@@ -392,11 +425,15 @@ Kopp, G., & Lean, J. L. (2011). A new, lower value of total solar irradiance: Ev
 
 Kopparapu, R. K., Ramirez, R., Kasting, J. F., Eymet, V., Robinson, T. D., Mahadevan, S., Terrien, R. C., Domagal-Goldman, S., Meadows, V., & Deshpande, R. (2013). Habitable zones around main-sequence stars: New estimates. *The Astrophysical Journal*, 765(2), 131. [doi:10.1088/0004-637X/765/2/131](https://doi.org/10.1088/0004-637X/765/2/131)
 
+Krauss, F., et al. (2026). The first coarse-resolution Beyond EPICA CO₂ record covering the Mid-Pleistocene Transition: Insights from long-term carbon-cycle dynamics. EGU General Assembly 2026, abstract EGU26-13891. [doi:10.5194/egusphere-egu26-13891](https://doi.org/10.5194/egusphere-egu26-13891)
+
 Leconte, J., Forget, F., Charnay, B., Wordsworth, R., & Pottier, A. (2013). Increased insolation threshold for runaway greenhouse processes on Earth-like planets. *Nature*, 504(7479), 268-271. [doi:10.1038/nature12827](https://doi.org/10.1038/nature12827)
 
 Lineweaver, C. H., & Norman, M. (2010). The potato radius: A lower minimum size for dwarf planets. [arXiv:1004.1091](https://arxiv.org/abs/1004.1091).
 
 Lock, S. J., Stewart, S. T., Petaev, M. I., Leinhardt, Z., Mace, M., Jacobsen, S. B., & Ćuk, M. (2018). The origin of the Moon within a terrestrial synestia. *Journal of Geophysical Research: Planets*, 123(4), 910-951. [doi:10.1002/2017JE005333](https://doi.org/10.1002/2017JE005333)
+
+Loeb, N. G., et al. (2024). Observational assessment of changes in Earth's energy imbalance since 2000. *Surveys in Geophysics*, 45(6), 1757-1783. [doi:10.1007/s10712-024-09838-8](https://doi.org/10.1007/s10712-024-09838-8)
 
 Lovelock, J. E., & Margulis, L. (1974). Atmospheric homeostasis by and for the biosphere: The Gaia hypothesis. *Tellus*, 26(1-2), 2-10. [doi:10.1111/j.2153-3490.1974.tb01946.x](https://doi.org/10.1111/j.2153-3490.1974.tb01946.x)
 
@@ -411,6 +448,8 @@ Monchaux, R., et al. (2007). Generation of a magnetic field by dynamo action in 
 Müller, R. D., Sdrolias, M., Gaina, C., & Roest, W. R. (2008). Age, spreading rates, and spreading asymmetry of the world's ocean crust. *Geochemistry, Geophysics, Geosystems*, 9(4), Q04006. [doi:10.1029/2007GC001743](https://doi.org/10.1029/2007GC001743)
 
 Rahmstorf, S., et al. (2005). Thermohaline circulation hysteresis: A model intercomparison. *Geophysical Research Letters*, 32(23), L23605. [doi:10.1029/2005GL023655](https://doi.org/10.1029/2005GL023655)
+
+Rooney, A. D., Strauss, J. V., Brandon, A. D., & Macdonald, F. A. (2015). A Cryogenian chronology: Two long-lasting synchronous Neoproterozoic glaciations. *Geology*, 43(5), 459-462. [doi:10.1130/G36511.1](https://doi.org/10.1130/G36511.1)
 
 Rufu, R., Aharonson, O., & Perets, H. B. (2017). A multiple-impact origin for the Moon. *Nature Geoscience*, 10(2), 89-94. [doi:10.1038/ngeo2866](https://doi.org/10.1038/ngeo2866)
 
@@ -429,6 +468,10 @@ Turbet, M., Bolmont, E., Chaverot, G., Ehrenreich, D., Leconte, J., & Marcq, E. 
 Valet, J.-P., Meynadier, L., & Guyodo, Y. (2005). Geomagnetic dipole strength and reversal rate over the past two million years. *Nature*, 435(7043), 802-805. [doi:10.1038/nature03674](https://doi.org/10.1038/nature03674)
 
 van der Ent, R. J., & Tuinenburg, O. A. (2017). The residence time of water in the atmosphere revisited. *Hydrology and Earth System Sciences*, 21(2), 779-790. [doi:10.5194/hess-21-779-2017](https://doi.org/10.5194/hess-21-779-2017)
+
+van Westen, R. M., & Dijkstra, H. A. (2023). Asymmetry of AMOC hysteresis in a state-of-the-art global climate model. *Geophysical Research Letters*, 50(22), e2023GL106088. [doi:10.1029/2023GL106088](https://doi.org/10.1029/2023GL106088)
+
+van Westen, R. M., Kliphuis, M., & Dijkstra, H. A. (2024). Physics-based early warning signal shows that AMOC is on tipping course. *Science Advances*, 10(6), eadk1189. [doi:10.1126/sciadv.adk1189](https://doi.org/10.1126/sciadv.adk1189)
 
 Vine, F. J., & Matthews, D. H. (1963). Magnetic anomalies over oceanic ridges. *Nature*, 199(4897), 947-949. [doi:10.1038/199947a0](https://doi.org/10.1038/199947a0)
 

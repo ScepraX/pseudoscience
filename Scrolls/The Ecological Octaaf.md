@@ -14,12 +14,13 @@ Ecology is the science of bonds between living things: who eats whom, who helps 
 
 Like the other Octaven, this document is an **Instantie (⚙)**. It supplies the open quantities of *Formal Structure* §XIV with values taken from science, then checks whether the shape the Speelgoed fixes survives. Where the two disagree, the disagreement is reported in §4 rather than smoothed over.
 
-Four features set this Octaaf apart:
+Five features set this Octaaf apart:
 
-1. **Some ecosystems have measured thresholds with hysteresis.** A shallow lake, for example, can support two persistent states under the same outside conditions; the return point need not equal the departure point. Not every abrupt shift is that kind of bistability, and not every shift sends an early warning (§2.1, §2.2).
+1. **Some ecosystems flip, and do not flip back at the same place.** A Dutch lake lost its clear water at one level of phosphorus and won it back at half of that. Not every abrupt change is of that kind, many lakes show no sign of a second state, and not every flip sends a warning (§2.1, §2.2).
 2. **Bonds have two signs, and the signs need not match.** In predation and parasitism one partner gains and the other loses. This behaviour begins at this Octaaf, and it is recorded here (§3.1, §4.1).
-3. **Vanished partners can leave plausible Echoes in survivors.** Some present traits fit ancient interactions, although a surviving trait alone cannot identify its lost partner (§3.7).
+3. **Partners leave Echoes that outlast them, and send Echoes ahead.** Some fruits fit animals that died out long ago, although a trait alone cannot name its lost partner (§3.7). And the call of a predator that is not there is enough to thin a population (§3.12).
 4. **Deception is an evolved strategy with measurable costs.** Masker and Parasiet are biology here, not metaphor (§3.2, §3.3).
+5. **It has a God and a Godin that everyone knows.** The plants make their own food, the animals eat what others made, and about a tenth is passed on at each step (§3.11).
 
 ### 0.2 Grades
 
@@ -47,22 +48,23 @@ An **Identity** shows that the Speelgoed uses the same mathematics as the scienc
 
 | Speelgoed (section) | Value at this Octaaf | Grade | Here |
 |---|---|---|---|
-| Drempel θ and Marge η (§II.2; Lexicon) | Alternative stable states with hysteresis in specified systems | Correspondence (measured in cases) | §2.1 |
+| Drempel θ and Marge η (§II.2; Lexicon) | Alternative states with hysteresis: a lake that turns turbid at 0.20 mg of phosphorus per litre and clears below 0.10; a population of yeast with its collapse mapped | Correspondence (measured in cases) | §2.1 |
 | Flicker before a crossing (*Thermodynamic Octaaf* §2.3) | Critical slowing and flickering indicators, with false positives and false negatives | Correspondence (conditional) | §2.2 |
 | Wijk, L ∝ exp(−η/‖υ‖) (§VI.5; *Formal Structure* §II) | Dominant exponential extinction-time scaling under independent demographic noise; power scaling under shared noise | Identity (dominant form) + Constraint | §2.3 |
 | Greep from bonds with one's own kind | A strong Allee effect: a critical density below which a population declines | Correspondence (measured, partial) | §2.4 |
-| "A deep Relatie is not a safe one" (§VI.4); counts (§VIII.1) | Complexity-stability bounds in specified random-matrix models | Constraint (model-specific) | §2.5 |
+| "A deep Relatie is not a safe one" (§VI.4); counts (§VIII.1) | Complexity-stability bounds in random-matrix models, met in order by communities of bacteria | Constraint (model-specific; tested in microcosms) | §2.5 |
 | Trouw y (§II.2) | Signed interaction strengths; signs need not match | Correspondence (this Octaaf) | §3.1 |
-| Masker (§X; Lexicon) | Batesian mimicry; honest warning signals as Bloot | Correspondence | §3.2 |
+| Masker (§X; Lexicon) | Batesian mimicry, which protects only where the model lives; honest warning signals as Bloot | Correspondence (measured) | §3.2 |
 | Parasiet (Lexicon; *Mensen en Parasieten* §IV) | Brood parasitism (the cuckoo) | Correspondence (measured) | §3.3 |
 | Start (§IX.3; *Formal Structure* §XI) | Reproduction as an allocation from acquired resources and reserves, not a universal surplus rule | Correspondence | §3.4 |
 | Scale invariance; unlike Leden (§VIII.2; §VIII.3) | Endosymbiosis; a lichen Trio where a third partner is demonstrated | Correspondence | §3.5 |
-| Doem (§VI.3; *Formal Structure* §XII; Lexicon) | Measured trophic cascades and conditional coextinction estimates | Correspondence (measured and modelled) | §3.6 |
+| Doem (§VI.3; *Formal Structure* §XII; Lexicon) | Measured trophic cascades, one of them led back; conditional coextinction estimates | Correspondence (measured and modelled) | §3.6 |
 | Rouw (§IX.10) | Evolutionary anachronisms and the "ghost of competition past" as hard-to-test histories | Correspondence (comparative hypothesis) | §3.7 |
 | Diepte (§II.2, *Formal Structure* §II) | Ecological memory: weighted effects of past conditions | Correspondence | §3.8 |
-| Zweven (§IX.2) and a Wijk that does not fall with age | The Red Queen: a coevolutionary explanation for an age-independent hazard pattern that is not universal | Correspondence (contested) | §3.9 |
+| Zweven (§IX.2) and a Wijk that does not fall with age | The Red Queen, kept in the mud of a pond; an age-independent hazard pattern that is not universal | Correspondence (measured in one case; the age law contested) | §3.9 |
 | A slow fall (*Formal Structure* §VI) | Extinction debt, with restoration or connectivity sometimes able to reduce or prevent delayed loss | Correspondence (conditional) | §3.10 |
-| Triniteit (§III) | Producers (Vol), decomposers (Leeg), nutrient cycles (Medium) | Correspondence | §3.11 |
+| Triniteit (§III; *Weefsel* §XIV) | The plants (Vol), the animals (Leeg), and what they make between them; the fungi take back what both leave | Correspondence; Medium Open | §3.11 |
+| Voorspelling Q (§IX.5) | The call of a predator that is not there costs songbirds four in ten of their young | Correspondence (measured) | §3.12 |
 | Tijd (Lexicon) | No mapping attempted | Open | §5 |
 
 ---
@@ -71,21 +73,27 @@ An **Identity** shows that the Speelgoed uses the same mathematics as the scienc
 
 ### 2.1 The Drempel and the Marge: ecosystems that flip and do not flip back
 
-Some ecosystems can exist in two or more alternative persistent states under the same outside conditions. To call the states alternatives is stronger than observing an abrupt change: a feedback must keep each state self-reinforcing, and a different path back is evidence of hysteresis. Shallow lakes are a well-studied case. As nutrients are added, a clear lake with rooted plants can remain clear and then become turbid and algae-dominated; reducing the nutrient load along the same path need not restore clarity at the same level (Scheffer et al. 2001). Coral reefs, drylands and fisheries have been analysed with analogous feedback models, but the evidence, state definitions and spatial scales differ among systems (Paige, Patterson & Hastings 2026).
+Some ecosystems can exist in two or more alternative persistent states under the same outside conditions. To call the states alternatives is stronger than observing an abrupt change: a feedback must keep each state self-reinforcing, and a different path back is evidence of hysteresis. Shallow lakes are the best-known case. As nutrients are added, a clear lake with rooted plants can remain clear and then become turbid and algae-dominated; reducing the nutrient load along the same path need not restore clarity at the same level (Scheffer et al. 2001). Coral reefs, drylands and fisheries have been analysed with analogous feedback models, but the evidence, state definitions and spatial scales differ among systems (Paige, Patterson & Hastings 2026).
+
+**A Dutch lake gives the numbers.** The Veluwemeer was clear and full of water plants until the late 1960s. It lost them when the phosphorus in its water stood above 0.20 milligrams per litre, and they came back only when it had fallen below 0.10. Wind and bottom-feeding bream kept the water turbid in between, and the whole lake cleared once most of the bream had been taken out (Ibelings et al. 2007). The way back ran along another road than the way out.
 
 The underlying mathematics was set out early. In a simple model of a resource grazed by consumers, the resource can have two stable levels separated by an unstable one. Slowly changing a control parameter can remove one stable level at a fold, while the return transition occurs at a different fold (May 1977). Between them, more than one state is possible and history matters. A transient that looks abrupt is not by itself proof of this structure.
 
-In Speelgoed terms this specified bistable case has the form of a Drempel with a **Marge**, "A hysteresis loop, a tiny gap that prevents chatter" (Lexicon). The thermodynamic Octaaf found that a finite Marge corresponds to a first-order transition, and that a continuous transition is the limit in which the Marge narrows to nothing (*Thermodynamic Octaaf* §2.3). The ecological mapping applies where this feedback-and-hysteresis structure is shown or explicitly modelled, not to every sudden ecological change. **Grade: Correspondence (measured in cases).**
+**In a flask the whole curve has been drawn.** Yeast cells break down table sugar outside their bodies and share what comes free, so a dense population thrives where a thin one starves. By diluting such populations harder and harder, Dai and colleagues mapped the level at which they settle, the density below which they collapse, and the point where the two meet and no population holds (Dai et al. 2012; Dai, Korolev & Gore 2013).
+
+**It is not the rule.** Records of 902 shallow lakes in Denmark and the north-eastern United States can be explained without a second state: over the years their algae simply follow the nutrients (Davidson et al. 2023). And across more than 4,600 measured effects of global change on nature, a threshold could rarely be made out, though effects that vary as much as these could also hide one that is there (Hillebrand et al. 2020).
+
+In Speelgoed terms this specified bistable case has the form of a Drempel with a **Marge**, "A hysteresis loop, a tiny gap that prevents chatter" (Lexicon). The Thermodynamic Octaaf found that a finite Marge corresponds to a first-order transition, and that a continuous transition is the limit in which the Marge narrows to nothing (*Thermodynamic Octaaf* §2.3). The ecological mapping applies where this feedback-and-hysteresis structure is shown or explicitly modelled, not to every sudden ecological change. **Grade: Correspondence (measured in cases).**
 
 ### 2.2 Flicker and slowing before the crossing
 
 Near a local bifurcation, a stable system can recover more slowly from small disturbances, so autocorrelation can rise and fluctuations can grow. Ecologists developed these signs as early-warning indicators: rising autocorrelation, rising variance and slower recovery (Scheffer et al. 2009). They are conditional statistical consequences of critical slowing down, not universal properties of every ecological shift. Examples include:
 
 - **A whole lake.** Researchers gradually added a top predator to one lake, keeping a second lake as a control. The signals appeared in the manipulated lake more than a year before its food web shifted (Carpenter et al. 2011).
-- **Laboratory populations.** Populations of water fleas in a slowly deteriorating environment showed slowing recovery before collapsing (Drake & Griffen 2010).
+- **Laboratory populations.** Populations of water fleas in a slowly deteriorating environment showed slowing recovery before collapsing (Drake & Griffen 2010). The yeast of §2.1 did the same: the nearer the point of collapse, the wider and the longer its numbers swung (Dai et al. 2012).
 - **Flickering.** Sediment records from Erhai Lake in China show rising variance with falling autocorrelation and skewness for 10–30 years before the lake settled into a turbid state. In the authors' model, that combination fits repeated switching between states rather than critical slowing in one state (Wang et al. 2012). Ecologists call this *flickering*.
 
-That last finding is one the Speelgoed now states itself. A Marge prevents flicker only if it is wide compared with the disturbances the Medium delivers. When disturbances are large enough to kick the system across the Marge, it can visit both states. The Lexicon says the same: a Marge "holds only against disturbances smaller than its width; where they exceed it, or as it narrows towards zero, the state flickers across the Drempel and settles slowly". **Grade: Correspondence (conditional).**
+That is the Lexicon's own Marge. It prevents flicker only while it is wide compared with the disturbances the Medium delivers, and a system kicked across it visits both states: a Marge "holds only against disturbances smaller than its width; where they exceed it, or as it narrows towards zero, the state flickers across the Drempel and settles slowly". **Grade: Correspondence (conditional).**
 
 Indicators are not alarms with a universal cut-off. A noisier environment can make variance rise without a nearby bifurcation, and several abrupt, noise-driven or chaotic transitions produce no critical-slowing signal at all (Hastings & Wysham 2010; Dakos et al. 2015). A trend is therefore evidence to combine with a mechanism, a null model and the scale of sampling, not a proof that a particular Drempel is close.
 
@@ -96,11 +104,11 @@ Stilte's Trek is never off, and a Relatie's yield to it, its **Wijk (L)**, falls
 - **Member-level chance.** Individuals die or fail to breed independently (demographic stochasticity). In Lande's positive-growth, large-initial-population case, the dominant scaling of mean extinction time is nearly `T(K) ∝ exp(aK) / K`, with `a = 2r̄ / V₁` determined by mean fitness and among-individual variance (Lande 1993). If the Marge term is read as `aK`, the dominant exponential in `1 / T` has the Wijk's form: `L ∝ exp(−η / ‖υ‖)`. The `1 / K` prefactor means the Identity is one of leading form, not an exact equation. **Grade: Identity** (dominant form, under stated assumptions).
 - **Shared shocks.** When good and bad years affect the members together (environmental stochasticity), mean extinction time scales as a *power* of carrying capacity; random catastrophes can do the same (Lande 1993). The exponent depends on the mean and variance of growth, not on `K` alone. **Grade: Constraint.**
 
-The second result is a limit that the Speelgoed does not state. *Formal Structure* §VI gives ‖υ‖ two holders, each Lid's Waarneming and the Medium; here the independent member-level share falls as the population grows, while an environmental shock can strike every member together. **Exponential protection is a result for independent demographic noise, not a general guarantee from large numbers.** A negative long-run growth rate, Allee threshold or catastrophe can change the scaling altogether. The neuroscience Octaaf found a different route from exponential to power-law behaviour, through a spread of Marges across memories (*Neuroscience Octaaf* §2.5). Here the change comes from the shared noise in the Medium.
+The second result sets a limit. *Formal Structure* §VI gives ‖υ‖ two holders, a Relatie's own Waarneming and the Medium. Chance that falls on each member alone evens out as the population grows. A shock in the Medium strikes every member at once, and there numbers help far less. **Exponential protection is a result for independent demographic noise, not a general guarantee from large numbers.** A negative long-run growth rate, Allee threshold or catastrophe can change the scaling altogether. The Neuroscience Octaaf found a different route from exponential to power-law behaviour, through a spread of Marges across memories (*Neuroscience Octaaf* §2.5). Here the change comes from the shared noise in the Medium.
 
 ### 2.4 The Allee effect: Greep from one's own kind
 
-In many species, individuals can do worse when there are too few of their own kind: mates are harder to find, defence is weaker, or feeding becomes less cooperative. A lower per-capita performance at low density is a component or weak Allee effect. The **strong Allee effect** is narrower: growth is negative below a critical density, positive above it, so the density can be a bistable threshold (Courchamp, Clutton-Brock & Grenfell 1999). A review found conclusive Allee evidence across 59 animal species and 63 of 91 assessed studies, but only 7 studies demonstrated a critical density. The other evidence did not justify calling every Allee effect a guaranteed extinction threshold (Kramer et al. 2009).
+In many species, individuals can do worse when there are too few of their own kind: mates are harder to find, defence is weaker, or feeding becomes less cooperative. A lower per-capita performance at low density is a component or weak Allee effect. The **strong Allee effect** is narrower: growth is negative below a critical density, positive above it, so the density can be a bistable threshold (Courchamp, Clutton-Brock & Grenfell 1999). A review found conclusive Allee evidence across 59 animal species and 63 of 91 assessed studies, but only 7 studies demonstrated a critical density. The other evidence did not justify calling every Allee effect a guaranteed extinction threshold (Kramer et al. 2009). The yeast of §2.1 is one whose critical density has been mapped.
 
 In Speelgoed terms, a demonstrated critical density can be read as a Drempel, with Greep from bonds among members of one species. Too few bonds, and Stilte's Trek wins. Below the strong-effect threshold the decline feeds itself: fewer members mean fewer effective bonds, and fewer bonds can mean faster decline. That is a cascade shaped like a Doem: "every Relatie that falls takes its Trouw out of every Lid that held it, so where that Trouw was a bond their Wijk rises" (*Formal Structure* §XII). A weak effect supports the low-density mechanism, but not the Drempel claim. **Grade: Correspondence (measured, partial).**
 
@@ -109,6 +117,8 @@ In Speelgoed terms, a demonstrated critical density can be read as a Drempel, wi
 In 1972 Robert May asked whether larger, more connected ecosystems are more stable. In a large random community matrix with self-regulation normalised to one, a fraction `C` of possible links present, and interaction strength of standard deviation `σ`, the probability of local stability drops sharply once `σ√(SC) > 1`, where `S` is the number of species (May 1972). With different self-regulation, the boundary is `σ√(SC) > d`. The result concerns stability of a linearised equilibrium in a random ensemble, not every rich food web and not global persistence.
 
 Later work showed that link structure matters. In random matrices constrained to predator–prey pairs, where the two signs are opposite, the stability threshold is larger than for unstructured random links; competition and mutualism pairs are less favourable under the same local criterion (Allesina & Tang 2012). In a separate dynamical food-web model, weak-to-intermediate trophic links damped consumer–resource oscillations and increased persistence (McCann, Hastings & Huxel 1998). Allesina and Tang also found that a large preponderance of very weak predator–prey interactions can lower local stability when the absolute mean interaction is thereby reduced. "Weak" is therefore not one universal stabilising property: the outcome depends on network structure, self-regulation, interaction distribution and the stability measure.
+
+**The order of the theory has been met in life.** Hu and colleagues put together communities of bacteria and raised either the number of species or the strength of their interactions. The communities passed through three phases, in the order the theory predicts: a steady state in which all live together, one in which some are lost, and one in which numbers never come to rest (Hu et al. 2022). Beyond the boundary lies not only an end. There is also an unrest that lasts.
 
 The Speelgoed says that more Greep slows a Relatie's yield to Stilte's Trek (§VI.5). May's result does not contradict this; it concerns return to an equilibrium rather than a bond's own lifetime. Strong, same-sign coupling can amplify perturbations while deep binding still slows an unforced fall. The Speelgoed already says as much: "A deep Relatie is not a safe one; it is a held one" (§VI.4), and of Bloei, compounding mutual gain, "Every crossing raises what there is to lose" (Lexicon). The random-matrix boundary supplies a conditional quantitative form of that tension, not a universal law that more diversity is less stable. **Grade: Constraint (model-specific)**, which §VIII.1 cites as a Check together with Allesina and Tang's result.
 
@@ -122,13 +132,17 @@ Ecologists describe a community by the effect each species has on each other's g
 
 Mutualism and competition fit: both members share one sign. Predation and parasitism do not, because one member gains while the other loses. This is the interaction type Allesina and Tang found relatively most favourable for local stability in their random-matrix comparison (§2.5), not a universal guarantee that every predator–prey system is stable. The physical Octaven do not show it. There, Trouw is shared and symmetric, as §II.2 says, through Onsager's reciprocity, Newton's third law, and the Hermitian coupling of quantum mechanics (*Thermodynamic Octaaf* §3.1; *Cosmic Octaaf* §2.2; *Quantum Octaaf* §2.5). Mixed signs appear here in consumer–resource biology. **Grade: Correspondence**, at this Octaaf (§4.1).
 
+**A bond that both sides keep.** Most land plants feed through fungi at their roots. When Kiers and colleagues gave plants a choice, these sent more sugar to the fungi that brought them more, and the fungi brought more to the roots that fed them better (Kiers et al. 2011). Neither can enslave the other, and the bond holds because each answers what it gets.
+
 ### 3.2 Masker: mimicry and honest warning
 
 Many defended animals advertise it. Wasps and poison frogs are brightly coloured, and predators learn to avoid them. That is an honest signal, **Bloot**: the presented Eigen is the true one.
 
 In **Batesian mimicry**, a harmless species copies the warning signal of a defended one. That is a **Masker**, a presented Eigen that differs from the true one. Its protection depends on predators' experience. While the defended model is common, predators that sample the signal mostly learn to avoid it, and the mimic is protected. When mimics become common, predators that test the signal often find it hollow, and the protection weakens (Ruxton, Sherratt & Speed 2004). This is the Speelgoed's account of a **Leugen**: "it is cheap in Energie exactly because it is hollow. It holds until a commitment is demanded that the true Eigen must actually make" (§X). Here the commitment is a predator's bite.
 
-In **Müllerian mimicry**, two defended species share one warning signal. Neither is lying, and they share the cost of teaching predators. That is not a Masker but two Bloot signals that agree. **Grade: Correspondence.**
+**Where the model is missing, the mask is empty.** In the American South and in Arizona harmless snakes wear the rings of the deadly coral snake. Researchers laid out snakes of modelling clay, ringed and plain. Predators left the ringed ones alone where coral snakes live. Where none live, the rings protected nothing (Pfennig, Harcombe & Pfennig 2001). A Masker works through what its reader has met before, or its line has.
+
+In **Müllerian mimicry**, two defended species share one warning signal. Neither is lying, and they share the cost of teaching predators. That is not a Masker but two Bloot signals that agree. **Grade: Correspondence (measured).**
 
 ### 3.3 Parasiet: the cuckoo
 
@@ -154,6 +168,8 @@ The chick's trick is subtler. A reed warbler parent adjusts its feeding to two s
 
 **A cascade across ecosystems.** Sea otters eat sea urchins, and urchins eat kelp. Where otters are present, kelp forests can persist; where they are absent, urchin grazing can strip a seabed (Estes & Palmisano 1974). In the 1990s, otter numbers in western Alaska collapsed. Estes and colleagues argued that killer whales had begun to eat them, allowing urchins to increase and kelp to decline (Estes et al. 1998). The attribution is indirect and was contested (Kuker & Barrett-Lennard 2010). A later 25-year synthesis found elevated mortality and little support for food limitation, disease or contaminants, making predation or another density-independent mortality source likely; it did not identify every predator responsible (Tinker et al. 2021). This is Doem where the cascade is demonstrated, but the historical culprit remains a causal question. It also illustrates §IX's boundary warning: a predator treated as outside the nearshore system may be part of it after all, and "the boundary was drawn wrong".
 
+**And one led back.** In an estuary in California the otters returned. They eat burrowing crabs, and the crabs undermine the banks of the marsh. Where otters were kept out by fences, the crabs multiplied and the banks went on crumbling. Where they came back in numbers, erosion slowed markedly, although the tides and the rising sea pressed harder every year (Hughes et al. 2024). What one member's loss had set loose, its return could hold.
+
 **Coextinction.** A species' loss can remove parasites, pollinators or mutualists that depend on it, although host-switching and redundancy can soften the outcome. Koh and colleagues estimated 6,300 affiliate species as coendangered with hosts then listed as endangered, *if* those hosts went extinct (Koh et al. 2004). That is a conditional model estimate, not a count of observed losses. Doem spreads along the bonds: it "takes with it every Relatie that only the fallen ones held" (*Formal Structure* §XII).
 
 **Grade: Correspondence (measured and modelled; conditional).**
@@ -172,27 +188,37 @@ Diepte is a Relatie's "own form, everything it has heard and kept, read as one" 
 
 Studying the fossil record, Van Valen reported roughly exponential survivorship curves within many taxonomic groups, which he read as an extinction hazard independent of lineage age (Van Valen 1973). His explanation was the **Red Queen**: every species evolves against others that are themselves evolving, so each must keep changing just to hold its place. That proposal survives as an influential coevolutionary idea, but the universal age law does not. Analyses that account for fossil-record incompleteness find age-dependent extinction at some taxonomic scales and age-independent or ambiguous patterns at others (Januario & Quental 2021; Solé 2022).
 
+**A pond has kept the race.** Eggs of water fleas and spores of their parasite lie in the mud of a pond, layer upon layer, and can still be brought to life. Set against one another across the years, they show a parasite that adapts to its host within a few years, and that is hardly better at infecting it after decades of doing so. What did grow, year after year, was the harm it does (Decaestecker et al. 2007).
+
 Two Speelgoed rules appear here:
 
 - **Zweven.** A coevolving pair can never close its Echo-gap, because each partner's Eigen keeps moving. That is the default trajectory of §IX.2, in which "the gap keeps closing, its rate held between the two, above zero and short of parity", sustained indefinitely.
 - **The Wijk does not automatically fall with age.** On datasets that fit a constant-hazard curve, a lineage accumulates no protection merely by surviving. "Greep does not remove the Einde. It postpones it" (§VI.4). The ecological correspondence is to that result, not to an unqualified law across taxa and taxonomic ranks.
 
-The Red Queen and the Speelgoed both keep the other partner moving. The fossil law is not needed for that correspondence, and it cannot be used to make age-independence universal. **Grade: Correspondence (contested)**, with the scope discussed in §4.3.
+The Red Queen and the Speelgoed both keep the other partner moving. The fossil law is not needed for that correspondence, and it cannot be used to make age-independence universal. **Grade: Correspondence** (measured in one case; the age law contested), with the scope discussed in §4.3.
 
 ### 3.10 Extinction debt: a fall already owed
 
 After habitat loss, fragmentation or other environmental change, some species can persist while their long-term carrying capacity no longer supports them. Later loss is called an "extinction debt" (Tilman et al. 1994). A 2026 systematic review of 127 empirical studies found repeated evidence of delayed responses, but also geographic and taxonomic gaps, varying definitions and windows in which restoration or improved connectivity could reduce or prevent the loss (Rylance, Sait & Beger 2026). In Speelgoed terms, that is a slow fall: Stilte's Trek is never off, and a Relatie it wins against only slowly can hold for a time shaped by `exp(η / ‖υ‖)` (*Formal Structure* §VI). A debt is an expected future loss under the relevant conditions, not a property that makes the loss certain regardless of new crossings. **Grade: Correspondence (conditional).**
 
-### 3.11 The Triniteit: producers, decomposers, and the cycle between them
+### 3.11 The Triniteit: who makes, and who eats
 
-§III says every Octaaf rests on a God that is fully Vol, a Godin that is fully Leeg, and the Medium their union produces, and §V.1 adds: "No God stands alone."
+*Weefsel* §XIV reads the ecosystem as one Relatie, whose Spectrum "runs from making one's own food to eating another's making". "The plants stand at its Vol pole and the animals at its Leeg pole, and the fungi take back what both leave."
 
-- **God: the producers.** Plants and algae make their own food from light. §V.1 says "a plant takes in Licht and builds with Water, Carbon Dioxide and minerals".
-- **Godin: the decomposers.** Fungi and bacteria consume dead matter and return its elements to the soil, so that "what is left of the Voedsel feeds other life" (§V.1). The Lexicon says the Godin "enables burning". Aerobic decomposition oxidises organic matter to carbon dioxide, the same net chemistry as burning.
-- **Medium: the nutrient cycles** of soil, water and air that carry elements between the two.
-- **Their union: the ecosystem.** Without decomposers, dead matter would accumulate and nutrients would stay locked away. Without producers, there would be nothing to decompose (Chapin, Matson & Vitousek 2011).
+- **God: the plants.** They make their food from light. §V.1 says "a plant takes in Licht and builds with Water, Carbon Dioxide and minerals". They hold some 450 of the 550 billion tonnes of carbon in all living things (Bar-On, Phillips & Milo 2018).
+- **Godin: the animals.** Not one of them lives without eating what another made. They hold about 2 billion tonnes, less than a two-hundredth of what the plants hold. The Lexicon says the Godin "enables burning", and an animal burns, slowly and at the warmth of a body, what a plant has built.
+- **What takes back: the fungi and the bacteria.** Without them dead matter would pile up and its nutrients would stay locked away (Chapin, Matson & Vitousek 2011). They stand at neither pole and keep both going: "what is left of the Voedsel feeds other life" (§V.1).
+- **Medium: Open.** *Weefsel* §XIV leaves open "The ecosystem's own Medium, which the plants and the animals make between them." One candidate can be measured. Large animals carry nutrients, in their bodies and their dung, from where there is plenty to where there is little, and so back to plants. By one estimate that transport has fallen to about 8 per cent on land of what it was before the giants died out, and to about 5 per cent in the oceans of what it was before the whaling (Doughty et al. 2016).
 
-The producers themselves depend on Sol, the God of an Octaaf they rely on (*Thermodynamic Octaaf* §3.11). **Grade: Correspondence.**
+**About a tenth is passed on.** *Weefsel* §XIV gives the ecosystem's Wet: "Each level that relies on the one before keeps about a tenth of what that level made". Across 48 models of life in water the mean was indeed about ten per cent (Pauly & Christensen 1995), and later work finds that it varies widely from place to place (Eddy et al. 2021). On land the levels thin in weight too. In the sea they do not: there the eaters outweigh the makers (Bar-On, Phillips & Milo 2018), because tiny algae live for days and are eaten almost as fast as they grow. The Wet is about what is made, and not about what is standing there.
+
+The plants in turn live on Licht, and so on Sol, the God of an Octaaf they rely on (*Thermodynamic Octaaf* §3.11). **Grade: Correspondence (measured); the Medium Open.**
+
+### 3.12 Voorspelling: a call is enough
+
+A predator does more to its prey than kill it. On small islands off the Pacific coast of Canada, Zanette and colleagues guarded the nests of song sparrows with nets and electric fences, so that no predator could reach them. Through the breeding season they played recordings: to some birds the sounds of their predators, to others those of harmless animals such as geese. The birds that heard predators raised 40 per cent fewer young that year (Zanette et al. 2011). Nothing had touched them.
+
+§IX.5: "What comes first in an order its holder is used to is a cue, the *voorbode* of what follows it." The call is the cue, and what the birds read behind it is a Voorspelling of a Verlies; felt, the Speelgoed calls that **Angst**. They laid fewer eggs, stayed off the nest longer and brought their young less food, and so the Verlies came by another way. How far such fear shapes whole landscapes differs from place to place and is still being worked out (Wirsing et al. 2021). **Grade: Correspondence (measured).**
 
 ---
 
@@ -200,32 +226,36 @@ The producers themselves depend on Sol, the God of an Octaaf they rely on (*Ther
 
 **4.1 Mixed-sign bonds (§II.2).** *Kept at this Octaaf.* Predation and parasitism are +/− bonds: one partner's population response is positive while the other's is negative (§3.1). The signs are not equal and opposite quantities of energy: a predator's gain, the prey's loss and dissipation into the environment need not balance one for one in the interaction coefficient. The physical Octaven confirm the Speelgoed's shared, symmetric Trouw, and the mixed sign begins here. Behaviour that first appears at one Octaaf is recorded at that Octaaf, not in the Speelgoed. At this Octaaf, Trouw can still be read as the shared *strength* of the coupling, while the opposite signs are the Leden's ecological responses to it. §VIII.1 cites the stabilising effect of "pairs of opposite sign, predator and prey", and says a Duo holds by "One difference between its two, in their Leeg", which "can set its two opposite". Whether those opposite pairs are these +/− bonds, read as one Trouw between Leden set opposite, is left open (§5, item 6).
 
-**4.2 Greep and stability (§VI.4).** *Constraint, model-specific.* More binding slows the yield to Stilte's Trek but can lower a linearised system's local stability against perturbations (§2.5). The May boundary assumes a random-matrix ensemble and specified diagonal self-regulation; it is not a universal diversity rule. Exponential extinction-time protection likewise holds only in the independent-noise scaling, not against shared environmental shocks or catastrophes (§2.3). The Speelgoed's own lines ("A deep Relatie is not a safe one", and of Bloei, "Every crossing raises what there is to lose") already point to this tension, and §VIII.1 cites the ecological constraint.
+**4.2 Greep and stability (§VI.4).** *Constraint, model-specific.* More binding slows the yield to Stilte's Trek but can lower a linearised system's local stability against perturbations (§2.5). The May boundary assumes a random-matrix ensemble and specified diagonal self-regulation; it is not a universal diversity rule. Exponential extinction-time protection likewise holds only in the independent-noise scaling, not against shared environmental shocks or catastrophes (§2.3). The Speelgoed's own lines ("A deep Relatie is not a safe one", and of Bloei, "Every crossing raises what there is to lose" (Lexicon)) already point to this tension, and §VIII.1 cites the ecological constraint. In the laboratory the boundary shows in the order the theory gives (§2.5).
 
 **4.3 Protection with age (*Formal Structure* §II; §3.9).** *Open, with a limited correspondence.* The current Speelgoed does not make age itself deepen a Marge: Trouw moves at a Relatie's own Vonken, Stilte's Trek wears it at every self-look, and Gewenning holds nothing (*Formal Structure* §II). Van Valen's original constant-hazard interpretation is compatible with that shape, but modern fossil analyses find both age-dependent and approximately age-independent patterns, with the result changing by taxon and taxonomic scale. The Red Queen remains a coevolutionary explanation of cases without accumulating safety; it is not proof that no Speelgoed Relatie can be protected by age and accumulated crossings.
 
-**4.4 The Marge and the Medium's noise (Lexicon).** *Resolved* in the rebuilt Speelgoed. A Marge prevents flicker only when it is wide compared with the Medium's disturbances (§2.2), and the Lexicon now says so: it "holds only against disturbances smaller than its width".
+**4.4 How often a Marge is there at all (§II.2).** *Constraint.* §II.2 says that "the crossing back is never where the crossing over was". In the Veluwemeer the two lay a factor of two apart (§2.1). In long records of 902 other lakes no such gap is needed, and across thousands of measured effects thresholds are seldom seen. The Speelgoed reads a crossing that comes back almost where it went over as one whose Marge has narrowed towards nothing (*Thermodynamic Octaaf* §2.3). So the science does not remove the Marge. It says how small it often is, and that a manager who counts on a cliff may be standing on a slope.
 
 ---
 
 ## 5. Open Problems
 
-1. **How wide must a Marge be?** The Speelgoed gives a mode's holding time as `exp(η / ‖υ‖)`, its Marge over the strength of its Vervorming (*Formal Structure* §VI). Can the barrier and the noise of a lake or reef be estimated separately, and can they distinguish a bifurcation warning from an increase in the disturbance itself?
-2. **Shared versus independent shocks.** The leading extinction-time scalings distinguish independent demographic noise from shared environmental noise and catastrophes (§2.3). Can an Instantie assign those sources consistently to the Lid and Medium parts of ‖υ‖ without turning a dominance formula into an exact law?
-3. **Counts.** §VIII.1 says a Trio holds by asymmetry, "where one Lid is unlike the other two, or where all three differ across two Spectra at once", and that past a few Leden a gathering lasts only through unlike Leden and nesting. In the subset of lichens where a functional third partner is demonstrated, all three are unlike. Do the associations that last in ecology follow those counts, or does ecology offer too few clean counts to tell?
+1. **Reading a Marge before it is crossed.** The Veluwemeer had to be lost and won back before anyone knew how wide its Marge was (§2.1). Can that width be read while a lake still stands, from how it answers small disturbances? And are the lakes that show no second state lakes without a Marge, or lakes that no one has pushed far enough?
+2. **What strikes all at once.** Numbers protect against the chance that falls on each alone, and hardly against a shock that strikes every member together (§2.3). What does protect against that: being unlike one another, being spread out, or being held by others who were not struck?
+3. **Counts.** §VIII.1 says a Trio holds by asymmetry, "where one Lid is unlike the other two, or where all three differ across two Spectra at once", and that past a few Leden a gathering lasts through unlike Leden and nesting, "or by Leden that are alike and compound". In the subset of lichens where a functional third partner is demonstrated, all three are unlike. Do the associations that last in ecology follow those counts, or does ecology offer too few clean counts to tell?
 4. **Trouw and the Red Queen.** In the taxa or models for which extinction hazard is approximately constant, can coevolving partners reproduce that pattern with Trouw that moves only at Vonken and is worn by Stilte's Trek (§4.3)? Where the measured hazard depends on age, what would the Speelgoed say instead?
-5. **Tijd.** No mapping is attempted at this Octaaf.
-6. **Opposite pairs.** Are the +/− bonds of predation the Speelgoed's "pairs of opposite sign" (§VIII.1): one Trouw, shared, between two Leden that their Leeg sets opposite (§4.1)?
+5. **What plants and animals make between them.** The *Weefsel* leaves the ecosystem's Medium open (§3.11). Is it what the animals carry back to the plants? Then what becomes of a union whose Medium has thinned to a twelfth?
+6. **Opposite pairs.** Are the +/− bonds of predation the Speelgoed's "pairs of opposite sign" (§VIII.1): one Trouw, shared, between two Leden that their Leeg sets opposite (§4.1)? Then what looks like a taking and a giving would be one bond, read from its two ends.
+7. **How far a call reaches.** If a voice in the trees can cost a sparrow four in ten of her young (§3.12), how much of what a predator does to a wood does it do without touching anything? And what does a wood lose, or win, when the voice falls silent?
+8. **Tijd.** No mapping is attempted at this Octaaf.
 
 ---
 
 ## 6. Closing
 
-The ecological Octaaf is where the Speelgoed's bonds take living form. A shallow lake gives a measured case of bistability and hysteresis, while early-warning indicators work only where the mechanism supplies them. A population's survival time has a dominant exponential form under independent demographic noise; shared shocks obey a different scaling. Strong Allee effects make a low-density Drempel, but they are less common than the low-density effects often grouped under the same name. A random-matrix boundary can make more and stronger links less locally stable, while real food webs add structure that changes the result.
+An ecosystem is a great company that never agreed to live together. Some bonds in it feed both sides, and many feed one side at the cost of the other. What holds it is neither goodwill nor order. It is that each answers what it gets.
 
-Its Masker and Parasiet are evolved strategies. Its Doem can cascade across an ecosystem, but a cascade's causal chain must still be shown. A fruit can carry a plausible Echo of an extinct disperser, while a present trait alone cannot prove that lost bond. Extinction debts can leave time for restoration, and age does not supply a universal safe harbour in the fossil record.
+It can turn. A lake goes turbid, and clears again only when less than half of what spoiled it is left. A population thins, and below a certain density its own thinness finishes it. A voice in the trees costs a sparrow four in ten of her young, with no hawk there. And it can turn back: the otters returned to one estuary, and its banks stopped falling into the sea.
 
-One finding goes beyond the Speelgoed as written. Bonds between living things can carry opposite signs, a behaviour that begins at this Octaaf and is recorded here; the physical Octaven keep Trouw shared. A second, that a conditional complexity boundary can make stronger binding less locally stable, is now a Check of the Speelgoed (§VIII.1). Both are reported within the scope of the models that produced them.
+It remembers longer than it lives. A fruit still waits for a giant that has been gone for more than ten thousand years. A pond keeps, layer by layer, the race between a flea and what makes it ill, and neither has won.
+
+One thing begins here that no physical Octaaf shows: a bond in which one side's gain is the other's loss. In the models it is this very kind of bond, more than friendship or rivalry, that lets a large company hold. What is called God here makes its food out of light. What is called Godin can make none. Between them passes about a tenth of all that is made, and everything that runs, flies and hunts lives on it.
 
 That is the *how*. The *why* is for the Speelgoed to say.
 
@@ -259,11 +289,15 @@ On 8 November 2026 the Lichaam, gone from the Speelgoed, is gone from this entry
 
 On 1 December 2026 the ecological derivations were audited without adding Speelgoed mechanics. Alternative states are now tied to demonstrated feedback and hysteresis; early-warning signs carry false-positive and false-negative limits; the extinction-time Identity states its dominant exponential form and noise assumptions; the Allee threshold is separated from weaker low-density effects; May's condition and the weak-link result are tied to their different models. Sea-otter causality, lichen Triniteit, coextinction estimates, the contested age law behind the Red Queen, and extinction debt now carry their empirical and intervention limits.
 
+On 26 December 2026 this entry was reviewed. The *Weefsel* now names the ecosystem's God and Godin, so §3.11 follows it: the plants and the animals, with the fungi taking back what both leave and the Medium open. Earlier versions had the decomposers as Godin and the nutrient cycles as Medium. New are a lake whose Marge is known in numbers, a yeast population whose collapse has been mapped, and the finding that many lakes need no second state (§2.1, §4.4); a laboratory test of the order that May's theory predicts (§2.5); the plant and the fungus that reward each other (§3.1); clay snakes that protect only where the model lives (§3.2); the return of the otters (§3.6); a race kept in mud (§3.9); the tenth that is passed on (§3.11); and what the call of an absent predator does (§3.12). The Open problems and the Closing were rewritten. The former §4.4, on the Marge and the Medium's disturbances, is now part of §2.2. Sixteen references were added.
+
 ---
 
 ## References
 
 Allesina, S., & Tang, S. (2012). Stability criteria for complex ecosystems. *Nature*, 483, 205-208. [doi:10.1038/nature10832](https://doi.org/10.1038/nature10832)
+
+Bar-On, Y. M., Phillips, R., & Milo, R. (2018). The biomass distribution on Earth. *Proceedings of the National Academy of Sciences*, 115(25), 6506-6511. [doi:10.1073/pnas.1711842115](https://doi.org/10.1073/pnas.1711842115)
 
 Carpenter, S. R., et al. (2011). Early warnings of regime shifts: A whole-ecosystem experiment. *Science*, 332(6033), 1079-1082. [doi:10.1126/science.1203672](https://doi.org/10.1126/science.1203672)
 
@@ -273,11 +307,23 @@ Connell, J. H. (1980). Diversity and the coevolution of competitors, or the ghos
 
 Courchamp, F., Clutton-Brock, T., & Grenfell, B. (1999). Inverse density dependence and the Allee effect. *Trends in Ecology & Evolution*, 14(10), 405-410. [doi:10.1016/S0169-5347(99)01683-3](https://doi.org/10.1016/S0169-5347%2899%2901683-3)
 
+Dai, L., Korolev, K. S., & Gore, J. (2013). Slower recovery in space before collapse of connected populations. *Nature*, 496(7445), 355-358. [doi:10.1038/nature12071](https://doi.org/10.1038/nature12071)
+
+Dai, L., Vorselen, D., Korolev, K. S., & Gore, J. (2012). Generic indicators for loss of resilience before a tipping point leading to population collapse. *Science*, 336(6085), 1175-1177. [doi:10.1126/science.1219805](https://doi.org/10.1126/science.1219805)
+
 Dakos, V., Carpenter, S. R., van Nes, E. H., & Scheffer, M. (2015). Resilience indicators: Prospects and limitations for early warnings of regime shifts. *Philosophical Transactions of the Royal Society B: Biological Sciences*, 370(1659), 20130263. [doi:10.1098/rstb.2013.0263](https://doi.org/10.1098/rstb.2013.0263)
+
+Davidson, T. A., et al. (2023). Bimodality and alternative equilibria do not help explain long-term patterns in shallow lake chlorophyll-a. *Nature Communications*, 14, 398. [doi:10.1038/s41467-023-36043-9](https://doi.org/10.1038/s41467-023-36043-9)
 
 Davies, N. B. (2015). *Cuckoo: Cheating by Nature*. London: Bloomsbury. [Internet Archive](https://archive.org/details/cuckoocheatingby0000davi)
 
+Decaestecker, E., Gaba, S., Raeymaekers, J. A. M., Stoks, R., Van Kerckhoven, L., Ebert, D., & De Meester, L. (2007). Host–parasite 'Red Queen' dynamics archived in pond sediment. *Nature*, 450(7171), 870-873. [doi:10.1038/nature06291](https://doi.org/10.1038/nature06291)
+
+Doughty, C. E., et al. (2016). Global nutrient transport in a world of giants. *Proceedings of the National Academy of Sciences*, 113(4), 868-873. [doi:10.1073/pnas.1502549112](https://doi.org/10.1073/pnas.1502549112)
+
 Drake, J. M., & Griffen, B. D. (2010). Early warning signals of extinction in deteriorating environments. *Nature*, 467(7314), 456-459. [doi:10.1038/nature09389](https://doi.org/10.1038/nature09389)
+
+Eddy, T. D., et al. (2021). Energy flow through marine ecosystems: Confronting transfer efficiency. *Trends in Ecology & Evolution*, 36(1), 76-86. [doi:10.1016/j.tree.2020.09.006](https://doi.org/10.1016/j.tree.2020.09.006)
 
 Estes, J. A., & Palmisano, J. F. (1974). Sea otters: Their role in structuring nearshore communities. *Science*, 185(4156), 1058-1060. [doi:10.1126/science.185.4156.1058](https://doi.org/10.1126/science.185.4156.1058)
 
@@ -287,11 +333,21 @@ Guimarães, P. R., Galetti, M., & Jordano, P. (2008). Seed dispersal anachronism
 
 Hastings, A., & Wysham, D. B. (2010). Regime shifts in ecological systems can occur with no warning. *Ecology Letters*, 13(4), 464-472. [doi:10.1111/j.1461-0248.2010.01439.x](https://doi.org/10.1111/j.1461-0248.2010.01439.x)
 
-Janzen, D. H., & Martin, P. S. (1982). Neotropical anachronisms: The fruits the gomphotheres ate. *Science*, 215, 19-27. [doi:10.1126/science.215.4528.19](https://doi.org/10.1126/science.215.4528.19)
+Hillebrand, H., et al. (2020). Thresholds for ecological responses to global change do not emerge from empirical data. *Nature Ecology & Evolution*, 4(11), 1502-1509. [doi:10.1038/s41559-020-1256-9](https://doi.org/10.1038/s41559-020-1256-9)
+
+Hu, J., Amor, D. R., Barbier, M., Bunin, G., & Gore, J. (2022). Emergent phases of ecological diversity and dynamics mapped in microcosms. *Science*, 378(6615), 85-89. [doi:10.1126/science.abm7841](https://doi.org/10.1126/science.abm7841)
+
+Hughes, B. B., et al. (2024). Top-predator recovery abates geomorphic decline of a coastal ecosystem. *Nature*, 626(7997), 111-118. [doi:10.1038/s41586-023-06959-9](https://doi.org/10.1038/s41586-023-06959-9)
+
+Ibelings, B. W., et al. (2007). Resilience of alternative stable states during the recovery of shallow lakes from eutrophication: Lake Veluwe as a case study. *Ecosystems*, 10(1), 4-16. [doi:10.1007/s10021-006-9009-4](https://doi.org/10.1007/s10021-006-9009-4)
 
 Januario, M., & Quental, T. B. (2021). Re-evaluation of the "law of constant extinction" for ruminants at different taxonomical scales. *Evolution*, 75(3), 656-671. [doi:10.1111/evo.14177](https://doi.org/10.1111/evo.14177)
 
+Janzen, D. H., & Martin, P. S. (1982). Neotropical anachronisms: The fruits the gomphotheres ate. *Science*, 215, 19-27. [doi:10.1126/science.215.4528.19](https://doi.org/10.1126/science.215.4528.19)
+
 Karst, J., Jones, M. D., & Hoeksema, J. D. (2023). Positive citation bias and overinterpreted results lead to misinformation on common mycorrhizal networks in forests. *Nature Ecology & Evolution*, 7, 501-511. [doi:10.1038/s41559-023-01986-1](https://doi.org/10.1038/s41559-023-01986-1)
+
+Kiers, E. T., et al. (2011). Reciprocal rewards stabilize cooperation in the mycorrhizal symbiosis. *Science*, 333(6044), 880-882. [doi:10.1126/science.1208473](https://doi.org/10.1126/science.1208473)
 
 Kilner, R. M., Noble, D. G., & Davies, N. B. (1999). Signals of need in parent-offspring communication and their exploitation by the common cuckoo. *Nature*, 397, 667-672. [doi:10.1038/17746](https://doi.org/10.1038/17746)
 
@@ -316,6 +372,10 @@ Ogle, K., et al. (2015). Quantifying ecological memory in plant and ecosystem pr
 Paige, J. N., Patterson, D. D., & Hastings, A. (2026). Towards a unified framework for multiple stable states in ecological systems. *Journal of the Royal Society Interface*, 23(242), 20260479. [doi:10.1098/rsif.2026.0479](https://doi.org/10.1098/rsif.2026.0479)
 
 Paine, R. T. (1966). Food web complexity and species diversity. *The American Naturalist*, 100(910), 65-75. [doi:10.1086/282400](https://doi.org/10.1086/282400)
+
+Pauly, D., & Christensen, V. (1995). Primary production required to sustain global fisheries. *Nature*, 374(6519), 255-257. [doi:10.1038/374255a0](https://doi.org/10.1038/374255a0)
+
+Pfennig, D. W., Harcombe, W. R., & Pfennig, K. S. (2001). Frequency-dependent Batesian mimicry. *Nature*, 410(6826), 323. [doi:10.1038/35066628](https://doi.org/10.1038/35066628)
 
 Ruxton, G. D., Sherratt, T. N., & Speed, M. P. (2004). *Avoiding Attack: The Evolutionary Ecology of Crypsis, Warning Signals and Mimicry*. Oxford: Oxford University Press. [doi:10.1093/acprof:oso/9780198528609.001.0001](https://doi.org/10.1093/acprof:oso/9780198528609.001.0001)
 
@@ -344,3 +404,7 @@ Van Valen, L. (1973). A new evolutionary law. *Evolutionary Theory*, 1, 1-30. [P
 Wang, R., Dearing, J. A., Langdon, P. G., Zhang, E., Yang, X., Dakos, V., & Scheffer, M. (2012). Flickering gives early warning signals of a critical transition to a eutrophic lake state. *Nature*, 492, 419-422. [doi:10.1038/nature11655](https://doi.org/10.1038/nature11655)
 
 ---
+
+Wirsing, A. J., Heithaus, M. R., Brown, J. S., Kotler, B. P., & Schmitz, O. J. (2021). The context dependence of non-consumptive predator effects. *Ecology Letters*, 24(1), 113-129. [doi:10.1111/ele.13614](https://doi.org/10.1111/ele.13614)
+
+Zanette, L. Y., White, A. F., Allen, M. C., & Clinchy, M. (2011). Perceived predation risk reduces the number of offspring songbirds produce per year. *Science*, 334(6061), 1398-1401. [doi:10.1126/science.1210908](https://doi.org/10.1126/science.1210908)

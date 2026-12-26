@@ -8,7 +8,7 @@ By Mark Joseph Antonius Knippenberg / ScepraX.
 
 ## 0. Preface
 
-§V.2 follows the line of God/Godin Duos from the Quantum Octaaf to the Molecule Octaaf, and its last rung points toward this one: Water and hydrogen cyanide together are formamide, and from their chemistry "come both the rings and the chains of life", "each the start of an Octaaf of its own"; then "the line of God/Godin Duos continues, each union giving the next Octaaf its God". This Octaaf lies further up that line. What it reads as one is a single cell. Its Relaties are the bonds a cell holds: with its neighbours, with the organelles that were once free-living bacteria, with the viruses that infect it, with the body it belongs to, and with itself.
+§V.2 follows the line of God/Godin Duos from the Quantum Octaaf to the Molecule Octaaf, and its last rung points toward this one: Water and hydrogen cyanide together are formamide, and from their chemistry "come the rings, the chains and the amino acids of life", "each the start of an Octaaf of its own"; then "the line of God/Godin Duos continues, each union giving the next Octaaf its God". This Octaaf lies further up that line. The *Weefsel* charts what stands between: the rings, the chains, the peptides and RNA, which meet in the cell (*Weefsel* §X to §XII). What it reads as one is a single cell. Its Relaties are the bonds a cell holds: with its neighbours, with the organelles that were once free-living bacteria, with the viruses that infect it, with the body it belongs to, and with itself.
 
 The cell is an especially direct living scale to test. Single cells can be tracked and compared, and some regulatory circuits can be built into cells from scratch. Biologists watch bacteria switch, sense, divide and die, and use synthetic circuits to test whether the model survives contact with living matter. This entry does not skip the hard cases: cancer, cell death, and the unsolved step from molecule to cell.
 
@@ -19,10 +19,10 @@ Like the other Octaven, this document is an **Instantie (⚙)**. It supplies the
 Five features set this Octaaf apart:
 
 1. **The Drempel and the Marge are measured cell by cell, and built from scratch.** A cell's switch shows hysteresis and slows near its threshold. A switch made of two genes is a Duo of negative Trouw, and with steep repression its equations are the Speelgoed's own (§2.1).
-2. **The passive Echo has a physical floor.** Random diffusion and receptor occupancy limit concentration estimates; longer integration can sharpen the reading at the cost of speed, within a stated sensing model (§2.3).
-3. **Copying is bounded on both sides.** No cell copies without error. Improved fidelity can cost energy and time, while too little fidelity loses a selected sequence under an error-threshold model (§2.5).
+2. **An Echo has a floor, and a cell stands well above it.** Molecules arrive one by one, so no cell can read its surroundings exactly. The bacterium studied best is held back far more by its own noise than by theirs (§2.3).
+3. **Copying is bounded on both sides.** No cell copies without error. Better copying costs energy and time, and copying that is too poor loses what it copies (§2.5).
 4. **Endings come in two kinds.** A cell can end within itself or in a way that spreads to its neighbours, and the Speelgoed's Doem has room for both (§3.8).
-5. **The hardest step is open.** How the bonds of the Molecule Octaaf became a cell is unsolved. This entry reports where the science stands, including a result from 2026, and does not pretend to close it (§3.10, §5).
+5. **The hardest step is open.** How the bonds of the Molecule Octaaf became a cell is unsolved. This entry reports where the science stands, including results from 2026, and does not pretend to close it (§3.10, §5).
 
 ### 0.2 Grades
 
@@ -66,7 +66,7 @@ An **Identity** shows that the Speelgoed uses the same mathematics as the scienc
 | Parasiet (Lexicon; *Mensen en Parasieten* §IV) | Cancer: a member cell that defects behind the body's own signals | Correspondence (measured, partial) | §3.7 |
 | Einde and Doem (§IX.3; *Formal Structure* §XII; Lexicon) | Programmed cell death, inflammatory leakage and regulated recovery | Correspondence (contingent on clearance and pathway) | §3.8 |
 | Rouw and Diepte (§IX.10; §II.2) | CRISPR: records of ended infections, and the archive they build | Correspondence (measured) | §3.9 |
-| Triniteit (§III) | Not assigned; QT45 demonstrates two key copying reactions, not a closed self-replication cycle or a cell | Open | §3.10 |
+| Triniteit (§III; *Weefsel* §XII) | God: the cell. Godin: the virus, read only by a cell's ribosomes; and the bacterium taken in | Correspondence (measured); the step from RNA to the cell Open | §3.10 |
 | Tijd (§IV.1; *Formal Structure* §II) | Cell-autonomous circadian pace and tissue coupling in specified systems | Correspondence | §3.11 |
 
 ---
@@ -99,7 +99,7 @@ In this symmetric Hill model, the form of repression matters. For the simple equ
 φ* = ±√(α − 2)
 ```
 
-This is a pitchfork. The earlier Speelgoed wrote its Drempel as this same fork; the current one writes a landscape of poles instead (*Formal Structure* §VI), so that Identity is withdrawn.
+This is a pitchfork, the mean-field form of a crossing in *Formal Structure* §VI's landscape (*Thermodynamic Octaaf* §2.3).
 
 **In the Speelgoed's own terms** the switch is a Duo of negative Trouw: each gene, once across, pushes the other away. Make repression steep (n → ∞), so that each gene is either repressed or not, and the model becomes
 
@@ -153,13 +153,15 @@ Two consequences follow:
 - **Gericht, quantified.** In this passive model the uncertainty rises as c falls: a fainter signal gives a noisier count. §X's Gericht says "Uncertainty scales with the way between a Relatie’s Partners", and *Formal Structure* §II's own Check says a fainter stimulus "is judged both more slowly and less accurately". Here the scaling is `1/√c`.
 - **Sharpness costs lag for passive averaging.** Averaging over a longer T lowers the counting noise but responds later. Active feedback, receptor cooperativity or energy-consuming computation can change the attainable trade-off, so "a sharper Echo is a slower one" is not a universal law independent of resources and architecture. In the minimal passive model, however, τ and υ are tied by T. The thermodynamic and neuroscience Octaven find analogous speed–precision boundaries in other models (*Thermodynamic Octaaf* §2.1; *Neuroscience Octaaf* §2.1). **Grade: Constraint (passive model).**
 
+**A cell's own noise is the larger share.** For decades *E. coli* was thought to sense about as well as the arrival of molecules allows. Measured cell by cell, it does not. Its signalling holds about a hundred times less information about its surroundings than the arriving molecules carry, and what is missing is lost in the noise of its own machinery (Mattingly et al. 2026). The Speelgoed gives Vervorming two shares, the Medium's and that of the Relatie's own Waarneming, which "is never zero" (*Formal Structure* §VI). In this cell the second is the larger by far. The floor is there, and the bacterium lives a good way above it. **Grade: Correspondence (measured).**
+
 ### 2.4 A cell is fed by a gradient
 
 *Formal Structure* §VI: each part of a Vonk "trades with the Medium where it stands, at its Vonk: a Winst takes its Energie, T, from it", and "What one holder hands another at the same Vonk, as an excess becomes its newborns’ Trouw, only moves between them and is no Winst, so the Medium books only the Vonk’s parts". The Medium's Energie is its Warmte, and "A Winst happens only where the Warmte there can pay it" (§VI.2).
 
 **The mechanism.** Many respiring and photosynthetic cells make a large share of ATP through an electrochemical ion gradient. Electron transport or light-driven reactions pump ions, and ATP synthase couples the controlled return of those ions to phosphorylation (Mitchell 1961). Other return paths exist: basal leak, uncoupling proteins and carriers can dissipate the gradient or use it for transport (Ardalan, Smith & Jelokhani-Niaraki 2022). In mammalian F-ATP synthase, an eight-c-site rotor makes three ATP per full turn, so the ideal enzyme stoichiometry is about 2.7 protons per ATP, before the wider transport and leak costs of the cell. The rotor rotates of order 100 times per second in that mammalian system (Watt et al. 2010). Other c-ring stoichiometries occur in other organisms.
 
-**The mapping.** ATP synthase is a Vonk at which one holder lets go and another joins: the protons give up what the membrane held, ATP takes it up, and the Medium books only the difference, the heat the machine sheds. The cell does not run on the energy around it. It runs on a difference it maintains across its own membrane, and it maintains that difference by drawing on a larger one outside. The Speelgoed no longer writes that difference into its Medium: its Warmte is one quantity, and a Winst takes it where it stands; how that meets a cell that must be fed by a difference is taken up in *Thermodynamic Octaaf* §4.5. **Grade: Correspondence**, for the coupling at one Vonk.
+**The mapping.** ATP synthase is a Vonk at which one holder lets go and another joins: the protons give up what the membrane held, ATP takes it up, and the Medium books only the difference, the heat the machine sheds. The cell does not run on the energy around it. It runs on a difference it maintains across its own membrane, and it maintains that difference by drawing on a larger one outside. The Speelgoed's Medium holds no such difference: its Warmte is one quantity, and a Winst takes it where it stands. How that meets a cell that must be fed by a difference is taken up in *Thermodynamic Octaaf* §4.5. **Grade: Correspondence**, for the coupling at one Vonk.
 
 **Food is a pair.** §V.1 says that **Voedsel (🍎)** gives up its Energie "only at its crossing with that Octaaf’s Godin, which takes what it gives, a Duo that crosses inside the eater", and "For most eaters, the Duo is the food’s electrons and the oxygen that takes them." A bond-energy analysis finds about 418 kJ released per mole of O₂ for complete combustion of more than five hundred organic compounds, with a few-per-cent spread (Schmidt-Rohr 2015). That phrasing attributes the large heat to the full replacement of O–O and fuel bonds by stronger product bonds, not to oxygen alone. The food is a maintained donor–acceptor pair: reduced carbon on one side, an oxidant on the other. Oxygenic photosynthesis often holds that pair open with sunlight (*Thermodynamic Octaaf* §3.11). Deep-sea chemolithotrophs use chemical donor–acceptor differences supplied by geology and seawater; some acceptors are not oxygen (Jannasch & Mottl 1985). **Grade: Correspondence**, and §4.2 is resolved.
 
@@ -194,7 +196,7 @@ C₁ · dV₁/dt = G · (V₂ − V₁) + (the cell's other currents)
 C₂ · dV₂/dt = G · (V₁ − V₂) + (the cell's other currents)
 ```
 
-G is the junction's conductance, and C₁ and C₂ are the cells' capacitances. The earlier Speelgoed pulled each Eigen toward its Echo of the partner, ẋ = y·(E − x) in today's letters, and this coupling was that term exactly. The current one pulls an Eigen toward the poles its Partners stand at, Σ y_ij·ñᵢⱼ (*Formal Structure* §II), while a junction passes current in proportion to the difference of two continuous potentials, so the Identity is withdrawn. What remains is the structure of one shared weight. **Grade: Correspondence.**
+G is the junction's conductance, and C₁ and C₂ are the cells' capacitances. The Speelgoed pulls an Eigen toward the poles its Partners stand at, Σ y_ij·ñᵢⱼ (*Formal Structure* §II), while a junction passes current in proportion to the difference of two continuous potentials, so the two share no equation. What they share is one weight between two members. **Grade: Correspondence.**
 
 The shared weight is G, one value for the pair, as §II.2 requires: Trouw is "one value, shared by both sides". Each cell moves at the rate G/C, the shared weight divided by its own capacitance, as each Relatie moves on its own timescale (*Formal Structure* §II). As at the thermodynamic Octaaf, asymmetry enters through the members, not through the weight (*Thermodynamic Octaaf* §3.1). And the shared weight can only be measured on the pair: G is found by recording from both cells at once and measuring the current that passes from one to the other.
 
@@ -226,7 +228,7 @@ In Speelgoed terms this is a **Zelf**, "a Relatie with itself", whose two sides 
 
 **The mapping.** In an adder regime, the increment can be read as excess and an accumulated division factor as θ_new. The rule corrects size over generations without requiring a direct measurement of absolute length: a fixed addition is enough, on average (Campos et al. 2014). That is a correspondence to the stated phenotype, not proof that all cells set their Vol pole in the same way. **Grade: Correspondence (phenomenological).**
 
-The fit is not complete. In *Formal Structure* §XI the Relatie that bore the excess persists, and its newborns bind to it at once. Budding yeast fits that picture: the mother persists, the bud is the new Solo, bound to her from the start, and the mother adds a constant amount between successive buds. A dividing bacterium does not stay behind; it becomes two cells, and a newborn begins with the share its parents bound it by, not at a Vol pole. Which daughter, if either, is the parent of a dividing bacterium is left as a question (§5, item 3).
+**Which of the two is the parent?** In *Formal Structure* §XI the Relatie that bore the excess persists, and its newborns bind to it at once. Budding yeast fits that picture: the mother persists, the bud is the new Solo, bound to her from the start, and the mother adds a constant amount between successive buds. A dividing bacterium seems to leave two equal cells and no parent. They are not equal. One of the two keeps the older end of the rod. In *E. coli* that cell grows more slowly, bears fewer offspring and dies more often, and its discoverers read it as "an aging parent repeatedly producing rejuvenated offspring" (Stewart et al. 2005). In rich and steady surroundings it can go on for hundreds of generations without slowing further (Wang et al. 2010), and the line that keeps the old end and the line that keeps starting clean each settle at a pace of their own (Proenca et al. 2018). So here too one stays, and what it keeps is the wear. A yeast mother does the same: the damaged proteins stay with her when the bud leaves (Aguilaniu et al. 2003; §5, item 3).
 
 ### 3.5 A bond that became a body, seen from inside
 
@@ -234,7 +236,9 @@ The Ecological Octaaf described endosymbiosis from outside: mitochondria in anim
 
 The human mitochondrion still carries a genome of its own, 16,569 base pairs long, with genes for 2 ribosomal RNAs, 22 transfer RNAs and 13 proteins (Anderson et al. 1981). MitoCarta3.0 lists 1,136 human genes whose proteins have strong evidence of mitochondrial localisation; the 13 protein-coding genes in the mitochondrial genome are the small remainder, while the rest are nuclear-encoded and imported (Rath et al. 2021). Over the history of the bond, most of the former partner's genes moved into its host. The organelle had long been considered ubiquitous among eukaryotes, at least in reduced form, but that was not an exceptionless law (Karnkowska et al. 2016). The bond has become a body: "A bound Relatie, taken as one, is a Solo of its own" (§VIII.1), and the mitochondrion is one of §VIII.3's Leden that, where the work is divided far enough, "come to live only within it, and they end with it". The Speelgoed's own Check cites this organelle.
 
-**And once it was undone.** In 2016 the genome of a single-celled eukaryote, *Monocercomonoides*, turned out to lack all the hallmark proteins of a mitochondrion. Its ancestors had one and lost it. The one job that had seemed to make the organelle indispensable, assembling iron–sulfur clusters, had been taken over by a different system acquired from bacteria (Karnkowska et al. 2016). Even this bond, one of the deepest in biology, was undone once, and the work that had held it in place had passed to another bond. §VI.4: "Greep does not remove the Einde. It postpones it." **Grade: Correspondence.**
+**And once it was undone.** In 2016 the genome of a single-celled eukaryote, *Monocercomonoides*, turned out to lack all the hallmark proteins of a mitochondrion. Its ancestors had one and lost it. The one job that had seemed to make the organelle indispensable, assembling iron–sulfur clusters, had been taken over by a different system acquired from bacteria (Karnkowska et al. 2016). Even this bond, one of the deepest in biology, was undone once, and the work that had held it in place had passed to another bond. §VI.4: "Greep does not remove the Einde. It postpones it."
+
+**And it has been caught under way.** A single-celled marine alga carries a cyanobacterium that fixes nitrogen for it. The guest divides in step with its host and takes in proteins made from its host's genes, so its finders count it as an organelle in an early stage, the nitroplast (Coale et al. 2024). The first step has even been made by hand. Bacteria of two kinds were injected into the cells of a fungus. One kind was walled off. The other was handed on to a few of the fungus's offspring, and once only the lines that kept it were let through, the bond came to cost the fungus several orders of magnitude less, while mutations gathered in the host (Giger et al. 2024). Two poles, and the same door: kept out, or taken in. **Grade: Correspondence (measured).**
 
 ### 3.6 Masker: the virus that writes "self" on its messages
 
@@ -242,7 +246,7 @@ The human mitochondrion still carries a genome of its own, 16,569 base pairs lon
 
 **The mapping.** This is a **Masker**: "a presented Relatie created and chosen to mimic certain Spectra and worn for a phase: on each it mimics, its Eigen stands for the true one, between it and whoever reads it" (Lexicon). The cell's sensors are its Echo of its partner, and "Its readers’ Echoes track it faithfully". Take the mask away, and the virus is caught. The Lexicon says the Parasiet that wears a Masker "Collapses into Schok upon exposure". **Grade: Correspondence (measured).**
 
-The virus is the plainest Parasiet at this Octaaf. The next section takes up the hard one.
+The virus is the plainest Parasiet at this Octaaf, and it is more than that (§3.10). The next section takes up the hard one.
 
 ### 3.7 Parasiet: cancer, a member that defects
 
@@ -256,6 +260,8 @@ The virus is the plainest Parasiet at this Octaaf. The next section takes up the
 The same physiological signal can be Bloot in healthy tolerance and part of a hardened Masker in a tumour context. The mapping is about the host reading the signal, not a cancer cell consciously presenting an identity.
 
 **Exposure, measured honestly.** The Lexicon says the Parasiet "Collapses into Schok upon exposure". At this Octaaf that holds only for tumours whose defence includes the blocked pathway and whose environment still contains an effective immune response. In an early anti-PD-1 trial, objective responses occurred in 18% of lung cancers, 28% of melanomas and 27% of renal cancers; responses were enriched among PD-L1-positive tumours in that small biomarker analysis (Topalian et al. 2012). In a later phase 3 squamous-lung-cancer trial, PD-L1 expression "was neither prognostic nor predictive of benefit" (Brahmer et al. 2015). Tumours vary in immune infiltrate, neoantigen load, antigen presentation and escape routes, and immune pressure selects escape variants through immunoediting (Dunn et al. 2002). **Grade: Correspondence (measured, partial and pathway-specific).**
+
+**And some can be led back.** In acute promyelocytic leukaemia, white blood cells stop halfway to maturity and multiply. A form of vitamin A sets them going again. Of the first 24 patients given it, every one went into remission, one after a second drug was added, and in the dish the leukaemia cells of nearly all who were tested matured into ordinary granulocytes (Huang et al. 1988). In a later trial, with arsenic trioxide beside it in place of chemotherapy, all 77 patients who could be evaluated went into complete remission, and after two years 97% had had no relapse or other setback (Lo-Coco et al. 2013). Here the defector is not hunted down. It is brought to finish what it had begun, and then it ends as its kind does. It is one leukaemia among many. But it shows that withdrawing from the body is a pole like any other, and that the way back can stand open. **Grade: Correspondence (measured).**
 
 ### 3.8 Einde and Doem: an ending kept inside, and an ending that spreads
 
@@ -283,18 +289,26 @@ Barrangou and colleagues showed the principle directly. After a viral attack, ba
 
 **The record does not normally turn on its keeper.** A target is recognised not only by a spacer match but also by flanking-sequence or repeat-context rules, depending on CRISPR type (Mojica et al. 2009; Marraffini & Sontheimer 2010). These self-versus-non-self checks are important, but they are not one universal mechanism across every CRISPR system.
 
-**The mapping.** §IX.10: "An Echo always outlives its Relatie", and an ended Relatie's Trouw stays "feeding Diepte forever" (*Formal Structure* §XII). A spacer is a trace of viral DNA kept after a threat, analogous to **Rouw**. The array is **Diepte**, a stored set that can colour later recognition. The mapping is measured, but CRISPR records are mutable inherited sequences rather than immutable Echoes in the strongest sense. **Grade: Correspondence (measured, with a stated Tension).**
+**The mapping.** §IX.10: "An Echo always outlives its Relatie", and an ended Relatie's Trouw stays "feeding Diepte forever" (*Formal Structure* §XII). A spacer is a trace of viral DNA kept after a threat, analogous to **Rouw**. The array is **Diepte**, a stored set that can colour later recognition. The mapping is measured, but CRISPR records are mutable inherited sequences rather than immutable Echoes in the strongest sense. **Grade: Correspondence (measured)**; a record that can be lost is Open (§4.4).
 
 Two features go beyond the Speelgoed as written:
 
 - **The record is inherited.** The array lies in the chromosome, so a daughter cell carries the records of infections it never met (§5, item 4).
 - **The record can be lost from the cell.** CRISPR arrays change both by adding spacers and by deleting or recombining them (Horvath et al. 2008). §IX.10 says "Rouw is permanent". At this Octaaf, a local biological archive can lose a spacer; any claim about microscopic information moving into the Medium is a different, finer statement (§4.4).
 
-### 3.10 The Triniteit: what this entry leaves open
+### 3.10 The Triniteit: the cell, the virus, and the step before them
 
-§V.2 follows the line of God/Godin Duos to the Molecule Octaaf and stops at its Relatie: Water and hydrogen cyanide, together formamide, from whose chemistry "come both the rings and the chains of life". It names no God or Godin for the cell, and this entry does not assign them (§5, item 1). What the science can report is how hard the step from that rung to this one has been to understand.
+*Weefsel* §XII names them. The cell is the God, which "lives on its own with ribosomes of its own". Its Godin is the virus: "its genes in a coat, all pull, read only where a cell’s ribosomes read them". The Spectrum between them "runs from reading itself to being read by another".
 
-**RNA at the centre.** Every living cell makes its proteins on ribosomes, and the ribosome's catalytic core is RNA. In the archaeal ribosome that Nissen and colleagues solved, no protein side chain comes within about 18 ångströms of the bond being formed (Nissen et al. 2000). RNA can both carry information and catalyse reactions, which led to the hypothesis that life began in an *RNA world*, before DNA and proteins took over those two roles (Gilbert 1986).
+**The poles can be weighed.** The smallest genome that has kept a cell growing and dividing on its own in a dish was designed for the purpose. It holds 473 genes, and about two fifths of them serve the reading of the genome itself (Hutchison et al. 2016). At the other pole, the RNA of the phage MS2 is 3,569 letters long, enough for a coat and an enzyme that copies it, and it has nothing to read itself with (Fiers et al. 1976).
+
+**The walk between them is peopled.** Tupanviruses carry up to 70 transfer RNAs and nearly everything else that reading takes: "only the ribosome is lacking" (Abrahão et al. 2018). From the other side comes an archaeon found in the company of a single-celled alga. It has given up almost every way of feeding itself, and kept little beyond what copies and reads its own genes (Harada et al. 2026). One thing parts the two sides: a ribosome of one's own. **Grade: Correspondence (measured).**
+
+**A second Godin was taken in.** *Weefsel* §XII also reads the cell with the bacterium that came to live inside it, "Leeg in this Relatie whatever it was in its own", and both readings hold. §3.5 follows that one.
+
+**The step before.** How the strands of the Molecule Octaaf came to meet in a cell is not known. What the science can report is how hard that step has been to understand.
+
+**RNA at the centre.** Every living cell makes its proteins on ribosomes, and the ribosome's catalytic core is RNA. In the archaeal ribosome that Nissen and colleagues solved, no protein side chain comes within about 18 ångströms of the bond being formed (Nissen et al. 2000). *Weefsel* §XI makes RNA the God of an Octaaf of its own, the one that works, with DNA as the one that keeps and the cell as their union. RNA can both carry information and catalyse reactions, which led to the hypothesis that life began in an *RNA world*, before DNA and proteins took over those two roles (Gilbert 1986).
 
 **The hard parts.** The hypothesis faces three well-known problems, and each touches a Speelgoed primitive.
 
@@ -302,7 +316,7 @@ Two features go beyond the Speelgoed as written:
 2. **Copying needs fidelity.** An RNA that is to evolve must be copied accurately enough to stay below the error threshold (§2.5).
 3. **Copying itself.** The decisive test is an RNA that can support a copying cycle. In 2026 a 45-nucleotide polymerase ribozyme, QT45, was found to synthesise both its complementary strand and a copy of itself in mildly alkaline eutectic ice using triplet substrates (Gianni et al. 2026). These were separate reactions. Complement synthesis from a random 64-triplet pool reached 94.1% per-nucleotide fidelity and 0.24% full-length yield in 72 days; the resulting full-length complements were only 10.9% perfect. Self-copying used a defined set of triplet substrates plus one hexamer, yielded 0.17% full-length product in 72 days, and 43.4% of sequenced full-length products had the intended sequence. It is therefore a demonstration of the two necessary synthetic reactions, not yet a closed, autonomous self-replication cycle. A conditional `qᴸ` calculation cannot apply the 94.1% random-complement fidelity to the defined-substrate self-copy and call that one measured system. The paper's own quasispecies analysis estimates a very small active population at its 92.6–94.1% random-pool fidelities; higher fidelity is still needed for the intended genotype to dominate a fitness landscape. Related ribozyme systems have achieved open-ended exponential RNA replication under pH/freezing cycles, including a fragment of a polymerase ribozyme (Attwater et al. 2025).
 
-**Grade: Open.** At this rung the science cannot yet show how one scale seeded the next. The Speelgoed says that "the line of God/Godin Duos continues, each union giving the next Octaaf its God". Here, the seeding is still being found out.
+**Grade: Open**, for this step. The science cannot yet show how one scale seeded the next. The Speelgoed says that "the line of God/Godin Duos continues, each union giving the next Octaaf its God". Here, the seeding is still being found out.
 
 ### 3.11 Tijd: the clocks of a tissue
 
@@ -322,9 +336,9 @@ Many eukaryotic cells carry circadian oscillator networks that return approximat
 
 **4.1 Trouw that depends on which side leads (§II.2, *Formal Structure* §II).** *Kept at this Octaaf.* A rectifying junction carries one current, felt equally by both cells, so its Trouw is still "one value for both" (*Formal Structure* §II; §3.1). But that value depends on the sign of the gap and changes the instant the sign changes, while the Speelgoed's Trouw changes only at its own Relatie's Vonken. This behaviour is recorded here, at the Octaaf where it was found, and is not proposed for the Speelgoed.
 
-**4.2 Food is a pair (§V.1; Lexicon).** *Resolved* in the rebuilt Speelgoed. The Lexicon used to define **Voedsel** by the food alone. At this Octaaf the Energie of food lies in a pair, reduced carbon and oxygen, and not in either member alone (§2.4). §V.1 now says the same: Voedsel gives up its Energie "only at its crossing with that Octaaf’s Godin, which takes what it gives, a Duo that crosses inside the eater".
+**4.2 Food is a pair (§V.1; Lexicon).** *Resolved.* At this Octaaf the Energie of food lies in a pair, reduced carbon and oxygen, and not in either member alone (§2.4). §V.1 says the same: Voedsel gives up its Energie "only at its crossing with that Octaaf’s Godin, which takes what it gives, a Duo that crosses inside the eater".
 
-**4.3 Passive sharpening trades lag for precision (*Formal Structure* §XIV).** *Constraint, in a passive counting model.* The Speelgoed leaves the pace τ and the noise share υ as separate open quantities. In the minimal receptor-counting model they are linked by integration time (§2.3). Active sensing and feedback can change the trade-off by spending additional resources. The Thermodynamic and Neuroscience Octaven find related, not identical, speed–precision boundaries (*Thermodynamic Octaaf* §2.1; *Neuroscience Octaaf* §2.1).
+**4.3 Passive sharpening trades lag for precision (*Formal Structure* §XIV).** *Constraint, in a passive counting model.* The Speelgoed leaves the pace τ and the noise share υ as separate open quantities. In the minimal receptor-counting model they are linked by integration time (§2.3). Active sensing and feedback can change the trade-off by spending additional resources, and a real bacterium stands well short of the bound, held back by noise of its own (§2.3). The Thermodynamic and Neuroscience Octaven find related, not identical, speed–precision boundaries (*Thermodynamic Octaaf* §2.1; *Neuroscience Octaaf* §2.1).
 
 **4.4 A local record that can be lost (§IX.10).** *Open.* CRISPR spacers are added, recombined and deleted (§3.9). §IX.10 says "Rouw is permanent", while a cell's sequence archive is not. The Thermodynamic Octaaf restricts microscopic information permanence to a global fine-grained description and does not assign a heat cost to coarse-graining alone (*Thermodynamic Octaaf* §3.6). At this Octaaf the spacer may disappear from a cell and its descendants; whether that is a quiet Rouw, a transfer to another holder or simply a loss outside the archive model remains open.
 
@@ -334,9 +348,9 @@ Many eukaryotic cells carry circadian oscillator networks that return approximat
 
 ## 5. Open Problems
 
-1. **The cell's God and Godin.** §V.2 follows the line to formamide and leaves it there: "the line of God/Godin Duos continues, each union giving the next Octaaf its God". The Weefsel also gives a rule: "A Godin at one Octaaf is a Lid of the next Octaaf’s God, beside its own God" (*Weefsel* §II), and the Lexicon adds that "Parallel Octaven meet to form the next". Is the cell where the Octaven of the rings and the chains of life meet? Which Relatie of the living cell is its God, which its Godin, and what Medium does their union sustain?
-2. **The step itself.** How did the bonds of the Molecule Octaaf become a cell? Is an RNA that copies itself (§3.10) that step, or only one part of it?
-3. **Which daughter is the parent?** *Formal Structure* §XI adds new Solos beside the Relatie that bore them. A dividing bacterium leaves two cells and no parent behind (§3.4). Is one of them the parent, or is division the unravelling of §VIII.3, in which a Relatie grows as its Leden part and "every Lid comes out bound to a newborn"?
+1. **Where does reading oneself begin?** Between the cell and the virus stand viruses that carry almost all it takes to read, and cells that have kept almost nothing else (§3.10). Is there a Drempel on that Spectrum, crossed once and for good, or can a line walk it both ways? And which way did the first viruses walk: down from a cell, or up beside it?
+2. **The step itself.** How did the strands of the Molecule Octaaf become a cell? Is an RNA that copies itself (§3.10) that step, or only one part of it? *Weefsel* §XII asks whether copying, growth and division, "each shown apart, ran in one round in the protocell".
+3. **What does the parent keep?** In yeast and in *E. coli* the one that stays keeps the damage, and the one that leaves starts clean (§3.4). Is wear what it costs to be the one that stays? And where division is the unravelling of §VIII.3, in which "every Lid comes out bound to a newborn", who keeps it then?
 4. **Inherited Rouw.** A daughter cell carries the CRISPR records of infections it never met (§3.9). A newborn can take an ended Zelf's Zelf-Rouw as its own and feed its Diepte from it (*Formal Structure* §XIII). Is a daughter's array that, or something the Speelgoed has not yet named?
 5. **Lost Rouw.** When a spacer is deleted, has that Rouw gone quiet, or has it left the cell for the Medium (§4.4)?
 6. **A group that reads itself.** In quorum sensing, many cells read a shared signal field whose strength can encode local density, confinement and production history (§3.3). Is that Aandacht, or the Zelf of a group (§I; §VIII.5)?
@@ -348,11 +362,11 @@ Many eukaryotic cells carry circadian oscillator networks that return approximat
 
 ## 6. Closing
 
-The cellular Octaaf is where several Speelgoed shapes can be watched one bond at a time. Gene circuits give measured hysteresis; in a steep-repression limit a toggle switch has the Speelgoed's piecewise equation. Small-number noise sets residence times through a large-deviation scaling, and a cell persists as a driven pattern that turns over matter. Passive receptor sensing has a diffusion floor and a speed–precision trade-off; copying fidelity has energy, time and error-threshold constraints within stated models.
+The cellular Octaaf is where many of the Speelgoed's shapes can be watched one bond at a time. A gene switch remembers which way it was pushed, and two genes that push each other away follow the Speelgoed's own equation where their push is steep. A cell holds its state against the noise of its own small numbers, longer the deeper it is held, and never for ever. It reads its surroundings one molecule at a time, and its own noise drowns out more than theirs. It copies itself almost exactly, and what is not exact is where everything new comes in.
 
-A bacterium can adapt its internal readout close to its earlier level. A virus can copy a host-like RNA mark. Some tumour contexts exploit normal immune signals, but checkpoint responses remain pathway- and tumour-dependent. Cell death can be contained, inflammatory or reversible within a limited window. A bacterium keeps mutable DNA records of past infections and passes them on—or loses them.
+The bonds are as plain. A bacterium holds itself steady by comparing itself with itself. A virus passes by wearing the cell's own mark. A cancer turns the body's own signals into cover, and one leukaemia can be led back. A bacterium keeps pieces of the viruses it survived, hands them on, and can lose them again. And a guest that came to stay has become the part that burns for its host.
 
-Two findings go beyond the Speelgoed as written: a junction weight that depends on which side leads, and a local record of an ended relation that can be deleted. Both are recorded here. At the foot of this Octaaf, QT45 demonstrated the two strand-synthesis reactions needed for RNA self-copying in separate experiments. A closed, self-sustaining replication system—and a cell—remain beyond that result.
+Two findings stay at this Octaaf: a junction whose weight depends on which side leads, and a record of an ended bond that can be deleted. At its foot the hardest step is still being found. One small RNA can write its mirror strand and can write itself, each apart. Nobody has yet seen the round close.
 
 That is the *how*. The *why* is for the Speelgoed to say.
 
@@ -396,11 +410,17 @@ On 30 November 2026 the God/Godin quotations were aligned with the rebuilt *Weef
 
 On 1 December 2026 the cell-level derivations were audited without adding Speelgoed mechanics. The adder, receptor bound, large-deviation switching, chemiosmotic stoichiometry and circadian synchrony are now tied to specified organisms and regimes. Proton leak, quorum transport, apoptosis clearance, CRISPR record loss and cancer metabolic/immune heterogeneity are stated where they affect the mapping. The QT45 result is separated into two demonstrated reactions with their actual fidelities and yields rather than presented as a closed self-replication cycle.
 
+On 26 December 2026 this entry was reviewed. The *Weefsel* now names the cell's God and Godin, so §3.10 reads the cell and the virus at the two poles, with what stands between them, and keeps only the step from RNA to the cell Open; §5, items 1 to 3 follow it. New findings were added: a bacterium's own noise outweighs that of the arriving molecules (§2.3), a dividing bacterium has a parent after all (§3.4), an organelle in the making and a bond begun by hand (§3.5), and a leukaemia that can be led back (§3.7). Remarks on earlier versions moved out of the text, since this note already lists them, and the Closing was rewritten in plainer words. Thirteen references were added.
+
 ---
 
 ## References
 
+Abrahão, J., et al. (2018). Tailed giant Tupanvirus possesses the most complete translational apparatus of the known virosphere. *Nature Communications*, 9, 749. [doi:10.1038/s41467-018-03168-1](https://doi.org/10.1038/s41467-018-03168-1)
+
 Acar, M., Becskei, A., & van Oudenaarden, A. (2005). Enhancement of cellular memory by reducing stochastic transitions. *Nature*, 435(7039), 228-232. [doi:10.1038/nature03524](https://doi.org/10.1038/nature03524)
+
+Aguilaniu, H., Gustafsson, L., Rigoulet, M., & Nyström, T. (2003). Asymmetric inheritance of oxidatively damaged proteins during cytokinesis. *Science*, 299(5613), 1751-1753. [doi:10.1126/science.1080418](https://doi.org/10.1126/science.1080418)
 
 Aktipis, C. A., Boddy, A. M., Jansen, G., Hibner, U., Hochberg, M. E., Maley, C. C., & Wilkinson, G. S. (2015). Cancer across the tree of life: Cooperation and cheating in multicellularity. *Philosophical Transactions of the Royal Society B*, 370(1673), 20140219. [doi:10.1098/rstb.2014.0219](https://doi.org/10.1098/rstb.2014.0219)
 
@@ -428,6 +448,8 @@ Campos, M., Surovtsev, I. V., Kato, S., Paintdakhi, A., Beltran, B., Ebmeier, S.
 
 Cherry, J. L., & Adler, F. R. (2000). How to make a biological switch. *Journal of Theoretical Biology*, 203(2), 117-133. [doi:10.1006/jtbi.2000.1068](https://doi.org/10.1006/jtbi.2000.1068)
 
+Coale, T. H., et al. (2024). Nitrogen-fixing organelle in a marine alga. *Science*, 384(6692), 217-222. [doi:10.1126/science.adk1075](https://doi.org/10.1126/science.adk1075)
+
 Daffis, S., et al. (2010). 2'-O methylation of the viral mRNA cap evades host restriction by IFIT family members. *Nature*, 468(7322), 452-456. [doi:10.1038/nature09489](https://doi.org/10.1038/nature09489)
 
 Deveau, H., et al. (2008). Phage response to CRISPR-encoded resistance in *Streptococcus thermophilus*. *Journal of Bacteriology*, 190(4), 1390-1400. [doi:10.1128/JB.01412-07](https://doi.org/10.1128/JB.01412-07)
@@ -440,11 +462,15 @@ Eigen, M. (1971). Selforganization of matter and the evolution of biological mac
 
 Ellis, H. M., & Horvitz, H. R. (1986). Genetic control of programmed cell death in the nematode *C. elegans*. *Cell*, 44(6), 817-829. [doi:10.1016/0092-8674(86)90004-8](https://doi.org/10.1016/0092-8674%2886%2990004-8)
 
+Fiers, W., et al. (1976). Complete nucleotide sequence of bacteriophage MS2 RNA: Primary and secondary structure of the replicase gene. *Nature*, 260(5551), 500-507. [doi:10.1038/260500a0](https://doi.org/10.1038/260500a0)
+
 Furshpan, E. J., & Potter, D. D. (1959). Transmission at the giant motor synapses of the crayfish. *The Journal of Physiology*, 145(2), 289-325. [doi:10.1113/jphysiol.1959.sp006143](https://doi.org/10.1113/jphysiol.1959.sp006143)
 
 Gardner, T. S., Cantor, C. R., & Collins, J. J. (2000). Construction of a genetic toggle switch in *Escherichia coli*. *Nature*, 403(6767), 339-342. [doi:10.1038/35002131](https://doi.org/10.1038/35002131)
 
 Gianni, E., Kwok, S. L. Y., Wan, C. J. K., Goeij, K., Clifton, B. E., Colizzi, E. S., Attwater, J., & Holliger, P. (2026). A small polymerase ribozyme that can synthesize itself and its complementary strand. *Science*, 391(6789), 1022-1028. [doi:10.1126/science.adt2760](https://doi.org/10.1126/science.adt2760)
+
+Giger, G. H., et al. (2024). Inducing novel endosymbioses by implanting bacteria in fungi. *Nature*, 635(8038), 415-422. [doi:10.1038/s41586-024-08010-x](https://doi.org/10.1038/s41586-024-08010-x)
 
 Gilbert, W. (1986). Origin of life: The RNA world. *Nature*, 319(6055), 618. [doi:10.1038/319618a0](https://doi.org/10.1038/319618a0)
 
@@ -456,11 +482,17 @@ Goodenough, D. A., & Paul, D. L. (2009). Gap junctions. *Cold Spring Harbor Pers
 
 Hanahan, D., & Weinberg, R. A. (2011). Hallmarks of cancer: The next generation. *Cell*, 144(5), 646-674. [doi:10.1016/j.cell.2011.02.013](https://doi.org/10.1016/j.cell.2011.02.013)
 
+Harada, R., et al. (2026). A hidden archaeal lineage with an ultra-reduced genome retaining only its replicative core. *Current Biology*, 36, 5555-5568. [doi:10.1016/j.cub.2026.09.042](https://doi.org/10.1016/j.cub.2026.09.042)
+
 Herzog, E. D., Aton, S. J., Numano, R., Sakaki, Y., & Tei, H. (2004). Temporal precision in the mammalian circadian system: A reliable clock from less reliable neurons. *Journal of Biological Rhythms*, 19(1), 35-46. [doi:10.1177/0748730403260776](https://doi.org/10.1177/0748730403260776)
 
 Hopfield, J. J. (1974). Kinetic proofreading: A new mechanism for reducing errors in biosynthetic processes requiring high specificity. *Proceedings of the National Academy of Sciences*, 71(10), 4135-4139. [doi:10.1073/pnas.71.10.4135](https://doi.org/10.1073/pnas.71.10.4135)
 
 Horvath, P., et al. (2008). Diversity, activity, and evolution of CRISPR loci in *Streptococcus thermophilus*. *Journal of Bacteriology*, 190(4), 1401-1412. [doi:10.1128/JB.01415-07](https://doi.org/10.1128/JB.01415-07)
+
+Huang, M. E., et al. (1988). Use of all-trans retinoic acid in the treatment of acute promyelocytic leukemia. *Blood*, 72(2), 567-572. [doi:10.1182/blood.V72.2.567.567](https://doi.org/10.1182/blood.V72.2.567.567)
+
+Hutchison, C. A., et al. (2016). Design and synthesis of a minimal bacterial genome. *Science*, 351(6280), aad6253. [doi:10.1126/science.aad6253](https://doi.org/10.1126/science.aad6253)
 
 Iwai, Y., Ishida, M., Tanaka, Y., Okazaki, T., Honjo, T., & Minato, N. (2002). Involvement of PD-L1 on tumor cells in the escape from host immune system and tumor immunotherapy by PD-L1 blockade. *Proceedings of the National Academy of Sciences*, 99(19), 12293-12297. [doi:10.1073/pnas.192461099](https://doi.org/10.1073/pnas.192461099)
 
@@ -476,9 +508,13 @@ Korobkova, E., Emonet, T., Vilar, J. M. G., Shimizu, T. S., & Cluzel, P. (2004).
 
 Larralde, R., Robertson, M. P., & Miller, S. L. (1995). Rates of decomposition of ribose and other sugars: Implications for chemical evolution. *Proceedings of the National Academy of Sciences*, 92(18), 8158-8160. [doi:10.1073/pnas.92.18.8158](https://doi.org/10.1073/pnas.92.18.8158)
 
+Lo-Coco, F., et al. (2013). Retinoic acid and arsenic trioxide for acute promyelocytic leukemia. *New England Journal of Medicine*, 369(2), 111-121. [doi:10.1056/NEJMoa1300874](https://doi.org/10.1056/NEJMoa1300874)
+
 Majeti, R., et al. (2009). CD47 is an adverse prognostic factor and therapeutic antibody target on human acute myeloid leukemia stem cells. *Cell*, 138(2), 286-299. [doi:10.1016/j.cell.2009.05.045](https://doi.org/10.1016/j.cell.2009.05.045)
 
 Marraffini, L. A., & Sontheimer, E. J. (2010). Self versus non-self discrimination during CRISPR RNA-directed immunity. *Nature*, 463(7280), 568-571. [doi:10.1038/nature08703](https://doi.org/10.1038/nature08703)
+
+Mattingly, H. H., Kamino, K., Ong, J., Kottou, R., Emonet, T., & Machta, B. B. (2026). *E. coli* chemosensing accuracy is not limited by stochastic molecule arrivals. *Nature Physics*, 22(1), 123-130. [doi:10.1038/s41567-025-03111-4](https://doi.org/10.1038/s41567-025-03111-4)
 
 Mitchell, P. (1961). Coupling of phosphorylation to electron and hydrogen transfer by a chemi-osmotic type of mechanism. *Nature*, 191(4784), 144-148. [doi:10.1038/191144a0](https://doi.org/10.1038/191144a0)
 
@@ -502,6 +538,8 @@ Pomerening, J. R., Sontag, E. D., & Ferrell, J. E., Jr. (2003). Building a cell 
 
 Powner, M. W., Gerland, B., & Sutherland, J. D. (2009). Synthesis of activated pyrimidine ribonucleotides in prebiotically plausible conditions. *Nature*, 459(7244), 239-242. [doi:10.1038/nature08013](https://doi.org/10.1038/nature08013)
 
+Proenca, A. M., Rang, C. U., Buetz, C., Shi, C., & Chao, L. (2018). Age structure landscapes emerge from the equilibrium between aging and rejuvenation in bacterial populations. *Nature Communications*, 9, 3722. [doi:10.1038/s41467-018-06154-9](https://doi.org/10.1038/s41467-018-06154-9)
+
 Rath, S., et al. (2021). MitoCarta3.0: An updated mitochondrial proteome now with sub-organelle localization and pathway annotations. *Nucleic Acids Research*, 49(D1), D1541-D1547. [doi:10.1093/nar/gkaa1011](https://doi.org/10.1093/nar/gkaa1011)
 
 Ricardo, A., Carrigan, M. A., Olcott, A. N., & Benner, S. A. (2004). Borate minerals stabilize ribose. *Science*, 303(5655), 196. [doi:10.1126/science.1092464](https://doi.org/10.1126/science.1092464)
@@ -522,6 +560,8 @@ Si, F., Le Treut, G., Sauls, J. T., Vadia, S., Levin, P. A., & Jun, S. (2019). M
 
 Soifer, I., Robert, L., & Amir, A. (2016). Single-cell analysis of growth in budding yeast and bacteria reveals a common size regulation strategy. *Current Biology*, 26(3), 356-361. [doi:10.1016/j.cub.2015.11.067](https://doi.org/10.1016/j.cub.2015.11.067)
 
+Stewart, E. J., Madden, R., Paul, G., & Taddei, F. (2005). Aging and death in an organism that reproduces by morphologically symmetric division. *PLoS Biology*, 3(2), e45. [doi:10.1371/journal.pbio.0030045](https://doi.org/10.1371/journal.pbio.0030045)
+
 Strogatz, S. H. (2015). *Nonlinear Dynamics and Chaos* (2nd ed.). Boulder, CO: Westview Press. [2018 reissue: doi:10.1201/9780429492563](https://doi.org/10.1201/9780429492563)
 
 Sulston, J. E., Schierenberg, E., White, J. G., & Thomson, J. N. (1983). The embryonic cell lineage of the nematode *Caenorhabditis elegans*. *Developmental Biology*, 100(1), 64-119. [doi:10.1016/0012-1606(83)90201-4](https://doi.org/10.1016/0012-1606%2883%2990201-4)
@@ -537,6 +577,8 @@ Tang, H. M., & Tang, H. L. (2018). Anastasis: Recovery from the brink of cell de
 Topalian, S. L., et al. (2012). Safety, activity, and immune correlates of anti-PD-1 antibody in cancer. *New England Journal of Medicine*, 366(26), 2443-2454. [doi:10.1056/NEJMoa1200690](https://doi.org/10.1056/NEJMoa1200690)
 
 Vander Heiden, M. G., Cantley, L. C., & Thompson, C. B. (2009). Understanding the Warburg effect: The metabolic requirements of cell proliferation. *Science*, 324(5930), 1029-1033. [doi:10.1126/science.1160809](https://doi.org/10.1126/science.1160809)
+
+Wang, P., Robert, L., Pelletier, J., Dang, W. L., Taddei, F., Wright, A., & Jun, S. (2010). Robust growth of *Escherichia coli*. *Current Biology*, 20(12), 1099-1103. [doi:10.1016/j.cub.2010.04.045](https://doi.org/10.1016/j.cub.2010.04.045)
 
 Waters, C. M., & Bassler, B. L. (2005). Quorum sensing: Cell-to-cell communication in bacteria. *Annual Review of Cell and Developmental Biology*, 21, 319-346. [doi:10.1146/annurev.cellbio.21.012704.131001](https://doi.org/10.1146/annurev.cellbio.21.012704.131001)
 

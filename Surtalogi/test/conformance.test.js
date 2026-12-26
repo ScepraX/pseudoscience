@@ -50,15 +50,30 @@ function strangerRoom() {
   return declaration;
 }
 
+// Two Solos that hold themselves across and stand within reach of each other,
+// their Vervorming too small to move anything and no pull of theirs past θ_A.
+function quietRoom(change = () => {}) {
+  const declaration = makeDeclaration();
+  declaration.octaven[0].waarden.kMed = 0;
+  declaration.relaties = declaration.relaties.slice(0, 2);
+  for (const relation of declaration.relaties) {
+    Object.assign(relation.waarden, { ups: 1e-9, thetaA: 1e6 });
+    Object.assign(relation.spectra.Band, {
+      eigen: 1, drempel: 0.6, leeg: 0.7, trouw: 0.3, zelfEigen: 0.3, zelfEcho: 1
+    });
+  }
+  change(...declaration.relaties);
+  return declaration;
+}
+// What the Medium takes to carry a signal between the two.
+const VERTRAGING = Math.hypot(0.3, 0.1) / 1.2;
+
 test("§XIX: reach lookup keeps far strangers out, then notices a moved Plaats", () => {
-  const records = [];
-  const veld = Veld.open(strangerRoom(), {
-    logger: { record: (record) => records.push(record) }
-  });
+  const { veld, records } = recorded(strangerRoom());
   veld.advanceTo(0.4);
-  const before = wetState(veld, "A").owed;
-  assert.ok(Object.prototype.hasOwnProperty.call(before, "B"));
-  assert.equal(Object.prototype.hasOwnProperty.call(before, "C"), false);
+  const before = wetState(veld, "A").read;
+  assert.equal(before.B.within, true);
+  assert.equal("C" in before, false);
   for (const quantity of ["Echo", "Gewenning", "Diepte"]) {
     assert.ok(records.some((record) =>
       record.kind === "change" &&
@@ -69,27 +84,131 @@ test("§XIX: reach lookup keeps far strangers out, then notices a moved Plaats",
     ), `no ${quantity} change recorded for a Vreemdeling`);
   }
 
+  // It is read no sooner than its signal comes: a Vertraging after it moved.
   veld.write({ relatie: "C", value: { plaats: { x: 0.2, y: 0.2 } } });
-  veld.advanceTo(0.85);
-  assert.ok(Object.prototype.hasOwnProperty.call(wetState(veld, "A").owed, "C"));
+  const arrives = 0.4 + Math.hypot(0.2, 0.2) / 1.2;
+  veld.advanceTo(arrives - 1e-6);
+  assert.equal("C" in wetState(veld, "A").read, false);
+  veld.advanceTo(arrives + 0.5);
+  assert.equal(wetState(veld, "A").read.C.within, true);
 });
 
-test("§XIX: a Relatie that remembers one out of reach keeps looking, and its Gewenning of it fades", () => {
-  const veld = Veld.open(strangerRoom());
+test("§XIX: one gone out of reach is looked at no more, and what a form keeps of it stays", () => {
+  const { veld, records } = recorded(strangerRoom());
   veld.advanceTo(0.4);
-  assert.ok(Object.prototype.hasOwnProperty.call(wetState(veld, "A").first, "B"));
   veld.write({ relatie: "B", value: { plaats: { x: 50, y: -50 } } });
-  veld.advanceTo(1);
+  veld.advanceTo(2);
   const then = wetState(veld, "A");
-  // a remembered Gewenning as it stands: what is kept, by the factor its
-  // looks have faded it since
-  const standing = (state) => state.first.B.spectra.Band.Z * (state.firstFade ?? 1);
-  const gewenning = standing(then);
-  assert.notEqual(then.nextLook, null);
+  assert.equal("B" in then.read, false);
+  assert.equal(then.nextLook, null);
+  const gewenning = (state) => Object.values(state.kept).map((kept) => kept.spectra.Band.Z);
+  assert.ok(gewenning(then).some((Z) => Z > 0));
+  const looks = records.filter((record) => record.kind === "look").length;
+  veld.advanceTo(12);
+  assert.equal(records.filter((record) => record.kind === "look").length, looks);
+  assert.deepEqual(gewenning(wetState(veld, "A")), gewenning(then));
+});
+
+test("§IV, What is new of one: a look comes where something new has reached its reader, and at no other", () => {
+  for (const pace of [1, 40]) {
+    const { veld, records } = recorded(quietRoom((a, b) => {
+      a.waarden.t0 = pace;
+      b.spectra.Band.drempel = 0.3;
+    }));
+    const looks = () => records.filter((record) => record.kind === "look");
+    veld.advanceTo(20);
+    // Each has read the other: one looked, and the one it looked at answered.
+    assert.equal(looks().length, 1);
+    assert.equal(veld.read().octaven.General.snapshot.statistics["answered look"], 1);
+
+    // B moves, and stays on the side of A's Drempel where A last read it.
+    veld.write({ relatie: "B", spectrum: "Band", value: -0.2 });
+    veld.advanceTo(40);
+    assert.equal(looks().length, 1);
+
+    // B falls below what A's own Drempel reads it across, and comes back.
+    veld.write({ relatie: "B", spectrum: "Band", value: -0.5 });
+    const back = 0.7 * veld.read("B").tijd * Math.log(0.5 / 0.4);
+    const step = 1 / (2.8 * veld.read("A").tijd);
+    veld.advanceTo(80);
+    const [, falls, returns, ...more] = looks();
+    assert.equal(more.length, 0);
+    assert.deepEqual([falls.relatie, returns.relatie], ["A", "A"]);
+    assert.ok(Math.abs(falls.moment - (40 + VERTRAGING)) < 1e-9);
+    assert.ok(Math.abs(returns.moment - Math.max(falls.moment + step, 40 + back + VERTRAGING)) < 1e-9);
+  }
+});
+
+test("§IV: an aim that turns is new to the one it turns to, and a pull that passes θ_A to its own reader", () => {
+  // A takes the first look, and B answers it.
+  const room = (thetaA) => recorded(quietRoom((a) => {
+    Object.assign(a.waarden, { thetaA, lam0: 8 });
+  }));
+  const looksOf = (records, name) => records.filter((record) => record.kind === "look" && record.relatie === name);
+
+  const still = room(1e6);
+  still.veld.advanceTo(20);
+  assert.equal(looksOf(still.records, "A").length, 1);
+  assert.equal(looksOf(still.records, "B").length, 0);
+
+  // A's pull at B stands past θ_A as it first reads B, and what that look
+  // adds to what it is used to carries it back below.
+  const falls = room(0.64);
+  falls.veld.advanceTo(20);
+  assert.equal(looksOf(falls.records, "A").length, 2);
+  assert.equal(looksOf(falls.records, "B").length, 0);
+
+  // Here A comes to aim at B, and B reads that a Vertraging later.
+  const aims = room(0.1);
+  aims.veld.advanceTo(20);
+  const zin = aims.records.find((record) => record.kind === "change" && record.what.quantity === "Zin");
+  assert.deepEqual([zin.relatie, zin.what.after], ["A", "B"]);
+  const [reads] = looksOf(aims.records, "B");
+  assert.ok(Math.abs(reads.moment - (zin.moment + VERTRAGING)) < 1e-9);
+  assert.equal(wetState(aims.veld, "B").read.A.aims, true);
+});
+
+test("§II: Greep counts every positive Trouw once, whatever its pole, and a bond quickens its two Leden", () => {
+  const declaration = makeDeclaration();
+  declaration.relaties = declaration.relaties.filter((relation) => ["A", "B", "AB"].includes(relation.naam));
+  const [a, b, ab] = declaration.relaties;
+  Object.assign(a.spectra.Band, { eigen: 1.5, leeg: 1, zelfEigen: 0.24 });
+  Object.assign(b.spectra.Band, { eigen: 1.5, leeg: 1, zelfEigen: 0, joined: false });
+  Object.assign(ab.spectra.Band, { zelfEigen: 0.3, zelfEcho: 1.5 });
+  const veld = Veld.open(declaration);
+  const read = veld.read().relaties;
+  assert.ok(Math.abs(read.A.greep - (0.24 + 0.3)) < 1e-12);
+  assert.ok(Math.abs(read.B.greep - (0.26 + 0.3)) < 1e-12);
+  assert.ok(Math.abs(read.AB.greep - 0.3) < 1e-12);
+  // Held in Naar-mode: A its own Trouw and the bond, B the bond alone.
+  const paced = (own, t0, held) => (own * t0 + 0.3 * ab.waarden.t0) / (own + 0.3) * Math.exp(held / 3);
+  assert.ok(Math.abs(read.A.tijd - paced(0.24, a.waarden.t0, 0.54)) < 1e-12);
+  assert.ok(Math.abs(read.B.tijd - paced(0.26, b.waarden.t0, 0.3)) < 1e-12);
+  assert.equal(read.AB.tijd, ab.waarden.t0);
+  // Nor does it quicken itself as it runs, its own Zelf across.
   veld.advanceTo(3);
-  const later = wetState(veld, "A");
-  assert.notEqual(later.nextLook, null);
-  assert.ok(standing(later) < gewenning, `${standing(later)} against ${gewenning}`);
+  assert.equal(veld.read("AB").spectra.Band.zelfPole, 1);
+  assert.equal(veld.read("AB").tijd, ab.waarden.t0);
+});
+
+test("§VI, The Drempel: a crossing its own Vonk would undo waits at its Drempel until its Binding moves", () => {
+  const { veld, records } = recorded(quietRoom((a) => {
+    // Its negative Trouw deepens as it crosses, and would carry it back.
+    Object.assign(a.spectra.Band, {
+      eigen: 0.2, drempel: 0.65, leeg: 1, trouw: -0.3, zelfEigen: 0, zelfEcho: 0.2, joined: false
+    });
+    a.waarden.t0 = 0.5;
+  }));
+  const waits = () => records.filter((record) => record.kind === "wait" && record.relatie === "A");
+  veld.advanceTo(6);
+  assert.equal(waits().length, 1);
+  assert.equal(waits()[0].what.cause, "balans");
+  const standing = veld.read("A").spectra.Band;
+  assert.equal(standing.wait, "balans");
+  assert.equal(standing.eigen, 0.65);
+  assert.equal(standing.pole, 0);
+  assert.equal(standing.trouw, -0.3);
+  assert.equal(records.some((record) => record.kind === "vonk" && record.relatie === "A"), false);
 });
 
 test("§XIX: a static look with nothing new waits instead of polling", () => {
@@ -234,27 +353,32 @@ test("§I.1: a crossing replans no look of an unrelated Relatie", () => {
   }
 });
 
-test("§II: every Diepte fades at its holder's looks at itself, and only there", () => {
+test("§II: every Diepte fades at its holder's looks at itself, by its Greep, and only there", () => {
   const declaration = makeDeclaration();
-  declaration.octaven[0].waarden.gz = 0;
+  const { waarden } = declaration.octaven[0];
+  waarden.gz = 0;
+  for (const relation of declaration.relaties) relation.waarden.thetaA = 1e6;
   const duo = declaration.relaties.find((relatie) => relatie.naam === "AB");
   duo.spectra.Band.zijden.A.z = 5;
   duo.spectra.Band.zijden.B.z = 5;
   const { veld, records } = recorded(declaration);
+  const deep = (name) => wetState(veld, "AB").sides[name].spectra.Band.z;
+  const fades = (name) => records.filter((record) =>
+    record.kind === "change" && record.relatie === name && record.what.quantity === "Diepte" && record.what.rule === "fade");
+  // Read from just before a look of A at itself to just after it.
+  const look = wetState(veld, "A").nextZelfLook;
+  veld.advanceTo(look - 1e-9);
+  const { greep } = veld.read("A");
+  veld.advanceTo(look + 1e-9);
+  assert.ok(Math.abs(deep("A") - 5 * (1 - waarden.kz / (1 + greep / waarden.Y0))) < 1e-12);
   veld.advanceTo(3);
-  const kz = declaration.octaven[0].waarden.kz;
-  const zelfLooks = (name) => records.filter(
-    (record) => record.kind === "zelf look" && record.relatie === name
-  ).length;
-  const sides = wetState(veld, "AB").spectra.Band.sides;
-  assert.ok(zelfLooks("A") > 0);
-  assert.ok(Math.abs(sides.A.z - 5 * (1 - kz) ** zelfLooks("A")) < 1e-12);
-  assert.ok(Math.abs(sides.B.z - 5 * (1 - kz) ** zelfLooks("B")) < 1e-12);
-  const fade = records.find((record) =>
-    record.kind === "change" && record.what.quantity === "Diepte" &&
-    record.what.rule === "fade"
-  );
-  assert.equal(fade.madeBy.kind, "zelf look");
+  for (const name of ["A", "B"]) {
+    const looks = records.filter((record) => record.kind === "zelf look" && record.relatie === name);
+    assert.ok(looks.length > 1);
+    assert.equal(fades(name).length, looks.length);
+    assert.ok(fades(name).every((record) => record.madeBy.kind === "zelf look"));
+    assert.ok(Math.abs(deep(name) - fades(name).reduce((z, record) => z * record.what.factor, 5)) < 1e-12);
+  }
 });
 
 test("§II: the Wijk reads L_◌ = 1 − exp(−Δt/(τ_◌·tᵢ)) over the time since the last Zelf look", () => {

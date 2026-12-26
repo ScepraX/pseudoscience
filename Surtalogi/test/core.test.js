@@ -33,9 +33,6 @@ test("unchanged host Lezingen reuse one immutable reading and invalidate at the 
   const named = other.read("A");
   assert.equal(other.read().relaties.A, named);
   assert.throws(() => { snapshot.relaties.A.waarden.t0 = -1; }, TypeError);
-  const pulls = veld.pulls([]);
-  assert.equal(veld.pulls([]), pulls);
-  assert.ok(Object.isFrozen(pulls));
   veld.advanceTo(0.01);
   assert.notEqual(veld.read(), snapshot);
   assert.notEqual(veld.read("A"), snapshot.relaties.A);
@@ -47,10 +44,6 @@ test("unchanged host Lezingen reuse one immutable reading and invalidate at the 
   assert.notEqual(veld.read(), standing);
   veld.advanceTo(veld.moment + 0.25);
   assert.notEqual(veld.read(), standing);
-  assert.throws(
-    () => veld.pulls(["Missing"]),
-    (error) => error instanceof HostRefusalError
-  );
 });
 
 test("Relatie and Spectrum names remain own data keys", () => {
@@ -81,7 +74,7 @@ test("Relatie and Spectrum names remain own data keys", () => {
   assert.ok(Object.hasOwn(read.octaven, "General"));
   assert.ok(JSON.stringify(read).includes('"__proto__"'));
   const a = veld.save().wetten.General.state.find((state) => state.naam === "A");
-  assert.ok(Object.hasOwn(a.first, "__proto__"));
+  assert.ok(Object.hasOwn(a.read, "__proto__"));
   const loaded = Veld.load(veld.save(), { wetten: [declaration.octaven[0].wet] });
   assert.ok(Object.hasOwn(loaded.read().relaties, "__proto__"));
 });
@@ -151,6 +144,34 @@ test("writeMany validates the whole host batch before it enters the schedule", (
   );
   assert.deepEqual(veld.save().queue, before);
   assert.deepEqual(veld.read(), Veld.open(makeDeclaration()).read());
+});
+
+test("writeMany takes each Schrift at its own moment", () => {
+  const records = [];
+  const veld = Veld.open(makeDeclaration());
+  veld.onRecord((record) => records.push(record), "schrift");
+  veld.advanceTo(1);
+  const taken = veld.writeMany([
+    { relatie: "A", at: 1.75, spectrum: "Band", value: 0.01 },
+    { relatie: "B", at: 1.25, spectrum: "Band", value: 0.01 },
+    { relatie: "C", spectrum: "Band", value: 0.01 }
+  ]);
+  assert.equal(taken, 3);
+  veld.advanceTo(2);
+  assert.deepEqual(
+    records.map((record) => [record.relatie, record.moment]),
+    [["C", 1], ["B", 1.25], ["A", 1.75]]
+  );
+  // None is taken in the past, and a batch that names one is refused whole.
+  const before = veld.save().queue;
+  assert.throws(
+    () => veld.writeMany([
+      { relatie: "A", at: 3, spectrum: "Band", value: 0.01 },
+      { relatie: "B", at: 1, spectrum: "Band", value: 0.01 }
+    ]),
+    (error) => error instanceof HostRefusalError
+  );
+  assert.deepEqual(veld.save().queue, before);
 });
 
 test("host reads during an event and writes to unknown Relaties are refused", () => {
@@ -320,11 +341,13 @@ test("an unseeded answer halts where no vorming is declared, and an Einde runs",
   // A Relatie held as one Quantum holds it whole until a look of its Zelf
   // at itself carries it across; its Trouw has then come to nothing, and it
   // ends at that Vonk, every Duo it stood in ending with it, its Partner
-  // keeping Rouw. Its Vervorming here is wide, so that look comes soon.
+  // keeping Rouw. Its Leeg holds it across and its Vervorming here is wide,
+  // so that look comes soon. None aims at another, so none forms or parts.
   const ending = makeDeclaration();
+  for (const relation of ending.relaties) relation.waarden.thetaA = 1e6;
   const lone = ending.relaties.find((relation) => relation.naam === "A");
   Object.assign(lone.spectra.Band, {
-    eigen: 0.9, zelfEigen: 0.3, zelfEcho: 0.9, joined: true, trouw: ending.octaven[0].waarden.yq
+    eigen: 0.9, leeg: 0.9, zelfEigen: 0.3, zelfEcho: 0.9, joined: true, trouw: ending.octaven[0].waarden.yq
   });
   lone.waarden.ups = 2;
   const endRecords = [];
@@ -355,16 +378,11 @@ test("an unseeded answer halts where no vorming is declared, and an Einde runs",
 });
 
 test("long runs close the Telraam and keep planned state bounded", () => {
-  const veld = Veld.open(makeDeclaration({ crossings: true }));
-  try {
-    veld.advanceTo(40);
-  } catch (error) {
-    // This fixture declares no vorming, so where two Zins answer the Veld
-    // halts there, its books as the last event left them.
-    assert.ok(error instanceof HostRefusalError);
-    assert.equal(error.code, "UNSUPPORTED_FORMING");
-  }
-  assert.ok(veld.moment > 1);
+  const declaration = makeDeclaration({ crossings: true });
+  const { D, ...waarden } = declaration.relaties[0].waarden;
+  declaration.octaven[0].vorming = { y0: 0.4, drempel: 0.6, leeg: 0.3, waarden };
+  const veld = Veld.open(declaration);
+  veld.advanceTo(40);
   const snapshot = veld.read();
   const scale = Math.max(1, Math.abs(snapshot.octaven.General.snapshot.telraam));
   assert.ok(
@@ -372,14 +390,12 @@ test("long runs close the Telraam and keep planned state bounded", () => {
       ARITHMETIC_EPSILON * scale
   );
   const saved = veld.save();
-  // Each Relatie plans one look and one look at itself; each Eigen and each
-  // Zelf one crossing, and a crossing read again leaves its old one stale in
-  // the queue until a sweep takes every stale one out, after STALE_SWEEP.
-  const relaties = saved.declaration.relaties.length;
+  // Each Relatie plans one look and one look at itself, each Eigen and each
+  // Zelf one crossing. One planned again leaves its old one stale in the
+  // queue, until a sweep takes every stale one out, after STALE_SWEEP plans.
+  const relaties = saved.wetten.General.state.length;
   const spectra = saved.declaration.octaven[0].spectra.length;
-  const kinds = (kind) => saved.queue.items.filter((item) => item.kind === kind).length;
-  assert.ok(kinds("look") <= relaties && kinds("zelf look") <= relaties);
-  assert.ok(kinds("crossing") <= 2 * relaties * spectra + STALE_SWEEP);
+  assert.ok(saved.queue.items.length <= 2 * relaties * (1 + spectra) + STALE_SWEEP);
   // What a Relatie keeps of its own past motion reaches back only as far as
   // a signal can still be on its way: one motion older than the Medium's
   // greatest Vertraging, never more, however long the Veld has run.

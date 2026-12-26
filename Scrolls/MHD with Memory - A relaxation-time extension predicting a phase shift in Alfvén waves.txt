@@ -1,7 +1,7 @@
 MHD with Memory: A relaxation-time extension predicting a phase shift in Alfvén waves
 By M.J.A. Knippenberg (ScepraX)
 Independent Researcher
-7 August 2026 (revised 12 August 2026; revised 1 October 2026)
+7 August 2026 (revised 12 August, 1 October and 26 December 2026)
 
 Abstract
 
@@ -15,25 +15,32 @@ negligible. At the mean-field level, the turbulent electromotive force relaxes
 toward its diffusive value over the turbulent correlation time, as in the τ-approach
 of mean-field theory. For parallel Alfvén waves this gives frequency-dependent
 ("non-Fickian") turbulent resistivity and viscosity, η_t/(1 - iωτ) and
-ν_t/(1 - iωτ). The waves are always damped. The damping rate grows as ω² at low
-frequency and saturates above ω ≈ 1/τ. The velocity and magnetic perturbations
-acquire a phase shift δφ = (η_t - ν_t) ω / [2 v_A² (1 + ω²τ²)], with the velocity
-lagging when η_t > ν_t, peaking at ωτ = 1. With the closure η_t ≈ ν_t ≈ u²τ/3 and
-parameters from recent DKIST/Cryo-NIRSP observations, the peak phase shift is at
-most about 0.1° × (1 - Pm_t), and the turbulent damping is weaker than the observed
-damping of coronal kink waves by a factor of at least about four. The memory effect
-is consistent with present solar data but not detectable in it. An earlier version
-of this paper placed the memory on the electric field itself. That form is not
-passive (it produces growing waves), and its prediction of a phase shift of tens of
-degrees observable with DKIST is withdrawn.
+ν_t/(1 - iωτ). Where the turbulence only diffuses, as in this model, the waves are
+always damped. The damping rate grows as ω² at low frequency and saturates above
+ω ≈ 1/τ. Turbulence is nested, large eddies holding smaller ones. A nest that hands
+its energy down from level to level has, taken as a whole, very nearly this same
+single memory; the saturation measures the energy handed down and lasts as long as
+the nest is deep. The velocity and magnetic perturbations acquire a phase shift
+δφ = (η_t - ν_t) ω / [2 v_A² (1 + ω²τ²)], with the velocity lagging when η_t > ν_t,
+peaking at ωτ = 1. When η_t > ν_t, the magnetic part of the wave also exceeds the
+kinetic part, by a fraction ωτ δφ that does not fade at high frequency. With the
+closure η_t ≈ ν_t ≈ u²τ/3 and coronal parameters from the literature, the peak phase
+shift is at most about 0.1° × (1 - Pm_t), and the turbulent damping is weaker than
+the observed damping of coronal kink waves by a factor of at least about four. Both
+are probably smaller still, since the motions measured in the corona run across the
+field and do not mix a wave that varies only along it. The memory effect is
+consistent with present solar data but not detectable in it. An earlier version of
+this paper placed the memory on the electric field itself. That form is not passive
+(it produces growing waves), and its prediction of a phase shift of tens of degrees
+observable with DKIST is withdrawn.
 
 1. Introduction
 
-In standard resistive MHD the electric field is E = -v×B + η J: it responds
-instantly to the current. In weakly collisional and turbulent plasmas, such as the
-solar corona and the solar wind, the response takes time. The questions are where a
-memory can enter consistently, how large its effects are, and whether current solar
-observations can see them.
+In standard resistive MHD (e.g. Priest 1982; Biskamp 1993) the electric field is
+E = -v×B + η J: it responds instantly to the current. In weakly collisional and
+turbulent plasmas, such as the solar corona and the solar wind, the response takes
+time. The questions are where a memory can enter consistently, how large its effects
+are, and whether current solar observations can see them.
 
 The first version of this paper wrote
 
@@ -42,10 +49,10 @@ The first version of this paper wrote
 This makes the electric field a delayed response to the current. Two problems
 follow. It reverses the physical statement it was meant to express, namely that the
 current cannot adjust instantly to the field. And it is not passive: for η₀ = 0 it
-produces growing Alfvén waves, Im ω = +τΩ²/2, with energy that no source supplies. A
-relaxation must damp, never amplify. This revision replaces (1') with the two forms
-that are consistent, works out their consequences for Alfvén waves, and compares
-them with recent solar data.
+produces growing Alfvén waves, Im ω = +τΩ²/2, with energy that no source supplies.
+Without a source of energy, a relaxation can only damp. The present version replaces
+(1') with the two forms that are consistent, works out their consequences for Alfvén
+waves, and compares them with recent solar data.
 
 2. Two consistent places for memory
 
@@ -60,11 +67,12 @@ The memory term is the electron-inertia term of the generalised Ohm's law, since
 τ_e = m_e/(n e²) = μ₀ d_e², where d_e = c/ω_pe is the electron skin depth. At
 coronal densities (n ~ 10¹⁵ m⁻³), d_e ≈ 0.2 m. For Alfvén waves with wavelengths of
 tens to hundreds of megametres, the correction is of relative order
-(k d_e)² ~ 10⁻¹⁶. Microscopic memory is real but irrelevant at observable scales.
+(k d_e)² ~ 10⁻¹⁵ to 10⁻¹⁷. Microscopic memory is real but irrelevant at observable
+scales.
 
 2.2 Mean-field memory: a relaxing turbulent EMF
 
-The relaxation time the first version actually used (Section 6) is the turbulent
+The relaxation time the first version meant (Section 6.1) is the turbulent
 correlation time, not a collision time. That points to mean-field MHD. When the
 fields are split into mean and fluctuating parts, the mean induction equation
 contains the turbulent electromotive force ℰ = ⟨u'×b'⟩. In the τ-approach (Blackman
@@ -74,12 +82,21 @@ relaxes toward its diffusive value over the correlation time τ:
     τ ∂_t ℰ + ℰ = -η_t μ₀ J,   (2)
 
 and the turbulent stress relaxes in the same way toward its viscous value, with
-turbulent viscosity ν_t. Here η_t is the turbulent magnetic diffusivity. Mean
-advection (V×B) stays instantaneous; only the turbulent part carries memory, so the
-model is frame-consistent and passive. Memory effects of this kind have been
-demonstrated in simulations of turbulent transport (Hubbard & Brandenburg 2009). For
-ωτ ≪ 1, (2) reduces to ordinary (Fickian) turbulent diffusion; for ωτ ≳ 1 it is
-non-Fickian. The rest of the paper uses this model.
+turbulent viscosity ν_t. Here η_t is the turbulent magnetic diffusivity.
+Equation (2) has the form of Cattaneo's (1948) law for the flow of heat (Joseph &
+Preziosi 1989). Mean advection (V×B) stays instantaneous; only the turbulent part
+carries memory, so the model is passive. There is no mean flow here. With one, the
+time derivative in (2) would have to follow it, as in Cattaneo's law (Christov &
+Jordan 2005), or the model would not be frame-consistent. Memory effects of this
+kind have been demonstrated in simulations of turbulent transport (Hubbard &
+Brandenburg 2009). For ωτ ≪ 1, (2) reduces to ordinary (Fickian) turbulent
+diffusion; for ωτ ≳ 1 it is non-Fickian. The rest of the paper uses this model.
+
+Equation (2) keeps only the part of ℰ that diffuses the field. Turbulence can also
+add a part proportional to B itself (the α-effect), and there memory can feed a
+field instead of damping it. In two flows without net helicity, delayed transport
+makes a large-scale field grow although their turbulent diffusivity is positive
+(Rheinhardt et al. 2014). What follows holds where that part is absent.
 
 3. Linearised equations for parallel Alfvén waves
 
@@ -113,14 +130,16 @@ The damping rate is
 
     γ = -Im ω = (η_t + ν_t) Ω² / [2 v_A² (1 + Ω²τ²)] > 0.   (8)
 
-The waves are always damped; there is no growing mode. At low frequency (Ωτ ≪ 1),
-γ ∝ Ω², the Fickian result. Above Ωτ ≈ 1, γ saturates at (η_t + ν_t)/(2 v_A² τ²):
-high-frequency waves are damped less than ordinary turbulent diffusion would
-predict. This saturation is the cleanest signature of the memory.
+In this model the waves are always damped; there is no growing mode. At low
+frequency (Ωτ ≪ 1), γ ∝ Ω², the Fickian result. Above Ωτ ≈ 1, γ saturates at
+(η_t + ν_t)/(2 v_A² τ²): high-frequency waves are damped less than ordinary
+turbulent diffusion would predict. This saturation is the cleanest signature of the
+memory. Where it lasts over a wide range of frequencies, it is also the mark of
+nested eddies (Section 6.3).
 
 For propagating waves the amplitude damping length is L_D = v_A/γ. Observers often
 quote the equilibrium parameter ξ_E = L_D/(v_ph P), the number of wave periods over
-which the amplitude falls by a factor e (Verth, Goossens & Terradas 2010). For this
+which the amplitude falls by a factor e (Verth, Terradas & Goossens 2010). For this
 model, with v_ph ≈ v_A,
 
     ξ_E = v_A² (1 + Ω²τ²) / [π (η_t + ν_t) Ω].   (9)
@@ -146,14 +165,24 @@ To first order in the diffusivities (Appendix A),
 Three features follow.
 
 - The phase shift measures the difference between turbulent resistivity and
-  viscosity, not their sum. If η_t = ν_t
-  (turbulent magnetic Prandtl number Pm_t = ν_t/η_t = 1), v and b stay exactly in
-  anti-phase and the wave remains a pure Elsasser mode.
+  viscosity, not their sum. If η_t = ν_t (turbulent magnetic Prandtl number
+  Pm_t = ν_t/η_t = 1), with one τ for both, v and b stay exactly in anti-phase and
+  the wave remains a pure Elsasser mode.
 - The velocity lags when η_t > ν_t and leads when ν_t > η_t.
 - The memory makes δφ rise linearly with Ω, peak at Ωτ = 1, and fall at higher
   frequency. The peak value is
 
     δφ_max = (η_t - ν_t) / (4 v_A² τ).   (12)
+
+The memory also changes the amplitudes. In an ideal Alfvén wave |v| = |b|/√(μ₀ρ₀).
+Here, to first order (Appendix A),
+
+    |v| √(μ₀ρ₀) / |b| ≈ 1 - Ωτ δφ.   (13)
+
+When η_t > ν_t, the magnetic part of the wave is slightly the larger. This magnetic
+excess is zero without memory and equals the phase shift (in radians) at Ωτ = 1.
+Above that it does not fall with the phase shift but levels off, at
+(η_t - ν_t)/(2 v_A² τ), twice δφ_max.
 
 A general point also follows from (10). In any model whose momentum equation is
 ideal (ν̃ = 0), δφ = -arg ω exactly, which to first order equals γ/Ω. The phase
@@ -162,93 +191,207 @@ is independent of damping, as the first version of this paper claimed.
 
 6. Closure
 
-As in the first version, the correlation time is set by the decorrelation of the
-energy-containing eddies: τ ≈ L/v_A for low plasma β, with v_A replaced by the fast
-speed v_A √(1 + β/2) at finite β (isothermal). For the turbulent coefficients we use
-the standard estimate η_t ≈ u²τ/3, where u is the rms turbulent velocity (Krause &
-Rädler 1980), with ν_t of the same order; simulations find turbulent magnetic
-Prandtl numbers of order unity (Yousef, Brandenburg & Rüdiger 2003). Then
+6.1 Time and strength of the eddies
 
-    δφ_max ≈ (1 - Pm_t) (u/v_A)² / 12,   (13)
+The correlation time is the time in which the energy-containing eddies turn over,
+τ ≈ L/u, where u is the rms turbulent velocity and L the size of these eddies across
+the field. Simulations find τ equal to 1/(u k_f) times a factor of order unity, with
+k_f the wavenumber of these eddies (Hubbard & Brandenburg 2009), so L/u is good to a
+factor of a few. The earlier versions used the time an Alfvén wave takes to cross an
+eddy, L/v_A, which is shorter by the factor u/v_A. In strong turbulence the crossing
+takes as long as the turnover only when it is counted along the field, over the
+eddy's greater length there (critical balance; Schekochihin et al. 2009).
 
-    ξ_E,min ≈ (3/π) (v_A/u)²   (at Ωτ = 1, with Pm_t = 1).   (14)
+For the turbulent coefficients we use the standard estimate η_t ≈ u²τ/3 (Krause &
+Rädler 1980), with ν_t of the same order. Simulations find turbulent magnetic
+Prandtl numbers of order unity (Yousef, Brandenburg & Rüdiger 2003), more recently
+about 0.9-0.95 (Käpylä et al. 2020). Then
 
-The model has two measurable inputs: the correlation length L, which sets τ, and the
-turbulent velocity u, which sets η_t and ν_t.
+    δφ_max ≈ (1 - Pm_t) (u/v_A)² / 12,   (14)
+
+    ξ_E,min ≈ (3/π) (v_A/u)²   (at Ωτ = 1, with Pm_t = 1),   (15)
+
+and the magnetic excess (13) levels off at (1 - Pm_t) (u/v_A)² / 6. The model has
+two measurable inputs, L and u. Together they set τ, and so where the effects peak;
+how large they are depends only on u/v_A.
+
+6.2 Motion along the field
+
+The factor 1/3 holds for isotropic turbulence. A wave that varies only along B₀ is
+mixed only by motion along B₀, so the coefficients in (4) and (5) are really of
+order ⟨u_z²⟩τ. How large that is depends on what drives the turbulence. In
+simulations stirred equally in all directions, a strong field weakens the diffusion
+along itself much less than the diffusion across it (Karak et al. 2014). Alfvénic
+motion, as observed in the corona, runs across the field (Section 7.1). In the limit
+where all of it does (reduced MHD; Schekochihin et al. 2009), the turbulent terms
+are divergences in the plane across B₀. Averaged over that plane they vanish, and
+the turbulence does not damp such a wave at all. With u the whole turbulent
+velocity, (14) is therefore an upper bound and (15) a lower one.
+
+6.3 A nest of eddies
+
+One eddy size with one time is a simplification. Real turbulence is nested: "big
+whirls have little whirls that feed on their velocity, and little whirls have lesser
+whirls and so on to viscosity" (Richardson 1922). Each level hands the energy it
+receives on to the next, so the rate ε at which energy passes, per unit mass, is the
+same at every level (Kolmogorov 1941). With u_ℓ the rms velocity of all eddies up to
+size ℓ, and τ_ℓ the turnover time at that size,
+
+    u_ℓ² ≈ ε τ_ℓ.   (16)
+
+A magnetised plasma is nested in the same way. Its eddies are drawn out along the
+field to a length v_A τ_ℓ and keep to (16) (Goldreich & Sridhar 1995). In the solar
+wind this handing down of energy has been observed directly (Sorriso-Valvo et al.
+2007). Along the local field the spectrum there falls close to k^-2 (Horbury, Forman
+& Oughton 2008), which is (16) read along the field. It has the same origin as the
+spectrum in time of a moving fluid particle, a relation tested in simulations
+(Beresnyak 2015).
+
+That spectrum in time is what (2) needs. Turbulent diffusion is set by how long a
+fluid particle keeps its velocity (Taylor 1922), and in the approximation behind
+(2), η̃(ω) is the Fourier transform of that memory. In a nest with (16) where every
+level forgets smoothly, the memories of all levels add up to one exponential, with τ
+half the turnover time of the largest eddies: exactly for the simple memory of
+Appendix B, and closely for others. That is (2) again, within the accuracy of
+τ ≈ L/u. It also holds for any part of the nest: below every level, what is left is
+once more one exponential memory with the same ε.
+
+Measurements bear this out. In fully developed turbulence in water, the velocity of
+a small particle carried along has the spectrum of a single exponential memory, down
+to about a hundredth of its correlation time (Mordant et al. 2001), and single
+particles spread in MHD turbulence essentially as they do in an ordinary fluid
+(Busse et al. 2007). Motion along the field is mixed passively by the eddies across
+it (Schekochihin et al. 2009) and so shares their times; the same then holds for the
+mixing of Section 6.2. For η̃ itself, the simulations cited in Section 2.2 ran at
+magnetic Reynolds numbers of 22 and 90, a shallow nest. There the memory swings as
+well as fades, close to exp(-t/τ) cos ω₀t with ω₀ of the order of 1/τ (Hubbard &
+Brandenburg 2009). With that memory the damping saturates too.
+
+The nest gives the saturation in (8) its meaning. With (16) and Pm_t ≈ 1,
+
+    γ_sat = (η_t + ν_t) / (2 v_A² τ²) ≈ 2ε / (3 v_A²),   (17)
+
+whichever level is taken as the largest. It measures the energy that is handed down,
+not the size or speed of the eddies that carry it. One eddy size alone would not
+saturate: at high Reynolds number its damping would peak near ωτ_ℓ = 2 and fall
+again (Appendix B). The damping stays level only as long as there are smaller,
+faster eddies to take over, so the plateau is as long as the nest is deep.
+
+The same question has been asked about tides. Goldreich & Nicholson (1977) argued
+that a tide faster than the largest eddies is damped only by the smaller ones that
+keep pace with it, so that in a Kolmogorov cascade the turbulent viscosity falls as
+1/ω², as here. Simulations of convection find that fall at high frequency, but in
+them the largest eddies contribute most (Duguid, Barker & Jones 2020). Which level
+does the work is therefore open.
+
+The nest is neither exact nor endless. The smaller its eddies, the more unevenly
+they are spread (Müller & Biskamp 2000). In the solar wind it changes at the scale
+of the ions, where the spectrum steepens, and it breaks off near the gyroradius of
+the electrons (Alexandrova et al. 2009). Close to that inner end lies the
+microscopic memory of Section 2.1, a law of the same form as (2).
 
 7. Comparison with solar data
 
 7.1 Coronal parameters
 
-DKIST/Cryo-NIRSP observations of the off-limb corona at 1 s cadence show Alfvénic
-Doppler-velocity fluctuations with typical amplitudes of 15-30 km/s at 0.1 R☉ above
-the limb, in a medium with Alfvén speeds of 200-1000 km/s in the quiet Sun and
-coronal holes. The Doppler-velocity power spectrum follows a power law (≈ f^-1.58)
-that extends to about 60 mHz (Morton et al. 2025). Taking L ~ 10⁴ km gives τ ≈ 10-50
-s and a memory frequency f_τ = 1/(2πτ) ≈ 3-16 mHz, inside the observed band. Two
-cases bracket the parameters:
+The Daniel K. Inouye Solar Telescope (DKIST; Rimmele et al. 2020) has observed the
+off-limb corona with Cryo-NIRSP at 1 s cadence, 0.1 R☉ above the limb. Its
+Doppler-velocity power spectrum follows a power law (≈ f^-1.58) that extends to
+about 60 mHz, where noise takes over (Morton et al. 2025). The amplitudes come from
+earlier work that Morton et al. (2025) collect: imaging shows transverse wave
+motions of typically 15-30 km/s, in a medium with Alfvén speeds of 200-1000 km/s in
+the quiet Sun and coronal holes. From 20 km/s and correlation lengths of 2-8 Mm
+across the field they estimate nonlinear times of 100-400 s. These are the turnover
+times of Section 6.1. They give a memory frequency f_τ = 1/(2πτ) ≈ 0.4-1.6 mHz, at
+the low end of the band of about 0.1-10 mHz in which coronal Alfvénic waves are well
+established. Two cases bracket the parameters, both with L = 2-8 Mm:
 
-    Case                    v_A         u         τ      f_τ        (u/v_A)²    δφ_max               ξ_E,min
-    Typical, high v_A       1000 km/s   15 km/s   10 s   16 mHz     2.3×10⁻⁴    0.001° × (1-Pm_t)    ≈ 4200
-    Favourable quiet Sun    200 km/s    30 km/s   50 s   3.2 mHz    2.3×10⁻²    0.11° × (1-Pm_t)     ≈ 42
+    Case                    v_A         u         τ           f_τ            (u/v_A)²    δφ_max               ξ_E,min
+    Typical, high v_A       1000 km/s   15 km/s   130-530 s   0.3-1.2 mHz    2.3×10⁻⁴    0.001° × (1-Pm_t)    ≈ 4200
+    Favourable quiet Sun    200 km/s    30 km/s   70-270 s    0.6-2.4 mHz    2.3×10⁻²    0.11° × (1-Pm_t)     ≈ 42
 
-The Doppler amplitudes include the waves themselves, not only the small-scale
-turbulence that sets η_t and ν_t, so using them for u overestimates the effects. The
-table gives upper bounds.
+The table gives bounds, and probably loose ones, for three reasons:
+
+- The amplitudes are those of the waves themselves, not only of the small-scale
+  turbulence that sets η_t and ν_t.
+- They are motions across the field, which do not mix a wave that varies only along
+  it (Section 6.2).
+- The turbulence may not have had time to form. Morton et al. (2025) find that in
+  the open-field region they observed the fluctuations are not in a state of fully
+  developed turbulence, at least at the observed frequencies: the waves reach this
+  height in 200-300 s, about one turnover time.
+
+If the nest does form, it reaches from these 2-8 Mm down to the ion inertial length,
+about 7 m at n ~ 10¹⁵ m⁻³: five to six decades in size, and three to four in
+turnover time. The damping would then stay level from f_τ up to roughly 1-10 Hz, far
+above the 60 mHz where noise takes over today. One large system of closed loops
+shows more power at high frequency, at its apex, than models expect, possibly the
+onset of such a cascade (De Moortel et al. 2014). In the open corona most waves
+travel outward (Morton et al. 2025), while Goldreich & Sridhar (1995) assume equal
+fluxes both ways. In the solar wind outward waves dominate too (Chen et al. 2020),
+and it is nested all the same.
 
 7.2 The phase shift is not observable
 
-Even in the favourable case δφ_max ≲ 0.1°, and it vanishes if Pm_t ≈ 1. Measuring it
-would also require the magnetic perturbation b on wave timescales. DKIST has
-produced the first Zeeman maps of the off-limb coronal field, with line-of-sight
-strengths of 10-30 G, but each map took more than an hour to build (Schad et al.
-2024). The wave field δb ≈ (u/v_A) B is about 0.15-4.5 G, and following it at a
-cadence of seconds to minutes is not yet possible. The first version's claim that a
-phase shift of about 0.5 rad would be "well within the sensitivity of DKIST" is
-withdrawn.
+Even in the favourable case δφ_max ≲ 0.1°, and it vanishes if Pm_t ≈ 1. With
+Pm_t ≈ 0.9-0.95 (Käpylä et al. 2020) at most about 0.01° is left, the velocity
+lagging. Measuring it would also require the magnetic perturbation b on wave
+timescales. DKIST has produced the first Zeeman maps of the off-limb coronal field,
+over an active region, with line-of-sight strengths of 10-30 G, but each map took
+more than an hour to build (Schad et al. 2024). The wave field δb ≈ (u/v_A) B is
+about 0.15-4.5 G, and following it at a cadence of seconds to minutes is not yet
+possible. The first version's claim that a phase shift of about 0.5 rad would be
+"well within the sensitivity of DKIST" is withdrawn.
 
 7.3 The damping is real but subdominant
 
 The observed damping of propagating kink waves, measured with CoMP from the ratio of
-outward to inward wave power, corresponds to ξ_E ≈ 2.7 in an active region (Verth,
-Goossens & Terradas 2010) and to a median of 11 (mean 24, range 0.9-298) in the
-quiescent corona (Morton et al. 2021). The model gives ξ_E ≥ 42 in the favourable
-case and ≥ 4200 in the typical case. Turbulent damping with memory therefore
-supplies at most about a quarter of the median quiescent damping, and typically well
-under one percent. The observed damping length is close to proportional to 1/f, as
-resonant absorption predicts (Verth, Goossens & Terradas 2010). In the CoMP band
-(below about 8 mHz) the model's local slope ranges from about 2 in the typical case
-down through 1 near f_τ ≈ 3 mHz in the favourable case, so the shape of the
-frequency dependence alone does not exclude it; its magnitude does. It cannot be the
-main damping mechanism, and nothing in present data requires it. Its saturation at
-high frequency points in the same direction as DKIST's finding that wave power
-persists to tens of mHz, but its magnitude is far too small to matter for that
-result.
+outward to inward wave power, corresponds to ξ_E ≈ 2.7 in one off-limb system of
+long coronal loops (Verth, Terradas & Goossens 2010) and to a median of 11 (mean 24,
+range 0.9-298) in the quiescent corona (Morton et al. 2021). The model gives
+ξ_E ≥ 42 in the favourable case and ≥ 4200 in the typical case. Turbulent damping
+with memory therefore supplies at most about a quarter of the median quiescent
+damping, and typically well under one percent. It cannot be the main damping
+mechanism, and nothing in present data requires it.
+
+The frequency dependence hardly fits either. The observed damping length is close to
+proportional to 1/f, as resonant absorption predicts (Verth, Terradas & Goossens
+2010), a local slope of 1 in period. The model's slope passes through 1 only near
+f_τ and falls toward 0 above it. At 3 mHz it is at most about 0.8, for the shortest
+τ in the table, and below 0.3 for τ above about 130 s. The saturation at high
+frequency points in the same direction as DKIST's finding that wave power persists
+to tens of mHz, but its magnitude is far too small to matter for that result.
 
 7.4 In situ data
 
 Parker Solar Probe measures v and b directly and at high cadence. Near the Sun the
 fluctuations are highly Alfvénic, with high normalised cross helicity, and the
-residual energy is persistently negative, a magnetic excess (Chen et al. 2020). The
-model does not produce a magnetic excess at first order, because |v/b| is unchanged
-to that order. Near the Sun δb/B ~ 1 (Bale et al. 2019; Kasper et al. 2019), so
-(u/v_A)² ~ 1 and (13) would allow a phase shift of a few degrees. But there the
-waves and the turbulence occupy the same scales, the scale separation that
+normalised residual energy is persistently negative, about -0.24, a magnetic excess
+(Chen et al. 2020). With η_t > ν_t the model gives a magnetic excess too, by (13).
+Near the Sun δb/B ~ 1 (Bale et al. 2019; Kasper et al. 2019), so (u/v_A)² ~ 1: (14)
+would allow a phase shift of about 5° × (1 - Pm_t), and (13) a residual energy of
+about -0.17 × (1 - Pm_t). The sign agrees, but it is no evidence for the model.
+There the waves and the turbulence occupy the same scales, the scale separation that
 mean-field theory assumes fails, and the model does not apply.
 
 8. What would test it
 
 - In simulations: test-field measurements of η_t(ω) and ν_t(ω) in driven MHD
-  turbulence with a guide field can measure the memory directly, including the
-  turbulent magnetic Prandtl number that controls the sign and size of the phase
-  shift (Hubbard & Brandenburg 2009 for the method).
-- On the Sun: the outward-to-inward power-ratio method, applied to DKIST's 1 s
-  Doppler data up to about 60 mHz in quiet regions with low Alfvén speed, could look
-  for a departure from resonant-absorption scaling near f_τ. The expected
-  contribution is at most a few tens of percent of the damping and probably much
-  less. This would be a hard measurement, not a clean test.
+  turbulence with a strong guide field can measure the memory directly (Hubbard &
+  Brandenburg 2009 for the method). Three questions are open there: how much mixing
+  is left along the field; what the turbulent magnetic Prandtl number is, which
+  controls the sign and size of the phase shift; and whether the damping stays level
+  for as long as the nest is deep, which would show how many levels take part.
+- On the Sun: the outward-to-inward power-ratio method, applied in quiet regions
+  with low Alfvén speed, could look for a departure from resonant-absorption
+  scaling. Above f_τ, at about 0.3-2.4 mHz, the model's damping length stops
+  depending on the period. That asks for series of many hours rather than a fast
+  cadence. The expected contribution is at most a few tens of percent of the damping
+  and probably much less. This would be a hard measurement, not a clean test.
 
-9. Changes from the first version
+9. Changes from earlier versions
+
+From the first version (revision of 1 October 2026):
 
 - Constitutive relation: memory on the electric field (not passive; growing waves)
   is replaced by memory on the turbulent EMF (passive; always damped).
@@ -269,13 +412,50 @@ mean-field theory assumes fails, and the model does not apply.
 - References: an unused reference that could not be verified has been removed, and
   the mean-field, simulation and observational literature has been added.
 
+Revision of 26 December 2026:
+
+- Amplitudes: Section 7.4 said that |v/b| is unchanged at first order, so that the
+  model gives no magnetic excess. That was wrong: with memory it changes, by (13).
+- Damping: "A relaxation must damp, never amplify" was too general. It holds where
+  there is no source of energy. Where the turbulence has an α-effect, memory can
+  feed a field (Section 2.2).
+- Frames: (2) as written is frame-consistent only where there is no mean flow, as
+  here (Section 2.2).
+- Correlation time: the turnover time L/u replaces the crossing time L/v_A. The
+  memory frequency moves from 3-16 mHz to 0.3-2.4 mHz; the sizes in (14) and (15) do
+  not change. The frequency dependence now hardly fits the observed damping
+  (Section 7.3).
+- Coronal data: the 15-30 km/s were credited to DKIST's Doppler velocities but come
+  from earlier imaging, and the loops of Verth, Terradas & Goossens (2010) were
+  called an active region, which that paper does not say.
+- Bounds: the table was already an upper bound, and is probably a looser one than
+  stated. Motion across the field does not mix a wave that varies only along it, the
+  turbulence at this height is not fully developed, and newer simulations put Pm_t
+  at 0.9-0.95, which leaves at most about 0.01° of the phase shift (Sections 6.2,
+  7.1 and 7.2).
+- Nest: the eddies are now treated as nested (Sections 6.3 and 7.1, Appendix B). One
+  τ was listed as the simplest choice; it turns out to stand for the whole nest.
+- References: twenty are added, most of them on nested turbulence. Two have their
+  final volume and page, one has its authors in the published order, and six that
+  were listed but never used are now cited.
+
 10. Limitations
 
-- A single exponential memory (one τ) is the simplest choice. A spectrum of
-  correlation times would change the high-frequency behaviour.
+- One exponential memory stands for the whole nest of eddies. That rests on (16) and
+  on a smooth memory at every level (Section 6.3). If each level forgot as a pure
+  exponential, the damping would not saturate but creep up as ln(1 + ω²τ_L²), with
+  τ_L the turnover time of the largest eddies.
+- The turbulent EMF and the turbulent stress share one τ. With two, τ_η and τ_ν,
+  (11) becomes δφ ≈ (Ω/2v_A²) [η_t/(1 + Ω²τ_η²) - ν_t/(1 + Ω²τ_ν²)], which does not
+  vanish at Pm_t = 1.
 - The τ-approach is a closure, not a derivation. It requires scale separation
   between the waves and the turbulence, which is marginal in the corona and fails
   near the Sun.
+- The turbulence only diffuses and is taken as isotropic (Sections 2.2 and 6.2). It
+  also stirs the waves that it damps, which a model of the mean wave alone leaves
+  out. In simulations of convection, the viscosity felt by a fast oscillation has
+  even come out slightly negative (Ogilvie & Lesur 2012), so "always damped" is a
+  property of this model and not of all turbulence.
 - Only parallel propagation in a uniform medium is treated. Coronal kink waves
   travel in structured, inhomogeneous loops where resonant absorption and phase
   mixing dominate.
@@ -285,14 +465,17 @@ mean-field theory assumes fails, and the model does not apply.
 
 A memory in the electromagnetic response can be added to MHD consistently in two
 ways. Microscopically it is electron inertia, and negligible for observable waves.
-At the mean-field level it is the τ-approach to turbulent transport: Alfvén waves
-are always damped, the turbulent damping saturates above ω ≈ 1/τ, and the velocity
-and magnetic perturbations acquire a phase shift, set by η_t - ν_t, that peaks at
-ωτ = 1. With parameters from the latest DKIST and CoMP observations, the phase shift
-is at most about 0.1°, and the turbulent damping is at most a minor part of the
-observed wave damping. The model is consistent with current solar data, but current
-solar data cannot detect it. The earlier prediction of a large, DKIST-observable
-phase shift does not survive.
+At the mean-field level it is the τ-approach to turbulent transport: where the
+turbulence only diffuses, Alfvén waves are always damped and the turbulent damping
+saturates above ω ≈ 1/τ. Because turbulence is nested, that one memory stands for
+eddies of every size, and the saturation measures the energy they hand down. The
+velocity and magnetic perturbations acquire a phase shift, set by η_t - ν_t, that
+peaks at ωτ = 1, and a magnetic excess that levels off above it. With coronal
+parameters from the literature the phase shift is at most about 0.1° and the excess
+at most about 0.4%, both probably far smaller, and the turbulent damping is at most
+a minor part of the observed wave damping. The model is consistent with current
+solar data, but current solar data cannot detect it. The earlier prediction of a
+large, DKIST-observable phase shift does not survive.
 
 Appendix A: First-order solution
 
@@ -309,6 +492,40 @@ Appendix A: First-order solution
    argument is therefore (ν_t - η_t) k²/[2Ω (1 + Ω²τ²)], and from (10),
    δφ = -arg(ω + iν̃k²), which gives (11).
 
+5. For the amplitudes, the real part of ω + iν̃k² is Ω + (η_t + ν_t) k² Ωτ
+   / [2 (1 + Ω²τ²)] - ν_t k² Ωτ/(1 + Ω²τ²) = Ω + (η_t - ν_t) k² Ωτ/[2 (1 + Ω²τ²)].
+   From (10), |v| √(μ₀ρ₀)/|b| = Ω/|ω + iν̃k²| ≈ 1 - (η_t - ν_t) k² τ
+   / [2 (1 + Ω²τ²)] = 1 - Ωτ δφ, which is (13).
+
+Appendix B: The memory of a nest
+
+1. Let u²(τ) = ετ be the mean square velocity of all eddies with turnover times up
+   to τ, as in (16). A thin level between τ and τ + dτ then holds ε dτ.
+
+2. No eddy changes its velocity in an instant, so its memory starts smoothly. Take
+   (1 + 2t/τ) exp(-2t/τ), whose integral is τ, for every level.
+
+3. Since d/dτ [τ exp(-2t/τ)] = (1 + 2t/τ) exp(-2t/τ), the levels from 0 to τ_L add
+   up to ετ_L exp(-2t/τ_L) = u² exp(-2t/τ_L): one exponential memory, with
+   T = τ_L/2. This is exact, and it holds for every τ_L. What lies below any level
+   is again one exponential memory with the same ε.
+
+4. If the nest ends at a smallest turnover time τ_m = 2T_m, the memory is
+   [T exp(-t/T) - T_m exp(-t/T_m)]/(T - T_m), and
+   Re η̃ = η_t/[(1 + ω²T²)(1 + ω²T_m²)]. This is the two-time form of Sawford's
+   (1991) model, which matches the velocities of fluid particles in simulations. The
+   damping, proportional to ω² Re η̃, is level from ω ≈ 1/T to 1/T_m.
+
+5. One level alone has Re η̃ ∝ 1/(1 + ω²τ²/4)², so its damping peaks at ωτ = 2 and
+   falls. At low Reynolds number this does not hold: there microscopic diffusion
+   sets the memory, and even one steady eddy size has an exponential one (Hubbard &
+   Brandenburg 2009).
+
+6. Other memories give nearly the same result. With a Gaussian one at every level
+   the sum stays within 0.05 of exp(-t/T), and for the same mean square velocity
+   δφ_max is 13% larger; with pure exponentials it is 20% smaller. The limit of the
+   magnetic excess does not change at all, since it depends on that velocity alone.
+
 References (categorised)
 
 MHD fundamentals
@@ -318,6 +535,8 @@ MHD fundamentals
 Relaxation and memory
 - Cattaneo, C., Sulla conduzione del calore, Atti Sem. Mat. Fis. Univ. Modena, 3,
   83-101, 1948.
+- Christov, C. I. & Jordan, P. M., Heat conduction paradox involving second-sound
+  propagation in moving media, Phys. Rev. Lett. 94, 154301, 2005.
 - Joseph, D. D. & Preziosi, L., Heat waves, Rev. Mod. Phys. 61, 41-73, 1989.
 
 Mean-field theory and turbulent transport
@@ -327,11 +546,48 @@ Mean-field theory and turbulent transport
   approximation from numerical turbulence, Phys. Fluids 16, 1020-1027, 2004.
 - Hubbard, A. & Brandenburg, A., Memory effects in turbulent transport, Astrophys.
   J. 706, 712-726, 2009.
+- Karak, B. B., Rheinhardt, M., Brandenburg, A., Käpylä, P. J. & Käpylä, M. J.,
+  Quenching and anisotropy of hydromagnetic turbulent transport, Astrophys. J. 795,
+  16, 2014.
+- Käpylä, P. J., Rheinhardt, M., Brandenburg, A. & Käpylä, M. J., Turbulent
+  viscosity and magnetic Prandtl number from simulations of isotropically forced
+  turbulence, Astron. Astrophys. 636, A93, 2020.
 - Krause, F. & Rädler, K.-H., Mean-Field Magnetohydrodynamics and Dynamo Theory,
   Pergamon Press, 1980.
+- Rheinhardt, M., Devlen, E., Rädler, K.-H. & Brandenburg, A., Mean-field dynamo
+  action from delayed transport, Mon. Not. R. Astron. Soc. 441, 116-126, 2014.
 - Yousef, T. A., Brandenburg, A. & Rüdiger, G., Turbulent magnetic Prandtl number
   and magnetic diffusivity quenching from simulations, Astron. Astrophys. 411,
   321-327, 2003.
+
+Nested turbulence and the memory of fluid particles
+- Beresnyak, A., On the parallel spectrum in magnetohydrodynamic turbulence,
+  Astrophys. J. Lett. 801, L9, 2015.
+- Busse, A., Müller, W.-C., Homann, H. & Grauer, R., Statistics of passive tracers
+  in three-dimensional magnetohydrodynamic turbulence, Phys. Plasmas 14, 122303,
+  2007.
+- Duguid, C. D., Barker, A. J. & Jones, C. A., Convective turbulent viscosity acting
+  on equilibrium tidal flows: new frequency scaling of the effective viscosity, Mon.
+  Not. R. Astron. Soc. 497, 3400-3417, 2020.
+- Goldreich, P. & Nicholson, P. D., Turbulent viscosity and Jupiter's tidal Q,
+  Icarus 30, 301-304, 1977.
+- Goldreich, P. & Sridhar, S., Toward a theory of interstellar turbulence. II.
+  Strong Alfvénic turbulence, Astrophys. J. 438, 763, 1995.
+- Kolmogorov, A. N., The local structure of turbulence in incompressible viscous
+  fluid for very large Reynolds numbers, Dokl. Akad. Nauk SSSR 30, 1941; English
+  translation: Proc. R. Soc. Lond. A 434, 9-13, 1991.
+- Mordant, N., Metz, P., Michel, O. & Pinton, J.-F., Measurement of Lagrangian
+  velocity in fully developed turbulence, Phys. Rev. Lett. 87, 214501, 2001.
+- Müller, W.-C. & Biskamp, D., Scaling properties of three-dimensional
+  magnetohydrodynamic turbulence, Phys. Rev. Lett. 84, 475-478, 2000.
+- Ogilvie, G. I. & Lesur, G., On the interaction between tides and convection, Mon.
+  Not. R. Astron. Soc. 422, 1975-1987, 2012.
+- Richardson, L. F., Weather Prediction by Numerical Process, Cambridge University
+  Press, 1922 (p. 66).
+- Sawford, B. L., Reynolds number effects in Lagrangian stochastic models of
+  turbulent dispersion, Phys. Fluids A 3, 1577-1586, 1991.
+- Taylor, G. I., Diffusion by continuous movements, Proc. Lond. Math. Soc. s2-20,
+  196-212, 1922.
 
 Kinetic plasma
 - Schekochihin, A. A. et al., Astrophysical gyrokinetics: kinetic and fluid
@@ -339,21 +595,29 @@ Kinetic plasma
   182, 310-377, 2009.
 
 Coronal and solar-wind observations
+- Alexandrova, O. et al., Universality of solar-wind turbulent spectrum from MHD to
+  electron scales, Phys. Rev. Lett. 103, 165003, 2009.
 - Bale, S. D. et al., Highly structured slow solar wind emerging from an equatorial
   coronal hole, Nature 576, 237-242, 2019.
 - Chen, C. H. K. et al., The evolution and role of solar wind turbulence in the
   inner heliosphere, Astrophys. J. Suppl. 246, 53, 2020.
+- De Moortel, I., McIntosh, S. W., Threlfall, J., Bethge, C. & Liu, J., Potential
+  evidence for the onset of Alfvénic turbulence in trans-equatorial coronal loops,
+  Astrophys. J. Lett. 782, L34, 2014.
+- Horbury, T. S., Forman, M. & Oughton, S., Anisotropic scaling of
+  magnetohydrodynamic turbulence, Phys. Rev. Lett. 101, 175005, 2008.
 - Kasper, J. C. et al., Alfvénic velocity spikes and rotational flows in the
   near-Sun solar wind, Nature 576, 228-231, 2019.
 - Morton, R. J., Tiwari, A. K., Van Doorsselaere, T. & McLaughlin, J. A., Weak
-  damping of propagating MHD kink waves in the quiescent corona, Astrophys. J.,
-  2021, doi:10.3847/1538-4357/ac324d.
+  damping of propagating MHD kink waves in the quiescent corona, Astrophys. J. 923,
+  225, 2021.
 - Morton, R. J., Molnar, M., Cranmer, S. R. & Schad, T. A., High-frequency coronal
-  Alfvénic waves observed with DKIST/Cryo-NIRSP, Astrophys. J. (accepted 2025),
-  arXiv:2501.03758.
+  Alfvénic waves observed with DKIST/Cryo-NIRSP, Astrophys. J. 982, 104, 2025.
 - Schad, T. A. et al., Mapping the Sun's coronal magnetic field using the Zeeman
   effect, Science Advances 10, eadq1604, 2024.
-- Verth, G., Goossens, M. & Terradas, J., Observational evidence of resonantly
+- Sorriso-Valvo, L. et al., Observation of inertial energy cascade in interplanetary
+  space plasma, Phys. Rev. Lett. 99, 115001, 2007.
+- Verth, G., Terradas, J. & Goossens, M., Observational evidence of resonantly
   damped propagating kink waves in the solar corona, Astrophys. J. Lett. 718,
   L102-L105, 2010.
 

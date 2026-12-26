@@ -16,7 +16,7 @@ Like the thermodynamic, cosmic and quantum Octaven, this document is an **Instan
 
 Three rules govern the mappings:
 
-1. **A primitive maps to a computation or a measurement, not to a brain region.** A region takes part in many processes, and a primitive names one role. Brain regions are named only as places where a computation has been observed, never as the primitive itself. Each primitive gets one mechanism.
+1. **A primitive maps to a computation or a measurement, not to a brain region.** A region takes part in many processes, and a primitive names one role. Brain regions are named only as places where a computation has been observed, never as the primitive itself. The one exception is the *Weefsel*'s own (§3.12). Each primitive gets one mechanism.
 2. **Shared quantities must be measured on pairs.** The Speelgoed's **Trouw** is "one value, shared by both sides" (§II.2). Nothing inside a single brain can be it, so it is looked for in measurements taken on two people at once (§3.2).
 3. **Contested findings are labelled.** Parts of social neuroscience have not survived replication. Where a well-known finding has been challenged, this entry says so.
 
@@ -53,21 +53,22 @@ An **Identity** shows that the Speelgoed uses the same mathematics as the scienc
 | Echo filter: τ, δ, υ (*Formal Structure* §II) | Prediction update; the scalar steady-state Kalman form under linear-Gaussian assumptions, with 1/τ set by gain | Identity on the stated update | §2.1 |
 | Gericht (§X) | Precision-weighted combination of cues | Correspondence (measured) | §2.1 |
 | Trouw learning: y, ρ (*Formal Structure* §II) | The delta rule of learning (Rescorla–Wagner), without its error term | Correspondence | §2.2 |
-| Gevoel and what it feels (*Formal Structure* §VIII; *Formal Structure* §IX) | Reward-prediction-error teaching signal | Correspondence | §2.2 |
+| Gevoel and what it feels (*Formal Structure* §VIII; *Formal Structure* §IX) | The reward-prediction error carried by midbrain dopamine | Correspondence (what the signal teaches is debated) | §2.2 |
 | Drempel θ; Reactie (§II.2, §VII.3) | Decision criterion; evidence accumulated to a bound | Identity | §2.3 |
 | Mode switch of a Duo; Marge η (*Formal Structure* §VI) | Phase transitions in coordination, between hands and between people; hysteresis | Correspondence (measured) | §2.4 |
 | Wijk, L ∝ exp(−η/‖υ‖) (§VI.5; *Formal Structure* §II); the landscape (*Formal Structure* §VI) | Noise-driven switching between perceptual states; whole-brain states as a landscape of poles; power-law forgetting from spread-out Marges | Identity (landscape) + Correspondence (measured) + prediction | §2.5 |
-| Echo between two members, with δ | Speaker–listener neural coupling, lagged and anticipatory | Correspondence (measured) | §3.1 |
+| Echo between two members, with δ (*Formal Structure* §II) | Speaker–listener neural coupling, lagged and anticipatory | Correspondence (measured) | §3.1 |
 | Shared Trouw (§II.2) | Pair-level measures; not a single molecule | Constraint | §3.2 |
 | Zelf, self-gap, Bevraagbaar (§VII.4, §X) | Self-model; interoceptive accuracy; metacognitive sensitivity | Correspondence | §3.3 |
 | Realisatie (§II.2) | Insight as a discrete neural event | Correspondence | §3.4 |
-| Diepte (§II.2, *Formal Structure* §II) | Slow integration of experience into priors | Correspondence | §3.5 |
+| Diepte (§II.2, *Formal Structure* §II) | Slow integration of experience into priors, and the pull of a prior on what is read | Correspondence (measured) | §3.5 |
 | Masker and the wearer's Verlies (§X; *Formal Structure* §X) | Expressive suppression: costs to wearer and partner | Correspondence (measured) | §3.6 |
 | Rouw (§IX.10) | Grief: continuing bonds, oscillation, and prolonged grief | Correspondence (measured) | §3.7 |
 | Greep (§II.2, §VI.4) | Social integration and survival | Correspondence (observational) | §3.8 |
 | The Medium's Warmte (§VI.2; *Formal Structure* §VI) | The brain's energy use, dissipated as heat | Correspondence | §3.9 |
-| Stilte (§II.1) | Neural delay and the constructed present | Correspondence (mechanism contested) | §3.10 |
+| Stilte (§II.1) | Neural delay and the constructed present | Correspondence (mechanism debated) | §3.10 |
 | Tijd (§II.1; §IV.1) | The felt passage of time, measured apart from judgments of duration | Constraint | §3.11 |
+| Triniteit (§III; *Weefsel* §XV) | The neuron, the default network, and the mind they make | Correspondence (measured in part) | §3.12 |
 
 ---
 
@@ -90,7 +91,7 @@ K = P⁻ / (P⁻ + R)           0 ≤ K ≤ 1
 
 where P⁻ is the prior prediction variance and R the measurement-noise variance (Kalman 1960). For sample interval Δt, the first rule has the Euler rate `K/Δt`; written continuously as `τ·μ̇ = s − μ`, that gives `1/τ = K/Δt`. It is the Echo filter with no Traagheid (`I = 0`) and no colouring by Diepte (`β = 0`), with E as the estimate μ, the noisy sample s as `x(t − δ) + υ`, and the stated sample rate converted into τ. **Grade: Identity** of the update form under those assumptions; this is not a claim that brains literally instantiate a Kalman calculation or that the update is optimal outside its model class. *Formal Structure* §II now names this filter as its source, so the Identity holds by construction within the stated assumptions.
 
-The identity explains a rule the Speelgoed postulates. In the scalar model, K rises when the observation is precise relative to the prior prediction and falls when it is noisy. A noisy channel makes an Echo follow slowly and trust each sample less. That is **Gericht**: "The further apart they stand in their Medium, the warmer it is between them and the older their Relatie, the more Vervorming their Echoes carry" (§X). In a particular visual-haptic task, people weighted cues close to the statistically optimal prediction from their reliability (Ernst & Banks 2002). That supports reliability-sensitive cue weighting in that paradigm, not a universal claim about every neural inference. **Grade: Correspondence (measured).**
+The identity explains a rule the Speelgoed postulates. In the scalar model, K rises when the observation is precise relative to the prior prediction and falls when it is noisy. A noisy channel makes an Echo follow slowly and trust each sample less. That is **Gericht**: "The further apart they stand in their Medium, the warmer it is between them and the older their Relatie, the more Vervorming their Echoes carry" (§X). People who judge the height of an object by sight and touch at once weigh the two by how reliable each is, close to the statistically best way (Ernst & Banks 2002). That is one task, not a law for every judgment a brain makes. **Grade: Correspondence (measured).**
 
 ### 2.2 Trouw learns in steps; what a Gevoel feels is the teaching signal
 
@@ -106,9 +107,15 @@ The most widely used model of associative learning, Rescorla and Wagner's, updat
 ΔV = α·β · (λ − V)
 ```
 
-The two are no longer the same rule. Both change a learned weight in steps, with each Vonk a trial and Leersnelheid ρ in the place of the learning rate α·β, and in both a weight left unreinforced wears away (Rescorla & Wagner 1972). But the delta rule is driven by an error, what happened minus what was expected, and the Speelgoed's Trouw rule has none: each Vonk adds what it brings, whole, and nothing draws the Trouw toward a target. **Grade: Correspondence.** The error lives elsewhere in the Speelgoed. A Gevoel feels a crossing by what its look brings beyond what it is used to of it, ν(π) = (π − \|Z\| − \|z\|)⁺ (*Formal Structure* §II; *Formal Structure* §VIII), so an outcome that comes as expected is felt less, as a well-predicted reward moves the teaching signal less. The Speelgoed keeps only the positive part, and reads the sign from the crossing: a Realisatie or a Schok.
+The two are no longer the same rule. Both change a learned weight in steps, with each Vonk a trial and Leersnelheid ρ in the place of the learning rate α·β, and in both a weight left unreinforced wears away (Rescorla & Wagner 1972). But the delta rule is driven by an error, what happened minus what was expected, and the Speelgoed's Trouw rule has none: each Vonk adds what it brings, whole, and nothing draws the Trouw toward a target. **Grade: Correspondence.**
 
-**Gevoel** is, in the Speelgoed, a Relatie nested in its holder, "made to register the Vonken that move what its holder holds and evaluate them". It "leaves it as it is: the Vonk moves the Trouw of the Relatie that crossed", and reads as its cause "the Relatie whose pull carried the Binding across" (*Formal Structure* §VIII). Where its holder holds a Brein, each felt crossing is written into the Mirage of that cause, and "The inner Relaties then learn by the Wet of Trouw which imaginings pay" (*Formal Structure* §IX). That is a teaching signal. Phasic firing of some midbrain dopamine populations resembles a reward-prediction error: positive residuals can produce bursts and negative residuals dips in suitably designed tasks (Schultz, Dayan & Montague 1997). Dopamine responses are heterogeneous, however, and also take part in action, motivation, salience and state-feature computations; RPE is the influential scaffold, not a complete description of dopamine (Gershman et al. 2024). Read this scoped signal, a positive error registers a Realisatie and a negative error a Schok, each felt by how far it was not expected. The Speelgoed also says a Vonk fires "with no interpretation needed" (§II.2), and the fast component of this computation does not require deliberation. **Grade: Correspondence.**
+The error lives elsewhere in the Speelgoed: in what is felt. A Gevoel feels each part of a crossing by the share of it that is new, `ν(π) = π / (π + Ẑ + ẑ)`, which is what its look takes in, over that together with all it is used to of that cause (*Formal Structure* §II; *Formal Structure* §VIII). So "a part that keeps coming is felt less each time and stays felt". What was foreseen goes further: "A thing that comes as a Voorspelling foresaw it, when and as it foresaw it, brings nothing new" (*Formal Structure* §II), and the crossing it stands for is felt before it comes, "as early as the Voorspelling runs ahead" (*Formal Structure* §VIII).
+
+**Gevoel** is, in the Speelgoed, a Relatie nested in its holder, "made to register the Vonken that move what its holder holds and evaluate them". It "leaves it as it is: the Vonk moves the Trouw of the Relatie that crossed". Where its holder crossed, it reads as the cause "the one whose change carried its Binding far enough to cross" (*Formal Structure* §VIII). Where its holder holds a Brein, each felt crossing is written into what that Brein keeps of the cause, and "The inner Relaties then learn by the Wet of Trouw which imaginings pay" (*Formal Structure* §IX). That is a teaching signal.
+
+Its nearest measured counterpart is the brief firing of many midbrain dopamine neurons. They burst when a reward comes unannounced. Once a cue foretells it, they burst at the cue and no longer at the reward, and when the foretold reward stays away their firing dips at the moment it was due (Schultz, Dayan & Montague 1997). The Speelgoed has the same three cases: what is new is felt whole, what is foreseen is felt ahead and brings nothing new when it comes, and where it does not come "the reading is corrected and i crosses back" (*Formal Structure* §II). The match is to one component of the signal. Dopamine neurons also answer movement, sensation and choice, and not all of what they do is explained by prediction errors (Gershman et al. 2024).
+
+What this signal teaches is debated, and the debate bears on a Gevoel that reads a cause. On one account it reports no error at all: it looks back from an outcome that matters to what brought it about (Jeong et al. 2022). A later experiment, which gave mice rewards with and without a cue between the trials, fits an error and not that account (Qian et al. 2025). The Speelgoed also says a Vonk fires "with no interpretation needed" (§II.2), and the fast part of this signal needs none. **Grade: Correspondence** (what the signal teaches is debated).
 
 *The earlier version mapped the Vonk itself to dopamine. That is corrected. The Vonk is the crossing; Gevoel is what registers it.*
 
@@ -128,7 +135,7 @@ When people move their two index fingers in anti-phase and gradually speed up, t
 V(φ) = −a·cos φ − b·cos 2φ
 ```
 
-Anti-phase is stable while b/a > 1/4 and loses stability below it. Two signatures appear before the switch. Fluctuations in the relative phase grow (critical fluctuations; Kelso, Scholz & Schöner 1986), and the coordination recovers more slowly from a push (critical slowing down; Scholz, Kelso & Schöner 1987). The same transition, with the same growing fluctuations, appears between **two people** coordinating their movements by sight (Schmidt, Carello & Turvey 1990).
+Anti-phase is stable while b/a > 1/4 and loses stability below it. Two signatures appear before the switch. Fluctuations in the relative phase grow (critical fluctuations; Kelso, Scholz & Schöner 1986), and the coordination recovers more slowly from a push (critical slowing down; Scholz, Kelso & Schöner 1987). The same transition appears between **two people**, each swinging a leg and watching the other's, with the same growing fluctuations and the same hysteresis (Schmidt, Carello & Turvey 1990).
 
 In Speelgoed terms this is a Duo, two Leden held by one shared Trouw, with two modes. It has a Drempel between the modes, flicker as the Drempel approaches, and a Marge that makes the switch one-way. **Grade: Correspondence** (measured). The potential is a cosine form over a continuous phase, not the landscape of poles of *Formal Structure* §VI, but the type of transition is the one the Speelgoed's Marge describes: loss of stability with hysteresis.
 
@@ -174,7 +181,9 @@ This is the power-law tail, and its exponent measures the spread of the Marges; 
 
 ### 3.1 An Echo between two brains
 
-The Speelgoed's Echo is one member's lagging trace of another. In one fMRI study, a speaker told a story during a scan and 11 listeners later heard the recording during theirs. Listener activity followed the speaker's in matching regions on average with a delay; in some regions it ran *ahead*, anticipating what came next. Anticipatory coupling was associated with comprehension, while coupling largely disappeared for a language the listeners did not understand. The overall rank association in that comprehension analysis was `r ≈ 0.54, P < 0.07` across 11 listeners (Stephens, Silbert & Hasson 2010). That is an Echo with a measured Vertraging and a predictive component, but it is one carefully controlled recording paradigm with a trend-level small-sample association; it does not establish that synchrony causes understanding. **Grade: Correspondence (measured), with scope limited to this paradigm.** The cosmic Octaaf uses the same lagged-Echo structure for delayed gravitational Trek (*Cosmic Octaaf* §2.1), without sharing a physical mechanism.
+The Speelgoed's Echo is one member's lagging trace of another. In one fMRI study a speaker told a story in the scanner, and 11 listeners later heard the recording in theirs. The listeners' activity followed the speaker's in matching regions, on average with a delay. In some regions it ran *ahead*, anticipating what came next. The more widely a listener's brain was coupled to the speaker's, the better the story was understood (r = 0.54, P < 0.07), most clearly where the listener ran ahead (r = 0.75, P < 0.01). For a story in a language the listeners did not know, the coupling largely disappeared (Stephens, Silbert & Hasson 2010).
+
+Recordings from inside the skull have since shown the same order word by word. In five pairs of epilepsy patients talking freely, what a word means in its context appeared in the speaker's brain before the word was spoken, and again in the listener's soon after it was heard (Zada et al. 2024). That is an Echo with a measured Vertraging, and with a part that runs ahead of its source. Both samples are small, and neither shows that the coupling causes the understanding. **Grade: Correspondence (measured).** The cosmic Octaaf uses the same lagged-Echo structure for delayed gravitational Trek (*Cosmic Octaaf* §2.1), without sharing a physical mechanism.
 
 What is coupled is not necessarily "the other person's mind" in a single neural place. Reasoning about another person's beliefs engages temporoparietal systems in many studies (Saxe & Kanwisher 2003), among other regions and processes. The region can host computations used in an Echo of another's state; it is not the Echo itself and is not exclusive to social inference.
 
@@ -194,19 +203,21 @@ Pair-level measures exist. In a high-school classroom, pairs of students who rep
 
 **Bevraagbaar becomes metacognition.** §X says the Speelgoed "can always say *how wrong* a Partner currently is about the other", and adds that "No Relatie inside the Veld can say it": to each, reading the gap is itself an observation. For a brain, the question is whether it can say how wrong *it* is. Metacognitive sensitivity, how well a person's confidence tracks their actual accuracy, can be measured, and it varies between people (Fleming & Lau 2014). At this Octaaf, Bevraagbaar is not guaranteed: knowing one's own Echo-gap is a skill, held to different degrees. **Grade: Correspondence.**
 
-**Trajectories of the Zelf.** Rumination has been associated with recruitment of default-mode systems in specific self-referential tasks (Hamilton et al. 2011, 2015), making it a candidate correspondence for a self-reading that keeps returning to its own model. Depression itself does not have a single reliable default-mode "overactivity" signature; a large multi-site study, for example, found reduced within-network connectivity (Yan et al. 2019). No established neural marker exists for Leven, a lasting redefinition of identity. Psilocybin reduces default-mode integration during the acute drug state (Carhart-Harris et al. 2012), but acute changes are not evidence of a durable identity mechanism. **Grade: Open.**
+**Trajectories of the Zelf.** Rumination recruits the brain's default-mode network (Hamilton et al. 2011, 2015), as a meta-analysis of 14 imaging studies of healthy people confirms (Zhou et al. 2020). That makes it a candidate for a Zelf that keeps returning to its own reading of itself. Depression as such has no single default-mode signature: a large multi-site study of recurrent depression found the connectivity within that network lowered, not raised (Yan et al. 2019). For Leven, a lasting redefinition of who one is, no neural marker is established. Psilocybin loosens the default-mode network while the drug works (Carhart-Harris et al. 2012). In a small study that scanned each person about 18 times, its coupling with the anterior hippocampus stayed lower for weeks after one dose (Siegel et al. 2024). That is a lasting trace of one experience, not yet of a changed identity. **Grade: Open.**
 
 ### 3.4 Realisatie is an event
 
-The Speelgoed treats a Realisatie as a discrete crossing, not a gradual slope: the felt side of a convergence Vonk, "a deepening, a Relatie coming into clearer view" (§II.2), and in the Lexicon "The golden moment of insight". In one insight-versus-analytic problem-solving paradigm, a burst of high-frequency activity appeared over the right anterior temporal lobe about a third of a second before the participant pressed the button to give the solution (Jung-Beeman et al. 2004). That is evidence of an event-like neural signature in this task, not a universal marker or a proof that every subjective "aha" has one anatomical source. **Grade: Correspondence.**
+The Speelgoed treats a Realisatie as a discrete crossing, not a gradual slope: the felt side of a convergence Vonk, "a deepening, a Relatie coming into clearer view" (§II.2), and in the Lexicon "The golden moment of insight". In one insight-versus-analytic problem-solving paradigm, a burst of high-frequency activity appeared over the right anterior temporal lobe about a third of a second before the participant pressed the button to give the solution (Jung-Beeman et al. 2004). That is the signature of an event, in this one task. It does not show that every insight rises from the same place. **Grade: Correspondence.**
 
 ### 3.5 Diepte
 
-Diepte is a Relatie's "own form, everything it has heard and kept, read as one", "the hidden charge that colours every later Waarneming" (§II.2). A family of complementary-learning-systems models gives fast hippocampal learning and slower neocortical integration distinct roles (McClelland, McNaughton & O'Reilly 1995). The slow store is a candidate for Diepte. That it "colours every later Waarneming" corresponds to the role of priors in the prediction update of §2.1, but the model is a computational hypothesis rather than a single anatomical division. **Grade: Correspondence.** The Speelgoed's further rule, that Diepte fades only at the looks a Zelf takes at itself, is taken up in §4.3.
+Diepte is a Relatie's "own form, everything it has heard and kept, read as one", "the hidden charge that colours every later Waarneming" (§II.2). A family of complementary-learning-systems models gives fast hippocampal learning and slower neocortical integration distinct roles (McClelland, McNaughton & O'Reilly 1995). The slow store is a candidate for Diepte.
+
+That what is kept colours what is read has been measured directly. People asked to reproduce time intervals lean toward the middle of the range they have been hearing, so the same interval is judged longer or shorter by the company it kept, and a model that weighs each reading against that past describes how much (Jazayeri & Shadlen 2010). That is the prior of §2.1 at work. **Grade: Correspondence (measured).** The Speelgoed's further rule, that Diepte fades only at the looks a Zelf takes at itself, is taken up in §4.3.
 
 ### 3.6 Masker and the wearer's Verlies
 
-The Speelgoed says the wearer of a **Masker** "pays twice", that every Partner's Echo "faithfully tracks the Masker", and that "Both sides carry Verlies" (§X). In two laboratory experiments with women discussing upsetting topics, instructed emotional suppression disrupted the exchange, increased cardiovascular responding in the partner, and in the second study also reduced rapport and relationship interest (Butler et al. 2003). Within that instructed-suppression paradigm, the cost appeared on both sides. The result does not establish that every kind of regulation, culture, or social mask has the same effect. **Grade: Correspondence (measured, bounded).**
+The Speelgoed says the wearer of a **Masker** "pays twice", that every Partner's Echo "faithfully tracks the Masker", and that "Both sides carry Verlies" (§X). In two laboratory experiments, pairs of women who did not know each other discussed an upsetting topic. Where one of them was told to hide what she felt, the exchange was disrupted and her partner's blood pressure rose. In the second study her own rose too, rapport was lower, and the two were less likely to form a bond (Butler et al. 2003). The cost fell on both sides. These were instructed masks between strangers; a chosen one, or one a whole culture wears, may cost differently. **Grade: Correspondence (measured, bounded).**
 
 ### 3.7 Rouw
 
@@ -218,7 +229,7 @@ The Speelgoed says an Echo outlives its Relatie permanently, that "no later love
 
 ### 3.8 Greep and survival
 
-Greep is the sum of a Relatie's positive-Trouw Relaties, and "Greep does not remove the Einde. It postpones it" (§VI.4). A meta-analysis of 148 prospective and longitudinal studies reported a pooled odds ratio of 1.50 for survival among people with stronger social relationships, with larger associations for complex integration measures (odds ratio 1.91) (Holt-Lunstad, Smith & Layton 2010). §IX.7 cites the same meta-analysis for what Greep stops. What was measured is a postponement of death during follow-up, not removal of death. The studies were largely observational and differ in how social integration, health and confounding are measured, so the association does not by itself establish a causal dose-response. **Grade: Correspondence (observational).**
+Greep is the sum of a Relatie's positive-Trouw Relaties, and "Greep does not remove the Einde. It postpones it" (§VI.4). A meta-analysis of 148 prospective and longitudinal studies reported a pooled odds ratio of 1.50 for survival among people with stronger social relationships, with larger associations for complex integration measures (odds ratio 1.91) (Holt-Lunstad, Smith & Layton 2010). §IX.7 cites the same meta-analysis for what Greep stops. A later one, of 90 cohort studies with 2.2 million adults, found the risk of death 1.32 times as high among the socially isolated and 1.14 times as high among the lonely (Wang et al. 2023). What was measured is death postponed, not removed. The studies were observational, and poor health can also cost people their company, so the numbers do not by themselves say how much of the postponement the bonds bring about. **Grade: Correspondence (observational).**
 
 ### 3.9 The Medium's Warmte: the brain's heat
 
@@ -226,11 +237,21 @@ The brain is about 2% of the body's mass but uses about 20% of its energy at res
 
 ### 3.10 Stilte: delay and the constructed present
 
-Stilte is "the gap between an Eigen and its Echo: the felt weight of what has not yet arrived", and Vertraging, "the time a signal takes across the Medium", is one of the three things that hollow it out (§II.1). Every percept arrives late: signals take tens to hundreds of milliseconds to travel and be processed. The brain partly hides this. A flash shown alongside a moving object is seen *behind* it, an effect Nijhawan (1994) explained as the visual system extrapolating motion to make up for its own delay. A rival account holds that the brain instead revises its percept after the fact (Eagleman & Sejnowski 2000). Either way, the "present" a brain experiences is a reconstruction across its own Stilte. **Grade: Correspondence** (mechanism contested).
+Stilte is "the gap between an Eigen and its Echo: the felt weight of what has not yet arrived", and Vertraging, "the time a signal takes across the Medium", is one of the three things that hollow it out (§II.1). Every percept arrives late: signals take tens to hundreds of milliseconds to travel and be processed. The brain partly hides this. A flash shown alongside a moving object is seen *behind* it, an effect Nijhawan (1994) explained as the visual system extrapolating motion to make up for its own delay. A rival account holds that the brain instead revises its percept after the fact (Eagleman & Sejnowski 2000). A review of twenty-five years of that debate finds the evidence converging on extrapolation (Hogendoorn 2020). Either way, the "present" a brain experiences is a reconstruction across its own Stilte. **Grade: Correspondence** (mechanism debated).
 
 ### 3.11 Tijd: the passage of time is not a duration
 
 §II.1 defines Tijd as a pace, and the Lexicon as "the pace at which a Zelf crosses its own Stilte, and so how soon it takes in what reaches it, never more than reaches it", while "what a clock measures is clock time, read from outside". Psychology asks two different questions: how fast time is passing for someone now, and how long an interval lasted. Droit-Volet and Wearden (2016) sampled both through daily life, in young and older adults, and found "no significant relation between the judgment of passage of time and the judgments of durations". Different things set them: emotional state and attention to the current activity predicted the felt passage of time, but not judgments of duration. The common belief that time passes faster with age was not borne out; young and older people did not differ. **Grade: Constraint.** The science keeps a felt pace apart from a measured duration, and Tijd belongs with the first.
+
+### 3.12 The Triniteit: a cell that answers, and a network that runs ahead
+
+*Weefsel* §XV reads the brain, taken alone, as an Octaaf of its own: "its God the neuron, which binds to itself first, and its Godin the default network, which came long after it in evolution and comes after it in each life; it produces the mind." Its Spectrum runs "from a neuron that answers what reaches it to a network that runs ahead where nothing does".
+
+- **God: the neuron.** It functions by itself. Single neurons from a rat's hippocampus, each grown alone, were often found to make synapses onto themselves (Bekkers & Stevens 1991).
+- **Godin: the default network.** It is a set of regions that quieten when a task begins and are busiest when nothing is asked (Raichle et al. 2001). Rats have one too (Lu et al. 2012), so it may be as old as the ancestor we share with them, and the neuron is far older still. In each life it comes late. Newborns have only a part of it. By one reading it resembles an adult's at two years (Gao et al. 2009), and by another its regions are still only sparsely joined at seven to nine (Fair et al. 2008).
+- **What they make: the mind.** Whether a mind runs ahead by means of this network can be tried when surgeons operate on an awake patient. A current at one of its nodes left people with fewer new uses for an everyday object, though not with less original ones. Outside the network it changed nothing (Shofty et al. 2022).
+
+This is the *Weefsel*'s reading. It says where on that Spectrum the network stands, and not what it does: it takes part in many things, and §3.3 shows one of them. How a mind comes of cells at all is open, to science and to the Speelgoed alike. **Grade: Correspondence (measured in part).**
 
 ---
 
@@ -249,11 +270,12 @@ Stilte is "the gap between an Eigen and its Echo: the felt weight of what has no
 ## 5. Open Problems
 
 1. **Tijd.** Emotion and attention set the felt passage of time (§3.11). Which crossings quicken it and which slow it, and does the Stilte after a Schok take longer to cross than the Stilte after a Realisatie, as §IV.1 says?
-2. **The strength of a Vonk.** A crossing's Energie is the Trouw it joins or leaves (*Formal Structure* §VI), but a Gevoel moves at each part of a Vonk "by what its Waarneming sets for that part, never by its Energie" (*Formal Structure* §VIII), so "a chain of small Vonken is felt as many and one large part as one" (§IX.4). Is a run of small gains felt as more than one large gain of the same total? This could be tested with ratings of pleasure against the size and spacing of rewards.
+2. **The strength of a Vonk.** A crossing's Energie is the Trouw it joins or leaves (*Formal Structure* §VI), but a Gevoel moves at each part of a Vonk "by what its Waarneming sets for that part, never by its Energie" (*Formal Structure* §VIII), so "a chain of small Vonken is felt as many and one large part as one" (§IX.4). Is a run of small gains felt as more than one large gain of the same total? By the rule of §2.2 it never is: where a gain π comes in n equal parts to one used to h of it, what is felt is `π² / (π + n·h)`, at most what the whole gives. Six experiments found that so for small gains, but large gains gave more when they were split over days (Morewedge et al. 2007). What do the days between them add?
 3. **The forgetting exponent.** If §2.5 is right, the exponent of a forgetting curve measures how widely Greep is spread across the memories tested. Sets of memories held with more uniform strength should be forgotten more nearly exponentially.
 4. **Synchrony and Trouw.** Does brain-to-brain synchrony build a bond, reflect one, or come from shared attention? Only experiments that manipulate synchrony can tell.
 5. **Leven of the Zelf.** Is there any lasting neural marker of a fundamental change in identity?
 6. **Start.** No mapping is attempted for the birth of something new from overflow: an idea, a skill, a relationship of its own.
+7. **What runs ahead.** The default network is busiest when nothing arrives (§3.12). Is that what a mind is when it is left alone: a reader that goes on reading, with its own Echoes for a world?
 
 ---
 
@@ -261,7 +283,7 @@ Stilte is "the gap between an Eigen and its Echo: the felt weight of what has no
 
 At this Octaaf, the Speelgoed is tested where it was born, and where it is most tempting to cheat. This entry tries not to. It maps each primitive to one mechanism or measurement, never to a region that does many things, and it says where well-known findings have failed to replicate.
 
-What remains is more striking than the first draft's brain map. The Echo is one standard rule for tracking a linear-Gaussian world through noise. Trouw learns in steps, and the fast reward-teaching component of Gevoel has the shape of a prediction error. The Drempel is a criterion in signal-detection decisions and a bound in sequential decisions. Two people coordinating their movements show a real threshold, with flicker before it and a Marge after. In one recorded story-listening paradigm, a listener's brain carried a delayed and partly anticipatory Echo of a speaker's. Instructed suppression cost both people in laboratory conversations. A small grief study found reward-network activity in a clinical subgroup, and a later review found heterogeneous evidence across grief neuroimaging. Social bonds are associated with longer survival without removing death.
+What remains is more striking than any map of regions. The Echo is one standard rule for tracking a linear-Gaussian world through noise. Trouw learns in steps, and what a Gevoel feels has the shape of a prediction error: whole when new, ahead of time when foreseen. The Drempel is a criterion in signal-detection decisions and a bound in sequential decisions. Two people coordinating their movements show a real threshold, with flicker before it and a Marge after. A listener's brain carries a delayed and partly anticipatory Echo of the speaker's, down to single words. Hiding what one feels cost both people in laboratory conversations. The grief of some still reaches for what is gone, in the regions that answer reward. And those with stronger bonds live longer, without living forever.
 
 That is the *how*. The *why* is for the Speelgoed to say.
 
@@ -304,6 +326,8 @@ On 2 November 2026 the Speelgoed's chapter numbers came to restart in every Schr
 
 On 30 November 2026 the neuroscience mappings were checked for causal overreach without adding Speelgoed mechanics. The Echo Identity now states its scalar linear-Gaussian assumptions; dopamine is a scoped reward-prediction-error correspondence rather than a complete account of dopamine; speaker-listener and brain-to-brain coupling are kept correlational and task-specific; the forgetting mixture is written as an asymptotic derivation; and the interoception, grief, suppression, identity and survival claims now state sample, method and heterogeneity limits. Kalman and a 2024 dopamine review were added to the references.
 
+On 26 December 2026 this entry was aligned with the Speelgoed of that date, and reviewed. What a Gevoel feels is now a share, `ν(π) = π / (π + Ẑ + ẑ)`, and its cause is the one whose change carried the Binding far enough to cross, so §2.2 is rewritten. It now also sets the Speelgoed's Voorspelling beside the shift of the dopamine signal from a reward to its cue, and reports the debate over what that signal teaches. §3.1 had given only the weaker of the two correlations in the speaker-listener study; it now gives both, and adds recordings from conversations. The colouring by Diepte (§3.5) has a measurement of its own. §5, item 2 states what the rule for feeling predicts about divided gains, and what has been found. Nine references were added. §3.12 and Open problem 7, which follow the *Weefsel*'s reading of the Brein, came last, with six references of their own.
+
 ---
 
 ## References
@@ -313,6 +337,8 @@ American Psychiatric Association (2022). *Diagnostic and Statistical Manual of M
 Anderson, R. B., & Tweney, R. D. (1997). Artifactual power curves in forgetting. *Memory & Cognition*, 25, 724-730. [doi:10.3758/bf03211315](https://doi.org/10.3758/bf03211315)
 
 Baumgartner, T., Heinrichs, M., Vonlanthen, A., Fischbacher, U., & Fehr, E. (2008). Oxytocin shapes the neural circuitry of trust and trust adaptation in humans. *Neuron*, 58, 639-650. [doi:10.1016/j.neuron.2008.04.009](https://doi.org/10.1016/j.neuron.2008.04.009)
+
+Bekkers, J. M., & Stevens, C. F. (1991). Excitatory and inhibitory autaptic currents in isolated hippocampal neurons maintained in cell culture. *Proceedings of the National Academy of Sciences*, 88(17), 7834-7838. [doi:10.1073/pnas.88.17.7834](https://doi.org/10.1073/pnas.88.17.7834)
 
 Berendzen, K. M., et al. (2023). Oxytocin receptor is not required for social attachment in prairie voles. *Neuron*, 111(6), 787-796.e4. [doi:10.1016/j.neuron.2022.12.011](https://doi.org/10.1016/j.neuron.2022.12.011)
 
@@ -332,7 +358,11 @@ Ernst, M. O., & Banks, M. S. (2002). Humans integrate visual and haptic informat
 
 Evstigneev, S. R., O'Connor, M.-F., Wilhelm, F. H., Blum, D., Slavich, G. M., & Seiler, A. (2026). Grief and bereavement: A pre-registered systematic review of neuroimaging studies. *Neuroscience and Biobehavioral Reviews*, 182, 106535. [doi:10.1016/j.neubiorev.2025.106535](https://doi.org/10.1016/j.neubiorev.2025.106535)
 
+Fair, D. A., et al. (2008). The maturing architecture of the brain's default network. *Proceedings of the National Academy of Sciences*, 105(10), 4028-4032. [doi:10.1073/pnas.0800376105](https://doi.org/10.1073/pnas.0800376105)
+
 Fleming, S. M., & Lau, H. C. (2014). How to measure metacognition. *Frontiers in Human Neuroscience*, 8, 443. [doi:10.3389/fnhum.2014.00443](https://doi.org/10.3389/fnhum.2014.00443)
+
+Gao, W., et al. (2009). Evidence on the emergence of the brain's default network from 2-week-old to 2-year-old healthy pediatric subjects. *Proceedings of the National Academy of Sciences*, 106(16), 6790-6795. [doi:10.1073/pnas.0811221106](https://doi.org/10.1073/pnas.0811221106)
 
 Garfinkel, S. N., Seth, A. K., Barrett, A. B., Suzuki, K., & Critchley, H. D. (2015). Knowing your own heart: Distinguishing interoceptive accuracy from interoceptive awareness. *Biological Psychology*, 104, 65-74. [doi:10.1016/j.biopsycho.2014.11.004](https://doi.org/10.1016/j.biopsycho.2014.11.004)
 
@@ -354,7 +384,13 @@ Hasson, U., Ghazanfar, A. A., Galantucci, B., Garrod, S., & Keysers, C. (2012). 
 
 Hickok, G. (2009). Eight problems for the mirror neuron theory of action understanding in monkeys and humans. *Journal of Cognitive Neuroscience*, 21(7), 1229-1243. [doi:10.1162/jocn.2009.21189](https://doi.org/10.1162/jocn.2009.21189)
 
+Hogendoorn, H. (2020). Motion extrapolation in visual processing: Lessons from 25 years of flash-lag debate. *Journal of Neuroscience*, 40(30), 5698-5705. [doi:10.1523/JNEUROSCI.0275-20.2020](https://doi.org/10.1523/JNEUROSCI.0275-20.2020)
+
 Holt-Lunstad, J., Smith, T. B., & Layton, J. B. (2010). Social relationships and mortality risk: A meta-analytic review. *PLoS Medicine*, 7(7), e1000316. [doi:10.1371/journal.pmed.1000316](https://doi.org/10.1371/journal.pmed.1000316)
+
+Jazayeri, M., & Shadlen, M. N. (2010). Temporal context calibrates interval timing. *Nature Neuroscience*, 13(8), 1020-1026. [doi:10.1038/nn.2590](https://doi.org/10.1038/nn.2590)
+
+Jeong, H., et al. (2022). Mesolimbic dopamine release conveys causal associations. *Science*, 378(6626), eabq6740. [doi:10.1126/science.abq6740](https://doi.org/10.1126/science.abq6740)
 
 Jung-Beeman, M., et al. (2004). Neural activity when people solve verbal problems with insight. *PLoS Biology*, 2(4), e97. [doi:10.1371/journal.pbio.0020097](https://doi.org/10.1371/journal.pbio.0020097)
 
@@ -370,9 +406,13 @@ Klass, D., Silverman, P. R., & Nickman, S. L. (Eds.) (1996). *Continuing Bonds: 
 
 Latimer, K. W., Yates, J. L., Meister, M. L. R., Huk, A. C., & Pillow, J. W. (2015). Single-trial spike trains in parietal cortex reveal discrete steps during decision-making. *Science*, 349(6244), 184-187. [doi:10.1126/science.aaa4056](https://doi.org/10.1126/science.aaa4056)
 
+Lu, H., Zou, Q., Gu, H., Raichle, M. E., Stein, E. A., & Yang, Y. (2012). Rat brains also have a default mode network. *Proceedings of the National Academy of Sciences*, 109(10), 3979-3984. [doi:10.1073/pnas.1200506109](https://doi.org/10.1073/pnas.1200506109)
+
 McClelland, J. L., McNaughton, B. L., & O'Reilly, R. C. (1995). Why there are complementary learning systems in the hippocampus and neocortex: Insights from the successes and failures of connectionist models of learning and memory. *Psychological Review*, 102(3), 419-457. [doi:10.1037/0033-295x.102.3.419](https://doi.org/10.1037/0033-295x.102.3.419)
 
 Moreno-Bote, R., Rinzel, J., & Rubin, N. (2007). Noise-induced alternations in an attractor network model of perceptual bistability. *Journal of Neurophysiology*, 98, 1125-1139. [doi:10.1152/jn.00116.2007](https://doi.org/10.1152/jn.00116.2007)
+
+Morewedge, C. K., Gilbert, D. T., Keysar, B., Berkovits, M. J., & Wilson, T. D. (2007). Mispredicting the hedonic benefits of segregated gains. *Journal of Experimental Psychology: General*, 136(4), 700-709. [doi:10.1037/0096-3445.136.4.700](https://doi.org/10.1037/0096-3445.136.4.700)
 
 Nijhawan, R. (1994). Motion extrapolation in catching. *Nature*, 370, 256-257. [doi:10.1038/370256b0](https://doi.org/10.1038/370256b0)
 
@@ -380,7 +420,11 @@ Northoff, G., Heinzel, A., de Greck, M., Bermpohl, F., Dobrowolny, H., & Panksep
 
 O'Connor, M.-F., Wellisch, D. K., Stanton, A. L., Eisenberger, N. I., Irwin, M. R., & Lieberman, M. D. (2008). Craving love? Enduring grief activates brain's reward center. *NeuroImage*, 42(2), 969-972. [doi:10.1016/j.neuroimage.2008.04.256](https://doi.org/10.1016/j.neuroimage.2008.04.256)
 
+Qian, L., et al. (2025). Prospective contingency explains behavior and dopamine signals during associative learning. *Nature Neuroscience*, 28(6), 1280-1292. [doi:10.1038/s41593-025-01915-4](https://doi.org/10.1038/s41593-025-01915-4)
+
 Raichle, M. E., & Gusnard, D. A. (2002). Appraising the brain's energy budget. *Proceedings of the National Academy of Sciences*, 99(16), 10237-10239. [doi:10.1073/pnas.172399499](https://doi.org/10.1073/pnas.172399499)
+
+Raichle, M. E., MacLeod, A. M., Snyder, A. Z., Powers, W. J., Gusnard, D. A., & Shulman, G. L. (2001). A default mode of brain function. *Proceedings of the National Academy of Sciences*, 98(2), 676-682. [doi:10.1073/pnas.98.2.676](https://doi.org/10.1073/pnas.98.2.676)
 
 Ratcliff, R. (1978). A theory of memory retrieval. *Psychological Review*, 85(2), 59-108. [doi:10.1037/0033-295x.85.2.59](https://doi.org/10.1037/0033-295x.85.2.59)
 
@@ -396,9 +440,15 @@ Schultz, W., Dayan, P., & Montague, P. R. (1997). A neural substrate of predicti
 
 Seth, A. K. (2013). Interoceptive inference, emotion, and the embodied self. *Trends in Cognitive Sciences*, 17(11), 565-573. [doi:10.1016/j.tics.2013.09.007](https://doi.org/10.1016/j.tics.2013.09.007)
 
+Shofty, B., et al. (2022). The default network is causally linked to creative thinking. *Molecular Psychiatry*, 27(3), 1848-1854. [doi:10.1038/s41380-021-01403-8](https://doi.org/10.1038/s41380-021-01403-8)
+
+Siegel, J. S., et al. (2024). Psilocybin desynchronizes the human brain. *Nature*, 632, 131-138. [doi:10.1038/s41586-024-07624-5](https://doi.org/10.1038/s41586-024-07624-5)
+
 Stephens, G. J., Silbert, L. J., & Hasson, U. (2010). Speaker-listener neural coupling underlies successful communication. *Proceedings of the National Academy of Sciences*, 107(32), 14425-14430. [doi:10.1073/pnas.1008662107](https://doi.org/10.1073/pnas.1008662107)
 
 Stroebe, M., & Schut, H. (1999). The dual process model of coping with bereavement: Rationale and description. *Death Studies*, 23(3), 197-224. [doi:10.1080/074811899201046](https://doi.org/10.1080/074811899201046)
+
+Wang, F., et al. (2023). A systematic review and meta-analysis of 90 cohort studies of social isolation, loneliness and mortality. *Nature Human Behaviour*, 7(8), 1307-1319. [doi:10.1038/s41562-023-01617-6](https://doi.org/10.1038/s41562-023-01617-6)
 
 Watanabe, D., & Watanabe, T. (2023). Distinct frontoparietal brain dynamics underlying the co-occurrence of autism and ADHD. *eNeuro*, 10(7), ENEURO.0146-23.2023. [doi:10.1523/ENEURO.0146-23.2023](https://doi.org/10.1523/ENEURO.0146-23.2023)
 
@@ -412,6 +462,10 @@ Yan, C.-G., et al. (2019). Reduced default mode network functional connectivity 
 
 Young, L. J., & Wang, Z. (2004). The neurobiology of pair bonding. *Nature Neuroscience*, 7(10), 1048-1054. [doi:10.1038/nn1327](https://doi.org/10.1038/nn1327)
 
+Zada, Z., et al. (2024). A shared model-based linguistic space for transmitting our thoughts from brain to brain in natural conversations. *Neuron*, 112(18), 3211-3222.e5. [doi:10.1016/j.neuron.2024.06.025](https://doi.org/10.1016/j.neuron.2024.06.025)
+
 Zamariola, G., Maurage, P., Luminet, O., & Corneille, O. (2018). Interoceptive accuracy scores from the heartbeat counting task are problematic: Evidence from simple bivariate correlations. *Biological Psychology*, 137, 12-17. [doi:10.1016/j.biopsycho.2018.06.006](https://doi.org/10.1016/j.biopsycho.2018.06.006)
 
 ---
+
+Zhou, H.-X., et al. (2020). Rumination and the default mode network: Meta-analysis of brain imaging studies and implications for depression. *NeuroImage*, 206, 116287. [doi:10.1016/j.neuroimage.2019.116287](https://doi.org/10.1016/j.neuroimage.2019.116287)

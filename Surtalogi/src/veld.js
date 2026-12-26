@@ -10,7 +10,6 @@ import { assertAcyclicMembers, validateOpening } from "./declarations.js";
 
 const SAVE_FORMAT = "surtalogi.veld";
 const SAVE_VERSION = 1;
-const PULL_CACHE_LIMIT = 8;
 const CORE_RECORD_KINDS = new Set([
   "look",
   "zelf look",
@@ -238,7 +237,6 @@ export class Veld {
   #born = new Set();
   #snapshotCache = null;
   #readCache = new Map();
-  #pullCache = new Map();
 
   constructor(declaration, options = {}) {
     this.#records = new RecordBus(options.logger ?? null);
@@ -467,8 +465,8 @@ export class Veld {
     return scheduled;
   }
 
-  // Several Schriften at one moment, taken as one advance: what one moment
-  // writes, it writes as one, each in its order.
+  // Several Schriften in one writing, each at its own moment or now: what one
+  // moment writes, it writes as one, each in its order.
   writeMany(commands) {
     this.#assertHostBoundary();
     this.#assertNotHalted();
@@ -477,9 +475,13 @@ export class Veld {
       if (!command || typeof command !== "object") {
         return this.#refuse("A Schrift must be an object.");
       }
+      const at = command.at ?? this.#moment;
+      if (!Number.isFinite(at) || at < this.#moment) {
+        return this.#refuse("A Schrift needs a finite moment, now or later.", { relatie: command.relatie });
+      }
       return {
         kind: "schrift",
-        at: this.#moment,
+        at,
         relatie: command.relatie,
         spectrum: command.spectrum ?? null,
         carries: jsonCopy(command.value, "Schrift value"),
@@ -498,38 +500,6 @@ export class Veld {
     }
     this.advanceTo(this.#moment);
     return scheduled.length;
-  }
-
-  // The Lezing of what each Lid's Trek reaches of the others, where its Wet
-  // reads one. A fresh reading: changing it changes nothing in the Veld.
-  pulls(names = null) {
-    this.#assertHostBoundary();
-    if (names !== null && !Array.isArray(names)) {
-      return this.#refuse("A Trek reading needs a list of Relatie names, or no list.");
-    }
-    if (names !== null) {
-      for (const name of names) this.#relatieDeclaration(name);
-    }
-    const key = names === null ? "*" : JSON.stringify(names);
-    const cached = this.#pullCache.get(key);
-    if (cached !== undefined) {
-      this.#pullCache.delete(key);
-      this.#pullCache.set(key, cached);
-      return cached;
-    }
-    const out = {};
-    for (const { instance, runtime } of this.#wetten.values()) {
-      if (typeof instance.pulls !== "function") continue;
-      for (const [name, reading] of Object.entries(instance.pulls(runtime, names))) {
-        setOwn(out, name, reading);
-      }
-    }
-    const reading = deepFreeze(jsonCopy(out, "Trek read"));
-    this.#pullCache.set(key, reading);
-    while (this.#pullCache.size > PULL_CACHE_LIMIT) {
-      this.#pullCache.delete(this.#pullCache.keys().next().value);
-    }
-    return reading;
   }
 
   covenant(command) {
@@ -926,7 +896,6 @@ export class Veld {
   #invalidateReads() {
     this.#snapshotCache = null;
     this.#readCache.clear();
-    this.#pullCache.clear();
   }
 
   #openingError(message, cause) {

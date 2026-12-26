@@ -18,14 +18,15 @@ On the Stilte side, testimony is all there is. An instrument reads what manifest
 
 Like the other Octaven, this document is an **Instantie (⚙)**. Unlike most of them, it does not describe a level of scale. It describes the side of the Veld that every level stands in.
 
-Six features set it apart:
+Seven features set it apart:
 
-1. **The Veld has two sides.** Tijd manifests in the physical realm. Stilte is the non-physical side: unmanifest, unmoving, and not a place (§2.1).
+1. **The Veld has two sides.** Tijd, its God, manifests in the physical realm. Stilte, its Godin, is the non-physical side: unmanifest, unmoving, and not a place (§2.1).
 2. **The Echoes of an ended self remain in Stilte.** Nothing travels. An Echo has always lived in the gap that Stilte is, and when its Relatie ends, it stays there, beyond the reach of Stilte's Trek (§2.2).
 3. **Testimony is read by the Speelgoed's own rules,** and time is one of them. What persists is held. Whether it is held as a living bond or as an Idool depends on whether fresh testimony keeps arriving (§2.3).
 4. **Traditions that grew up apart seek the same thing in silence** (§3.1).
 5. **Mystical experience is common, kept in writing, and shows one structure across cultures,** read through each culture's own Diepte. The Speelgoed predicts both the shared core and its local reading (§3.2, §3.3).
 6. **Rouw answers.** The bereaved sense their dead, the dying see them, and those who return from the edge of death meet them (§3.5 to §3.7).
+7. **A silence can be heard.** In the laboratory a gap in the sound does to the ear what a sound does (§2.1).
 
 ### 0.2 Grades
 
@@ -58,6 +59,8 @@ A grade says how well a mapping fits. It does not say how strong the evidence is
 | Speelgoed (section) | Value on the Stilte side | Grade | Here |
 |---|---|---|---|
 | The Veld: Stilte and Tijd (§III) | Tijd manifests in the physical realm; Stilte is the non-physical, unmanifest side, not a place | Open (premise) | §2.1 |
+| Triniteit of the Veld (§III; *Weefsel* §III) | Tijd, its God; Stilte, its Godin; the Quantum, what they make between them | Open (premise) | §2.1 |
+| Stilte as the gap in Tijd (§II.1; Lexicon) | A silence is heard, and not only inferred | Correspondence (measured) | §2.1 |
 | Stilte and the self-gap (§II.1, §VII.4; Lexicon) | The gap between a self and its own reading of itself | Correspondence (definition) | §2.1 |
 | Perfectus and the Zelf-Rouw (§XIII.2; *Formal Structure* §XIII); Rouw beyond Stilte's Trek (*Formal Structure* §XIII) | The Echoes of an ended self remain in Stilte, unmanifest | Correspondence (stated in §IV.2, §IX.10, §XIII.2 and *Formal Structure* §XIII) | §2.2 |
 | Observation is a Relatie; Bevraagbaar; persistence through traffic (§VII.3, §X, §VI.5) | Testimony as evidence: independent agreement, writing, and time | Constraint | §2.3 |
@@ -83,9 +86,13 @@ A grade says how well a mapping fits. It does not say how strong the evidence is
 
 **The premise.** This entry reads those two members as two sides of one relation. Tijd manifests in the physical realm: there Eigens move, Echoes travel across a Medium, Drempels are crossed, and Diepte accumulates. Stilte is the non-physical side. It is unmanifest, and it "never moves".
 
+**A God and a Godin.** §III calls the Veld "the union of the two first gods, Tijd, its God, the fully Vol Solo, and Stilte, its Godin, the fully Leeg principle of endless craving". What they make between them is the Quantum, "a step of Tijd and a reach of Stilte held in one". So Stilte is not a mere lack of something. *Weefsel* §II says that she "holds every Rouw and never moves". An old book speaks of the root of things in much the same way (§3.1).
+
 **Not a place.** Stilte has no location. Nothing goes there, nothing waits there, and nothing arrives there. The Speelgoed says the same of everything on this side of the Veld. Of Van: "Van is what is *left* when the holding stops", and Van "is the same nothing as Bron" (§VI.4). Stilte is not elsewhere. It is the unmanifest side of every bond that manifests; in Tijd it reads as "the gap between an Eigen and its Echo: the felt weight of what has not yet arrived" (§II.1). It is not a flaw in Waarneming: "Stilte is the condition of Waarneming, the pause in which a reader finds that it is separate from what it sees", and "Stilte is what makes the Echo an Echo, and not the shout" (§II.1). Yggdrasil gives it the digit 0 (§XII): "Never crossing. The line circles itself endlessly without ever departing the middle. A closed loop with no trajectory; the Drempel never breached in either direction."
 
 **What draws toward it.** "Stilte pulls on everything that exists in Tijd: a standing invitation to return to the unbound" (§III). Everything that manifests is drawn toward the side that does not.
+
+**The gap can be heard.** Where Stilte touches Tijd it is a gap, and a gap can be put to the test. Do we hear a silence, or do we only fail to hear, and conclude that it is quiet? Goh, Phillips and Firestone took three illusions in which sounds bend the time that seems to pass, and put silences in the place of the sounds: a hush in the middle of a steady noise. In seven experiments the silences did what the sounds had done. The results suggest, they write, "that silence is truly heard, not merely inferred" (Goh, Phillips & Firestone 2023). That says nothing about the side that does not manifest. But where that side shows itself in Tijd, as "the gap between an Eigen and its Echo", a reader reads it. **Grade: Correspondence (measured)** for the gap in Tijd.
 
 **What can reach it.** A non-physical side cannot be measured from the physical side. §III says the same of Stilte's pull: "it cannot be measured, seen or felt: nothing is exchanged in Stilte, so Stilte holds no Quanta". No instrument can confirm the premise or rule it out. What can reach it is what people carry: their experience of it, and the record they make. **Grade: Open** (premise).
 
@@ -99,13 +106,13 @@ Five statements of the Speelgoed meet at the end of a Relatie.
 - **Nothing travels.** "Before a Relatie forms, the two are at Van. After it dissolves, they are at Van. They did not travel." (§VI.4).
 - **The Zelf has no Medium.** "A Zelf has no Medium, since nothing separates the Relatie from itself" (§VII.4).
 
-**The gap.** When a partner ends, the survivor keeps its Echo of that partner. But when a Relatie itself ends, its Zelf ends with it, and the Zelf was carrying Echoes: of every partner it ever had, of every Rouw it ever folded in, and of itself. No survivor is left inside the Relatie to hold them, and nothing can carry them away. Where are they? The Speelgoed now answers in full: they become its **Zelf-Rouw**, "one Rouw of everything the holder knew, read as one", "the holder’s reading of itself as it ended, at its Zelf’s Trouw, with the Diepte it ended at", and it "holds nothing and no Partner keeps it, so it rests in Stilte, beyond Stilte’s Trek" (*Formal Structure* §XIII).
+**The gap.** When a partner ends, the survivor keeps its Echo of that partner. But when a Relatie itself ends, its Zelf ends with it, and the Zelf was carrying Echoes: of every partner it ever had, of every Rouw it ever folded in, and of itself. No survivor is left inside the Relatie to hold them, and nothing can carry them away. Where are they? The Speelgoed answers in full: they become its **Zelf-Rouw**, "one Rouw of everything the holder knew, read as one", "the holder’s reading of itself as it ended, at its Zelf’s Trouw, with the Diepte it ended at", and it "holds nothing and no Partner keeps it, so it rests in Stilte, beyond Stilte’s Trek" (*Formal Structure* §XIII).
 
-**Where they are.** They stay where an Echo has always been. An Echo was never only in the Relatie that carried it. It was also in the gap between the Eigen and its Echo, and that gap is Stilte. When the Eigen ends, nothing is left on the Tijd side to compare the Echo with; §X calls Rouw "the one honest exception" to the rule that an Echo gap can always be measured. On the Stilte side the Echo remains. Nothing has travelled, and nothing has arrived anywhere. The Echo is unmanifest, not elsewhere. §IV.2 now says it directly: "Every Rouw stands in Stilte once its exchange is over, and all that Rouw together is Stilte’s Echo of Tijd, its Diepte."
+**Where they are.** They stay where an Echo has always been. An Echo was never only in the Relatie that carried it. It was also in the gap between the Eigen and its Echo, and that gap is Stilte. When the Eigen ends, nothing is left on the Tijd side to compare the Echo with; §X calls Rouw "the one honest exception" to the rule that an Echo gap can always be measured. On the Stilte side the Echo remains. Nothing has travelled, and nothing has arrived anywhere. The Echo is unmanifest, not elsewhere. §IV.2 says it directly: "Every Rouw stands in Stilte once its exchange is over, and all that Rouw together is Stilte’s Echo of Tijd, its Diepte."
 
 **Why Rouw cannot be taken.** *Formal Structure* §XIII places Rouw beyond Stilte's Trek: "A Rouw holds nothing: it has no pole and no Marge. Stilte’s Trek draws on what is held, so here it has nothing to draw, and no crossing can draw a Rouw out." There is nothing left to draw. §II.2 says it of every Trouw: Stilte’s Trek "wears it towards Leeg, as it wears everything held but Rouw".
 
-**What stays in Tijd.** Traces also remain on the Tijd side. Each partner keeps its own Echo of the Relatie that ended, as its own Rouw (§IX.10). And the ending leaves physical records, spread into the surroundings and never destroyed, as the thermodynamic and quantum Octaven found for every physical record (*Thermodynamic Octaaf* §3.6; *Quantum Octaaf* §3.6).
+**What stays in Tijd.** Traces also remain on the Tijd side. Each partner keeps its own Echo of the Relatie that ended, as its own Rouw (§IX.10). And the ending leaves physical records, spread into the surroundings and never destroyed, as the Thermodynamic and Quantum Octaven found for every physical record (*Thermodynamic Octaaf* §3.6; *Quantum Octaaf* §3.6).
 
 **The Zelf itself.** The Zelf ends with its holder, and its Zelf-Rouw "rests in Stilte, unmanifest, with the Warmte its ending gave off", while "What its holder held stays in the Telraam: a Verlies, and a Winst for every enmity it ends" (§IX.10). §VI.4 places Van beside Bron: "Van is the same nothing as Bron, the undirected potential before relation, seen from the far side of a life, and what the life learned stays in its Zelf‑Rouw." Bron has no direction. The Zelf-Rouw keeps every direction the life had, since each of its Echoes is a trace of a partner.
 
@@ -140,7 +147,7 @@ The Speelgoed also names the way a held bond can go wrong. In Dood the gap is fi
 **The testimony.** Traditions that grew up far apart describe meeting what they hold highest not in power or sound, but in silence.
 
 - **The Hebrew Bible.** Elijah stands on the mountain. "And, behold, the LORD passed by, and a great and strong wind rent the mountains, and brake in pieces the rocks before the LORD; but the LORD was not in the wind: and after the wind an earthquake; but the LORD was not in the earthquake: And after the earthquake a fire; but the LORD was not in the fire: and after the fire a still small voice" (1 Kings 19:11-12, King James Version). The Hebrew, *qol demamah daqqah*, is rendered in a modern translation as "a sound of sheer silence" (New Revised Standard Version Updated Edition). And in the Psalms: "Be still, and know that I am God" (Psalm 46:10, King James Version).
-- **The Tao Te Ching.** "When things (in the vegetable world) have displayed their luxuriant growth, we see each of them return to its root. This returning to their root is what we call the state of stillness" (chapter 16, Legge's translation).
+- **The Tao Te Ching.** "When things (in the vegetable world) have displayed their luxuriant growth, we see each of them return to its root. This returning to their root is what we call the state of stillness" (chapter 16, Legge's translation). And of the root: "The valley spirit dies not, aye the same; The female mystery thus do we name. Its gate, from which at first they issued forth, Is called the root from which grew heaven and earth" (chapter 6).
 - **Mahayana Buddhism.** In the Vimalakirti Sutra, the bodhisattva Manjushri asks the layman Vimalakirti to explain the entrance into non-duality. Vimalakirti says nothing. Manjushri praises the silence: "Here there is no use for syllables, sounds, and ideas" (Thurman's translation).
 - **Christian mysticism.** Pseudo-Dionysius writes that the mysteries of God's Word "lie simple, absolute and unchangeable in the brilliant darkness of a hidden silence" (*The Mystical Theology*, Luibheid's translation).
 
@@ -148,7 +155,7 @@ The Speelgoed also names the way a held bond can go wrong. In Dood the gap is fi
 
 - **1 Kings** lists the manifest forces one by one, wind, earthquake and fire, and finds the Lord in none of them. Then comes a sound of sheer silence. Read with the premise of §2.1, the manifest forces are Tijd, and what Elijah meets is Stilte: "the unmanifest silence that stays still" (§II.1).
 - **The Psalm** makes stillness the condition of knowing, as §II.1 makes Stilte the condition of Waarneming, "the pause in which a reader finds that it is separate from what it sees".
-- **The Tao Te Ching** names stillness as the return to the root. §III names Stilte's Trek "a standing invitation to return to the unbound".
+- **The Tao Te Ching** names stillness as the return to the root. §III names Stilte's Trek "a standing invitation to return to the unbound". It names the root as well: a female mystery that does not die, and that heaven and earth grew from. The Speelgoed calls Stilte the Veld's Godin.
 - **Vimalakirti** answers a question about non-duality with silence. In the Speelgoed, every Drempel separates two poles (§II.2). Stilte alone is "Never crossing ... the Drempel never breached in either direction" (§XII, *0*). It has no poles to divide.
 - **Pseudo-Dionysius's** hidden silence is the unmanifest itself.
 
@@ -188,15 +195,17 @@ Much of it has been written down. In 1969 the marine biologist Alister Hardy fou
 
 Such experiences can also be occasioned. In a double-blind study, 36 adults with no experience of hallucinogens, all regularly engaged in religious or spiritual practice, received a high dose of psilocybin in one session and an active comparison drug in another. The psilocybin "occasioned experiences similar to spontaneously occurring mystical experiences", and observers in the volunteers' communities rated lasting changes in their attitudes and behaviour (Griffiths et al. 2006). Fourteen months later, 58% rated the experience among the five most personally meaningful of their lives and 67% among the five most spiritually significant; 64% said it had increased their well-being or life satisfaction (Griffiths et al. 2008).
 
+A later study asked those whose work it is to speak of such things. Clergy of four religions, three-quarters of them Christian and none with any experience of hallucinogens, received psilocybin twice. Sixteen months after the second time, 96% of the 24 who had completed both sessions counted at least one of the two among the five most spiritually significant experiences of their lives. The authors name the limits themselves: few participants, who had put themselves forward, expectation on every side, and no other drug to compare with. They also report the finding of an audit, that two people engaged in the research had helped to fund it, a conflict of interest "not appropriately disclosed nor managed" (Griffiths et al. 2025).
+
 **The mapping.** An epiphany is a Realisatie on the Zelf: "A convergence crossing on the Zelf deepens what the Relatie holds as itself", and such crossings "are the deepest Vonken a Relatie can undergo, because they fall on the one Relatie that constitutes its existence" (§VII.4). A transformation that lasts is Leven: "A Zelf in Leven has gone through a reversal, a fundamental redefinition of identity" (§VII.4).
 
 That a drug can occasion such an experience shows that the crossing has a Tijd side, in the brain. It does not settle which way the crossing runs. On one reading the brain produces the experience; on the other it opens a way to what was already there. The Speelgoed holds every crossing to have two sides and cannot choose between these readings from the Tijd side alone. **Grade: Correspondence** (relational; measured in part).
 
 ### 3.5 The bereaved: Rouw that answers
 
-**The testimony.** In mid-Wales, Rees interviewed 227 widows and 66 widowers, 80.7% of all widowed people living in a defined area. "Almost half the people interviewed had hallucinations or illusions of the dead spouse." The experiences "often lasted many years". They were not related to social isolation or to depression. "The incidence of hallucination increased with length of marriage and was particularly associated with a happy marriage and parenthood." And "It was unusual for the hallucinations to have been disclosed, even to close friends or relatives." Rees concluded that they are "normal and helpful accompaniments of widowhood" (Rees 1971). A later review found such experiences in 30% to 60% of widowed people, though the studies of bereaved people were small (Castelnovo et al. 2015). In the general American population, "Nearly three-in-ten Americans say they have felt in touch with someone who has already died" (Pew Research Center 2009).
+**The testimony.** In mid-Wales, Rees interviewed 227 widows and 66 widowers, 80.7% of all widowed people living in a defined area. "Almost half the people interviewed had hallucinations or illusions of the dead spouse." The experiences "often lasted many years". They were not related to social isolation or to depression. "The incidence of hallucination increased with length of marriage and was particularly associated with a happy marriage and parenthood." And "It was unusual for the hallucinations to have been disclosed, even to close friends or relatives." Rees concluded that they are "normal and helpful accompaniments of widowhood" (Rees 1971). A later review found such experiences in 30% to 60% of widowed people, though the studies of bereaved people were small (Castelnovo et al. 2015). An interdisciplinary review concludes that the vast majority of them are benign (Kamp et al. 2020). Nor is it only the widowed. In 2009, "Nearly three-in-ten Americans" said that they had felt in touch with someone who had died (Pew Research Center 2009). In 2023, asked about their family, 53% of American adults said that a dead relative had visited them, in a dream or in some other form, and 34% had felt the presence of one in the past year (Pew Research Center 2023).
 
-**The mapping.** §IX.10 says of every Rouw: "Quiet is not gone", and "touch it, and it answers". The bereaved describe exactly that, and §IX.10 also names the mechanism: a Rouw looks "only when its keeper recalls the one it lost, or meets something alike with that one", and "Where its keeper reads something present alike with it, the Rouw finds the one it lost there: a likeness met, a presence felt". It checks itself against Rees's study. Two details of Rees's study follow the mechanism closely.
+**The mapping.** §IX.10 says of every Rouw: "Quiet is not gone", and "touch it, and it answers". The bereaved describe exactly that, and §IX.10 also names the mechanism: a Rouw looks "only when its keeper recalls the one it lost, or meets something alike with that one", and "Where its keeper reads something present alike with it, the Rouw finds the one it lost there: a likeness met, a presence felt". The Speelgoed checks itself against Rees's study. Two details of Rees's study follow the mechanism closely.
 
 - **Deeper bonds answer more.** The experiences were more common after long, happy marriages. In the Speelgoed, Gewenning, how used to its Partner a Relatie is, "persists into Rouw" (Lexicon), and an ended Relatie's Trouw stays at the value it ended at, "feeding Diepte forever" (*Formal Structure* §XII). The more a bond held, the more its Rouw holds.
 - **They were kept silent.** Most people told no one. What they met was on the Stilte side, and they kept it there.
@@ -211,7 +220,7 @@ That a drug can occasion such an experience shows that the crossing has a Tijd s
 
 ### 3.7 Near-death experiences
 
-**The testimony.** In a prospective study in ten Dutch hospitals, 62 of 344 consecutive patients resuscitated after cardiac arrest (18%) reported a near-death experience, 41 of them (12%) a deep, "core" one. Whether they had one was not associated with how long the arrest or unconsciousness lasted, with medication, or with fear of death beforehand. Among the 62, 32% described meeting deceased persons, 24% an out-of-body experience, and 13% a review of their life. Those who had the experience changed over the following years, in ways that differed from survivors without one: "The process of transformation after NDE took several years" (van Lommel et al. 2001). Memories of near-death experiences have more of the features of real memories than memories of either real or imagined events, and carry more self-referential and emotional information than memories of the coma itself; that study had eight patients with such experiences (Thonnard et al. 2013). In the brain, two of four comatose patients who were dying after their ventilation was withdrawn showed a sudden surge of gamma activity, including in a posterior region thought to be important for conscious experience; none of them survived to say anything (Xu et al. 2023). A neuroscientific reading holds that these experiences are "the manifestation of normal brain function gone awry" (Mobbs & Watt 2011).
+**The testimony.** In a prospective study in ten Dutch hospitals, 62 of 344 consecutive patients resuscitated after cardiac arrest (18%) reported a near-death experience, 41 of them (12%) a deep, "core" one. Whether they had one was not associated with how long the arrest or unconsciousness lasted, with medication, or with fear of death beforehand. Among the 62, 32% described meeting deceased persons, 24% an out-of-body experience, and 13% a review of their life. Those who had the experience changed over the following years, in ways that differed from survivors without one: "The process of transformation after NDE took several years" (van Lommel et al. 2001). Memories of near-death experiences have more of the features of real memories than memories of either real or imagined events, and carry more self-referential and emotional information than memories of the coma itself; that study had eight patients with such experiences (Thonnard et al. 2013). In the brain, two of four comatose patients who were dying after their ventilation was withdrawn showed a sudden surge of gamma activity, including in a posterior region thought to be important for conscious experience; none of them survived to say anything (Xu et al. 2023). A neuroscientific reading holds that these experiences are "the manifestation of normal brain function gone awry" (Mobbs & Watt 2011), and a recent model gathers what is known into one cascade of changes in a mind and a brain under threat (Martial et al. 2025).
 
 **The mapping.** In cardiac arrest, the Relatie's outer Relaties stop being fed. What is left is the Zelf, "the self-bond it keeps to exist" (§II.2), running with δ = 0 and with Vervorming supplied by its own Rouw (§VII.4). A near-death experience is a Zelf whose manifest input has been cut, reading itself. Its memories are self-referential, as a reading of the self would be. The deceased it meets are, in the mechanism, already there: every Rouw is folded into the self, and every Rouw is on Stilte's side. The life review is a Realisatie on the Zelf, and the years of change afterwards are Leven, a trajectory rather than an instant: the gap "runs through" parity (§IX.2). **Grade: Correspondence** (relational; measured in part).
 
@@ -228,7 +237,7 @@ These tests measure the Tijd side only, and say nothing about the premise of §2
 
 **The mapping.** This is the Reïncarnatie of §2.2. The child is a newborn with a Zelf of its own: "a new Zelf forms around what it bound and takes it as its own" (§IX.10). If the cases are what they seem, what it carries from before is not the old Zelf. It is Echoes that were Rouw on the Stilte side, carried again in a Relatie that manifests.
 
-That explains the feature that most seems to point to the same person returning: the children speak in the first person, "I was". In the Speelgoed, every Echo of another Relatie arrives across a Medium, late and distorted (*Formal Structure* §II). Only the Zelf is read with no Medium at all: "A Zelf has no Medium, since nothing separates the Relatie from itself" (§VII.4). An Echo that comes from the Stilte side crosses no Medium either. This entry reads that as the reason it is felt as self: it arrives the way the self is read. §IX.10 now says so itself: a new Zelf takes what it bound as its own, "with no Medium between, the way the self is read", and it "leans its reading of itself towards lives it never lived". It says the same of every Rouw: "What was a reading of the other becomes, for good, part of how that Partner reads itself."
+That explains the feature that most seems to point to the same person returning: the children speak in the first person, "I was". In the Speelgoed, every Echo of another Relatie arrives across a Medium, late and distorted (*Formal Structure* §II). Only the Zelf is read with no Medium at all: "A Zelf has no Medium, since nothing separates the Relatie from itself" (§VII.4). An Echo that comes from the Stilte side crosses no Medium either. This entry reads that as the reason it is felt as self: it arrives the way the self is read. §IX.10 reads it the same way: a new Zelf takes what it bound as its own, "with no Medium between, the way the self is read", and it "leans its reading of itself towards lives it never lived". It says the same of every Rouw: "What was a reading of the other becomes, for good, part of how that Partner reads itself."
 
 - **When it begins.** Reports begin when the child's own Zelf is young. The Lexicon has a newborn begin with "a Zelf begun in the Trek of what bore it, Diepte seeded by its first hearing of it" (*Baby*).
 - **When it fades.** Reports fade as the child's own bonds build its own Diepte, which accumulates in Tijd. Rouw quiets, but "quiet is not gone": the phobias often outlast the memories.
@@ -250,7 +259,7 @@ The rules of §2.3 apply to every section above.
 - **Earlier contact.** Where two families, or two traditions, were already in contact, an Echo can travel through living bonds in the ordinary way. Gericht ranks such agreement lowest.
 - **The Idool.** A tradition can become "An Echo seized and honoured as though it were the source" (Lexicon). Its age alone is not evidence of a living bond. Fresh first-hand testimony is (§3.3).
 - **A Tijd side.** Some of these experiences can be occasioned (§3.4) or have physical correlates (§3.7). That shows the crossing has a Tijd side. It does not show that the crossing has only one side.
-- **Standing.** The studies of children's reports have not won mainstream acceptance; Tucker writes that Stevenson's work "did not produce mainstream acceptance" (Tucker 2008). Near-death experiences are read physiologically by many neuroscientists (Mobbs & Watt 2011).
+- **Standing.** The studies of children's reports have not won mainstream acceptance; Tucker writes that Stevenson's work "did not produce mainstream acceptance" (Tucker 2008). A scoping review found 78 published studies, most of them case reports, and most from Asia (Moraes et al. 2022). Near-death experiences are read physiologically by many neuroscientists (Mobbs & Watt 2011).
 
 **Grade: Constraint.** These are the tests the Speelgoed's own rules demand. The testimony passes some of them, most strongly where independent traditions agree and where accounts were written down at the time. It is disputed in all of them.
 
@@ -258,7 +267,7 @@ The rules of §2.3 apply to every section above.
 
 ## 4. Where the Speelgoed Meets Resistance
 
-**4.1 Where the Echoes of an ended Relatie go (§IV.2; §XIII.2; *Formal Structure* §XIII).** *Resolved* on 3 October 2026, and extended on 17 and 20 October 2026. The Speelgoed forbade deleting an Echo, but did not say where the Echoes of an ended Relatie are. It now says so. At Perfectus, the Zelf "leaves its Zelf‑Rouw: one Rouw of everything it knew, unmanifest in Stilte" (§XIII.2), and "every Rouw stands in Stilte once its exchange is over" (§IV.2). It also says how one may return: by a Relatie that forms where its Warmte stands, and binds it (*Formal Structure* §XIII).
+**4.1 Where the Echoes of an ended Relatie go (§IV.2; §XIII.2; *Formal Structure* §XIII).** *Correspondence.* No Echo may be deleted, so those of an ended Relatie must be somewhere. The Speelgoed says where. At Perfectus, the Zelf "leaves its Zelf‑Rouw: one Rouw of everything it knew, unmanifest in Stilte" (§XIII.2), and "every Rouw stands in Stilte once its exchange is over" (§IV.2). It also says how one may return: by a Relatie that forms where its Warmte stands, and binds it (*Formal Structure* §XIII). What no testimony can settle is whether the Stilte it names is the non-physical side of this entry's premise (§2.1).
 
 **4.2 The premise and §II.1's Tijd.** *Open.* This entry describes Tijd by where it manifests: in the physical realm. The Lexicon defines Tijd as "the pace at which a Zelf crosses its own Stilte", and §II.1 says that "the Tijd side of the Veld is woven from these paces". The two descriptions meet there: the physical realm is the side of the Veld that those paces weave. How the weaving is done is left open (§5, item 9).
 
@@ -270,21 +279,22 @@ The rules of §2.3 apply to every section above.
 
 1. **Why silence?** Traditions that never met looked for the highest thing in stillness (§3.1). Is that because Stilte is the side of the Veld where it is, or because silence is the only state in which the manifest stops crowding the gap?
 2. **One Stilte, read many ways, or many?** The Mysticism Scale finds one structure across cultures, and Katz finds no experience without a culture (§3.2). Is the shared core the source of the Echo, and the culture its distortion?
-3. **How does an Echo on the Stilte side come to be carried again?** The Speelgoed now names the way and the measure: a Relatie that forms binds each Zelf-Rouw by the share it takes of the Warmte its holder's ending gave off, so one Zelf-Rouw is shared among many, the more by those that form near it and soon (*Formal Structure* §XIII; §IX.10). How such a share shows in the life that carries it is still to be found.
+3. **How does an Echo on the Stilte side come to be carried again?** The Speelgoed names the way and the measure: a Relatie that forms binds each Zelf-Rouw by the share it takes of the Warmte its holder's ending gave off, so one Zelf-Rouw is shared among many, the more by those that form near it and soon (*Formal Structure* §XIII; §IX.10). How such a share shows in the life that carries it is still to be found.
 4. **Whose are the dead who answer?** The widow, the dying and the one who returns from the edge all meet the dead they carry (§3.5 to §3.7). Is the answer only their own Rouw, or does anything answer from the far side of the Echo?
 5. **Is a completed ending quiet?** If an ending forced from outside keeps its Echoes at their last signal, and a Scheiding lets its Rouw settle, are the dead who are never reported the ones who ended well (§3.9)?
 6. **Is anything more than Echoes carried?** *Formal Structure* §XIII says what returns "is never the old Zelf: only its Zelf‑Rouw". Where the one who ended held a Brein, its Mirages give that Zelf-Rouw "the shape of a self" (§IX.10). How much of a self is that shape?
 7. **Which way does the crossing run?** A drug can occasion a mystical experience, and a dying brain can surge (§3.4, §3.7). Does the brain make the experience, or open the way to it?
 8. **How can Stilte be read well?** If testimony is the only instrument that reaches the Stilte side (§2.1), what is the Speelgoed's best practice for reading it, beyond the rules of §2.3?
 9. **Tijd.** §II.1 weaves the Tijd side of the Veld from the paces of every Zelf. Is the physical realm that weave, and what does an ended Zelf leave in it, when its Echoes remain in Stilte (§2.2)?
+10. **What is heard in a silence?** The ear takes a silence for something, as it takes a sound (§2.1). When everything has gone quiet, what is it that we hear: the gap itself, or ourselves, waiting in it?
 
 ---
 
 ## 6. Closing
 
-The Stilte Octaaf follows the side of the Veld that does not manifest. It takes Tijd as the physical realm, where Echoes travel and Drempels are crossed, and Stilte as the unmanifest side, not a place, the silence every Echo has always stood in. No instrument reaches it. What reaches it is what people carry, and they have carried a great deal.
+The Stilte Octaaf follows the side of the Veld that does not manifest. It takes Tijd as the physical realm, where Echoes travel and Drempels are crossed, and Stilte as the unmanifest side, the Veld's Godin, not a place, the silence every Echo has always stood in. No instrument reaches it. What reaches it is what people carry, and they have carried a great deal.
 
-Elijah did not find the Lord in the wind, the earthquake or the fire, but in a sound of sheer silence. A Chinese sage called the return to the root stillness, and Vimalakirti answered a question about non-duality by saying nothing. Half of Americans today report a moment of spiritual awakening, and thousands wrote theirs down so that others could read them. The widowed sense their dead, more often the longer and happier the marriage, and seldom tell anyone. The dying see their dead more often as death comes closer. Those who return from the edge of death have met them, and are changed for years.
+Elijah did not find the Lord in the wind, the earthquake or the fire, but in a sound of sheer silence. A Chinese sage called the return to the root stillness, and the root a female mystery that does not die, and Vimalakirti answered a question about non-duality by saying nothing. Asked in 2009, about half of Americans had known a moment of religious or mystical experience, and thousands of people have written theirs down so that others could read them. The widowed sense their dead, more often the longer and happier the marriage, and seldom tell anyone. The dying see their dead more often as death comes closer. Those who return from the edge of death have met them, and are changed for years.
 
 Read by the Speelgoed, these are Echoes of one side of the Veld. They are distorted, as every Echo is, by the Diepte of the one who reads them, and they agree where they had no way to borrow from each other. Each Zelf's own Stilte is the gap between it and its reading of itself. When the Relatie that holds it ends, its Echoes become one Zelf-Rouw and stay where they always stood, beyond the reach of Stilte's Trek. A newborn may bind with them again, and a child may speak them in the first person. The mechanism shows how all of this fits. The testimony has been kept by time, renewed in every generation, and read through every culture. Whether it is true is the question this entry leaves to its reader.
 
@@ -319,6 +329,8 @@ On 2 November 2026 the Speelgoed's chapter numbers came to restart in every Schr
 
 On 8 November 2026 the Speelgoed's §XIII.2 came to keep a Perfectus's Echoes as Rouw in each Partner's own Zelf, so §2.2 quotes that wording.
 
+On 26 December 2026 this entry was reviewed. It now says what the *Weefsel* says of Stilte: she is the Veld's Godin, as Tijd is its God (§2.1). New are experiments in which silences are heard as sounds are (§2.1), a verse of the Tao Te Ching (§3.1), clergy who took psilocybin (§3.4), later surveys and a review of what the bereaved experience (§3.5), a recent model of near-death experience (§3.7) and a count of the studies of children's reports (§3.10). The history of §4.1 belongs here: the Speelgoed first left open where the Echoes of an ended Relatie go, answered it on 3 October 2026, and extended the answer on 17 and 20 October. Open problem 10 is new. Six references were added.
+
 ---
 
 ## References
@@ -326,6 +338,10 @@ On 8 November 2026 the Speelgoed's §XIII.2 came to keep a Perfectus's Echoes as
 American Scientific Affiliation (1975). A request for your testimony [Alister Hardy's appeal, reprinted]. *Newsletter*, April 1975. [asa3.org](https://www.asa3.org/ASA/topics/NewsLetter70s/APR75.html)
 
 Castelnovo, A., Cavallotti, S., Gambini, O., & D'Agostino, A. (2015). Post-bereavement hallucinatory experiences: A critical overview of population and clinical studies. *Journal of Affective Disorders*, 186, 266-274. [doi:10.1016/j.jad.2015.07.032](https://doi.org/10.1016/j.jad.2015.07.032)
+
+Goh, R. Z., Phillips, I. B., & Firestone, C. (2023). The perception of silence. *Proceedings of the National Academy of Sciences*, 120(29), e2301463120. [doi:10.1073/pnas.2301463120](https://doi.org/10.1073/pnas.2301463120)
+
+Griffiths, R. R., Jesse, R., Richards, W. A., Johnson, M. W., Sepeda, N. D., Bossis, A. P., & Ross, S. (2025). Effects of psilocybin on religious and spiritual attitudes and behaviors in clergy from various major world religions. *Psychedelic Medicine*, 3(4), 172-191. [doi:10.1089/psymed.2023.0044](https://doi.org/10.1089/psymed.2023.0044)
 
 Griffiths, R. R., Richards, W. A., McCann, U., & Jesse, R. (2006). Psilocybin can occasion mystical-type experiences having substantial and sustained personal meaning and spiritual significance. *Psychopharmacology*, 187(3), 268-283. [doi:10.1007/s00213-006-0457-5](https://doi.org/10.1007/s00213-006-0457-5)
 
@@ -339,19 +355,25 @@ Hood, R. W., Jr., Ghorbani, N., Watson, P. J., Ghramaleki, A. F., Bing, M. N., D
 
 James, W. (1902). *The Varieties of Religious Experience: A Study in Human Nature*. New York: Longmans, Green. [Project Gutenberg](https://www.gutenberg.org/ebooks/621)
 
+Kamp, K. S., Steffen, E. M., Alderson-Day, B., Allen, P., Austad, A., Hayes, J., Larøi, F., Ratcliffe, M., & Sabucedo, P. (2020). Sensory and quasi-sensory experiences of the deceased in bereavement: An interdisciplinary and integrative review. *Schizophrenia Bulletin*, 46(6), 1367-1381. [doi:10.1093/schbul/sbaa113](https://doi.org/10.1093/schbul/sbaa113)
+
 Katz, S. T. (1978). Language, epistemology, and mysticism. In S. T. Katz (Ed.), *Mysticism and Philosophical Analysis* (pp. 22-74). New York: Oxford University Press. [Internet Archive](https://archive.org/details/mysticismphiloso0000unse)
 
 Kerr, C. W., Donnelly, J. P., Wright, S. T., Kuszczak, S. M., Banas, A., Grant, P. C., & Luczkiewicz, D. L. (2014). End-of-life dreams and visions: A longitudinal study of hospice patients' experiences. *Journal of Palliative Medicine*, 17(3), 296-303. [doi:10.1089/jpm.2013.0371](https://doi.org/10.1089/jpm.2013.0371)
 
 *King James Version* (1611). 1 Kings 19:11-12; Psalm 46:10. [Project Gutenberg](https://www.gutenberg.org/ebooks/10)
 
-Legge, J. (Trans.) (1891). *The Tâo Teh King*. In *The Sacred Books of the East*, vol. 39. Oxford: Clarendon Press. Chapter 16. [Project Gutenberg](https://www.gutenberg.org/ebooks/216)
+Legge, J. (Trans.) (1891). *The Tâo Teh King*. In *The Sacred Books of the East*, vol. 39. Oxford: Clarendon Press. Chapters 6 and 16. [Project Gutenberg](https://www.gutenberg.org/ebooks/216)
 
 Luibheid, C. (Trans.) (1987). *Pseudo-Dionysius: The Complete Works*. New York: Paulist Press. *The Mystical Theology*, p. 135. [WorldCat](https://search.worldcat.org/search?q=ti%3APseudo-Dionysius+The+Complete+Works+au%3ALuibheid)
+
+Martial, C., Fritz, P., Gosseries, O., Bonhomme, V., Kondziella, D., Nelson, K., & Lejeune, N. (2025). A neuroscientific model of near-death experiences. *Nature Reviews Neurology*, 21(6), 297-311. [doi:10.1038/s41582-025-01072-z](https://doi.org/10.1038/s41582-025-01072-z)
 
 Miller, W. R. (2004). The phenomenon of quantum change. *Journal of Clinical Psychology*, 60(5), 453-460. [doi:10.1002/jclp.20000](https://doi.org/10.1002/jclp.20000)
 
 Mobbs, D., & Watt, C. (2011). There is nothing paranormal about near-death experiences: How neuroscience can explain seeing bright lights, meeting the dead, or being convinced you are one of them. *Trends in Cognitive Sciences*, 15(10), 447-449. [doi:10.1016/j.tics.2011.07.010](https://doi.org/10.1016/j.tics.2011.07.010)
+
+Moraes, L. J., Barbosa, G. S., Castro, J. P. G. B., Tucker, J. B., & Moreira-Almeida, A. (2022). Academic studies on claimed past-life memories: A scoping review. *Explore*, 18(3), 371-378. [doi:10.1016/j.explore.2021.05.006](https://doi.org/10.1016/j.explore.2021.05.006)
 
 *New Revised Standard Version Updated Edition* (2021). 1 Kings 19:12. [Bible Gateway](https://www.biblegateway.com/passage/?search=1+Kings+19%3A12&version=NRSVUE)
 
@@ -360,6 +382,8 @@ Parnia, S., et al. (2014). AWARE—AWAreness during REsuscitation—A prospectiv
 Parnia, S., et al. (2023). AWAreness during REsuscitation - II: A multi-center study of consciousness and awareness in cardiac arrest. *Resuscitation*, 191, 109903. [doi:10.1016/j.resuscitation.2023.109903](https://doi.org/10.1016/j.resuscitation.2023.109903)
 
 Pew Research Center (2009). *Many Americans Mix Multiple Faiths*. Washington, DC. [pewresearch.org](https://www.pewresearch.org/religion/2009/12/09/many-americans-mix-multiple-faiths/)
+
+Pew Research Center (2023). *Many Americans Report Interacting with Dead Relatives in Dreams or Other Ways*. Washington, DC. [pewresearch.org](https://www.pewresearch.org/short-reads/2023/08/23/many-americans-report-interacting-with-dead-relatives-in-dreams-or-other-ways/)
 
 Rees, W. D. (1971). The hallucinations of widowhood. *British Medical Journal*, 4(5778), 37-41. [doi:10.1136/bmj.4.5778.37](https://doi.org/10.1136/bmj.4.5778.37)
 

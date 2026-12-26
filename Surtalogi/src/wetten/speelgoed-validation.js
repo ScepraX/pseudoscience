@@ -275,17 +275,15 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
   } else if (octaaf.god !== undefined || octaaf.godin !== undefined) {
     throw new OpeningRefusedError(`${octaaf.naam}: a God's gift and a Godin's take-up reach a Medium that keeps a field.`, { code: "INVALID_MEDIUM" });
   }
-  // Formal Structure, State variables (Plaats) and What the Medium adds: where
-  // a Medium carries courses, the Trek of every Lid bends them; trek is how
-  // far Dₖ reaches, πₖₓ = trek / r², and least the least Vertraging the
-  // Medium carries, under which the square no longer thins.
-  const course = octaaf.medium.course;
-  if (course !== undefined) {
-    requireObject(`${octaaf.naam}.medium.course`, course);
-    requireKeys(`${octaaf.naam}.medium.course`, course, ["trek", "least"]);
-    rejectUnknownKeys(`${octaaf.naam}.medium.course`, course, ["trek", "least"]);
-    finite(`${octaaf.naam}.medium.course.trek`, course.trek, { min: Number.MIN_VALUE });
-    finite(`${octaaf.naam}.medium.course.least`, course.least, { min: Number.MIN_VALUE });
+  // Formal Structure, State variables (Distance): where a Medium carries
+  // courses, each Solo opens with how it moves and what it is made of, and
+  // keeps that course until a Schrift writes another.
+  const course = octaaf.medium.course ?? false;
+  if (typeof course !== "boolean") {
+    throw new OpeningRefusedError(
+      `${octaaf.naam}.medium.course says whether the Medium carries courses, true or false: no Trek of this Wet bends one, and what does is its host's to write.`,
+      { code: "INVALID_MEDIUM" }
+    );
   }
   finite(`${octaaf.naam}.medium.tauM`, octaaf.medium.tauM, {
     min: Number.MIN_VALUE
@@ -500,10 +498,7 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
           );
         }
       }
-      const placeKey = octaaf.medium.axes
-        .map((axis) => `${axis}:${plaats[axis]}`)
-        .join("\0");
-      if (course !== undefined) {
+      if (course) {
         const koers = requireObject(`${relatie.naam}.koers`, relatie.koers);
         requireKeys(`${relatie.naam}.koers`, koers, octaaf.medium.axes);
         rejectUnknownKeys(`${relatie.naam}.koers`, koers, octaaf.medium.axes);

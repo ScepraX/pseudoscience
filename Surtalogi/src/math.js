@@ -60,6 +60,25 @@ export function crossingMoment(motion, moment) {
     : null;
 }
 
+// The moment a motion passes a level on its way, after `from`, or null where
+// it does not: solved from the motion, in the form that keeps its digits.
+export function passingMoment(motion, level, from) {
+  if (motion.wait !== null) return null;
+  const start = Math.max(from, motion.t0);
+  const x = eigenValueAt(motion, start);
+  if (!((x - level) * (motion.target - level) < 0)) return null;
+  return start + motion.T * Math.log1p((x - level) / (level - motion.target));
+}
+
+// Which side of a level a motion stands on at a moment. At the level itself it
+// is the side it is heading for, and one that waits there keeps its pole.
+export function sideAt(motion, moment, level) {
+  const x = eigenValueAt(motion, Math.max(moment, motion.t0));
+  if (Math.abs(x - level) > 1e-12 * Math.max(1, Math.abs(level))) return x > level ? 1 : 0;
+  if (motion.wait !== null || motion.target === level) return motion.n;
+  return motion.target > level ? 1 : 0;
+}
+
 export function weightedCrossingMoment(terms, threshold, pole, moment) {
   if (terms.length !== 2) {
     throw new TypeError("A weighted Duo crossing needs exactly two terms.");

@@ -52,7 +52,7 @@ The open quantities of *Formal Structure* §XIV, and the primitives that carry t
 |---|---|---|---|
 | Warmte carried into and out of every Relatie (*Formal Structure* §VI; *Mensen en Parasieten* §XII.7) | Newton's law of cooling where the difference stays small, τ = C/G; between places, Fourier's law | Identity (small differences) | §2.1 |
 | Echo filter; τ (Ontspanning), δ (Vertraging) (*Formal Structure* §II) | An instrument's reading: first order plus dead time, e^(−δs)/(τs + 1) | Identity (of form) | §2.1 |
-| Traagheid I (*Formal Structure* §II) | Zero in ordinary heat conduction, which has no inertia | Constraint | §2.1 |
+| Traagheid I (*Formal Structure* §II) | Zero in ordinary heat conduction; τ·τ_q where the flow of heat itself takes a time τ_q to answer, as in second sound | Constraint + Identity (of form) | §2.1 |
 | Vervorming υ (§X; *Formal Structure* §II, *Formal Structure* §VI) | Equilibrium noise fixed by fluctuation–dissipation; the quantum symmetrised spectrum retains zero-point fluctuations, not extractable heat | Constraint (equilibrium model) | §2.1, §4.3 |
 | Wijk, L ∝ exp(−η/‖υ‖) (§VI.5; *Formal Structure* §II) | Arrhenius–Kramers escape rate in an activated classical regime; prefactor and friction supplied by the Medium | Identity (dominant form) | §2.2 |
 | Marge η of a mode (*Formal Structure* §VI) | Activation barrier ΔG‡ | Identity | §2.2 |
@@ -63,7 +63,7 @@ The open quantities of *Formal Structure* §XIV, and the primitives that carry t
 | Vonk Energie, T_q = ε(after) − ε(before) (*Formal Structure* §VI) | Binding energy stored or released at one crossing | Correspondence | §2.3 |
 | Telraam 🧾, read at every level (§III; *Formal Structure* §VI) | First law, for every body and for the whole | Identity | §2.4 |
 | Massa, m_K = ε_K + T_◌K (*Formal Structure* §VI) | Rest energy with internal energy counted, E = mc² | Identity | §2.4 |
-| Warmte leaving towards its Godin, never back by itself (§VI.2; *Mensen en Parasieten* §XII.8) | The second law's direction (Clausius); its bound on work is not stated | Identity (direction) + Open (bound) | §2.4, §4.5 |
+| Warmte leaving towards its Godin, back by itself only among a few Leden, over a short stretch (§VI.2; *Mensen en Parasieten* §XII.8) | The second law's direction (Clausius); its bound on work is not stated | Identity (direction) + Open (bound) | §2.4, §4.5 |
 | Entropy, a Lezing (*Mensen en Parasieten* §XII.8) | Boltzmann's count over a reader's coarse-graining; maximum entropy; the fluctuation theorem | Correspondence | §2.4 |
 | What a thermometer reads (§VI.2; *Mensen en Parasieten* §XII.7) | Tolman's canonical equipartition relation, ⟨p·∂H/∂p⟩ = k_B·T, in its valid classical ensemble | Identity (scope stated) | §2.4 |
 | Temperature: what the Medium's crossings come to where they net nothing (§VI.2; *Mensen en Parasieten* §XII.7) | One temperature for every kind of Lid, each holding its own share; the zeroth law | Identity | §2.4, §4.6 |
@@ -110,6 +110,14 @@ Its **Traagheid (I)** resists a turn on the Echo's path, and with I = 0 "the Ech
 
 This is Newton's law of cooling with a transport delay. In process engineering it is the *first-order-plus-dead-time* model, the standard description of how a heated vessel, a heat exchanger, or a sensor responds to a change (Seborg et al., 2016). Its transfer function is e^(−δs)/(τs + 1), and so is the Echo's. **Grade: Identity** (of form).
 
+**Where heat itself has inertia, the Traagheid returns.** Fourier's law lets heat flow the moment there is a difference. Where the flow takes a time τ_q to answer, as in Cattaneo's (1948) law, the thermometer obeys
+
+```
+τ_q·C · d²T_th/dt² + C · dT_th/dt = G · ( T_bath(t) − T_th )
+```
+
+which is the Echo filter with **I = τ·τ_q**. Past I = τ²/4, the Speelgoed says, an Echo "carries past the turn and swings before it settles" (*Formal Structure* §II). Here that is τ_q > τ/4: a flow that needs more than a quarter of the body's own time to answer. Heat does travel this way in a few places, as a wave called second sound: in superfluid helium, and in graphite even above 200 K (Huberman et al., 2019; Ding et al., 2022). **Grade: Identity** (of form), where Cattaneo's law holds.
+
 The two meet in every instrument without being one primitive. A thermometer, like every instrument, "is a Relatie with what it reads" (*Mensen en Parasieten* §XII.1): its reading is its Echo of them, the measurement, and the crossings that carry Warmte into it are the heat flow by which it takes that reading in, the mechanism. Both defining properties of an Echo (§II.2) then follow from the physics with nothing added. A thermometer never reads the present (because of δ and τ), and it never reads it exactly (because of υ).
 
 **Vervorming is not free here, and the Speelgoed now says so.** Suppose the Echo is held to its source with a stiffness s, so that a gap costs ½·s·(E − x)² of energy. Equipartition then fixes the standing gap, and the fluctuation–dissipation theorem fixes the noise that produces it (Callen & Welton, 1951; Kubo, 1966):
@@ -147,13 +155,13 @@ k = ν₀ · exp( −ΔG‡ / k_B·T )          (Arrhenius, 1889; Eyring, 1935)
 
 The substitution is **η = ΔG‡** and **‖υ‖ = k_B·T**. **Grade: Identity.** The Speelgoed now states the identity itself: the exponent is "depth over kT, in the Arrhenius form" (§VI.5).
 
-**The prefactor is the Medium's.** The Speelgoed's Zelf reads its Wijk "at the scale its Medium sets" (*Formal Structure* §II), and its own Check reads that scale as Kramers did: "Where a solvent’s friction holds what crosses a barrier, the crossing slows as the solvent thickens" (*Formal Structure* §II). Kramers (1940) *derived* the escape rate from Langevin dynamics. His particle undergoes the same kind of noisy relaxation as the Echo filter of §2.1, but it sits in a potential well, and the friction of its Medium sets how often it tries the barrier (Hänggi, Talkner & Borkovec, 1990). Transition-state theory supplies the scale ν₀ ≈ k_B·T/h with a transmission coefficient of one. Real prefactors include recrossing, friction, entropy of activation and, where relevant, tunnelling; high friction slows Kramers escape, low friction changes how energy is supplied to the barrier, and quantum rates need not follow the classical prefactor. **Grade: Constraint**: the Medium and the reaction coordinate fix the prefactor, as the Speelgoed has it.
+**The prefactor is the Medium's.** The Speelgoed's Zelf reads its Wijk "at the scale its Medium sets" (*Formal Structure* §II), and its own Check reads that scale as Kramers did: "Where a solvent’s friction holds what crosses a barrier, the crossing slows as the solvent thickens" (*Formal Structure* §II). Kramers (1940) *derived* the escape rate from Langevin dynamics. His particle undergoes the same kind of noisy relaxation as the Echo filter of §2.1, but it sits in a potential well, and the friction of its Medium sets how often it tries the barrier (Hänggi, Talkner & Borkovec, 1990). Transition-state theory supplies the scale ν₀ ≈ k_B·T/h with a transmission coefficient of one. Real prefactors include recrossing, friction, entropy of activation and, where relevant, tunnelling; high friction slows Kramers escape, low friction changes how energy is supplied to the barrier, and quantum rates need not follow the classical prefactor. A nanoparticle levitated in light, hopping between two traps while the gas around it was thinned and thickened, has shown the whole curve: it escapes slowly in thin gas and in thick, and fastest in between, as Kramers foresaw, with no parameter adjusted (Rondin et al., 2017). **Grade: Constraint**: the Medium and the reaction coordinate fix the prefactor, as the Speelgoed has it.
 
 The match goes deeper than shape. The Speelgoed draws the Wijk from Vervorming itself: the noise that bends every Echo is the noise that carries every bound state back over its Marge (*Formal Structure* §II). At this Octaaf that correspondence uses thermal agitation. In an ordinary classical activated process with a positive, approximately temperature-independent barrier, more temperature raises both the thermal noise and the escape rate. Complex mechanisms can have apparent negative activation energies, solvent rearrangements can change the free-energy landscape, and quantum tunnelling need not follow the same temperature law. The Speelgoed's noise mapping is therefore a specified thermally activated limit, not a universal monotonic rule.
 
 The identity makes four of the Speelgoed's claims precise:
 
-- **Holding is relative to the Medium.** In this activated limit, η is measured in units of k_B·T, so the same free-energy barrier is less protective in a hotter bath. §VI.4 says Stilte's Trek acts on every Eigen and that its effect is doubly asymmetric, so that "no two yield alike". This supplies one mechanism, not every temperature dependence.
+- **Holding is relative to the Medium.** In this activated limit, η is measured in units of k_B·T, so the same free-energy barrier is less protective in a hotter bath. §VI.4 says Stilte's Trek acts on every Eigen and that its effect is doubly asymmetric, so that "even two alike yield each at its own moment". This supplies one mechanism, not every temperature dependence.
 - **There is a sharp knee.** §VI.5 says: "Double the Marge and the Wijk does not halve: it drops by a power." Take ν₀ = k_B·T/h at 25 °C:
 
   | Barrier ΔG‡ | η / k_B·T | Half-life of the bond |
@@ -209,17 +217,15 @@ So at this Octaaf, **as a continuous transition is approached, critical fluctuat
 
 **Massa is the first law read from outside.** *Formal Structure* §VI writes a Relatie's Massa as what it holds and the Warmte inside it, `m_K = ε_K + T_◌K`, unchanged by every Vonk inside it, so that "Energie read where it stands still is Massa, which physics writes as E = mc²" (*Mensen en Parasieten* §XII.4). That is rest energy with the internal energy counted: a body's mass changes only by the energy that crosses its boundary. A kilogram of water warmed from 0 °C to 100 °C gains about 4.7 nanograms, below what any balance can read, and a hydrogen atom is lighter than its proton and electron by the 13.6 eV it gave off as it formed (§4.5). **Grade: Identity.**
 
-**Correction to an earlier version of this entry.** That version said: "The total Verlies always exceeds the total Winst." This is withdrawn. It contradicts the first law, and the Speelgoed, in which Energie "enters a bond only through a convergence Vonk and leaves it only through a divergence Vonk" (§VI.5). Winst and Verlies balance exactly, so irreversibility cannot lie in their *totals*.
+**Winst and Verlies balance, so irreversibility is not in their totals.** Energie "enters a bond only through a convergence Vonk and leaves it only through a divergence Vonk" (§VI.5), so over a bond's whole life the two come to the same. What an irreversible process lowers is the *grade* of what is there. The Medium's Energie is one quantity, its **Warmte (🔥)**, "which the Medium itself keeps, spread over all it carries: every Verlies goes into it, every Winst takes from it" (*Formal Structure* §VI). It stands where it is, and "Between Plaatsen, and into the inside of every Relatie and out, only the Vonken that carry it move it, and nothing moves it between them", the Medium’s own Leden among them, carrying "more of it from where it stands warmer towards where it stands cooler" (*Formal Structure* §VI), and it "leaves its Octaaf only towards the Godin" (§VI.2). That is the direction the second law gives: heat flows from hot to cold, and heat once spread cannot be gathered back without cost (the Clausius inequality, dS ≥ δQ_th/T). The Speelgoed now writes that direction in its own words, "So Warmte runs from where it stands warmer towards where it stands cooler, and back by itself only among a few Leden, over a short stretch", and adds: "Physics reads this one way as its second law" (*Mensen en Parasieten* §XII.8). The account always closes. What changes is how much of the balance is still *available* to do work. **Grade: Identity**, for the direction (the Clausius statement). The Speelgoed does not write the bound on work into its Warmte, and it warns against reading Warmte "as a temperature difference that supplies work" (*Formal Structure*); what that leaves open is recorded below and in §4.5.
 
-It lies in their *grade*. The Medium's Energie is one quantity, its **Warmte (🔥)**, "which the Medium itself keeps, spread over all it carries: every Verlies goes into it, every Winst takes from it" (*Formal Structure* §VI). It stands where it is, and "Between Plaatsen, and into the inside of every Relatie and out, only the Vonken that carry it move it, and nothing moves it between them", the Medium’s own Leden among them, carrying "more of it from where it stands warmer towards where it stands cooler" (*Formal Structure* §VI), and it "leaves a Medium only towards the Godin of its Octaaf" (§VI.2). That is the direction the second law gives: heat flows from hot to cold, and heat once spread cannot be gathered back without cost (the Clausius inequality, dS ≥ δQ_th/T). The Speelgoed now writes that direction in its own words, "So Warmte runs from where it stands warmer towards where it stands cooler, and never back by itself", and adds: "Physics reads this one way as its second law" (*Mensen en Parasieten* §XII.8). The account always closes. What changes is how much of the balance is still *available* to do work. **Grade: Identity**, for the direction (the Clausius statement). The Speelgoed does not write the bound on work into its Warmte, and it warns against reading Warmte "as a temperature difference that supplies work" (*Formal Structure*); what that leaves open is recorded below and in §4.5.
-
-**Entropy is a Lezing, but not every entropy is observer choice.** The Speelgoed reads one coarse-grained entropy as "how many patterns of a Relatie’s Leden one reading takes as one, by its own Drempels, each weighed by how often the crossings visit it" (*Mensen en Parasieten* §XII.8). Boltzmann and observational entropy depend on a specified partition and resolution; thermodynamic entropy becomes operationally comparable once the macrovariables and constraints are fixed. The same state described through different coarse grainings can carry different informational entropy, while the fine-grained Gibbs/von Neumann entropy has its own evolution law (Jaynes, 1957). The Boltzmann distribution of §2.3 maximises entropy for a fixed mean energy, as the Speelgoed says: "the book’s landscape is the one physics reads as of maximum entropy". Fluctuation theorems then compare time-reversed nonequilibrium trajectory probabilities under stated dynamics; they are not a universal claim about any short stretch. In the Evans–Searles setting,
+**Entropy is a Lezing, but not every entropy is observer choice.** The Speelgoed reads one coarse-grained entropy as "how many patterns of a Relatie’s Leden one reading takes as one, by its own Drempels, each weighed by how often the crossings visit it" (*Mensen en Parasieten* §XII.8). Boltzmann and observational entropy depend on a specified partition and resolution; thermodynamic entropy becomes operationally comparable once the macrovariables and constraints are fixed. The same state described through different coarse grainings can carry different informational entropy, while the fine-grained Gibbs/von Neumann entropy has its own evolution law (Jaynes, 1957). The Boltzmann distribution of §2.3 maximises entropy for a fixed mean energy, as the Speelgoed says: "the book’s landscape is the one physics reads as of maximum entropy". "Back by itself only among a few Leden, over a short stretch" has a law of its own. Fluctuation theorems compare how often a driven system produces an entropy A with how often it consumes as much. In the setting of Evans and Searles (2002),
 
 ```
 P( Σ = −A ) / P( Σ = A ) = exp( −A / k_B )
 ```
 
-**Grade: Correspondence** for the coarse-graining reading; the fluctuation-theorem structure is stronger but model- and protocol-dependent.
+so what is common for a few becomes unthinkable for many. A bead dragged through water by an optical trap shows it: followed over seconds, some of its paths run against the second law, in the share the theorem gives (Wang et al., 2002). **Grade: Correspondence** for the coarse-graining reading; the theorem itself holds under stated dynamics.
 
 **What a thermometer reads.** The Speelgoed's temperature at a Plaats "is what the crossings there come to where they net nothing" (§VI.2), and it says what a thermometer reads: "the Beweging of the Medium’s moving Leden times how they move, never what they hold with each other" (*Mensen en Parasieten* §XII.1), and the Medium's Leden leave every Lid they cross "in each direction, as much of its Beweging times how it moves as each of them holds" (*Mensen en Parasieten* §XII.7). In a classical canonical ensemble, Tolman's generalised equipartition theorem gives `⟨p·∂H/∂p⟩ = k_B·T` for each suitable coordinate under its regularity conditions (Tolman, 1918). For a free nonrelativistic particle, `∂H/∂p = v` and the result is `k_B·T = 2⟨K⟩` per direction. **Grade: Identity**, for that ensemble and Hamiltonian. Microcanonical finite systems, constraints, interactions and quantum statistics require separate treatments; the electrons of a metal can carry large kinetic energy while its thermodynamic temperature stays ordinary (§5, item 4).
 
@@ -227,7 +233,7 @@ At that one temperature the Speelgoed lets each kind hold its own share: "Leden 
 
 **Building needs a difference. Grade: Constraint.** No cyclic process can turn heat from a single uniform reservoir into work (the Kelvin–Planck statement of the second law). Order built and held away from equilibrium can draw on the Medium only where the Medium is *uneven*: where there is a hotter source, a colder sink, and something in between. The most it can ever take is the Carnot fraction, 1 − T_cold/T_hot.
 
-The Speelgoed no longer writes this into its Warmte. Earlier versions said that uniform heat feeds nothing, only a difference does, and drew every Winst from a gradient the Medium held; both are gone, and a binding now takes its Winst from the Warmte inside it, where it crosses (§VI.1). What the Speelgoed keeps is the structure. A Medium lies between a God and a Godin, its Warmte leaves only towards the Godin, and "The Medium is there only while its God and its Godin are: where either is gone, nothing in it crosses" (*Formal Structure* §VI). Take away the sink and nothing crosses: that is Kelvin–Planck in the Speelgoed's own terms (§3.11). What it does not state is the bound. Of the Warmte a source delivers, at most the Carnot fraction can be built into held order, and nothing in the Speelgoed stops a Winst from taking Warmte that stands even. That is recorded in §4.5.
+The Speelgoed does not write this bound into its Warmte: a binding takes its Winst from the Warmte inside it, where it crosses (§VI.1). What it has is the structure. A Medium lies between a God and a Godin, its Warmte leaves only towards the Godin, and "The Medium is there only while its God and its Godin are: where either is gone, nothing in it crosses" (*Formal Structure* §VI). Take away the sink and nothing crosses: that is Kelvin–Planck in the Speelgoed's own terms (§3.11). What it does not state is the bound. Of the Warmte a source delivers, at most the Carnot fraction can be built into held order, and nothing in the Speelgoed stops a Winst from taking Warmte that stands even. That is recorded in §4.5.
 
 *Example.* Earth radiates back to space about as much energy as it receives from the Sun, so the solar-energy account closes. The incoming radiation is characterised by the Sun's approximately 5800 K surface, while Earth's long-wave output is characterised by an effective temperature near 255 K; for ideal blackbodies, equal energy at one-twentieth of the temperature is carried by roughly twenty times as many photons (Penrose, 2010). That photosynthetic life feeds on the low entropy of solar radiation, not on energy alone, is Schrödinger's (1944) point. This is a statement about the solar biosphere; chemosynthetic ecosystems also draw on chemical gradients ultimately supplied by geology.
 
@@ -252,7 +258,7 @@ The remaining case in §VI.5, one "whose convergence outruns its divergence satu
 
 In the landscape of *Formal Structure* §VI, Trouw y_ij is the pair term, −y_ij·nᵢ·nⱼ. In the lattice gas of §2.3 that is the interaction energy of two occupied sites. Trouw is the strength of the bond between two members, counted once for the pair. **Grade: Identity**, under the substitution of §2.3.
 
-*The earlier version mapped Trouw to the thermal conductance between two bodies, through an Eigen equation in which Trouw multiplied a difference, y·(E − x) in today's letters. The current Formal Structure §II multiplies a pole read in an Echo instead, so that mapping is withdrawn. Conductance now belongs to the edge, whose pace it sets (§2.1).*
+The thermal conductance between two bodies is not their Trouw. It belongs to the edge, whose pace it sets (§2.1).
 
 This turns three Speelgoed rules into physical statements:
 
@@ -272,9 +278,7 @@ This turns three Speelgoed rules into physical statements:
 
 *Formal Structure* §XI measures Start against a Relatie's **Vol (W)** pole. A Relatie holds the Trouw its crossings have joined, ε_K, and has room for it "up to its Vol pole, W_K, where the God of its Octaaf stands on that Spectrum". Only a Winst carries it past that pole, "a part of a Vonk that joins a bond or leaves an enmity", and what lies past it becomes Start (§3.4).
 
-*Two earlier mappings are withdrawn. The first read the capacity as heat capacity, integrated up to the next threshold. The second found no thermodynamic quantity formed by use, as the capacity then was. The capacity is no longer formed by use: it is set by where the God of the Octaaf stands.*
-
-A capacity set by what a body is made of, as a heat capacity is, is a candidate again at this Octaaf, and this entry does not choose one (§5, item 1). **Grade: Open.**
+A capacity set by what a body is made of, as a heat capacity is, is a candidate at this Octaaf, and this entry does not choose one (§5, item 1). **Grade: Open.**
 
 ### 3.4 Start as the onset of a dissipative structure
 
@@ -282,13 +286,13 @@ A capacity set by what a body is made of, as a heat capacity is, is a candidate 
 
 Rayleigh–Bénard convection has exactly this two-step structure in the ideal Boussinesq model. Heat a thin horizontal layer of fluid from below. At first the existing Relatie, conduction, carries the heat. As the heating increases, so does the layer's Rayleigh number. For an infinite layer between rigid, no-slip, isothermal plates, the conduction state becomes linearly unstable near Ra_c ≈ 1708 (Chandrasekhar, 1961); the experimental threshold and pattern depend on geometry, boundaries and material properties. The fluid can then organise into convection cells, bounded flows that exist only while the drive continues and are bound to that drive from the moment they appear. §VI.5 names this route: a Relatie "whose convergence outruns its divergence saturates in a Bloei until the excess may overflow into Start". **Grade: Correspondence**, in that specified model.
 
-*An earlier version gave crystal growth as its example. A crystal forming from solution is an ordinary Drempel crossing (nucleation, which is ordering at equilibrium) and belongs under §2.3. Convection cells are the cleaner case: an overflow that becomes a new body.*
+A crystal forming from solution is no Start. It is an ordinary Drempel crossing, nucleation, which is ordering at equilibrium, and belongs under §2.3. A convection cell is an overflow that becomes a new body.
 
-Start is never free at this Octaaf. Every convection cell, every cell membrane, and every star produces more entropy in its surroundings than it removes from itself. Each is built on a gradient and paid for out of that gradient's grade (§2.4).
+Start is never free at this Octaaf. Every convection cell, every living cell, and every star produces more entropy in its surroundings than it removes from itself. Each is built on a gradient and paid for out of that gradient's grade (§2.4).
 
 ### 3.5 Doem as thermal runaway
 
-The Lexicon defines **Doem (💀)** as "A cascade of divergence crossings", "the fast way apart", each "a Verlies for every bond they leave and a Winst for every enmity". An earlier version mapped Doem to entropy increase in general. That is too broad: entropy production belongs to irreversible processes, not specifically to cascades, and a subsystem's entropy can fall when it exports entropy. This Octaaf gives Doem a specific mechanism, and the current Speelgoed holds every part of it:
+The Lexicon defines **Doem (💀)** as "A cascade of divergence crossings", "the fast way apart", each "a Verlies for every bond they leave and a Winst for every enmity". That is not entropy increase in general: entropy production belongs to every irreversible process, and a subsystem's entropy can fall when it exports entropy. At this Octaaf Doem has a mechanism of its own, and the Speelgoed holds every part of it:
 
 1. Every divergence Vonk pays its Verlies into the Medium inside the binding it leaves (§VI.2), and the crossings that carry Warmte take it out into the Medium around it (§2.1).
 2. The Medium warms (§2.4), and "the warmer it stands, the more often they cross as they carry it, and the more they shake it" (*Formal Structure* §VI): the Vervorming of every Echo there grows.
@@ -297,7 +301,7 @@ The Lexicon defines **Doem (💀)** as "A cascade of divergence crossings", "the
 
 If the Medium cannot carry the exhaust away as fast as it arrives, the loop can run away. In Semenov's lumped, uniform-temperature model, heat generation is approximated by an Arrhenius factor linearised near the ambient temperature, while heat removal is linear by Newton's law (Semenov, 1928). In that zero-order, constant-parameter approximation the critical dimensionless ratio is `1/e`; above it the model loses its steady intersection. Reactant depletion, internal temperature gradients, phase change and nonlinear heat transfer move the threshold. Battery fires and runaway reactors share the positive feedback, but not necessarily the exact number. **Grade: Correspondence**, for the stated Semenov mechanism.
 
-This explains three of the Speelgoed's claims mechanically. Doem releases what was built: "a Doem it sets off falls hardest on those who held most in what broke" (§VI.4), because the heat a collapse can release is the Energie the bonds stored, by the first law. And a Doem "falls faster than it was built" (§VI.3): the runaway grows exponentially, while a Bloei "waits on its Marges and on the Warmte where it stands" (*Formal Structure* §XII). The derivation also adds something the Speelgoed has the parts for but does not say: **a Relatie's fall is hastened by a Medium that cannot carry its Verlies away.** The Speelgoed lets Warmte spread "towards even" and leave "only towards the Godin of its Octaaf" (§VI.2), into and out of every Relatie at the crossings the Medium's Leden make (§2.1); where it cannot leave fast enough, Doem feeds on it. Doem is a property of a Relatie *together with* its Medium.
+This explains three of the Speelgoed's claims mechanically. Doem releases what was built: "a Doem it sets off falls hardest on those who held most in what broke" (§VI.4), because the heat a collapse can release is the Energie the bonds stored, by the first law. And a Doem "falls faster than it was built" (§VI.3): the runaway grows exponentially, while a Bloei "waits on its Marges and on the Warmte where it stands" (*Formal Structure* §XII). The derivation also adds something the Speelgoed has the parts for but does not say: **a Relatie's fall is hastened by a Medium that cannot carry its Verlies away.** The Speelgoed lets Warmte spread "towards even" and leave "only towards the Godin" (§VI.2), into and out of every Relatie at the crossings the Medium's Leden make (§2.1); where it cannot leave fast enough, Doem feeds on it. Doem is a property of a Relatie *together with* its Medium.
 
 ### 3.6 Rouw as the irreversible record
 
@@ -311,7 +315,7 @@ Thermodynamics adds a conditional price. Resetting an unbiased classical bit to 
 
 **Scheiding is the reversible limit.** The Speelgoed says a mutual, deliberate **Scheiding (/)** leaves a Rouw that "is free to settle" (Lexicon; §XIII.2, *Separatio*). Reversibility is an ideal thermodynamic limit: an arbitrarily slow transformation with vanishing entropy production, if every dissipative channel and finite-time cost is controlled. Real slow, mutual processes need not be reversible by intention alone. This gives Helling IX ("Keep the Splitsing clean", *Mensen en Parasieten* §I.1) a conditional physical reading, not a universal entropy law. **Grade: Correspondence (reversible limit).**
 
-*An earlier version wrote the heat of an ended bond as ΔQ = TΔS. That relation holds only for reversible processes. For real endings the correct form is the Clausius inequality, dS ≥ δQ_th/T.*
+The heat of a real ending obeys the Clausius inequality, dS ≥ δQ_th/T. Only for a reversible one does ΔQ = TΔS hold.
 
 ### 3.7 Diepte as the set a body keeps
 
@@ -327,15 +331,13 @@ Its bracket counts only what is positive, as the bracket by which viscoplastic f
 
 Diepte is still "the hidden charge that colours every later Waarneming" (§II.2), and the colouring is a difference between two readers, "zero between equals" (*Formal Structure* §II), as a calibrated thermometer reads its bath with no offset (§2.1).
 
-*The earlier version mapped Diepte to the internal energy a body holds above its Medium. That is withdrawn: the Speelgoed now reads that energy as what a Relatie holds and the Warmte inside it, its Massa (§2.4), and Diepte as its form. A form can hold energy without being it. Of the work that twists a copper rod, at first a tenth or more stays in the metal as latent energy and the rest leaves as heat, and the share kept falls as the twisting goes on (Taylor & Quinney, 1934).*
+A form can hold energy without being it. What a body holds above its Medium is its Massa (§2.4), and its form is what that holding has shaped. Of the work that twists a copper rod, at first a tenth or more stays in the metal as latent energy and the rest leaves as heat, and the share kept falls as the twisting goes on (Taylor & Quinney, 1934).
 
 ### 3.8 Zelf as self-correlation
 
 §VII.4 describes the Zelf as a Relatie with itself, with no transport lag (δ = 0). It is "the seat of Greep at its most fundamental", and "With a strong Zelf, a Relatie holds its Eigen steady".
 
 At this Octaaf, a system's relation with itself is its *autocorrelation*: how well its fluctuations at one moment predict those at a later moment. In linear response about thermal equilibrium, the fluctuation–dissipation theorem ties response to equilibrium correlation functions. **For that regime, how a system answers a partner is fixed by how it relates to itself.** A harmonic system with stiffness s fluctuates with ⟨δx²⟩ = k_B·T/s and has static susceptibility 1/s (Kubo, 1966). Onsager's regression hypothesis adds that small spontaneous fluctuations relax with the same linear law as small imposed disturbances (Onsager, 1931a). Far from equilibrium, active forcing and non-equilibrium history can add terms, so the pair is no longer complete. **Grade: Correspondence**, close to Identity in linear equilibrium response. The Zelf's own Drempel and its loop under Vervorming are the thermally activated hysteresis of §2.3.
-
-*An earlier version illustrated the Zelf with a cooling cup of coffee. A cooling cup is losing heat to the room, which is a Relatie with its surroundings and not with itself, so that example is withdrawn.*
 
 ### 3.9 Stilte
 
@@ -362,7 +364,11 @@ For the solar climate engine, Sol is the high-temperature source and long-wave e
 
 Tijd is a pace: it "holds between Vonken and changes only at them" (*Formal Structure* §II). A beat is kept apart from it: "What Greep shares is a pace, never a beat. A beat is kept as a Klok keeps one, by looking at what crosses and keeping the time of its crossings" (*Formal Structure* §II). A Klok's "looks are its ticks" (Lexicon). One that keeps its own beat is "a Solo whose Zelf is bound into a repeating Drempel", its looks at itself coming "at fixed intervals"; one that prefers another "keeps that other’s time as far as it reads it cross" (Lexicon), "as a caesium clock keeps its atom’s" (*Mensen en Parasieten* §XII.1). At this Octaaf a pendulum or a chemical oscillator keeps a beat of its own, and a clock locked to what it reads keeps another's.
 
-**A beat of its own can cost.** For classical clocks driven by a fixed thermodynamic force, the thermodynamic uncertainty relation gives a trade-off: arbitrarily small relative timing uncertainty requires divergent entropy production in the Markovian clock model (Barato & Seifert, 2016). Pearson et al. (2021) measured one nanomechanical clock and found an approximately linear relation between accuracy and entropy after nonthermal noise was included. In the Speelgoed a look costs nothing at the look itself (§2.1); a self-clock's physical implementation can pay in crossings, dissipation and reset. **Grade: Correspondence**, model-specific. The relation is not universal. A coherent many-body clock model can grow in precision exponentially while entropy production is confined to one link (Meier et al., 2025); that is a theoretical counterexample to a universal linear precision–entropy law, not an experimental free clock.
+**A beat of its own can cost.** For classical clocks driven by a fixed thermodynamic force, the thermodynamic uncertainty relation gives a trade-off: arbitrarily small relative timing uncertainty requires divergent entropy production in the Markovian clock model (Barato & Seifert, 2016). Pearson et al. (2021) measured one nanomechanical clock and found an approximately linear relation between accuracy and entropy after nonthermal noise was included. **Grade: Correspondence**, model-specific.
+
+**The relation is not universal.** A coherent many-body clock model can grow in precision exponentially while entropy production is confined to one link (Meier et al., 2025); that is a theoretical counterexample to a universal linear precision–entropy law, not an experimental free clock.
+
+**The reading can cost more than the beat.** In the Speelgoed a look costs nothing at the look itself (§2.1). The first experiment to weigh a clock's works against its reading found the bill in the reading. Its ticks were single charges tunnelling through a double quantum dot, and the entropy produced by recording them dwarfed that of the tunnelling. The record even kept time where the works stood at equilibrium and ran neither way (Wadhia et al., 2025). A Klok's looks are free in the Speelgoed; the crossings that keep what they read, here, were nearly the whole price.
 
 **A beat read from another can move the bill.** In Barato and Seifert's protocol-driven model, the clock variable can be made arbitrarily precise with arbitrarily small internal dissipation because the periodic regularity and its preparation are outside the clock subsystem (Barato & Seifert, 2016). The regularity is the protocol's, and creating and controlling that protocol costs wherever it is made. That is the Klok that keeps another's time by looking at its crossings, and *Formal Structure* §II checks it with Huygens' coupled pendulums, each reading a common medium. **Grade: Correspondence.** What Greep hands a Lid is a pace, never a beat: precision can be inherited only after a look supplies and preserves a reference.
 
@@ -377,7 +383,7 @@ This section records where the Speelgoed met resistance at this Octaaf and what 
 **4.2 The cosmic microwave background as the steady-state exhaust of the draw towards Van (former §III).** *Tension, resolved.* §III used to call the CMB "not a frozen relic of a primordial fireball, but the steady-state glow of the field's ongoing work". Two thermodynamic facts counted against this:
 
 - **Exhaust from many sources is not a blackbody.** Verlies paid at different temperatures in different places would mix into a superposition of blackbody spectra. Such a mixture is measurably not itself a blackbody (Chluba & Sunyaev, 2004). The CMB matches a single blackbody at 2.7255 K to within 50 parts per million of its peak (Fixsen et al., 1996; Fixsen, 2009).
-- **It was hotter in the past, by the predicted amount within measurement error.** The CMB's temperature at earlier epochs can be measured through molecules in distant gas clouds. It follows T₀·(1 + z), the scaling of a relic, not of a steady glow (Noterdaeme et al., 2011).
+- **It was hotter in the past, by the predicted amount within measurement error.** The CMB's temperature at earlier epochs can be measured through molecules in distant gas clouds. It follows T₀·(1 + z), the scaling of a relic, not of a steady glow (Noterdaeme et al., 2011). At z = 6.34, where that gives 20.0 K, water vapour in a distant galaxy reads between 16.4 and 30.2 K (Riechers et al., 2022).
 
 **The repair needed no new mechanism.** The Speelgoed now reads the CMB as what one ended Relatie left: its energy as "the Warmte one Relatie left" (§VI.4), and its light as a Rouw that "still carries that scattering" (§IX.10). For roughly the first 380,000 years, light and matter were a single Relatie. When the universe cooled enough for atoms to form, that Relatie ended and the light went free. *Formal Structure* §XIII says what an Echo does when its Relatie ends: "The Echo settles towards the last of them", the last signals still in the Medium, and "the Rouw keeps that last signal". Cosmologists call the CMB the *surface of last scattering*, which is literally the last signal the light ever received from its partner. The reading keeps the Speelgoed's mechanism and agrees with the data; the details belong to the cosmic Octaaf. The exhaust of ongoing work is named in §VI.2, and it is visible too: "the Warmte a living body gives off, the Warmte every engine wastes, the faint infrared glow every planet returns to the dark".
 
@@ -407,12 +413,12 @@ The repair this entry proposed on 20 October, mapping a bond's physical binding 
 
 1. **Leersnelheid and the Vol pole.** *Formal Structure* §II moves Trouw at each Vonk by the whole Vonk, `y_KK ← y_KK + ρ · ( T_KK + Σⱼ T_Kj )`. Thermodynamics has no general law for a coupling that strengthens with use. Annealing, sintering, and the ageing of glasses are candidates, but none of them is universal. The Vol pole that Start measures against (§3.3) waits on its own answer.
 2. **Who pays for a bond.** The Speelgoed reads hydrogen's binding energy as an excess past its Vol pole, born as Licht and carried off (§4.5). Is every bond's measured release of this kind, a Start that leaves? And where Echoes lag, does a Veld in Warmte that stands even give off at least what its circulation builds, and through which crossings?
-3. **Traagheid.** Ordinary heat conduction has no inertia, so this Octaaf sets I = 0 (§2.1). Where heat travels as a wave instead, as in the second sound of superfluid helium, is that this Octaaf's Traagheid, or another Octaaf's?
+3. **Traagheid.** Where heat travels as a wave, this Octaaf has a Traagheid, and past τ_q = τ/4 the Echo should swing (§2.1). Can a small body in a crystal that carries second sound be caught reading hotter than the bath it follows? And if it swings, what pays for the swing?
 4. **The cold.** Heat capacities fall towards nothing as the cold freezes out one share of motion after another, and even what a thermometer reads stops being k_B·T where quantum statistics take over, as for the electrons of a metal (§2.4). The Speelgoed now lets each kind hold its own share at one temperature (§4.6), and its Boltzmann law freezes the shares as physics does. Where the crossings that set a temperature are themselves frozen out, what does one temperature still mean between two of the Speelgoed's Relaties?
 5. **What a set costs.** Of the work that sets a body, physics finds most given off as heat and a share kept in the set itself (§3.7). Does the Speelgoed's form hold Energie as it is shaped, through the Trouw among its Leden, and which crossings carry the rest away?
 6. **Several Spectra.** *Formal Structure* §II lets one Spectrum reach another only through the Zelf: its Tijd, its Waarneming, its Greep and its Diepte. At this Octaaf heat and electric charge are coupled directly, so that a temperature difference drives a current (§3.1). Is that one Spectrum to the Instantie, or a coupling the Speelgoed has not yet allowed? Any such coupling must be symmetric (Onsager reciprocity), and it can be no larger than the geometric mean of each Spectrum's own coefficient.
 7. **Rouw, unitarity and physical compression.** Is Rouw permanence (*Formal Structure* §XIII) at this Octaaf a useful reading of fine-grained information conservation, or only consistent with it? When two Rouw are read as one, does the keeper erase a physical distinction, encode it elsewhere, or only change a coarse-graining? Only the first implementation invokes a Landauer reset cost (§3.6).
-8. **Tijd and the beat.** A Klok's ticks are its looks, and a look costs nothing in the Speelgoed; a physical clock's readout, drive and reset can still cost (§3.12). Is there a model-independent precision–cost law at this Octaaf, or does the answer move with the architecture, protocol and boundary that count as "the clock"?
+8. **Tijd and the beat.** A Klok's ticks are its looks, and a look costs nothing in the Speelgoed. In the one clock whose reading was weighed against its works, the reading was nearly the whole bill (§3.12). Is that a law of this Octaaf, or of one apparatus? And where does the clock end and its reader begin?
 
 ---
 
@@ -501,6 +507,8 @@ On 12 November 2026 the Speelgoed's *Formal Structure* §VI came to move Warmte 
 
 On 1 December 2026 the thermodynamic derivations were audited without adding Speelgoed mechanics. Activation barriers and prefactors are no longer stated as universal temperature laws; kinetic hysteresis is separated from latent heat; quantum zero-point fluctuations are distinguished from extractable heat; coarse-grained entropy, equipartition and fluctuation theorems carry their ensemble and protocol conditions; the Semenov `1/e` criterion is tied to its lumped approximation. Landauer's bound now applies to a physical reset with stated priors, not to coarse-grained compression alone, and clock precision–cost claims are scoped to their model and boundary.
 
+On 26 December 2026 this entry was reviewed. Traagheid now has a value where heat itself takes time to flow, by Cattaneo's law, which sharpens §5, item 3 (§2.1). The Kramers turnover, the fluctuation theorem and the temperature of the background light at z = 6.34 are given with their measurements (§2.2, §2.4, §4.2). A clock whose reading cost more than its works is set beside the Speelgoed's free look (§3.12; §5, item 8). A cell membrane, which can form at equilibrium, no longer stands among the driven structures (§3.4). Remarks on withdrawn mappings moved out of the text, since this note already lists them, and one reference that nothing cited is gone. Seven references were added.
+
 ---
 
 ## References
@@ -508,8 +516,6 @@ On 1 December 2026 the thermodynamic derivations were audited without adding Spe
 Arrhenius, S. (1889). Über die Reaktionsgeschwindigkeit bei der Inversion von Rohrzucker durch Säuren. *Zeitschrift für Physikalische Chemie*, 4, 226–248. [doi:10.1515/zpch-1889-0416](https://doi.org/10.1515/zpch-1889-0416)
 
 Barato, A. C., & Seifert, U. (2016). Cost and precision of Brownian clocks. *Physical Review X*, 6(4), 041053. [doi:10.1103/PhysRevX.6.041053](https://doi.org/10.1103/PhysRevX.6.041053)
-
-Bardeen, J., Cooper, L. N., & Schrieffer, J. R. (1957). Theory of superconductivity. *Physical Review*, 108(5), 1175–1204. [doi:10.1103/physrev.108.1175](https://doi.org/10.1103/physrev.108.1175)
 
 Bennett, C. H. (1982). The thermodynamics of computation — a review. *International Journal of Theoretical Physics*, 21(12), 905–940. [doi:10.1007/bf02084158](https://doi.org/10.1007/bf02084158)
 
@@ -519,6 +525,8 @@ Callen, H. B., & Welton, T. A. (1951). Irreversibility and generalized noise. *P
 
 Casimir, H. B. G. (1945). On Onsager's principle of microscopic reversibility. *Reviews of Modern Physics*, 17(2–3), 343–350. [doi:10.1103/revmodphys.17.343](https://doi.org/10.1103/revmodphys.17.343)
 
+Cattaneo, C. (1948). Sulla conduzione del calore. *Atti del Seminario Matematico e Fisico dell'Università di Modena*, 3, 83–101. [2011 reprint: doi:10.1007/978-3-642-11051-1_5](https://doi.org/10.1007/978-3-642-11051-1_5)
+
 Chandrasekhar, S. (1961). *Hydrodynamic and Hydromagnetic Stability*. Oxford: Clarendon Press. [Internet Archive](https://archive.org/details/bwb_Y0-BUJ-099)
 
 Chluba, J., & Sunyaev, R. A. (2004). Superposition of blackbodies and the dipole anisotropy: A possibility to calibrate CMB experiments. *Astronomy & Astrophysics*, 424, 389–408. [doi:10.1051/0004-6361:20041016](https://doi.org/10.1051/0004-6361:20041016)
@@ -526,6 +534,8 @@ Chluba, J., & Sunyaev, R. A. (2004). Superposition of blackbodies and the dipole
 Coleman, B. D., & Gurtin, M. E. (1967). Thermodynamics with internal state variables. *The Journal of Chemical Physics*, 47(2), 597–613. [doi:10.1063/1.1711937](https://doi.org/10.1063/1.1711937)
 
 Debenedetti, P. G. (1996). *Metastable Liquids: Concepts and Principles*. Princeton: Princeton University Press. [doi:10.1515/9780691213941](https://doi.org/10.1515/9780691213941)
+
+Ding, Z., Chen, K., Song, B., Shin, J., Maznev, A. A., Nelson, K. A., & Chen, G. (2022). Observation of second sound in graphite over 200 K. *Nature Communications*, 13, 285. [doi:10.1038/s41467-021-27907-z](https://doi.org/10.1038/s41467-021-27907-z)
 
 Evans, D. J., & Searles, D. J. (2002). The fluctuation theorem. *Advances in Physics*, 51(7), 1529–1585. [doi:10.1080/00018730210155133](https://doi.org/10.1080/00018730210155133)
 
@@ -544,6 +554,8 @@ Giorgini, L. T., Eichhorn, R., Das, M., Moon, W., & Wettlaufer, J. S. (2023). Th
 Hänggi, P., Talkner, P., & Borkovec, M. (1990). Reaction-rate theory: fifty years after Kramers. *Reviews of Modern Physics*, 62(2), 251–341. [doi:10.1103/revmodphys.62.251](https://doi.org/10.1103/revmodphys.62.251)
 
 Hohenberg, P. C., & Halperin, B. I. (1977). Theory of dynamic critical phenomena. *Reviews of Modern Physics*, 49(3), 435–479. [doi:10.1103/revmodphys.49.435](https://doi.org/10.1103/revmodphys.49.435)
+
+Huberman, S., Duncan, R. A., Chen, K., Song, B., Chiloyan, V., Ding, Z., Maznev, A. A., Chen, G., & Nelson, K. A. (2019). Observation of second sound in graphite at temperatures above 100 K. *Science*, 364(6438), 375–379. [doi:10.1126/science.aav3548](https://doi.org/10.1126/science.aav3548)
 
 Jaynes, E. T. (1957). Information theory and statistical mechanics. *Physical Review*, 106(4), 620–630. [doi:10.1103/PhysRev.106.620](https://doi.org/10.1103/PhysRev.106.620)
 
@@ -591,6 +603,10 @@ Purcell, E. M., & Pound, R. V. (1951). A nuclear spin system at negative tempera
 
 Ramsey, N. F. (1956). Thermodynamics and statistical mechanics at negative absolute temperatures. *Physical Review*, 103(1), 20–28. [doi:10.1103/physrev.103.20](https://doi.org/10.1103/physrev.103.20)
 
+Riechers, D. A., Weiss, A., Walter, F., Carilli, C. L., Cox, P., Decarli, R., & Neri, R. (2022). Microwave background temperature at a redshift of 6.34 from H₂O absorption. *Nature*, 602, 58–62. [doi:10.1038/s41586-021-04294-5](https://doi.org/10.1038/s41586-021-04294-5)
+
+Rondin, L., Gieseler, J., Ricci, F., Quidant, R., Dellago, C., & Novotny, L. (2017). Direct measurement of Kramers turnover with a levitated nanoparticle. *Nature Nanotechnology*, 12, 1130–1133. [doi:10.1038/nnano.2017.198](https://doi.org/10.1038/nnano.2017.198)
+
 Schrödinger, E. (1944). *What Is Life?* Cambridge: Cambridge University Press. [1992 edition: doi:10.1017/CBO9781139644129](https://doi.org/10.1017/CBO9781139644129)
 
 Seborg, D. E., Edgar, T. F., Mellichamp, D. A., & Doyle, F. J., III. (2016). *Process Dynamics and Control* (4th ed.). Hoboken: Wiley. [WorldCat](https://search.worldcat.org/search?q=ti%3AProcess+Dynamics+and+Control+au%3ASeborg)
@@ -604,3 +620,7 @@ Taylor, G. I., & Quinney, H. (1934). The latent energy remaining in a metal afte
 Tolman, R. C. (1918). A general theory of energy partition with applications to quantum theory. *Physical Review*, 11(4), 261–275. [doi:10.1103/PhysRev.11.261](https://doi.org/10.1103/PhysRev.11.261)
 
 ---
+
+Wadhia, V., et al. (2025). Entropic costs of extracting classical ticks from a quantum clock. *Physical Review Letters*, 135(20), 200407. [doi:10.1103/5rtj-djfk](https://doi.org/10.1103/5rtj-djfk)
+
+Wang, G. M., Sevick, E. M., Mittag, E., Searles, D. J., & Evans, D. J. (2002). Experimental demonstration of violations of the second law of thermodynamics for small systems and short time scales. *Physical Review Letters*, 89(5), 050601. [doi:10.1103/PhysRevLett.89.050601](https://doi.org/10.1103/PhysRevLett.89.050601)

@@ -1,45 +1,50 @@
 // The Solar System as one Surtalogi Veld, run as Formal Structure writes it.
 //
 // Every body is a Solo standing in a Medium that carries courses. Its Plaats
-// is held as its course, and at each of its looks the Trek of every other Lid
-// bends it over the time since its last look: Dₖ·πₖₓ towards each k, Dₖ all
-// the Energie within k, πₖₓ = G/r², read a Vertraging r/c late where k's
-// course has carried it since (State variables, Plaats; What the Medium
-// adds; the Cosmic Octaaf §2.1–2.2). The Veld moves every body; this page
-// only advances it, reads it and draws what it reads, and a push is a
-// Schrift on a course.
+// is held as its course, where it stands and how it moves, and between Vonken
+// it keeps that course until a Schrift writes another (State variables,
+// Distance). What writes the courses here is gravity, as physics reads it
+// (gravity.js): each body's koers is bent at a pace of its own by the pull of
+// every other, a Schrift on its course each time. The Veld carries every body;
+// this page writes how it bends, reads it and draws what it reads, and a push
+// is a Schrift too.
 //
 // Each body is a Relatie with a Zelf, on one Spectrum, Evenwicht: what the
 // Cosmic Octaaf reads as a body's equilibrium (§3.9). Its Leeg alone carries
 // it past its Drempel, so it holds; its Zelf reads itself with a Vervorming
-// of its own, and where that carries its Zelf across, the Vonk moves its Tijd
-// and with it the pace of its looks, so no two runs are alike.
+// of its own, and each Vonk of it moves its Tijd, and with it the pace its
+// course is bent at, so no two runs are alike.
 //
-// Choices of this page, not of the Speelgoed: how often each body looks (a
-// fraction of the quickest pairing it is in, read from the JPL state it
+// Choices of this page, not of the Speelgoed: how often each course is bent (a
+// fraction of the quickest pairing its body is in, read from the JPL state it
 // opens with) and the values of its Spectrum below.
 
 import { open } from "../Surtalogi/src/index.js";
 import { SpeelgoedWet } from "../Surtalogi/src/wetten/speelgoed.js";
+import { Gravity } from "./gravity.js";
 import { BODIES, G, LIGHT } from "./solar-system-data.js";
 
-// How often a body looks, a choice of this page: 300 times in the quickest
-// turn it makes with another. Over 90 days that keeps the size of every
-// orbit to within about 0.2% (Mercury's, the least kept; Phobos's to 0.02%),
-// at a third of the work of 600 looks a turn.
-const LOOKS_PER_TURN = 300;
-const ZELF_EVERY = 8;                 // looks between two looks of a Zelf at itself
+export { accelerationFrom } from "./gravity.js";
+
+// How often a course is bent, a choice of this page: 300 times in the quickest
+// turn its body makes with another. Measured against courses bent ten times as
+// often, that keeps the size of every orbit to about 0.01%, the Moon's to
+// 0.06%, and Nix's and Hydra's about Pluto to 0.3%. Over 90 days the planets
+// stand within 0.1% of their distance of where they should; the quicker a
+// moon, the further it slips along its orbit, Phobos by 8% in 30 days.
+const BENDS_PER_TURN = 300;
+const ZELF_EVERY = 8;                 // bends between two looks of a Zelf at itself
 const SPECTRUM = "Evenwicht";
 const TRAJECTORY_STRETCH = 600;
 
-function lookInterval(body, bodies) {
+function bendsEvery(body, bodies) {
   let quickest = Infinity;
   for (const other of bodies) {
     if (other === body) continue;
     const r = Math.hypot(body.state.x - other.state.x, body.state.y - other.state.y, body.state.z - other.state.z);
     quickest = Math.min(quickest, 2 * Math.PI * Math.sqrt(r ** 3 / (G * ((body.mass ?? 0) + (other.mass ?? 0)))));
   }
-  return Number.isFinite(quickest) ? quickest / LOOKS_PER_TURN : 3600;
+  return Number.isFinite(quickest) ? quickest / BENDS_PER_TURN : 3600;
 }
 
 // A body enters the Veld with a state and a Massa: all the Energie within a
@@ -69,12 +74,11 @@ export function declaration(bodies = BODIES, moment = 0) {
         speed: LIGHT,
         reach: 1,
         warmte: 20,
-        // Trek reaches as G/r², never over less than a micro-second of light.
-        course: { trek: G, least: 1e-6 }
+        course: true
       }
     }],
     relaties: bodies.map((body, index) => {
-      const h = lookInterval(body, bodies);
+      const h = bendsEvery(body, bodies);
       return {
         naam: body.naam,
         kind: body.kind,
@@ -93,8 +97,8 @@ export function declaration(bodies = BODIES, moment = 0) {
           gR: 0.5,
           thetaA: 0.05,
           etaA: 0.05,
-          // Its Waarneming reads no other: what reaches each body of the
-          // others here is their Trek alone, which needs no Waarneming.
+          // Its Waarneming reads no other: nothing of one body reaches
+          // another here but its gravity, which this page writes.
           thetaPi: 1
         },
         spectra: {
@@ -167,27 +171,15 @@ export function orbitalElements(reading, body, parent) {
   };
 }
 
-export function accelerationFrom(pull) {
-  if (!pull) return null;
-  const at = pull.plaats;
-  const vector = { x: 0, y: 0, z: 0 };
-  for (const reached of pull.reached) {
-    const towards = subtract(reached.toward, at);
-    const r = length(towards);
-    if (!(r > 0)) continue;
-    vector.x += reached.bend * towards.x / r;
-    vector.y += reached.bend * towards.y / r;
-    vector.z += reached.bend * towards.z / r;
-  }
-  return { ...vector, magnitude: length(vector) };
-}
-
 export class SolarVeld {
   constructor(bodies = BODIES, moment = 0) {
     this.bodies = bodies.filter(inVeld);
-    this.declared = declaration(this.bodies, moment);
-    this.paces = new Map(this.declared.relaties.map((r) => [r.naam, r.waarden.lam0]));
-    this.veld = open(this.declared);
+    this.veld = open(declaration(this.bodies, moment));
+    this.gravity = new Gravity(this.bodies, moment);
+    this.turns = new Map(this.bodies.map(({ naam }) => [naam, { naam, since: moment, due: moment, every: this.bentEvery(naam) }]));
+    // A Tijd changes only at a Vonk, so a pace is read anew only there.
+    this.crossed = new Set();
+    this.veld.onRecord(({ relatie }) => this.crossed.add(relatie), "vonk");
   }
 
   // A Veld opened at `moment` with each body where `standing` holds it, its
@@ -211,13 +203,39 @@ export class SolarVeld {
     return this.veld.moment;
   }
 
+  // How long a body's course goes on between two bends: Λ⁰ of them to each
+  // step of its Tijd.
+  bentEvery(name) {
+    return 1 / (ZELF_EVERY * this.veld.read(name).tijd);
+  }
+
+  // Carry the bodies on to a moment: each course is bent as its turn comes, in
+  // the order of the turns, by what has reached its body by then, over the
+  // time from halfway since its last turn to halfway its next, and every bend
+  // is a Schrift the Veld takes at that moment.
+  #carry(moment) {
+    const schriften = [];
+    for (;;) {
+      let next = null;
+      for (const turn of this.turns.values()) if (next === null || turn.due < next.due) next = turn;
+      if (next === null || next.due > moment) break;
+      const { naam, since, due, every } = next;
+      schriften.push({ relatie: naam, at: due, value: { koers: this.gravity.bend(naam, due, (due - since + every) / 2) } });
+      Object.assign(next, { since: due, due: due + every });
+    }
+    this.veld.writeMany(schriften);
+    this.veld.advanceTo(moment);
+    for (const naam of this.crossed) this.turns.get(naam).every = this.bentEvery(naam);
+    this.crossed.clear();
+  }
+
   // Advance towards `target`, in short stretches, for at most `budget`
   // milliseconds; every event inside a stretch is taken at its own moment.
   advanceTo(target, budget = 8, onStretch = null, stretch = TRAJECTORY_STRETCH) {
     const started = performance.now();
     while (this.veld.moment < target) {
       const moment = Math.min(target, this.veld.moment + stretch);
-      this.veld.advanceTo(moment);
+      this.#carry(moment);
       if (onStretch) onStretch(moment);
       if (performance.now() - started > budget) break;
     }
@@ -226,15 +244,11 @@ export class SolarVeld {
     return this.veld.moment;
   }
 
-  // How long a body waits between its looks, at its Tijd now.
-  lookInterval(name, read) {
-    return 1 / (this.paces.get(name) * read.tijd);
-  }
-
   push(name, delta) {
     const koers = { ...this.veld.read(name).koers };
     for (const axis of ["x", "y", "z"]) koers[axis] += delta[axis] ?? 0;
     this.veld.write({ relatie: name, value: { koers } });
+    this.gravity.write(name, this.moment, koers);
   }
 
   read(name = null) {
@@ -245,7 +259,8 @@ export class SolarVeld {
     return Object.fromEntries(names.map((name) => [name, this.veld.read(name)]));
   }
 
+  // What pulls each of these bodies now.
   pulls(names) {
-    return this.veld.pulls(names);
+    return Object.fromEntries(names.map((name) => [name, this.gravity.read(name, this.moment)]));
   }
 }

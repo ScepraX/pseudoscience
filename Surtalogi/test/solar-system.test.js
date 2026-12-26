@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { BODIES } from "../../SolarSystem/solar-system-data.js";
+import { BODIES, G, LIGHT } from "../../SolarSystem/solar-system-data.js";
+import { bendBeweging, Gravity } from "../../SolarSystem/gravity.js";
 import {
   accelerationFrom,
   orbitalElements,
@@ -47,6 +48,82 @@ test("the rendered acceleration is the sum of live Trek vectors", () => {
   const expected = pull.reached[0].bend;
   assert.ok(Math.abs(acceleration.magnitude - expected) / expected < 1e-10);
   assert.ok(acceleration.x * dx + acceleration.y * dy + acceleration.z * dz > 0);
+});
+
+// A body as the page's data gives one: a mass, and how it stands and moves.
+const made = (naam, mass, { x = 0, y = 0, z = 0, vx = 0, vy = 0, vz = 0 } = {}) =>
+  ({ naam, kind: "body", mass, state: { x, y, z, vx, vy, vz } });
+
+test("gravity pulls every body by G·m/r², alike whatever the mass it pulls", () => {
+  const r = 384400;
+  const gravity = new Gravity([
+    made("Earth", 5.97217e24), made("Light", 1, { x: r }), made("Heavy", 1e22, { x: -r })
+  ], 0);
+  const expected = G * 5.97217e24 / (r * r);
+  for (const name of ["Light", "Heavy"]) {
+    const pull = gravity.read(name, 0).reached.find((each) => each.other === "Earth");
+    assert.ok(Math.abs(pull.bend - expected) / expected < 1e-12);
+    assert.ok(Math.abs(pull.delay - r / LIGHT) < 1e-12);
+  }
+});
+
+test("no pull is read over less than a micro-second of light, and none bends a course up to light's pace", () => {
+  const gravity = new Gravity([made("A", 1e24), made("B", 1, { x: 0.01 })], 0);
+  const least = 1e-6 * LIGHT;
+  const { bend } = gravity.read("B", 0).reached[0];
+  assert.ok(Math.abs(bend - G * 1e24 / (least * least)) < 1e-12 * bend);
+  const bent = bendBeweging({ x: 0.9 * LIGHT, y: 0, z: 0 }, { x: 1e9, y: 0, z: 0 }, 1e9);
+  assert.ok(bent.x < LIGHT && bent.x > 0.999999 * LIGHT);
+});
+
+test("a pull comes from where a body's course has carried it since the pull left, a Vertraging before", () => {
+  const gravity = new Gravity([made("Reader", 1), made("Source", 1, { x: 3e6, vy: 30 })], 0);
+  const seen = (moment) => gravity.read("Reader", moment).reached[0];
+  assert.ok(Math.abs(seen(100).toward.y - 30 * 100) < 1e-6);
+  // It turns at 100, and the reader hears of it some ten seconds later.
+  gravity.write("Source", 100, { x: 0, y: -30, z: 0 });
+  assert.ok(seen(101).delay > 9);
+  assert.ok(Math.abs(seen(101).toward.y - 30 * 101) < 1e-6);
+  assert.ok(Math.abs(seen(112).toward.y - (30 * 100 - 30 * 12)) < 1e-6);
+});
+
+test("a planet goes round its star and comes back to where it stood", () => {
+  const M = 1.989e30;
+  const r = 1.496e8;
+  const v = Math.sqrt(G * M / r);
+  const period = 2 * Math.PI * r / v;
+  const sky = new SolarVeld([made("Star", M), made("Planet", 1, { x: r, vy: v })]);
+  const at = (moment) => {
+    sky.advanceTo(moment, Infinity, null, period / 100);
+    return sky.read("Planet").plaats;
+  };
+  const quarter = at(period / 4);
+  assert.ok(Math.hypot(quarter.x, quarter.y - r) / r < 0.005);
+  const end = at(period);
+  assert.ok(Math.hypot(end.x - r, end.y) / r < 0.005, `ended ${Math.hypot(end.x - r, end.y) / r} of r away`);
+});
+
+test("a push is a Schrift the Veld takes, and the course runs on from it", () => {
+  const sky = new SolarVeld(["Sun", "Earth"].map(body));
+  sky.advanceTo(86400, Infinity);
+  const before = sky.read("Earth");
+  const other = sky.read("Sun");
+  sky.push("Earth", { x: 0, y: 0, z: 5 });
+  const after = sky.read("Earth");
+  assert.deepEqual(after.plaats, before.plaats);
+  assert.ok(Math.abs(after.koers.z - before.koers.z - 5) < 1e-12);
+  assert.deepEqual(sky.read("Sun").koers, other.koers);
+  sky.advanceTo(86400 + 600, Infinity);
+  assert.ok(Math.abs(sky.read("Earth").plaats.z - before.plaats.z - 600 * after.koers.z) < 5);
+});
+
+test("two runs of one Solar Veld part, by the Vervorming of the looks a Zelf takes at itself", () => {
+  const run = () => {
+    const sky = new SolarVeld(["Sun", "Mercury"].map(body));
+    sky.advanceTo(60 * 86400, Infinity, null, 86400);
+    return sky.read("Mercury").plaats;
+  };
+  assert.notDeepEqual(run(), run());
 });
 
 test("a reduced body set and long moon run stay valid at fast-forward", () => {

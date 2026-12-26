@@ -1030,12 +1030,12 @@ function updatePanel(force = false) {
   const strongest = [...pulls.reached].sort((a, b) => b.bend - a.bend);
   const total = strongest.reduce((sum, each) => sum + each.bend, 0);
   const evenwicht = own.spectra.Evenwicht;
-  const veldRows = [["Massa", `${formatNumber(pulls.massa, 4)} kg`]];
+  const veldRows = [["Massa", `${formatNumber(own.massa, 4)} kg`]];
   for (const each of strongest.slice(0, 3)) {
     const share = total > 0 ? each.bend / total : 0;
     veldRows.push([`Trek of ${each.other}`, `${(share * 100).toFixed(share > 0.1 ? 1 : 3)}%, ${formatSeconds(each.delay)} late`]);
   }
-  veldRows.push(["Looks", `every ${formatSeconds(sky.lookInterval(body.naam, own))}`]);
+  veldRows.push(["Course bent", `every ${formatSeconds(sky.bentEvery(body.naam))}`]);
   veldRows.push(["Tijd", `${formatNumber(own.tijd, 4)} per s`]);
   veldRows.push(["Zelf", `${evenwicht.zelfPole === 1 ? "across" : "short"}, Trouw ${evenwicht.trouw.toFixed(3)}`]);
   setFacts($("veld-read"), veldRows);

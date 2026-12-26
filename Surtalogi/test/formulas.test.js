@@ -8,10 +8,13 @@ import {
   eigenMotion,
   eigenValueAt,
   energyHeld,
+  fadeDiepte,
   learnTrouw,
   lookClaim,
   marge,
   mediumYield,
+  passingMoment,
+  sideAt,
   tijd,
   weightedCrossingMoment,
   wijk
@@ -27,6 +30,20 @@ test("exact exponential motion solves a Drempel crossing", () => {
   assert.ok(crossing);
   assert.ok(Math.abs(crossing.moment - expected) < 1e-14);
   assert.ok(Math.abs(eigenValueAt(motion, crossing.moment) - 0.7) < 1e-14);
+});
+
+test("when a motion passes a level is solved from it, and there it stands on the side it turns to", () => {
+  const motion = { ...eigenMotion(0.2, 0.7, 0), t0: 2, target: 0.9, T: 3 };
+  const moment = passingMoment(motion, 0.5, 2);
+  assert.ok(Math.abs(eigenValueAt(motion, moment) - 0.5) < 1e-14);
+  assert.equal(sideAt(motion, moment - 1e-6, 0.5), 0);
+  assert.equal(sideAt(motion, moment, 0.5), 1);
+  assert.equal(passingMoment(motion, 0.5, moment + 1e-9), null, "it has passed");
+  assert.equal(passingMoment(motion, 0.95, 2), null, "it never comes there");
+  // One that waits at its Drempel passes nothing, and keeps its pole.
+  const waits = { ...motion, wait: "hunger" };
+  assert.equal(passingMoment(waits, 0.5, 2), null);
+  assert.equal(sideAt(waits, 9, 0.7), 0);
 });
 
 test("Binding and Trouw use the formulas rather than a proxy", () => {
@@ -115,6 +132,12 @@ test("§II: L_◌ is what the Eigen moves between two looks of its Zelf at itsel
   assert.ok(mediumYield({ elapsed: 50, tauM: 0.7, tijd: 1 }) <= 1);
 });
 
+test("§II: a Diepte fades the more slowly the greater its holder's Greep", () => {
+  assert.equal(fadeDiepte(2, 0.03), 2 * 0.97);
+  assert.equal(fadeDiepte(2, 0.03, 4, 0.5), 2 * (1 - 0.03 / 3));
+  assert.equal(fadeDiepte(-2, 0.03, 4, 0.5), -2 * (1 - 0.03 / 3));
+});
+
 test("§IV: χᵢⱼ gives an aim its share in full and the others theirs beside it", () => {
   const base = {
     trek: 2,
@@ -129,4 +152,7 @@ test("§IV: χᵢⱼ gives an aim its share in full and the others theirs beside
   assert.equal(lookClaim({ ...base, aim: "this" }), 1);
   assert.ok(Math.abs(lookClaim({ ...base, aim: "none" }) - zeta) < 1e-15);
   assert.ok(Math.abs(lookClaim({ ...base, aim: "other" }) - zeta * 0.25) < 1e-15);
+  // One whose Zelf gives it no Greep looks beside its aim at nothing.
+  assert.equal(lookClaim({ ...base, greepZelf: 0, greep: 0, aim: "other" }), 0);
+  assert.equal(lookClaim({ ...base, greepZelf: 0, greep: 0, aim: "this" }), 1);
 });

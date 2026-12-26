@@ -56,12 +56,17 @@ test("§XI: a Winst past the Vol pole bears one newborn for each θ_new of its e
   // Its books close: what it bore is booked as borne, every binding closes.
   assert.ok(Math.abs(veld.read().octaven.General.snapshot.closure) < 1e-9);
   assert.ok(veld.read("A").bore > 0);
+  // Each plans one look and one look at itself. Any other of its looks in the
+  // queue is stale, passed over as it comes.
+  const saved = veld.save();
   const planned = new Set();
-  for (const event of veld.save().queue.items) {
-    if (event.kind !== "look" && event.kind !== "zelf look") continue;
+  for (const event of saved.queue.items) {
+    const version = { look: "lookVersion", "zelf look": "zelfLookVersion" }[event.kind];
+    if (!version || saved.wetten.General.state.find((state) => state.naam === event.relatie)[version] !== event.version) continue;
     assert.equal(planned.has(event.name), false, `${event.name} was planned twice`);
     planned.add(event.name);
   }
+  assert.ok(planned.size > 0);
 });
 
 test("§XI: a newborn is born across, carried by the parent that binds it most, until their Duo first crosses", () => {
