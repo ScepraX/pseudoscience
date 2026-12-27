@@ -151,7 +151,7 @@ For an isolated, approximately virialised system dominated by a Newtonian `1/r` 
 
 ### 3.1 Stilte's Trek: dark energy
 
-§III introduces Stilte's Trek as "a standing invitation to return to the unbound, there before any Relatie in Tijd and apart from each": Stilte "pulls on everything that exists in Tijd", and its pull is never off. The pull itself "cannot be measured, seen or felt"; "What shows in Tijd is only what Stilte’s Trek does there" (§III). The *Weefsel* reads the energy that "drives the expansion faster" as just that: "Stilte’s Trek, what it does in Tijd" (*Weefsel* §XX). What this Octaaf measures is therefore a trace of the pull and never the pull itself. The cosmological-constant limit, Λ, supplies a close analogue: a homogeneous energy density that does not dilute with expansion and contributes accelerated expansion. Dark energy more generally is an observationally effective component; scalar-field, modified-gravity and time-varying equations of state remain model choices. **Grade: Correspondence**, with Λ as the clean limit rather than a settled ontology.
+§III introduces Stilte's Trek as "a standing invitation to return to the unbound, there before any Relatie in Tijd and the same for each": Stilte "pulls on everything that exists in Tijd", and its pull is never off. The pull itself "cannot be measured, seen or felt"; "What shows in Tijd is only what Stilte’s Trek does there" (§III). The *Weefsel* reads the energy that "drives the expansion faster" as just that: "Stilte’s Trek, what it does in Tijd" (*Weefsel* §XX). What this Octaaf measures is therefore a trace of the pull and never the pull itself. The cosmological-constant limit, Λ, supplies a close analogue: a homogeneous energy density that does not dilute with expansion and contributes accelerated expansion. Dark energy more generally is an observationally effective component; scalar-field, modified-gravity and time-varying equations of state remain model choices. **Grade: Correspondence**, with Λ as the clean limit rather than a settled ontology.
 
 Two things it is not, and one limit:
 
@@ -259,7 +259,7 @@ Long-term extrapolations are model-dependent. In a stable ΛCDM-like future, sta
 
 ### 3.11 The Triniteit: stars, a black hole, and the galaxy they make
 
-§III says every Octaaf is one Relatie between a **God (😇)** that is fully Vol, a **Godin (😳)** that is fully Leeg, which "Embodies the principle of endless craving" (Lexicon), and the **Medium (◌)** their union produces; *Weefsel* §II says "A Godin at one Octaaf is a Lid of the next Octaaf’s God, beside its own God"; and §V.1 adds: "Being God or Godin is a claim about one Relatie, of one Octaaf, not a rank a thing keeps."
+§III says every Octaaf is one Relatie between a **God (😇)** that is fully Vol, a **Godin (😳)** that is fully Leeg, which "Embodies the principle of endless craving" (Lexicon), and the **Medium (◌)** their union produces; *Weefsel* §II says "A Godin at one Octaaf is a Lid of the next Octaaf’s God, beside its own God"; and §V.1 adds: "Being God or Godin is a role in one Relatie, that of one Octaaf."
 
 At this Octaaf:
 

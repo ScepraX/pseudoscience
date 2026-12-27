@@ -335,11 +335,11 @@
       "overfull uneven imperfect perfect exact intact correct direct opposite parallel upper " +
       "bare ripe rough sudden wicked naked due ample brave pale vain vague fierce scarce " +
       "sparse coarse separate complete equal better best worse worst further furthest " +
-      "innermost outermost topmost utmost overall excess unfit uncertain unequal undue");
+      "innermost outermost topmost utmost overall extra infrared middling fleeting neighbouring unfit uncertain unequal undue");
     var ADJ_SUF = ["ous", "ful", "ive", "able", "ible", "ical", "ic", "ish", "less",
       "ant", "ent", "ary", "ory", "al", "ar", "ian"];
     // nouns that end as an adjective does; those in -ment are read by their ending
-    var THING = set("moment event parent signal animal trajectory memory history story theory " +
+    var THING = set("well-being moment event parent signal animal trajectory memory history story theory " +
       "victory factory category territory library boundary vocabulary diary covenant plant " +
       "table cable variable scent patient student accident agent component ingredient " +
       "referent opponent exponent gradient content president client talent extent intent " +
@@ -368,7 +368,7 @@
       "assert attach attract avoid bear beat become beg begin behave believe belong bend bid " +
       "bind bite blend bless blow borrow bounce break breathe breed bring build burn burst " +
       "bury buy calculate call cancel carry carve cast catch celebrate chase cheat choose " +
-      "clean clear climb cling close collapse color colour collect combine come commit compare compensate " +
+      "clean clear climb cling close collide collapse color colour collect combine come commit compare compensate " +
       "compete complain complete compose compress compute conceal conceive conclude confirm " +
       "connect consider consist constrain consume contain continue contribute converge convert " +
       "convince cook cool correct correspond corrupt cover crave crawl create creep cross " +
@@ -376,7 +376,7 @@
       "depend derive descend describe deserve destroy detach detect determine develop die " +
       "differ dig digest diminish direct disappear discover dissolve distinguish distort diverge " +
       "divide double drag drain draw drink drive drown dry dwell earn ease eat embody emerge " +
-      "emit empty enable encourage endure enjoy enter escape establish estimate evaluate evolve " +
+      "emit empty enable encourage endure enjoy enter err escape establish estimate evaluate evolve " +
       "examine exceed excite exclude exert exhale exist expand expect explain explore express " +
       "extend fade fail fall fasten feed feel fetch fill find finish fix flee flicker flip " +
       "float fly follow forbid foresee forge forget forgive foster free freeze fuse gamble " +
@@ -384,7 +384,7 @@
       "guarantee halve handle hang happen harden hatch hate haunt have heal hear help hide " +
       "hinder hit hold hover hum hunt hurry hurt identify ignore imagine imitate imply impose instantiate lag poll ripple flourish oscillate " +
       "improve include indicate infect infer inflate inhale inherit inhibit injure insist " +
-      "integrate introduce invent invite involve join keep kick kill kiss knit knock know last " +
+      "integrate introduce invent invert invite involve join keep kick kill kiss knit knock know last " +
       "laugh launch lay lean leap learn leave lend let lie listen live loosen lose lower lure " +
       "lurk maintain make manage marry mature mean meet melt mend mention merge mimic miss mix " +
       "modify mourn move multiply narrow nod notice obey observe obtain occur open oppose " +
@@ -397,7 +397,7 @@
       "relate relax rely remain remember remind remove renew repair repel replace reply " +
       "represent reproduce require rescue resemble resist resolve respond restore restrain " +
       "resume retain retreat reveal revive ride rinse rip ripen rise roar rob rot rotate rub " +
-      "ruin run rush satisfy save say scare scatter scratch scream see seek seem seize select " +
+      "ruin run rush satisfy saturate save say scare scatter scratch scream see seek seem seize select " +
       "sell send sensitise separate serve set settle shake sharpen shed shine shoot shorten " +
       "shout show shrink shrug shun shut sing sink sit skip slam slide slow smooth soak soar " +
       "soften solve soothe sow spare speak spend spill spin split spoil spread sprout squeeze " +
@@ -406,46 +406,52 @@
       "suggest suppress surrender surround survive suspect sustain swallow sway swear sweep " +
       "swell swim take teach tease tell tend thank thaw thicken thin think threaten thrive " +
       "throw thrust tighten transform translate transmit travel treat tremble trim try tug " +
-      "undergo understand undo unfold unite unlearn unravel unsettle unwind uphold utter vanish " +
+      "undergo understand undo unfold unite unlay unlearn unravel unsettle unwind uphold utter vanish " +
       "vary wade wait wake wander wane want warm warn wash waver weaken wear weave weep weigh " +
       "welcome whirl whisper whistle widen win wipe withdraw wither withhold withstand wobble " +
-      "worsen worship wrap write");
+      "worsen worship wrap write acknowledge acquire anchor constitute crush culminate deflect degrade disturb " +
+      "ensure erase extract fake fare fetter foretell grasp hoard illuminate justify locate misjudge misplace " +
+      "override fluctuate redirect resonate revert rupture simulate steady summon");
     // As often a thing as a deed: a noun, unless it stands in a verb's place.
     var EITHER = set("spin aim answer attack balance bond book cause change charge check claim " +
       "contract copy cost count crowd cue cure curve damage deal delay demand design desire " +
       "doubt dream dress drift drop end exchange experience face fear feature fight filter " +
       "fire fit flash flood flow focus fold fool force fork form frame front fuel function " +
-      "gain grip group guard guess guide harm harvest heat hope hunger increase influence " +
+      "gain grip group guard guess guide hand harm harvest heat hope hunger increase influence " +
       "interest issue judge jump lack land lead level lift limit link list load lock log look " +
       "love map march mark mask master match mate matter measure mirror mistake name need nest " +
       "note number offer offset order overlap pace pack paint part pause place plan plant play " +
       "point pool praise present press print process promise pull pulse push question race rain " +
       "range rank rate record release repeat report rest result return reward ring risk roll " +
-      "root rule sail scale seal seat seed sense shade shape share shelter shift shock sign " +
+      "root rule sail scale seal seat seed sense shade shape share shelter shift shock sign square " +
       "signal sleep slip smell smile smoke sort sound spark spell spring stack stake start state " +
       "stem step store storm strain stream stress stretch string strip stroke struggle suit sum " +
       "supply support surface surprise swap swarm swing switch talk tap taste tear test tie " +
       "tilt time tip touch trace track trade trail train transport trap trick trigger trip " +
       "trouble trust tune turn twist type update urge use value venture view visit voice vote " +
-      "walk waste watch water wave wind wish witness wonder work worry wound yield");
+      "walk waste watch water wave wind wink wish witness wonder work worry wound yield " +
+      "bank block branch bridge counter couple echo flag lace meter speed study");
     var PAST = set("ate became been began begun bent bitten bled blew blown bore born borne " +
       "bought bound bred broke broken brought built burnt burst came cast caught chose chosen " +
       "clung come cost crept cut dealt done drank drawn drew driven drove dug eaten fallen fed " +
       "fell felt fled flew flown flung forbidden foresaw foreseen forgave forgiven forgot " +
-      "forgotten fought found froze frozen gave given gone got grew grown held hid hit hung " +
-      "hurt kept knelt knew known laid lain lay learnt led left lent let lit lost made meant " +
+      "forgotten fought found froze frozen gave given gone got grew grown handed held hid hit hung " +
+      "hurt kept knelt knew known laid lain lay learnt led left lent let liked lit lost made meant " +
       "met misread mistaken mistook outgrown outrun overcame overtaken overtook paid put rang " +
-      "read ridden risen rode rose run rung said sang sank sat saw seen sent set shaken shed " +
+      "read reset ridden risen rode rose run rung said sang sank sat saw seen sent set shaken shed " +
       "shone shook shot shown shrank shrunk shut slept slid sold sought spent split spoke " +
       "spoken spread sprang sprung spun stole stolen stood struck stuck stung swam swept " +
       "swollen swore sworn swum swung taken taught thought threw thrown thrust told took tore " +
       "torn undergone understood underwent undone upheld went wept withdrawn withdrew withheld " +
       "withstood woke woken won wore worn wound wove woven written wrote");
+    var NOTED = set("hundred speelgoed hoogmoed nothing something everything anything spring string evening morning " +
+      "ceiling offspring sibling seedling scheiding beloved bookkeeping reasoning rounding misreading longing marketing tunnelling banding");
     // Where a word stands decides between its roles. After these it is a thing …
     var DET = set("a an the its his her their our your my whose no every one's");
     var ONE = set("each another this one any some first second third last next same");
     var MANY = set("two three four five six seven eight nine ten eleven twelve both all these " +
       "those many few several more fewer most");
+    var DEED = set("rely belong become exist contain require depend remain seem tell give bring carry send read");
     var PREP = set("of in on at by with without within from into onto through for between " +
       "against under over across during among beyond towards per");
     var OF = set("of between among without per across");
@@ -457,6 +463,7 @@
     // The verb a word is a form of, and which form: b as listed, s, d for the
     // past, g for -ing, x where it only helps another verb along.
     function verb(w) {
+      w = w.replace(/^(?:co|re|de|over)-(?=...)/, "");
       if (BE[w] || AUX[w]) return { stem: w, form: "x" };
       if (VERB[w] || EITHER[w]) return { stem: w, form: "b" };
       if (PAST[w]) return { stem: w, form: "d" };
@@ -488,8 +495,9 @@
       return !!(ADJ[b] || ADV[b] || FUNC[b] && b === "near" || ADJ[b + "e"] || ADJ[b.replace(/i$/, "y")] ||
         ADJ[b.replace(/(.)\1$/, "$1")]);
     }
+    function plain(w) { return w.toLowerCase().replace(/’/g, "'").replace(/\u2011/g, "-"); }
     function classify(w) {
-      var lw = w.toLowerCase().replace(/’/g, "'"), v;
+      var lw = plain(w), v;
       if (FUNC[lw]) return { k: "p" };
       if (PRON[lw]) return { k: "n" };
       if (lw.length > 4 && lw.slice(-2) === "ly" && !NOTLY[lw]) return { k: "a" };
@@ -500,9 +508,11 @@
       v = /ings$/.test(lw) && verb(lw.slice(0, -1));
       if (v && v.form === "g") return { k: "g" };
       if (THING[lw]) return { k: "n" };
-      if (/^un/.test(lw) && (v = verb(lw.slice(2))) && v.form === "d") return { k: "a" };
+      if (/^un/.test(lw) && (v = verb(lw.slice(2))) && (v.form === "d" || PAST[lw.slice(2)])) return { k: "a" };
       if (/-(?:.*(?:ed|en|ing|like|free|long|wide|sided|deep)|to-.*|made|born|bound|held|built)$/.test(lw)) return { k: "a" };
       if (ADJ[lw] || compared(lw) || !/-/.test(lw) && hasAdjSuffix(lw)) return { k: "a" };
+      v = lw.length > 4 && !NOTED[lw] && /^(?!.*-).*(?:[^e]ed|[^aeiou]ing|[aeiou]{1,2}ing)$/.test(lw) && (/ed$/.test(lw) ? "d" : lw.length > 5 && "g");
+      if (v) return /^un/.test(lw) ? { k: "a" } : { k: "v", v: { stem: lw, form: v } };
       return { k: "n" };
     }
 
@@ -514,32 +524,71 @@
     function thing(x) { return x && (x.k === "t" || x.k === "n" && !PRON[x.lw] || x.v && x.v.form === "b" && !BE[x.lw]); }
     function object(x) { return x && (DET[x.lw] || PRON[x.lw] || ONE[x.lw] || MANY[x.lw] || WH[x.lw] || /thing$/.test(x.lw)); }
     function plural(x) {
-      return MANY[x.lw] || x.lw === "they" || x.lw === "people" || !x.own && (x.k === "t" || x.k === "n" || x.k === "g") &&
+      return MANY[x.lw] || /^(they|people|leden)$/.test(x.lw) || !x.own && (x.k === "t" || x.k === "n" || x.k === "g") &&
         (/[^s]s$/.test(x.lw) && !/ics$/.test(x.lw) || x.k === "t" && /en$/.test(x.lw));
     }
     function role(ws, i) {
       var x = ws[i], p = prev(ws, i), n = next(ws, i), f, d, j, c, det, opens;
-      if (x.lw === "well" && p && (owns(p) || /est$/.test(p.lw))) return "n";
+      if (/^(well|back)$/.test(x.lw) && p && (owns(p) || /est$/.test(p.lw) || p.lw === "that" && !n)) return "n";
+      if (x.lw === "round" && p && /^ways?$/.test(p.lw)) return n && (n.k === "t" || DET[n.lw]) ? "p" : "a";
+      if (x.lw === "present" && p && p.lw === "as" && !n) return "a";
       if (x.both) return p && (p.lw === "to" || AUX[p.lw] || p.lw !== "it" && WHO[p.lw] && object(n) || plural(p) && object(n)) ? "v" : "a";
+      if (x.k === "n" && !x.own) {
+        if (/-/.test(x.lw) && /^[^A-Z]+$/.test(x.w) && thing(n) && !object(n)) return "a";
+        if (p && p.lw === "to" && !PRON[x.lw] && !object(x) && n && /^(it|them|him|us|me)$/.test(n.lw)) return "v";
+      }
       if (x.k !== "v" || x.v.form === "x") return x.k;
       f = x.v.form;
+      if (/[bs]/.test(f) && DEED[x.v.stem] && x.lw !== "read") return "v";
+      if (f !== "g" && p && p.lw === "longer" && (c = prev(ws, i - 1)) && c.lw === "no") return EITHER[x.lw] && n && n.lw === "of" ? "n" : "v";
+      if (n && (x.lw === "hands" && n.lw === "and" && !p || f === "b" && p && p.lw === "which" && (BE[n.lw] || p.w !== p.lw))) return "n";
       // a look and a hold, looks and ends: what stands beside it is alike
-      if (p && /^(and|or|nor)$/.test(p.lw) && (c = prev(ws, i - 1)) && c.v && c.v.form === f) return c.k;
+      if (p && /^(and|or|nor)$/.test(p.lw) && (c = prev(ws, i - 1)) && c.v && c.v.form === f) return f === "s" && c.k === "n" && !EITHER[x.v.stem] && n && n.lw === "for" ? "v" : c.k;
       for (d = p, j = i - 1; d && d.k === "a" && !DET[d.lw] && !ADV[d.lw] && !/ly$/.test(d.lw); j--) d = prev(ws, j);
       det = d && owns(d);
+      if (/^(mis)?read$/.test(x.lw)) {
+        c = det && !(p.own && n && ADV[n.lw]) && !compared(p.lw) && p.lw !== "other" && !MANY[p.lw];
+        if ((c || p && PREP[p.lw]) && thing(n) && !object(n) && !(n.v && /[sx]/.test(n.v.form))) return "q";
+        return c ? "n" : "v";
+      }
       opens = !p || p.k === "p" && !PREP[p.lw] && p.lw !== "to";
+      if (/[bs]/.test(f) && p && (c = prev(ws, i - 1)) && (/^(them|us|you)$/.test(p.lw) && c.lw === "of" ||
+        /^(all|both)$/.test(p.lw) && PRON[c.lw] && !DET[c.lw])) return "v";
+      if (f === "s" && p && MANY[p.lw] && n && (PREP[n.lw] || n.lw === "beside") && n.lw !== "of" && (c = prev(ws, j = i - 1)) &&
+        (c.lw !== "other" || (c = prev(ws, --j))) && c.lw === "the" && (c = prev(ws, j - 1)) && c.lw === "of") return "v";
       if (f === "b") {
-        if (det || d && PREP[d.lw] || p && ONE[p.lw] && !(PAST[x.lw] && n && PREP[n.lw] && n.lw !== "of")) return "n";
+        // lets one go; those that live on carry it
+        if (p && ONE[p.lw] && (c = prev(ws, i - 1)) && /^lets?$/.test(c.lw)) return "v";
+        if (!EITHER[x.lw] && p && PREP[p.lw] && n && (n.k === "a" && !DET[n.lw] && !ONE[n.lw] && !ADV[n.lw] || /^(it|them|him|us|me)$/.test(n.lw))) return "v";
+        if (p && (p.k === "t" || p.k === "n" && !PRON[p.lw] || p.lw === "other") && !p.own && !plural(p) && (c = prev(ws, i - 1)) && (DET[c.lw] || ONE[c.lw] || c.lw === "that" || c.lw === "one")) {
+          d = prev(ws, i - 2);
+          if (d && (/^(lets?|makes?|made)$/.test(d.lw) && (p.lw !== "other" || !n || PREP[n.lw]) || d.lw === "and" && !n && p.w !== p.lw && prev(ws, i - 3))) return "v";
+          for (d = p, j = i - 1; d && d.k === "a" && !DET[d.lw] && !ADV[d.lw] && !/ly$/.test(d.lw); j--) d = prev(ws, j);
+        }
+        if (p && p.v && p.v.form === "s" && object(n) && (!WH[n.lw] || n.lw === "that") && (c = prev(ws, i - 1)) && c.lw === "it") return "v";
+        if (p && p.lw === "that" && n && n.lw === "no" && (c = next(ws, i + 1)) && c.lw === "longer") return "n";
+        if (p && p.lw === "all" && !n && !prev(ws, i - 1)) return "n";
+        if (det || d && PREP[d.lw] || p && ONE[p.lw] && !(PAST[x.lw] && n && (PRON[n.lw] || PREP[n.lw] && n.lw !== "of"))) return "n";
         if (EITHER[x.lw] && p && p.k === "v" && !LETS[p.lw] && !(PAST[x.lw] && (BE[p.lw] || AUX[p.lw]))) return "n";
         if (p && p.lw === "that" && (n && n.v && /[sx]/.test(n.v.form) || (c = prev(ws, i - 1)) && PREP[c.lw] && !object(n))) return "n";
         if (x.lw === "need" && n && n.lw === "not") return "v";
       } else if (f === "s") {
+        c = p && prev(ws, i - 1);
+        if (c && (p.lw === "other" && (c.lw === "each" || c.lw === "no" && object(n)) || c.lw === "of" && /^[a-z]'s$/.test(p.lw) && n && PREP[n.lw])) return "v";
+        if (p && p.lw === "by" && n) {
+          if (c && PRON[c.lw] && !DET[c.lw]) return "v";
+          if (DET[n.lw] || n.lw === "and" || /ed$/.test(n.lw)) return "n";
+        }
         // of the smaller reaches the larger; seven leaves one over, six nests evenly
         if (n && (det && p !== d && DET[n.lw] && (compared(p.lw) || p.lw === "other") ||
           p && MANY[p.lw] && p.w !== p.lw && !prev(ws, i - 1) && (n.lw === "one" || /ly$/.test(n.lw)))) return "v";
+        if (!EITHER[x.v.stem] && n && p && (p.lw === "own" && PREP[n.lw] || MANY[p.lw] && (DET[n.lw] ||
+          n.lw === "at" && (c = prev(ws, i - 1)) && c.lw === "between") || p.lw === "other" && d && d.lw === "that" ||
+          p.lw === "of" && object(n) && (n.lw !== "that" || (c = next(ws, i + 1)) && ONE[c.lw]))) return "v";
         if (det && !(p !== d && d.lw === "the" && /^(first|second|third|last|next|other|same)$/.test(p.lw))) return "n";
         if (p && (MANY[p.lw] || OF[p.lw] || p.lw === "other" && !(d && d.lw === "the"))) return "n";
       } else if (f === "g") {
+        if (p && MANY[p.lw] && (c = prev(ws, i - 1)) && DET[c.lw] && (c = prev(ws, i - 2)) && c.lw === "of") return "v";
         if (det || p && (ONE[p.lw] || MANY[p.lw] || p.lw === "that")) {
           if (!det && object(n)) return "v";
           return thing(n) ? "q" : "g";
@@ -550,30 +599,35 @@
       } else {
         if ((det || p && (ONE[p.lw] || MANY[p.lw] || PREP[p.lw])) && thing(n) && !object(n)) return "q";
         if (det && x.lw === "thought") return "n";
+        if (p && !n && /^an?$/.test(p.lw)) return "q";
         return "v";
       }
       if (!EITHER[x.v.stem]) return "v";
       // a thing, unless it stands where a deed does
       if (!p) return x.gap && f === "s" && x.w === x.lw && n && (object(n) || n.k !== "v" && n.k !== "n" && n.k !== "t") ||
-        f === "b" && x.w !== x.lw && n && (object(n) && !WH[n.lw] || /^(at|for|to)$/.test(n.lw)) ? "v" : "n";
+        f === "b" && x.w !== x.lw && n && (object(n) && !WH[n.lw] || /^(at|for|to)$/.test(n.lw)) ||
+        f === "b" && x.w === x.lw && n && n.lw === "from" && (c = next(ws, i + 1)) && /^(it|them)$/.test(c.lw) ? "v" : "n";
       if (WHO[p.lw] || AUX[p.lw] || LETS[p.lw]) return "v";
       // levels come: the first of two deeds in a row is a thing
       if (f === "s" && n && n.v && n.v.form === "b" && !EITHER[n.lw] && !PAST[n.lw] && (!n.both || (c = next(ws, i + 1)) && c.lw === "to")) return "n";
       if (ADV[p.lw] || /ly$/.test(p.lw)) return "v";
       if (f === "b") return plural(p) || opens && object(n) && !WH[n.lw] ? "v" : "n";
       if (PREP[p.lw]) return !n || n.k === "p" ? "n" : "v";
-      if (n && n.v && /[sx]/.test(n.v.form)) return "n";
+      if (n && n.v && /[sx]/.test(n.v.form)) {
+        c = prev(ws, i - 1); d = c && prev(ws, i - 2);
+        return f === "s" && d && (/^(a|an)$/.test(c.lw) && d.lw === "what" || c.lw === "that" && thing(d)) ? "v" : "n";
+      }
       if (p.k === "v") {
         for (j = i - 1, c = p; c; j--) { if (WH[c.lw]) return "v"; c = prev(ws, j); }
         return "n";
       }
-      return plural(p) && !ONE[p.lw] ? "n" : "v";
+      return plural(p) && p.lw !== "leden" && !ONE[p.lw] ? "n" : "v";
     }
 
     function cap(w) { return w.charAt(0).toUpperCase() + w.slice(1); }
 
     var L = "A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F";
-    var TOKEN = new RegExp("[" + L + "]+(?:['’-][" + L + "]+)*", "g");
+    var TOKEN = new RegExp("[" + L + "]+(?:['’\u2011-][" + L + "]+)*", "g");
     // Symbols stay as written: one-letter variables (x, y, e), units (nm, eV, kT)
     // and any word touching a subscript, an underscore, a digit, Greek or a math sign.
     var SYMBOLIC = /[_0-9\u0300-\u036F\u0370-\u03FF\u00B2\u00B3\u00B9\u00B7\u1D62-\u1D6A\u2070-\u209F\u2190-\u21FF\u2200-\u22FF\u27C0-\u27FF\u2A00-\u2AFF\u2016^=+\/]/;
@@ -581,7 +635,7 @@
     function symbolic(w, before, after) {
       var base = w.replace(/['\u2019]s$/, "");
       if (base.length === 1) return !/^[aAI]$/.test(base);
-      if (UNIT[w] || /^[a-z]{1,2}[A-Z]/.test(w)) return true;
+      if (UNIT[w] || /^[a-z]{1,2}[A-Z]/.test(w) || /^[A-Za-z][-\u2011]/.test(w)) return true;
       if (SYMBOLIC.test(before) || SYMBOLIC.test(after)) return true;
       return after === "(" && w === w.toLowerCase() && w.length <= 6;
     }
@@ -602,7 +656,9 @@
     }
     var NOTOWN = /^(it|that|what|there|let|who|he|she|here|where|how)'s$/;
     function word(w, at) {
-      var c = classify(w), lw = w.toLowerCase().replace(/’/g, "'");
+      var c = classify(w), lw = plain(w);
+      // thirty-seven counts as seven does
+      if (/^(?:twen|thir|for|fif|six|seven|eigh|nine)ty-/.test(lw)) { c = { k: "n" }; lw = "two"; }
       return { w: w, lw: lw, at: at, k: c.k, v: c.v, both: c.both, own: /'s$/.test(lw) && !NOTOWN.test(lw), gap: true };
     }
     // t: one of its own words, or a symbol, which stay as they are written

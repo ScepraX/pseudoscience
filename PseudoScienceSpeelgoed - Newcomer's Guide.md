@@ -43,7 +43,7 @@ The Speelgoed's own words stand in **bold** where they are explained, and most a
 
 Everything you deal with is a relationship.
 
-A **Relatie** is two or more **Leden** (members; one is a **Lid**), held together by one shared weight, and by the picture each keeps of the others. A Relatie of two is a **Duo**, and its two sides are **Partners**. A **Solo**, one Lid acting as one, is held by its Zelf alone, a Relatie with itself (The One Bond You Keep).
+A **Relatie** is always between two, held together by one shared weight, and by the picture each keeps of the other. Either can be many, taken as one: the rest of your crew, a people, everyone who believes in one God or another. So you can get on with everyone in your crew and still be at odds with the crew. Its members are its **Leden** (one is a **Lid**). A Relatie of two is a **Duo**, and its two sides are **Partners**. A **Solo**, one Lid acting as one, is held by its Zelf alone, a Relatie with itself (The One Bond You Keep).
 
 You are a Relatie. Your crew is one, and you are a Lid of it. Your crew, taken as one, is a Lid of the fleet. From inside, your crew is the one Trouw its people share. From outside, it is one Relatie, and that same Trouw is its Zelf, counted once, however many of you hold it. The same Wet runs at every scale. What holds for two people holds for a realm.
 
@@ -73,7 +73,8 @@ Everyone around you acts on their picture of you. You know this. It is why a rep
 It runs the other way too. Your picture of them is late and bent. Treat it as the person, and you have an **Idool** (idol): a Relatie with a reflection.
 
 - **You can check.** Say back what you heard and let them correct you. The asking is itself a look, and it pulls your Echo closer.
-- **Every look changes both sides.** To be seen is to be in a Relatie.
+- **Every look has two sides.** To be seen is to be in a Relatie.
+- **A tingle is enough to notice.** Something in you answered before you knew who. Look round and find out. Sometimes it is nobody, and sometimes they only looked because you turned.
 - **Echoes stay.** Once an Echo has truly tracked someone, it stays for good (Endings).
 
 **In play.** Act on an Echo you never checked, and you can end up at war with someone's reputation from eleven years ago.
@@ -302,16 +303,16 @@ It holds until someone asks for a commitment your true Eigen has to make itself.
 
 **What it costs you.**
 
-- **You read through it too.** On every Spectrum it covers, you read your own people through the Masker, more bent. Your Relaties there hold for a shorter time.
-- **It costs by being there.** A Masker is one more Relatie inside you, standing between you and everyone who reads you, and it has no rules of its own. It wears at its own looks at itself, and each time it slips and comes back it holds itself a little less. How many people it fools, and how often they look, adds nothing to that: you pay at its own moments, for as long as you wear it. They bind to the Masker, and you bank none of it.
+- **You read through it too.** On every Spectrum it covers, you read your own people through the Masker, more bent, all but those you wink at. Your Relaties there hold for a shorter time.
+- **It costs by being there.** A Masker is one more Relatie you hold, standing between you and everyone who reads you, and it has no rules of its own. It wears at its own looks at itself, and each time it slips and comes back it holds itself a little less. How many people it fools, and how often they look, adds nothing to that: you pay at its own moments, for as long as you wear it. They bind to the Masker, and you bank none of it.
 - **You feel it as stress, and as emptiness**, because nobody's Echo holds your true Eigen. The further your true Eigen, as you read it, sits from what you show, the louder it is. It is there whether you feel it or not.
 - **Getting used to it quiets it.** The longer you wear it, the less you feel what it takes, and it goes on taking.
-- **The one you fool pays too.** They bind to the Masker, and lose more, at the crossings it leads them into. Where both sides wear one, each pays both ways.
+- **The one you fool pays too.** They bind to the Masker, and lose at the crossings it leads them into. When you drop it, what they had with it ends, and they grieve someone who was never there. Where both sides wear one, each pays both ways.
 - **When it drops**, you hold what it has left you, and what it took comes back only at your own later crossings.
 
 A **Knipoog** (wink) is a Masker you admit to the one who reads it. They hear your true Eigen through it, so between the two of you it tells no lie and opens no gap. What wearing it costs, it still costs. A wink can be missed, and a twitch can be taken for one. The longer you have known each other, the more easily it is read, by an old enemy as well as by a friend. Winked at everyone, a Masker is Bloot.
 
-A wink also holds the two of you in a Relatie in which the Masker is known for what it is: the one you have already, or a new one where they aim back.
+A wink also holds the two of you in a Relatie in which the Masker is known for what it is: the one you have already, or a new one where they aim back. That one is with you, so it stays when the Masker goes.
 
 Where you wore the Masker in earnest, that Relatie is **Spel** (play). Where you wore it in a Spel already, the two of you step out of the Spel while the wink holds, unless its own rules make the wink a move. A politician who winks at one old friend in the crowd starts a Spel with them. An actor who winks at the front row steps out of one.
 
@@ -355,11 +356,13 @@ A crossing towards Van comes in two kinds. A *carried* one was a misread: the pl
 
 **Doem** (doom) is a run of losses, each lowering what held the next, through a Relatie's Leden and into every Relatie it belongs to. It is the fast way apart. It falls faster than it was built, and the way back is never the way it fell. It falls hardest on those who held most in what broke. The Greep they hold elsewhere stops it. A Relatie can end in it or live through it.
 
-**The slow way apart** is many small losses. People drift out one by one, and the Trouw wears down look by look, until nothing that holds it could carry it back. Then the two are free to begin again, beside its Rouw.
+**The slow way apart** is many small losses. The Trouw wears down look by look, until nothing that holds it could carry it back. Then the two are free to begin again, beside its Rouw.
 
 **Bloei** (bloom) runs the same links the other way: a run of gains, each making the next crossing towards Naar easier, and each raising what there is to lose.
 
 **Scheiding** (separation) is the clean ending. Each of the two lets go of the other altogether, by itself, before reading that the other has. It need not be at the same moment. Nothing tears. Each keeps an Echo of the other as Rouw, free to settle. Where one reads that the other has let go while an aim of its own still stands, the Relatie stays live, and ends, if it ends, in an Einde. Clinging after the other has let go turns a Scheiding into an Einde, and an Einde can set off a Doem.
+
+**Leaving a crew** works the same way. The rest of them, taken as one, are your Partner there. Where you and they let go of each other, that crew has ended, for all of you. The bonds among them go on, and so does every bond you still hold with one of them. You can leave the band and keep the drummer.
 
 **Leaving takes means.** To part, the two must stand apart again as they stood before. For that they need back everything that has left their bond since it formed, all at the crossing that parts them. Nothing they hold inside the bond can pay for it. It has to come from outside: from what holds the bond, from the bonds each has with others, or from whatever comes along. What the bond bore, its children hold, in their bond with each parent, so they stand among those it takes from.
 
@@ -532,7 +535,7 @@ A Masker holds until the first real commitment. Everything you hold, you hold fo
 | **Masker** | MAS-kur | A mask: an Eigen you choose to show in place of your own, for a while. |
 | **Naar** | nahr | The bound end. |
 | **Parasiet** | pah-rah-SEET | A Relatie that lives off others behind a Masker, and carries no weight of its own. |
-| **Partner** | PART-ner | Each side of a Duo. |
+| **Partner** | PART-ner | Each side of a Relatie with another. |
 | **Realisatie** | ray-ah-lee-ZAH-tsee | A Winst, felt. |
 | **Relatie** | ray-LAH-tsee | A relationship. Everything is one. |
 | **Rouw** | row (as in *now*) | Grief: the Echo that outlives its Relatie, and keeps looking for them. |

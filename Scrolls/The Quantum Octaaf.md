@@ -99,7 +99,7 @@ The clearest example is alpha decay, where a nucleus holds an alpha particle beh
 | Uranium-238 | 4.27 MeV | 4.5 billion years | 88 |
 | Bismuth-209 | 3.14 MeV | 2 × 10¹⁹ years | 110 |
 
-*(The illustrative G values use `G = ln(ν₀·T_½/ln 2)` with `ν₀ = 10²¹ s⁻¹`; this is an assumed attempt scale, not a measured value common to all nuclei.)* Geiger and Nuttall found the range-lifetime pattern empirically in 1911, seventeen years before the quantum-tunnelling account (Geiger & Nuttall, 1911), and §VI.5's own Check cites them. It is §VI.5's exponential knee at its most extreme: "Double the Marge and the Wijk does not halve: it drops by a power."
+*(The illustrative G values use `G = ln(ν₀·T_½/ln 2)` with `ν₀ = 10²¹ s⁻¹`; this is an assumed attempt scale, not a measured value common to all nuclei.)* Geiger and Nuttall found the range-lifetime pattern empirically in 1911, seventeen years before the quantum-tunnelling account (Geiger & Nuttall, 1911), and §VI.5's own Check cites them. It is §VI.5's exponential knee at its most extreme: "Double the Marge, and the share of its looks that carry it back is squared: one in a hundred becomes one in ten thousand."
 
 **Bismuth is held, not safe.** Bismuth-209 was long counted as the heaviest stable element. In 2003 its alpha decay was detected, with a half-life about a billion times the age of the universe (de Marcillac et al., 2003). It is this Octaaf's clearest case of the line in §VI.4: "A deep Relatie is not a safe one; it is a held one."
 
@@ -123,7 +123,7 @@ A **true ground state** is different. When no lower state exists to escape into,
 
 Two further rules follow:
 
-- **Observation always changes the observed.** §VII.3 says that "Observation is never one-sided. The observed is changed too", and "To be seen is to be in a Relatie." At this Octaaf, any measurement that gains information about states that are not perfectly distinguishable must disturb them. The more it learns, the more it disturbs (Fuchs & Peres, 1996). **Grade: Constraint.**
+- **A look that learns disturbs what it looks at.** §VII.3 says that "A look always has two sides, and changes each as far as the other reaches it", and "To be seen is to be in a Relatie." At this Octaaf every look that learns has reached it: any measurement that gains information about states that are not perfectly distinguishable must disturb them. The more it learns, the more it disturbs (Fuchs & Peres, 1996). **Grade: Constraint.**
 - **Channel tampering can be bounded; the source can still lie.** §X separates two adversarial distortions: corrupting the channel in transit, and a **Masker**, which "works at the source instead". At this Octaaf the two separate sharply in prepare-and-measure protocols that use non-orthogonal states. An eavesdropper cannot copy the unknown states, and gaining information normally introduces a measurable disturbance. Testing a sample bounds the interference rather than proving that any conceivable attack left an obvious mark in every individual pulse. This is the basis of quantum key distribution (Bennett & Brassard, 1984). A source that simply sends a false state, however, is not detectable by physics alone. The Masker survives this Octaaf; unconstrained channel corruption does not. **Grade: Constraint**, with the protocol assumptions stated.
 
 ### 2.4 Vervorming has a floor
@@ -173,7 +173,7 @@ The Speelgoed's word fits better than it knows. Physicists call the definite val
 
 ### 3.2 The Relatie: entanglement
 
-§II.2 defines a Relatie of more than one Lid as "two or more Leden, each with its own Eigen and Diepte, linked by one shared Trouw and by the independent Echo each holds of the others." At this Octaaf there are bonds of which the first clause needs a scale qualifier. For example,
+§II.2 defines a Relatie as "Two, each with its own Eigen and Diepte, linked by one shared Trouw and by the independent Echo each holds of the other". At this Octaaf there are bonds of which the first clause needs a scale qualifier. For example,
 
 ```
 |Ψ⁻⟩ = (|01⟩ − |10⟩) / √2
@@ -249,7 +249,7 @@ For a lossless one-dimensional barrier with only transmission and reflection, `T
 
 Decoherence is this Octaaf's Rouw, as long as "permanent" is read as practical: the evolution of the whole still loses nothing.
 
-**Decoherence.** When a quantum system interacts with an environment, the environment can acquire records of it. The system's reduced state then loses the interference terms that are visible without controlling that environment. Nothing is destroyed in the unitary model: the information has been moved into system-environment correlations. It can be practically inaccessible once many degrees of freedom hold redundant copies, although global unitary dynamics remains reversible in principle. That is *Formal Structure* §XIII's Rouw, "re‑homed from the Duo to that Partner alone, held in its Diepte and kept in its Zelf". **Grade: Correspondence.**
+**Decoherence.** When a quantum system interacts with an environment, the environment can acquire records of it. The system's reduced state then loses the interference terms that are visible without controlling that environment. Nothing is destroyed in the unitary model: the information has been moved into system-environment correlations. It can be practically inaccessible once many degrees of freedom hold redundant copies, although global unitary dynamics remains reversible in principle. That is *Formal Structure* §XIII's Rouw, "re‑homed from the Relatie to that Partner alone, held in its Diepte and kept in its Zelf". **Grade: Correspondence.**
 
 **The spin echo shows the two kinds of Vervorming.** In 1950, Hahn found that a group of nuclear spins that drift out of step can be brought back into step by a single radio pulse. The spins realign and produce an echo at a predictable later time (Hahn, 1950). In the standard exponential model, the echo is weaker than the original by a factor at most `exp(−2τ/T₂)`, where 2τ is the echo time and T₂ the coherence time for that model. That is §II.2's Echo, "later and fainter than what it tracks", in a laboratory, and many MRI methods use it. It separates two kinds of distortion that §X treats as one. A controlled echo can undo static or known phase differences: **dephasing** that has not yet become a distributed record. Once information has been copied redundantly into an uncontrolled environment, **decoherence** is not recoverable by operations on the system alone. Global reversal may remain possible in principle; practical Rouw begins at loss of control. The quantum Octaaf splits the Speelgoed's υ into a controllable part and a part already re-homed.
 

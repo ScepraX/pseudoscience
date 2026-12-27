@@ -217,7 +217,7 @@ That what is kept colours what is read has been measured directly. People asked 
 
 ### 3.6 Masker and the wearer's Verlies
 
-The Speelgoed says the wearer of a **Masker** "pays twice", that every Partner's Echo "faithfully tracks the Masker", and that "Both sides carry Verlies" (§X). In two laboratory experiments, pairs of women who did not know each other discussed an upsetting topic. Where one of them was told to hide what she felt, the exchange was disrupted and her partner's blood pressure rose. In the second study her own rose too, rapport was lower, and the two were less likely to form a bond (Butler et al. 2003). The cost fell on both sides. These were instructed masks between strangers; a chosen one, or one a whole culture wears, may cost differently. **Grade: Correspondence (measured, bounded).**
+The Speelgoed says that the wearer of a **Masker** "pays on both sides of it", that "a reader’s Echo tracks the Masker", and that "Both sides carry Verlies" (§X). In two laboratory experiments, pairs of women who did not know each other discussed an upsetting topic. Where one of them was told to hide what she felt, the exchange was disrupted and her partner's blood pressure rose. In the second study her own rose too, rapport was lower, and the two were less likely to form a bond (Butler et al. 2003). The cost fell on both sides. These were instructed masks between strangers; a chosen one, or one a whole culture wears, may cost differently. **Grade: Correspondence (measured, bounded).**
 
 ### 3.7 Rouw
 
@@ -233,7 +233,7 @@ Greep is the sum of a Relatie's positive-Trouw Relaties, and "Greep does not rem
 
 ### 3.9 The Medium's Warmte: the brain's heat
 
-The brain is about 2% of the body's mass but uses about 20% of its energy at rest, and most of that goes to ongoing activity, not to responding to tasks (Raichle & Gusnard 2002). At steady state, the net metabolic input ultimately dissipates to the body and environment as heat. The Speelgoed says a living system's persistence "is paid for out of that ongoing traffic" (§VI.5), and that the Energie of every divergence Vonk goes into the Medium as Warmte, visible as "the Warmte a living body gives off" (§VI.2). The thermodynamic Octaaf showed that this Warmte is heat (*Thermodynamic Octaaf* §2.4), and *Formal Structure* §IX cites the same figures for what a Brein costs its holder. The adult brain's resting metabolic power is of the order of 20 W, roughly the power of a dim light bulb. **Grade: Correspondence.**
+The brain is about 2% of the body's mass but uses about 20% of its energy at rest, and most of that goes to ongoing activity, not to responding to tasks (Raichle & Gusnard 2002). At steady state, the net metabolic input ultimately dissipates to the body and environment as heat. The Speelgoed says that a body at work lasts by being renewed, "each crossing a small Vonk" (§VI.5), and that the Energie of every divergence Vonk goes into the Medium as Warmte, visible as "the Warmte a living body gives off" (§VI.2). The thermodynamic Octaaf showed that this Warmte is heat (*Thermodynamic Octaaf* §2.4), and *Formal Structure* §IX cites the same figures for what a Brein costs its holder. The adult brain's resting metabolic power is of the order of 20 W, roughly the power of a dim light bulb. **Grade: Correspondence.**
 
 ### 3.10 Stilte: delay and the constructed present
 

@@ -1,287 +1,505 @@
 # The Taste Octaaf
 
-**Mark Joseph Antonius Knippenberg / ScepraX**
+By Mark Joseph Antonius Knippenberg / ScepraX.
 
-*In collaboration with the PseudoScience Speelgoed*
-
----
-
-## Abstract
-
-Many people report that a food tastes best in the place it comes from: Gouda in the Netherlands, beer and *frites* in Belgium, espresso in Italy. This paper asks what is actually known about that effect, and what the PseudoScience Speelgoed can add to it. The direct claim, that the *same* food tastes better at its origin than abroad, has not been tested head-on. The evidence around it is strong. Telling people where a food comes from changes how it tastes to them. The place, sounds and company in which a food is eaten change ratings of it. Expectations shape perception, and they shape the brain's response to flavour. And familiarity built through repeated exposure raises liking. Read through the Speelgoed, these findings form one mechanism. A food's own properties (its **Eigen**) reach the eater only as an **Echo**, a lagging and imperfect percept that is shaped by the **Medium** it passes through and that starts from what the eater already expects. Origin information raises the weight of the eater's bond with the food (**Trouw**), and familiarity sets the scale it is tasted in. The moment of "this is good" is a threshold crossing (a **Vonk**), and near the threshold a small change in the bond decides how often it fires. The mechanism also predicts when origin should *lower* ratings rather than raise them, and why a favourite food eaten every day stops delighting. It also points to a rival explanation the effect must be separated from: abroad, the food is often not the same food. The paper ends with a test design that could tell these accounts apart.
+*Status: Theoretical framework. One instantiation of the PseudoScience Speelgoed at the scale of a single taste: one reader, one thing it reads, and what becomes of the two. It does not compete with psychology, sensory science, economics or the study of art. It tests whether the Speelgoed's mechanism, supplied with values from those fields, reproduces what they already know, and it says plainly where it does not.*
 
 ---
 
-## I. The Phenomenon, and What Has Actually Been Measured
+## 0. Preface
 
-The observation is familiar. Gouda bought in Amsterdam and eaten in Provence seems flatter. A Belgian ale poured in London seems to lack something it had in Brussels. *Frites* from a Belgian *frituur* are said to taste different from anything sold as "Belgian fries" elsewhere.
+A Gouda from home, eaten in France, tastes flat. This entry began with that cheese, and for a long time it was about food and place alone. The question underneath is wider. What is a taste, who holds it, and what moves it?
 
-Three different claims hide in these reports, and it matters which one is being made.
+Hume used one word for the tongue and for the arts, because of "the great resemblance between mental and bodily taste" (Hume 1757), and daily speech does the same. Someone has a taste for Gouda, for a colour, for a name, for a kind of song. Each time there is one reader, one thing it reads, and something between the two that grows, wears and turns. The Speelgoed calls that a Relatie. So this entry reads taste wherever it has been measured: in food, wine, music, pictures, colours, clothes, violins and the names people give their children.
 
-1. **Information effects.** Knowing or being told where a food comes from changes how it tastes. This is well established experimentally (Section II.1).
-2. **Context effects.** The surroundings in which a food is eaten change how it is perceived and liked. This too is well established, although the effects of location *alone* can be small (Section II.2).
-3. **The origin effect itself.** The same food, eaten at its place of origin, tastes better than when eaten elsewhere. No study, as far as this paper could find, has tested this directly, holding the food, the eater and the information constant while moving only the place.
+The evidence has one great strength. Shops, streaming services, birth registers and wine competitions have counted taste for decades, by the thousand and by the million. It has one weakness too: some well-known findings rest on a single small study. Every finding below says how it was measured and how firm it is.
 
-The third claim is plausible because the first two are real, but it is not yet shown. There is also a mundane reason it might be true: abroad, the food is often *not the same food*. Beer ages in transport, cheese is stored differently, and *frites* abroad are made from different potatoes in different fat. Any account of the origin effect has to separate perception from physical change (Section V).
+**An Octaaf in name.** The Speelgoed counts no taste among its Octaven. The one who tastes belongs to the Human mind's Octaaf (*Weefsel* §XVII), and what is tasted can belong to any. This document uses the word for the scale it reads.
 
-**On the Speelgoed.** The PseudoScience Speelgoed is a constructed modelling language for relationships, not an empirical theory. Here it is used for two things: to organise the evidence into one mechanism, and to derive predictions that the evidence alone does not make. Where the mapping from a Speelgoed term to a measured quantity is a choice, the text says so.
+### 0.1 What this document is
 
----
+Like the other Octaven, this document is an **Instantie (⚙)**. It supplies the open quantities of *Formal Structure* §XIV with values taken from science, then checks whether the shape the Speelgoed fixes survives. Where the two disagree, the disagreement is reported in §4 rather than smoothed over.
 
-## II. What the Evidence Shows
+Seven features set this Octaaf apart:
 
-### II.1 Origin information changes taste
+1. **A taste lies between two.** Of what a face does to someone, two fifths belongs to that pair alone. Of what an abstract painting does, three quarters (§2.1).
+2. **Whoever chooses wavers, and by a law.** The curve that gives the flips of a magnet also gives how often one taste is chosen over another. Tasting panels tested it in 1954 (§2.2).
+3. **The story is tasted first.** After one tasting, about four tenths of what a label promised is still on the tongue (§2.3).
+4. **Repetition does two things at once.** It dulls the wanting, and it builds a bond that takes 27 years to wear by half (§2.4).
+5. **The favourite of a crowd can be nobody's favourite** (§2.5).
+6. **Wanting and liking are two.** Each can move while the other stands still or goes the other way (§3.3).
+7. **Whole peoples get used to things.** In four countries common names lose ground and rare ones gain it, and the balance lies in the same range (§3.5).
 
-- **Labels raise taste ratings.** In a field experiment, United States consumers tasted chocolate bars labelled with their region of origin (United States, Europe, Africa, South America) and unlabelled pieces of the same bars. Origin labels typically raised both taste evaluations and willingness to pay. Consumers also rated chocolate from the developed regions higher, Europe first and Africa last (Schott, Britwum & Bernard 2022).
-- **"Local" makes food seem tastier.** In two experiments with 632 consumers, cheese and apples presented as local were judged healthier and better tasting than the same products presented as national or from another region. The authors explain the effect through psychological distance: a local product feels closer, so consumers imagine its making more concretely (Merle, Herault-Fournier & Werle 2016; on psychological distance generally, Trope & Liberman 2010). That link between distance and abstraction found little support in a registered replication with 11,775 participants from 27 countries and regions; for spatial distance the effect was d = 0.04, against 0.55 in the original study (Calderon et al. 2026).
-- **Information about local and traditional origin changes liking.** 165 young Indonesians tasted nine traditional and modern versions of *tempe*, first without information and then with information about the beans (local or imported) and the method (traditional or modern). The information raised liking for the traditional versions (Fibri & Frøst 2020).
-- **Origin labels carry inferences.** Italian consumers asked to describe "PDO" (Protected Designation of Origin) most often chose the words *safe*, *better quality*, *certified* and *local* (Spognardi, Vistocco, Cappelli & Papetti 2021). Polish consumers rate regional food as higher in quality, more trustworthy and more authentic than ordinary food (Bryła 2015, 2017), and preferring one's own region's food can be read as a pattern of sustainable consumption (Bryła 2019).
-- **Familiarity sharpens discrimination at home.** In a study of 438 consumers in four European countries, consumers in the three countries with a strong PDO tradition rated their own country's PDO cheese as higher in perceived sensory quality than its non-PDO counterpart. They could not make the same distinction for the other countries' cheeses (Ojeda et al. 2021). Origin knowledge helps most where it is backed by familiarity.
+### 0.2 Grades
 
-### II.2 Context changes taste
+Every mapping carries one of five grades, defined as in the other Octaven.
 
-- **The eating environment.** Chocolate ice cream eaten in a laboratory, a café, a university study area and at a busy bus stop produced different dominant flavours, emotions and physiological responses. In the café, it was associated with a sweet taste and positive emotions; in the study area, with cocoa and milky flavours; at the bus stop, with roasted and bitter flavours and the most negative emotions (Xu, Hamid, Shepherd, Kantono & Spence 2019).
-- **Congruence.** In immersive contexts, food was expected to be liked more, and was rated more consistently over time, when product and setting fit together (van Bergen, Zandstra, Kaneko, Dijksterhuis & de Wijk 2021).
-- **Location alone is a small effect.** When test procedure and social context were held constant and only the location changed (laboratory versus home), liking scores and sensory profiles did not differ between the locations, though eating at home was faster and brought higher heart rates and more intense facial expressions (de Wijk et al. 2019). The authors suggest that larger location effects found elsewhere come from factors other than the location itself (Dijksterhuis, Kaneko, de Wijk, van Zoggel, Schiona & Zandstra 2019). For this paper, this is the key caution: what matters is the whole context, not the coordinates.
-- **Sound.** In a wine shop, French music increased sales of French wine and German music increased sales of German wine. Few customers noticed the music as a reason (North, Hargreaves & McKendrick 1997). In the laboratory, a "bitter" sound increased the perceived bitterness of a chocolate ganache, and a "sweet" sound increased the sweetness of the sweeter version. Both sounds raised liking, but not because they improved the taste (Swahn, Nilsen & Baptista 2025).
-- **The physical medium.** In a simulated aircraft cabin at cruising pressure, the thresholds for salt, sugar and glutamate (umami) rose clearly, while organic acids and some bitter compounds showed no change (Burdack-Freitag, Bullinger, Mayer & Breuer 2011). A review citing a press account of the study puts the loss at about 20-30% of perceived intensity for salt and 15-20% for sugar (Spence 2017). In a pressure-chamber study, low pressure impaired taste sensitivity, and white noise lowered sensitivity to sour but raised it to sweet (Rahne, Köppke, Nehring, Plontke & Fischer 2018). The two studies agree that the physical environment changes taste. They disagree on which tastes are affected.
+| Grade | Meaning |
+|---|---|
+| **Identity** | The Speelgoed equation and the scientific model are the same equation under a stated substitution of symbols. |
+| **Constraint** | The science fixes, bounds, or forbids a choice the Speelgoed leaves open to its Instantie. |
+| **Correspondence** | Same structure and same qualitative behaviour, but no shared equation. |
+| **Tension** | The Speelgoed as written conflicts with established findings. A repair is proposed. |
+| **Open** | Not resolved. |
 
-### II.3 Expectation is the route
+An **Identity** shows that the Speelgoed uses the same mathematics as the science at this Octaaf. That is a test of consistency, not evidence that the Speelgoed explains more than the science already does. Which quantity a Speelgoed term is mapped to is also a choice, and the same term may map to different quantities at different Octaven.
 
-- **The assimilation model.** Extrinsic cues such as packaging, brand and price shift taste toward what is expected. When they do, the cortical representation of the taste shifts too (Okamoto & Dan 2013; Piqueras-Fiszman & Spence 2015).
-- **Price and brand reach the brain.** Wine believed to be more expensive was rated more pleasant, and it produced more activity in the medial orbitofrontal cortex, a region associated with experienced pleasantness (Plassmann, O'Doherty, Shiv & Rangel 2008). Coca-Cola and Pepsi are chemically very similar. Tasted blind, preference tracked one brain response; when the brand of one of the drinks, Coca-Cola, was shown, brand knowledge changed both the stated preference and the brain response (McClure et al. 2004).
-- **Expectation can also backfire.** When a frozen smoked-salmon dish was presented as "ice cream", the violated expectation made it markedly less pleasant and exaggerated its saltiness, compared with the same dish presented as a savoury mousse (Yeomans, Chambers, Blumenthal & Blake 2008). This is contrast, the opposite of assimilation.
+### 0.3 Conventions
 
-### II.4 Familiarity and memory
+**Quotations.** Quotations from the Speelgoed leave out its bold markup and the symbols it puts in brackets after a term. Otherwise they are verbatim.
 
-- **Exposure raises liking.** Repeated tasting of unfamiliar drinks increased liking for them (Pliner 1982).
-- **Food is remembered in situations.** Concepts, including the concept of a food, are stored as simulations of the situations in which they were experienced: the place, the people, the bodily state (Barsalou 2003). A food cue can trigger an "eating simulation" that drives desire (Papies, Best, Gelibter & Barsalou 2017).
-- **Food carries relationships.** Eating comfort food automatically activated relationship-related concepts (Troisi & Gabriel 2011, Study 1). The same paper's second claim, that comfort food buffers loneliness after a social threat, was not confirmed overall in a large three-country replication. Only exploratory analyses suggested it might hold among American participants, and the authors say these "should be regarded with great caution" (Ong, IJzerman & Leung 2015).
+**References.** References such as §II or *Formal Structure* §II point to the PseudoScience Speelgoed. References such as §2.1 point to sections of this document. References to companion entries are written in full, for example *Thermodynamic Octaaf* §2.3.
 
-### II.5 What has not been shown
+**Numbers.** Where a number was computed for this entry rather than taken from a source, the text says so.
 
-The direct comparison has not been made: the same food, eater and information, at origin and abroad. Most studies use single sessions, so it is unknown how long label and context effects last. Effect sizes vary widely between studies, and location alone has produced only small effects. The famous examples (Gouda in France, Belgian beer in London) are reports, not measurements.
+**The side that can answer.** Trouw is "one value, shared by both sides" (§II.2). A person can be asked what a cheese is worth to them, and the cheese cannot. So wherever this entry measures a Trouw, it reads that one value from the side that answers.
 
 ---
 
-## III. The Mechanism in the Speelgoed
+## 1. The Instantie Table
 
-### III.1 Eating is a Relatie
+| Speelgoed (section) | Value at this Octaaf | Grade | Here |
+|---|---|---|---|
+| Trouw, one value for a pair (§II.2) | Private taste, the part of a judgment that belongs to neither the judge nor the thing alone: 40% for faces, 75% for abstract art | Constraint | §2.1 |
+| Crossings in proportion to exp(−V / ‖υ‖) (*Formal Structure* §VI) | The Bradley–Terry law of paired choice, tested on tasting panels | Identity (fresh readings) | §2.2 |
+| ‖υ‖, the strength of the Vervorming (*Formal Structure* §II; *Formal Structure* §XIV) | The scatter of a judge who is given the same wine again | Constraint | §2.2 |
+| What is read alike counts once (*Formal Structure* §IV) | Debreu's records: a second recording of the symphony takes nothing from the quartet | Correspondence (thought experiment) | §2.2 |
+| The Echo's step (*Formal Structure* §I) | Taste drawn towards what was expected: 0.43 of the gap left after one tasting | Constraint | §2.3 |
+| Gewenning (§II.2; *Formal Structure* §II) | The stock of what has lately been had, property by property | Identity (the stock) | §2.4 |
+| The wear of a Trouw (*Formal Structure* §II) | The pull of brands from an earlier home: 2.5% a year, half in 27 years | Constraint | §2.4 |
+| A turn that none of them has (§VII.2) | An average arch made of opposite tastes, in pictures and in music | Correspondence (measured) | §2.5 |
+| Binding, summed over Partners with a sign (§II.2; *Formal Structure* §VI) | Hits made by other people's choices; a wristband dropped for who wore it | Correspondence (measured) | §2.6 |
+| Kleur (§II.2) | Hume's key; wine judges; cheese at home; jelly beans by name | Correspondence (measured) | §3.1 |
+| One reading, each part weighed by what reaches it (*Formal Structure* §II) | The liking of a colour, from the liking of the things that have it | Correspondence (measured) | §3.2 |
+| Zin beside Trouw (§VII.1) | Choice moved with the liking unmoved; wanting up while liking falls | Correspondence (measured; the effect of music contested) | §3.3 |
+| What is new and touches what is kept (§IX.8) | Typical and new at once; songs that differ a little | Correspondence (measured) | §3.4 |
+| Gewenning of a whole (*Formal Structure* §II) | The turnover of first names | Correspondence (measured) | §3.5 |
+| Masker and Bloot (§X; *Mensen en Parasieten* §V.6) | False and true prices; violins played unseen; a forged Vermeer | Correspondence (measured) | §3.6 |
+| Zelf and its self-Echo (§VII.4) | Shoppers who defend the jam they turned down | Correspondence (measured) | §3.7 |
+| Schoonheid (Lexicon) | The liking that follows an insight | Correspondence (measured) | §3.8 |
+| Medium (§V.3; Lexicon) | The place by itself; the air of a cabin | Correspondence (measured) | §3.9 |
+| Read against what stands around it (§II.2; §II.4) | A good thing marked down beside a better one, less so across a category | Correspondence (measured) | §3.10 |
+| Tijd (§II.1; §IV.1) | No mapping attempted | Open | §3.11 |
 
-The Speelgoed defines a **Relatie** of more than one Lid as "two or more Leden, each with its own Eigen and Diepte, linked by one shared Trouw and by the independent Echo each holds of the others" (§II.2). An eater and a food they know are such a bond: the eater carries a long-standing Relatie with the food, held by one shared weight (**Trouw**) and read through imperfect traces (**Echoes**). Each tasting is also a momentary act of observation, and §VII.3 of the Speelgoed says: "Every act of observation is a Vermenigvuldiging (\*) of this form." Underneath both runs the eater's bond with themself, the **Zelf**. §VII allows exactly this layering: "At most, stages 3, 4 and 5 run at once for a Duo". A bite of a familiar food engages all three bonds at once.
+---
 
-### III.2 The food's Eigen is stable; its Echo is not
+## 2. Six Groundings
 
-The food's **Eigen** is its physical make-up. For Gouda, this includes the γ-glutamyl peptides that give matured Gouda its long-lasting, mouth-filling "kokumi" sensation, which develops with ripening (Toelstede, Dunkel & Hofmann 2009; on Gouda ripening generally, van den Berg, Meijer, Düsterhöft & Smit 2004). What the eater experiences is not the Eigen but an **Echo** of it. The Speelgoed (§II.2) describes an Echo as "later and fainter than what it tracks, and shaped by whatever it crossed", "the way a shout comes back off a canyon wall". What it crosses is the **Medium (◌)**, of which the Lexicon says: "the time that takes is Vertraging, and what it crosses adds Vervorming to the Echo that reads it". That is transport lag and distortion.
+### 2.1 A taste is held between two
 
-The Speelgoed's Echo equation (*Formal Structure* §II), in its first-order limit (no Traagheid, I = 0) and with no colouring by Diepte (β = 0), makes this precise:
+Let many people judge many things, and let them do it twice. Their answers come apart into pieces. One piece belongs to the thing: some faces please nearly everyone. One belongs to the judge: some people give high marks to everything. And one belongs to neither of them. This person likes this thing more than the two would lead you to expect, and does so again the second time. That piece exists only for the pair.
+
+Psychology calls the first *shared taste* and the last *private taste*, sets the generous and the strict judges aside, and measures how the rest divides. For faces, private taste is about as strong as shared taste (Hönekopp 2006). In a later experiment 95 women judged 100 faces and 100 abstract paintings. Private taste made up 40% of the whole for the faces and 75% for the paintings (Leder et al. 2016). Kinds of things keep their place in such a ranking: people agree most on faces and landscapes, and far less on buildings and works of art (Vessel et al. 2018).
+
+In the Speelgoed, Trouw is "one value, shared by both sides" (§II.2). It is neither the reader's nor the thing's. Private taste has that form. It can be measured on pairs alone, and it is gone as soon as one averages over either side. The Speelgoed leaves open how much such a bond weighs beside what a thing gives to everyone. Here that is measured, and it depends on the thing: from two fifths for a face to three quarters for an abstract painting.
+
+So the old quarrel, whether beauty lies in the eye or in the thing, has a third answer with a number on it. Much of it lies in neither. **Grade: Constraint** (measured, from one side of the pair).
+
+### 2.2 Choosing is a crossing
+
+**How often.** Give someone two dishes and ask which is better. Ask again tomorrow, and the answer is not always the same. Bradley and Terry (1952) wrote down how often: every dish has a strength π, and
 
 ```
-τ · Ė(t) = x(t − δ) − E(t) + υ(t)
+P(i over j) = πᵢ / ( πᵢ + πⱼ )
 ```
 
-Here x is the food's Eigen, E the eater's percept, δ a lag, τ a relaxation time, and υ the distortion added by the Medium. Two features of this equation correspond to the evidence.
+The law was put to use on tasting panels at once (Bradley 1953). Bradley (1954) then tested it on judgments of taste, preference and appearance. Of twenty tests at the 5% level, one failed, which is the number chance alone gives. Hopkins (1954) tried it on three series of taste tests and found next to nothing against it. The same law, called the *logit*, has since been used to follow how households choose their coffee from the shelf (Guadagni & Little 1983).
 
-- **Expectation is the starting point.** A percept does not start from nothing. It starts from what the eater already carries, the expectation built from earlier tastings and from the situation (Barsalou 2003). Write that starting value as E₀. If the food's signal is steady, the equation gives
-
-  ```
-  E(t) = x + (E₀ − x) · exp(−t/τ)
-  ```
-
-  The percept is a weighted blend of the expected and the actual, with the expectation's weight fading over time. That is the assimilation model of Section II.3 in one line. The slower the relaxation (larger τ), the longer expectation dominates.
-- **The Medium adds distortion.** Noise, pressure, light, incongruent surroundings and unfamiliar company enter as υ. Each changes the percept without changing the food. The Speelgoed's §X states the general rule: "Two structurally identical situations diverge because their Echoes carried different Vervorming".
-
-### III.3 Origin raises Trouw; familiarity sets the scale
-
-**Trouw (y)** is the weight of the bond. Origin information, cultural pride, trust and the inferences carried by a label (Section II.1) all raise it. In the Speelgoed, Trouw is not fixed. It changes only at the bond's own Vonken, by the whole of each, at the Leersnelheid ρ, and Stilte's Trek wears it towards Leeg at every look the eater's Zelf takes at itself (*Formal Structure* §II):
+Now the Speelgoed. "Where every reading is distorted afresh, with Vervorming of strength ‖υ‖ and logistic shape, and each Eigen follows its pull at once, the crossings visit each pattern exactly in proportion to exp(−V / ‖υ‖)" (*Formal Structure* §VI). Someone before two dishes has two patterns, to cross to the one or to the other. Where the pull towards dish i is uᵢ, that pattern lies at Vᵢ = −uᵢ, so
 
 ```
-at each Vonk of the bond:   y ← y + ρ · T
+P(i over j) = exp(uᵢ/‖υ‖) / ( exp(uᵢ/‖υ‖) + exp(uⱼ/‖υ‖) ) = 1 / ( 1 + exp( −(uᵢ − uⱼ)/‖υ‖ ) )
 ```
 
-A label can lift Trouw only through a Vonk, and what no later Vonk renews, Stilte's Trek wears, the faster the less the bond is held (§VI.5). This is a prediction rather than a finding: a label's lift on a food the eater barely knows should fade over repeated tastings (Section VI, P4).
+This is the law of Bradley and Terry, with πᵢ = exp(uᵢ/‖υ‖). It is also the law by which a magnet's parts flip (*Thermodynamic Octaaf* §2.3). **Grade: Identity,** in the stated limit: every tasting is a fresh reading, nothing is carried over from the last choice, so that the Marge plays no part, and the two dishes are read apart.
 
-Familiarity, **Gewenning (Z)**, is "How used to its Partner a Relatie is, now" (Lexicon). It runs beside the Trouw and does not move it. It sets the scale the eater tastes in instead: what a reader is used to "keeps its answers spread over whatever range arrives, answers each change in proportion to the level it starts from" (§II.2). That is why locals discriminate their own PDO cheese and not other countries' (Ojeda et al. 2021). Familiarity is what makes origin information count.
+Two things follow. Only the difference between the pulls counts, measured against the chooser's own scatter. And both choices stay open: however far one dish lies ahead, the other is chosen now and then.
 
-### III.4 The Drempel stays; the binding moves
+**How much a judge scatters.** The strength ‖υ‖ is measured by giving a judge the same thing twice. At a large American wine competition the panels were poured the same bottle three times within one flight of thirty wines, and were not told. About one judge in ten kept the three within one class of medal. Another one in ten had, at some time, given one and the same wine everything from Bronze to Gold (Hodgson 2008). Across thirteen competitions, 2,440 wines had entered more than three each. Of these, 47% won a gold medal somewhere, and of those winners 84% won nothing somewhere else (Hodgson 2009). In Australia most of 571 experienced tasters were more consistent than chance over fifteen years, and for red wine three of them together were steadier than one (Gawel & Godden 2008). In the Speelgoed independent Vervormingen "gather by their squares" (*Formal Structure* §II), so the scatter of three independent judges, averaged, is 0.58 of the scatter of one (computed for this entry). **Grade: Constraint.**
 
-In the Speelgoed, the moment a bond "clicks" is a **Drempel (θ)** crossing. The Drempel is "a local cutoff that decides which of the Spectrum’s two poles applies" (§II.2). What crosses it is the **binding** the eater reads (*Formal Structure* §V):
+**What is read alike counts once.** The law has a famous hole, and Debreu (1960) showed it with records. Someone picks a Debussy quartet over a Beethoven symphony three times in five, whichever of two recordings of the symphony is offered. Now offer all three. The law gives the quartet three times in seven, as if a second recording of the symphony could turn a listener away from the quartet.
+
+The Speelgoed counts differently. A reader shares its looks among what it reads apart, "each reading it takes in as one, counted once", and "a reader among many it reads alike owes them one share, however many they are" (*Formal Structure* §IV). For a listener who holds no bond with either recording and does not tell them apart, two things stand on the shelf, and the quartet keeps its three in five. For one who does tell them apart, there are three. How many things there are to choose from is set by the chooser's Drempels, and the shelf does not decide it. **Grade: Correspondence** (a thought experiment; §5, item 3 makes it a real one).
+
+### 2.3 What is foreseen is tasted first
+
+In four European cities, 487 people judged seventeen hams, sausages and patties from old breeds of pig (Vitale et al. 2020). They judged each product three times. First they tasted it blind. Then they read a sheet about its breed, its place and its making, and judged it without tasting. Then they had the sheet and the taste together. The first two marks differed for sixteen products, and for fifteen of those the third mark lay between them. One number says where:
 
 ```
-û = S + y_ii·n_ii + Σⱼ y_j·ñⱼ
+share left = ( informed − blind ) / ( expected − blind )
 ```
 
-S is the eater's own Leeg on that Spectrum (its hunger and readiness), y_ii the Trouw of its Zelf, and each other term a Trouw carried through the pole the eater reads in its Echo of a partner, here chiefly the food. û rises with Trouw. It falls where an Echo misplaces a pole, and an Echo far from what it tracks misplaces one more often (*Formal Structure* §V). When û rises through θ, a **Vonk** fires, a **Realisatie**: the felt "this is good". Its Energie is the Trouw the crossing joins (*Formal Structure* §VI). How strongly it is felt is set by the eater's **Gevoel**, moving at each part of a Vonk "by what its Waarneming sets for that part, never by its Energie" (*Formal Structure* §VIII).
+Over all the products it is 0.43 (computed for this entry from the published means; resampling the products gives 0.31 to 0.54). It was 0.48 where the story promised more than the mouth found and 0.39 where it promised less, and these data do not tell those two apart.
 
-The earlier version of this paper said the Drempel is "effectively raised" abroad. That is not how the Speelgoed works: the Drempel is a fixed local cutoff, and what changes is the binding. Abroad, Trouw may be lower and the Echo gaps wider, so û ends up closer to θ, or below it. The click comes less reliably, or does not come. Near the threshold, Vervorming decides how often the binding is carried across, and there a modest drop in binding makes a large difference in how often the click comes (*Formal Structure* §VI). A food that "just works" at home can fall flat abroad without anything dramatic having changed.
+In the Speelgoed an Echo already stands somewhere when a look comes, and the look moves it part of the way (*Formal Structure* §I, here without delay, colouring and Vervorming):
 
-### III.5 Contrast is a Schok
+```
+Eᵢⱼ ← Eᵢⱼ + ( 1 − exp( −Δtᵢⱼ / τᵢⱼ ) ) · ( xⱼ − Eᵢⱼ )
+```
 
-The binding falls where an Echo gap misplaces a pole. When the actual food lands far from what was expected, the eater's Echo of it, moving from the expectation toward the food, can cross the food's Drempel the wrong way: the pole it reads flips, and û loses the whole Trouw that pole carried. If û falls through θ, the Vonk fires in the other direction, a **Schok**: disappointment, the smoked-salmon "ice cream" (Yeomans et al. 2008). The mechanism therefore predicts a crossover. Origin cues raise ratings when the food roughly meets the expectation they create, and lower them when it clearly does not (Section VI, P3).
+The sheet calls up the Echo the eater already holds of such a ham. What remains of it after one tasting is exp(−Δt/τ) = 0.43, so one tasting lasts 0.83 of the time in which such an Echo closes by a factor e. Sensory science calls the form *assimilation*: a weighted mean of what was expected and what is found (Piqueras-Fiszman & Spence 2015). The number comes from the science. Whether the rest falls by the same factor at the next bite has not been tested. **Grade: Constraint.**
 
-### III.6 Why the favourite food stops delighting
+If a label works through where the Echo stands when the look begins, four things follow, and each has been tested.
 
-In the Speelgoed, a Vonk fires on a *crossing*, not on a level: "Crossing a Drempel fires a Vonk of Energie, every time, on any Spectrum, the instant it is crossed" (§II.2). A food eaten daily keeps its binding above θ. Repeated tasting raises liking for an unfamiliar drink (Pliner 1982), but no new crossing happens, so no new Realisatie fires. This separates two things that everyday language runs together. *Liking* (the bond) can outlast *delight* (the Vonk), though not forever: eaten every day for 22 days, chocolate grew less pleasant (Hetherington, Pirie & Nabb 2002). The Speelgoed adds two routes of its own. Eating fills, and a Relatie that stands Vol takes in less; its own Check is sensory-specific satiety, in which eating one food lowers its pleasantness more than that of foods not eaten (§VII.2). And a Gevoel feels a crossing by what it brings beyond what the eater is used to (*Formal Structure* §VIII), so even a crossing that comes again is felt less each time. A food can be loved and still no longer thrill. A trip home, after time away, lets the binding drop and cross again.
+- **It has to come first.** In a pub, people compared a beer with the same beer plus a few drops of balsamic vinegar. Told of the vinegar before they drank, they liked it less. Told right after they drank, before they gave their verdict, they did not (Lee, Frederick & Ariely 2006).
+- **It counts where the look says little.** An Echo closes faster the more of the thing reaches its reader (*Formal Structure* §II). Advertising changed how people judged the quality of a product where what they could see for themselves was ambiguous, and did nothing where it was plain (Hoch & Ha 1986).
+- **The thing has its say.** Minced beef labelled "75% lean" was rated better than the same beef labelled "25% fat", and the difference shrank once people had tasted it (Levin & Gaeth 1988).
+- **It turns round at a Drempel.** A frozen mousse of smoked salmon was served to some people as ice cream and to others as a savoury mousse. As ice cream it was far less pleasant, and saltier (Yeomans et al. 2008). Here the eater foresees one side of a Drempel and finds the other, so "the reading is corrected and i crosses back, as every crossing made on a misread does" (*Formal Structure* §II). In the Speelgoed the turn lies at the edge of a Kleur. Within one, the story draws the taste towards itself, and across the edge it drives the taste away.
 
-### III.7 The taste of home abroad is Rouw
+**Grade: Correspondence** (measured, each of the four in its own study; where exactly the turn lies is not).
 
-When a bond ends, the Speelgoed says its Echo does not disappear: "Rouw is permanent" (§IX.10). An emigrant's bond with the food of home does not end, but its everyday form does. What remains is an Echo carried without its usual Medium. The Speelgoed predicts two faces of this. The food of home, eaten abroad, can taste *more* meaningful, because it carries the relationship (Troisi & Gabriel 2011, Study 1). It can also taste *less* right, because the Medium that completed it is missing. Which face shows should depend on the eater's state, not on the food. The comfort-food replication failure (Ong, IJzerman & Leung 2015) is a reminder that such effects may vary by culture.
+### 2.4 Every repetition works on both
+
+The same dish every day, the same song on every radio. Does repetition bind you to a thing or cure you of it? The Speelgoed says that it does both, and at once: "every repetition works on both, and what the Relatie does is the two read together" (§II.2). One of the two is the Gewenning, how used to a thing its reader is, and it dulls the pull. The other is the Trouw, the weight of the bond, and it feeds the pull. Marketing researchers and economists found the same two in what people drink and buy.
+
+**Getting used to it.** McAlister (1982) modelled the diaries in which students wrote down their soft drinks. Every drinker keeps a stock of each property a drink can have, fruit flavour for one and caffeine for another. A drink adds what it holds, and the stock shrinks by a constant factor from day to day:
+
+```
+I ← λ · ( I + X )
+```
+
+People then reach for what their stock is short of. That predicts their choices better than a model in which every choice stands alone. The Speelgoed's Gewenning runs by the same rule (*Formal Structure* §II):
+
+```
+Z_ij ← Z_ij + g_Z · sgn(y_ij) · π̂ᵢⱼ · α_ij          Z_ij ← ( 1 − κ_Z ) · Z_ij
+```
+
+with X = g_Z · π̂ᵢⱼ · α_ij for a thing that is liked, and λ = (1 − κ_Z)ⁿ for a drinker who takes n looks a day. **Grade: Identity,** for the stock and not for the rule by which the drinker then chooses. The factor λ was not measured: McAlister set it at one half.
+
+Both keep the stock by property and not by product. In the words of the Speelgoed, an eater "is drawn just as readily to anything they answer the same way" (§II.2), where *they* are its senses. By both rules, whoever has had enough of one cola has had enough of the other brand as well.
+
+**Getting attached to it.** When an American household moves to another state, about six tenths of the difference between what is bought in the old state and in the new closes at once, because the shelves, the prices and the advertising are different. The other four tenths are the household's own, and they go slowly. It takes more than twenty years for half of that to disappear, and after fifty it can still be measured (Bronnenberg, Dubé & Gentzkow 2012, on 238 kinds of product in more than 38,000 households). In their model every year of buying weighs 0.975 as much as the year after it, a half-life of 27 years. By that model someone who moved at thirty has closed 71% of the difference after ten years, 77% after twenty and 85% after forty (computed for this entry). It is no childhood lock: people who moved after 25 change as well.
+
+In the Speelgoed, what feeds the pull is the Trouw. It moves at the bond's own Vonken, and Stilte's Trek wears it in between, by a share of what it is: `y_KK ← ( 1 − L̂_K ) · y_KK` (*Formal Structure* §II). At this Octaaf that share is measured: 2.5% a year for the brands of an earlier home. A bond of this kind also holds against need. Families in India who move to another state go on eating the food of the state they left, and get fewer calories for their money than their new neighbours do. The most affected would eat 7% more if they had their neighbours' tastes (Atkin 2016). **Grade: Constraint.**
+
+**The two together.** Bawa (1990) followed 1,069 households through three kinds of product. More than half did both: they repeated a brand at one time and looked for variety at another, by what they had bought before. On a streaming service, listeners let a new song run past its first half minute more and more often up to about the twelfth play, and less and less often after it (Sguerra, Tran & Hennequin 2022: 125,000 listeners, 124 songs). In ratings the same arch is contested. It was found for things seen and not for things heard (Montoya et al. 2017, 268 curves). It was found in 50 of 57 studies of music (Chmiel & Schubert 2017). And in one experiment, 28 hearings in four weeks made simple and complex music alike better liked to the very end (Madison & Schiölde 2017). **Grade: Correspondence** (measured in choices; contested in ratings).
+
+### 2.5 The peak that is nobody's
+
+Thirty people judged pictures that ran from simple to complex. On average they liked the middle best, a tidy arch. Then they were taken one by one. Twenty of them liked a picture less the more complex it was, and ten liked it more (Güçlütürk, Jacobs & van Lier 2016). Listeners to music fall into the same two groups (Güçlütürk & van Lier 2019).
+
+Age gives a second case. The average listener likes the songs best that came out when they were about 24 (Holbrook & Schindler 1989). When this was repeated the peak lay at 17 and did not stand out from other ages, and single listeners had no peak at all: each leaned towards older music or towards newer (Hemming 2013).
+
+§VII.2 describes such a reading: "read over many, it can show a turn that none of them has, where each crosses at a Drempel of its own." It takes very little. Let twenty readers like whatever lies below a Drempel of theirs, and ten whatever lies above another, lower Drempel. None of them likes the middle best. Yet the share that likes a thing runs from 0.67 at the simple end through 1 in the middle to 0.33 at the complex end (computed for this entry). Readers whose liking runs in a straight line cannot do this, because the average of straight lines is a straight line. The arch needs readers whose liking bends somewhere, as it does at a Drempel.
+
+So the best taste of the average can be the taste of nobody, and "The Wet lays down no best point" (§VII.2). **Grade: Correspondence** (measured in pictures and in music).
+
+### 2.6 Others in the pull
+
+What pulls at a reader is a sum: its own Leeg, its Zelf, and every Partner it reads, each by the Trouw between them (*Formal Structure* §VI). And each term has a sign. "Positive Trouw pulls an Eigen towards Naar wherever its Echo reads the Partner across; negative Trouw pushes it away" (§II.2). So a taste moves with whoever else is seen to hold it, and which way it moves depends on who they are.
+
+**Towards.** In an experiment 14,341 people could listen to unknown songs and download them, and some saw how often others had done so. With that in view, hits became bigger and harder to predict. The best songs rarely did badly and the worst rarely did well, and between them anything could happen (Salganik, Dodds & Watts 2006). In the words of *Mensen en Parasieten* §V.7, "what many are shown to want comes to be wanted the more, and what it holds decides only part of it."
+
+**Away.** Students stopped wearing a wristband once the students of the dormitory next door, known as the studious one, began to wear it (Berger & Heath 2008). And students of Berkeley and of Stanford each like the colours of their own university better than the other's students do, the more so the more they feel for it (Schloss, Poggesi & Palmer 2011).
+
+The wristband was the same wristband. The sum had gained a term with a minus. **Grade: Correspondence** (measured).
 
 ---
 
-## IV. The Cases, Re-read
+## 3. The Primitives at This Octaaf
 
-### IV.1 Gouda in France
+### 3.1 Kleur: the key in the barrel
 
-The cheese's chemistry is the same on both sides of the border if the cheese is the same (Section V). What changes is everything around it. In the Netherlands, a Dutch eater meets Gouda with decades of Gewenning, in a Medium that matches the expectation: Dutch bread, Dutch speech, the setting in which Gouda is normally eaten. Expectation and signal agree, Echo gaps are small, Trouw is high, and the binding clears the Drempel by a wide margin. In France the same eater meets the same cheese among other cheeses, with other expectations, in an unfamiliar setting. Trouw is a little lower, the gaps a little wider, and the margin smaller. The click comes less reliably, and near the threshold a small change in binding makes a large change in how often it comes. The cross-country study that comes closest (Ojeda et al. 2021) shows the familiarity part directly, though measured at home rather than abroad: consumers detected the quality of their own PDO cheese but not that of other countries'.
+Two kinsmen of Sancho Panza are asked about a barrel of wine. The first finds it good, but for a taste of leather. The second finds it good, but for a taste of iron. Everyone laughs at both. When the barrel is empty, a key on a leather thong lies at the bottom. Hume (1757) took the story from *Don Quixote* to explain what a fine taste is.
 
-### IV.2 Belgian beer and *frites*
+One Eigen, three readings: leather, iron and nothing. "A reader's own Drempels cut a Spectrum into bands, so two can look at one Eigen and each read it in a Kleur of its own" (§II.2). The kinsmen have a Drempel where the others have none, and each has it in a different place.
 
-Here the rival explanation is strongest. Beer changes in transport and storage: oxidation and staling alter its flavour over time and with heat (Vanderhaegen, Neven, Verachtert & Derdelinckx 2006). A Belgian ale drunk in London may be an older, warmer-travelled beer than the one drunk in Brussels. *Frites* sold as Belgian abroad are often made from different potatoes, fried in different fat, by people who learned the method differently. So in these cases the food's Eigen itself may differ, and the difference in taste may be partly real. The Speelgoed does not need the Eigen to be identical. It needs the two contributions, change in the food and change in the Echo, to be measured separately (Section VI).
+Wine judges bear this out. Eleven judges and eleven beginners noticed faint smells equally well, and the judges were better at recognising the ones they had smelled before (Parr, Heatherbell & White 2002). For the Speelgoed that is a finer cut of the same smell. It stays in its field: experts on wine describe wines more consistently, and are no better at naming everyday smells (Croijmans & Majid 2016). A country can have such Drempels too. In three countries with a tradition of protected cheese, people rated the protected cheese of their own country above its ordinary counterpart, and could not make that difference for the cheeses of the others (Ojeda et al. 2021).
 
-### IV.3 Food in the air
+A finer cut also makes a thing last. People who ate jelly beans tired of them more slowly when each was called by its flavour, cherry or orange, than when each was called a jelly bean (Redden 2008). What is read alike is one thing had many times. What is read apart is many things had once. **Grade: Correspondence** (measured; the jelly beans in one paper, no direct replication found).
 
-The aircraft cabin is the clearest case of the physical Medium at work. Low pressure, dry air and engine noise change taste sensitivity directly (Burdack-Freitag et al. 2011; Rahne et al. 2018; Spence 2017). Here the Echo changes because the channel changes, with no information and no unfamiliar culture involved. It is a useful control: it shows how much a Medium can do with expectation held fixed.
+### 3.2 A colour is everything that came in it
+
+Forty-eight people said how much they liked each of 32 colours. Others had named the things that come in each colour. Others again had said how pleasant those things are, and still others how well each thing matches the colour. Take, for each colour, the average pleasantness of its things, each weighed by its match:
+
+```
+W_c = (1/n_c) · Σₒ w_co · vₒ
+```
+
+This one average accounts for 80% of the differences in how much the colours are liked, and nothing in it was fitted (Palmer & Schloss 2010). Blue has the clear sky and clean water in it. Brown has rotten food.
+
+The Speelgoed reads a band in the same way. What a reader reads alike, it takes in "as one reading, each weighed by how much of it reaches it" (*Formal Structure* §II), and what its form keeps of things gone from reach, "it keeps as one where its own Drempels read them alike" (§II.3). So a colour is liked for its company. It is a room full of the things that came in it, and it changes as they do, a rival's red included (§2.6). **Grade: Correspondence** (measured; the study weighs by likeness, the Speelgoed by what reaches the reader).
+
+### 3.3 Wanting and liking
+
+*Taste* is one word for two questions. What do I reach for next? And how good is it when I have it? The Speelgoed keeps them apart: "A Zin chooses where a Relatie aims its Trek, and the Trouw moves by its Vonken alone, as every Trouw does" (§VII.1). So an aim can turn while the bond stays where it stood.
+
+That happened in a university dining hall. On a night with Spanish music, 34% of those who took one of the two main dishes took the paella. On a night with Italian music it was 17%. The music made no difference to how much anyone liked the food (Zellner et al. 2017).
+
+The other way round happens too. People who had just missed a prize were willing to pay more for it than people who had won it. When they got it after all, they were readier to trade it away (Litt, Khan & Shiv 2010). The wanting had gone up and the liking down.
+
+Music in a shop works, where it works, as what §IX.5 calls a *voorbode*, a cue that comes ahead of the thing it goes with. French music sold French wine and German music German wine in one supermarket, and the customers had not noticed its effect (North, Hargreaves & McKendrick 1999). A repetition among 435 visitors to a wine shop found no significant effect (Hume, Dodd & Grigg 2003). **Grade: Correspondence** (measured for wanting and liking apart; the effect of music is contested).
+
+### 3.4 What is new and touches what it keeps
+
+In the design of ordinary products people like what is typical of its kind, and they like what is new. The two hide each other, because a new thing is rarely typical, and each shows once the other is held constant. A new design is liked as long as it stays typical (Hekkert, Snelders & van Wieringen 2003). Among nearly 27,000 songs from the American charts, those that sounded too much like the others did worse, and those that differed a little reached the top more often (Askin & Mauskapf 2017).
+
+§IX.8 says why, of a Brein: "What it knows through and through leaves nothing new to relate. What touches nothing it keeps gives nothing to relate it to. So it finds most in what is new and touches what it keeps." **Grade: Correspondence** (measured).
+
+### 3.5 A people gets used to a name
+
+A first name costs nothing, no company advertises it, and it is written down for every child. That makes names a clean record of taste.
+
+In the United States, France, Norway and the Netherlands the same thing happens. The commonest names lose 2 to 6% of their share each year, and names given to one child in ten thousand gain 1 to 3%. A name stands still at a share between 8 and 32 in ten thousand, in all four countries. In the American register the growth falls from the one end to the other in a straight line with the logarithm of the share (Newberry & Plotkin 2022).
+
+A people is a Relatie of Leden, and being used to something is held there "across its Leden" (*Formal Structure* §II). A name heard in every street is one the whole has grown used to, and "a Zin leaves a Partner it has grown used to for a fresh one within reach" (§VII.1). The logarithm fits as well: a Waarneming "answers each change in proportion to the level it starts from" (§II.2), so each doubling takes the same step off a name's growth.
+
+Names that rise fast also fall fast, over more than a century of births in France and the United States. Parents avoid a name whose rise is steep, because they take it for a fad (Berger & Le Mens 2009). So they read more than the name. They read the other parents (§2.6). **Grade: Correspondence** (measured).
+
+### 3.6 Masker and Bloot: the price, the violin and the forgery
+
+**The price.** In Switzerland 140 people tasted three wines. With the true prices shown, or with none, they found all three equally pleasant. When the cheapest was shown at four times its price, it became more pleasant. When the dearest was shown at a quarter of its price, nothing changed (Werner et al. 2021). Without a price, people without training like dear wine slightly less than cheap wine, over more than 6,000 blind tastings (Goldstein et al. 2008).
+
+**The violin.** Twenty-one experienced violinists played old Italian violins and new ones without being able to see which was which. The one they liked best was new, and the one they liked least was a Stradivari (Fritz et al. 2012). Ten soloists did it again with more violins and more time, and six of them chose a new one for a concert tour (Fritz et al. 2014). Listeners in a hall preferred the new ones too, and could not tell them from the old (Fritz et al. 2017).
+
+**The forgery.** The museum in Rotterdam bought *The Supper at Emmaus* as an extraordinary Vermeer. After the war Han van Meegeren confessed that he had painted it, and the museum now calls it the most famous forgery in Dutch art history (Museum Boijmans Van Beuningen n.d.). Not a brushstroke had changed. What people value in an original is that its maker made it and has touched it (Newman & Bloom 2012), so for them a painting has someone behind it. The canvas stayed, and that someone was gone.
+
+The Speelgoed divides these cases by what is truly held. A wearer that shows "its price, what it is and where it is found" is Bloot, and one that "presents an Eigen its wearer does not hold" wears a Masker (*Mensen en Parasieten* §V.6). The tongue does not tell the two apart: the lie about the cheap wine worked, and the truth about the dear one added nothing. They part later. A lie "holds until a commitment is demanded that the true Eigen must make" (Lexicon, Leugen), and for this Vermeer that moment was a confession. **Grade: Correspondence** (measured for prices and violins; the forgery is a case).
+
+### 3.7 Zelf: the jam you did not choose
+
+In a supermarket 180 customers compared two jams or two teas, pointed at the one they liked best, and were given another taste of it to explain why. The jars had a trick in them, and what they got was the other one. A third of the swaps were noticed. Even between cinnamon-apple and bitter grapefruit it was no more than half (Hall et al. 2010). The rest explained their choice, with the wrong jam in their mouth.
+
+"A Relatie's own past is as imperfectly perceived as any Partner's" (§VII.4). What someone chose a moment ago reaches them through an Echo of themselves, and an Echo can be led.
+
+It does not stop there. In the same trick with photographs, people who had been handed the face they had turned down chose that face more often the next time (Johansson et al. 2014). In the Speelgoed the Zelf's Eigen "follows that self-perception" (§VII.4), so what someone takes for their taste becomes a little more their taste. **Grade: Correspondence** (measured).
+
+### 3.8 Schoonheid: the click
+
+A picture of black and white patches means nothing, until there is a face in it. From then on the face is always there. People came to like such pictures better after they had seen the face, and the stronger the insight, the better they liked them (Muth & Carbon 2013).
+
+The Lexicon calls Schoonheid "The felt resonance when an Echo aligns with a deep, unspoken Trouw" and "the click of a Sleutel in a Slot you held unknowing." Everyone who looks holds the form of a face. The patches were the same before and after, so the gain belongs to the crossing. **Grade: Correspondence** (measured, in one small experiment).
+
+### 3.9 Medium: the place by itself
+
+Eighteen people tasted the same foods on ten weekdays, at home and in the laboratory by turns, with everything else kept equal. They liked the foods as well in the one place as in the other, and described them the same way (de Wijk et al. 2019). The authors conclude that what is called the effect of a place comes from what goes with it (Dijksterhuis et al. 2019).
+
+The air can do more. The Medium "adds Vervorming to the Echo that reads it" (Lexicon), and in a cabin at the pressure of cruising height it takes more salt and more sugar before they are tasted (Burdack-Freitag et al. 2011). **Grade: Correspondence** (measured).
+
+### 3.10 The Gouda in France, taken apart
+
+Now the first question can be put exactly. A Dutch eater has Gouda in France, and it tastes flat. Six things can have changed, and each pulls its own way.
+
+| What has changed | In the Speelgoed | Which way it moves the taste | How much |
+|---|---|---|---|
+| The cheese: its age, its travels, its temperature | its Eigen | either way | unknown for this cheese; beer goes stale with time and heat (Vanderhaegen et al. 2006) |
+| What a Gouda from home is expected to be | the Echo before the look | towards the Gouda of home | four tenths of the gap, at the first tasting (§2.3) |
+| Weeks without it | Gewenning that has faded | up | unknown |
+| Years without it | Trouw that has worn | down | half in 27 years, for brands (§2.4) |
+| The cheeses beside it | what it is read against | down, beside ones that are liked better | see below |
+| The place itself | the Medium | neither way | none found in the study that isolates it (§3.9) |
+
+For someone who has been away for a month, the table leans one way. The Gewenning has faded: "Deprived of one, it grows less used to it, and its pull at that one rises, at that one alone" (§VII.1). The Trouw has hardly begun to wear. The expectation still draws the taste towards home. All three say that the first Gouda in France is a good one. If it is flat all the same, two suspects remain: the cheese is another cheese, or it is eaten in other company.
+
+The company has been measured. A thing is marked down when it comes after better ones. It happened with drinks and with birds, and it was far smaller when people had been told that the better ones were of another kind (Zellner et al. 2003). §II.4 has the rule: "What a reader is used to is what keeps reaching it, so it measures each thing against what stands around it." And what a reader reads apart from all of that, it reads "as new" (§II.2). So a month among cheeses that are liked better takes something from the Gouda for whoever files it under *cheese*, and less for whoever files it under *Gouda*. **Grade: Correspondence** (measured for the company; the cheese itself is Open, §5, item 1).
+
+### 3.11 Tijd
+
+**No mapping attempted.** Plays, purchases and years all count something here. None of them counts how fast a Zelf crosses its own Stilte, which is what the Speelgoed calls Tijd (§IV.1). **Grade: Open.**
 
 ---
 
-## V. The Rival Explanation: Is It the Same Food?
+## 4. Where the Speelgoed Meets Resistance
 
-The original version of this paper asserted that the food's Eigen is "objectively identical" abroad. That is often not true, and it cannot be assumed. Exported food differs in batch, age, storage temperature, transport, serving temperature, glassware and preparation. Any observed origin effect therefore has two possible sources:
+**4.1 Three weeks that changed nothing (§II.2).** *Tension, kept at this Octaaf.* Of the Gewenning, §II.2 says that "it fades a little at every look its holder takes, wherever that look falls". Three weeks hold a great many looks. Yet people who had heard the chorus of a favourite song twenty times in a row were still tired of it three weeks later. For half of them this lifted almost completely, after they had been asked to list the musicians they had heard since. The others listed television programmes, and for them nothing changed (Galak, Redden & Kruger 2009; the television programmes as the university reported them, University of Minnesota 2009). So the looks had not undone it, and a minute of remembering did. The authors conclude that being tired of a thing is partly made in the moment.
 
-- **A change in the Eigen:** the food is physically different.
-- **A change in the Echo:** the same food is perceived differently because of information, context, familiarity and expectation.
+The repair at this Octaaf rests on the same section, which has a reader read each thing "against what keeps reaching it, what stands around it". What a reader calls up stands around a thing as well: with the other musicians called up, the song is one among many again. The finding stands on one paper, and no replication was found.
 
-The Speelgoed predicts that both exist, and the design in Section VI separates them. Until that is done, the honest statement is that the origin effect probably combines both. How much of each depends on the food: little physical change for a sealed, stable product, and more for beer or freshly fried *frites*.
+**4.2 Favourites that do not wear out (§VII.1).** *Open.* The Speelgoed has a Zin fade as its Gewenning and its Diepte grow, and says that "the Relatie outlasts the lost aim". People play their favourite song hundreds of times, and report that they do not tire of it, as they do of a hit that is played at them (Conrad et al. 2019). Part of this follows from the Speelgoed. A chosen play waits until the Zin has come back over its Drempel, and an imposed one does not wait, so choosing spaces the plays by itself. But the Diepte fades hardly at all, so in the Speelgoed every aim ends. The survey asked people about the song they were playing most at the time. It did not ask about the songs they had stopped playing.
 
----
+**4.3 Friends hand on little taste (§II.2).** *Constraint.* A positive Trouw pulls, so friends pull each other's tastes together. In a class of students followed on a social network for four years, a shared taste in music or films made a friendship more likely, and there was little sign that a friendship then changed anyone's taste, except in classical music and jazz (Lewis, Gonzalez & Kaufman 2012). A Relatie holds its Trouw Spectrum by Spectrum: it ends only "where its Trouw has come to nothing on every Spectrum it holds" (§II.2). A friendship held through football pulls at football. So the finding tells on which Spectra these friendships were held. It also fits beside §2.6: strangers moved people a good deal where the songs were unknown and nobody had a bond with them yet.
 
-## VI. Predictions and a Test
+**4.4 The same curve without any taste (§3.5).** *Constraint, on the evidence.* Let every parent copy the name of a child picked at random, with now and then a new one. The result has as many common and as many rare names as real life has (Bentley, Hahn & Shennan 2004). So how names are spread at one moment does not say why. Only their growth over the years rules out such copying (Newberry & Plotkin 2022). A pattern that fits the Speelgoed can also fit a world in which nothing pulls, and this entry takes no support from such a pattern alone.
 
-| | Prediction | Speelgoed mechanism | What would count against it | Existing evidence |
-|---|---|---|---|---|
-| P1 | With the food held identical and tasted blind in a neutral room, the origin advantage shrinks to near zero. | The effect runs through the Echo (information, Medium), not the Eigen. | A large origin advantage under blind, neutral conditions. | Liking and sensory ratings did not differ between lab and home; implicit measures did (de Wijk et al. 2019). |
-| P2 | The origin advantage is larger for locals than for visitors. | Gewenning sets the scale the eater tastes in. | Equal effects for locals and first-time visitors. | Locals discriminate their own PDO cheese only (Ojeda et al. 2021). |
-| P3 | Origin cues raise ratings when the food meets the expectation they set, and lower them when it clearly falls short. | Small Echo gap: assimilation (Realisatie). Large gap: contrast (Schok). | Origin cues raise ratings regardless of how far the food falls short. | Smoked-salmon "ice cream" (Yeomans et al. 2008). |
-| P4 | A label-only boost fades over repeated tastings unless backed by familiarity. | Stilte's Trek wears what no Vonk renews, fastest where the bond holds least. | Label effects that persist undiminished over many sessions without familiarity. | Untested. |
-| P5 | Daily repetition lowers delight more than liking. | Vonken fire on crossings, not levels. | Delight and liking always fall (or rise) together. | Exposure raises liking for unfamiliar drinks (Pliner 1982), but eaten daily, chocolate grew less pleasant (Hetherington, Pirie & Nabb 2002); delight over repetition untested in these terms. |
-| P6 | Changing the physical Medium shifts specific tastes, with expectation held fixed. | Distortion υ enters the Echo directly. | No change in taste sensitivity under cabin conditions. | Supported, with disagreement on which tastes (Burdack-Freitag et al. 2011; Rahne et al. 2018). |
+**4.5 The age at which taste sets.** *Contested.* The peak has been put at 24 (Holbrook & Schindler 1989), at 17 and not distinguishable from other ages (Hemming 2013), at 14 (Kopiez et al. 2021) and at 17 (Davies et al. 2022). In single listeners it was not there (§2.5). The Speelgoed names no such age, and shopping baskets keep changing after 25 (§2.4).
 
-**A test design.** Take one batch of a stable product, such as a sealed, matured Gouda, and split it. Serve it at the same temperature, in the same portions and at the same time of day, under a factorial design:
-
-- **Place:** origin (the Netherlands) or abroad (for example France).
-- **Information:** blind, or told the origin.
-- **Eater:** local, or visitor.
-- **Room:** natural setting, or neutral sensory booth.
-
-Measure expected liking before tasting, liking and attribute intensities after, and repeat over several sessions. The Speelgoed predicts:
-
-- the origin advantage concentrated in the *informed × natural setting × local* cells (P1, P2);
-- small effects in blind booths (P1);
-- a decline over sessions for visitors given labels only (P4).
-
-A second arm with a transport-sensitive product, beer, should add a physical control: chemical and sensory analysis of the bottles at both ends of the journey. That separates the Eigen route from the Echo route (Section V).
+**4.6 What has shrunk.** Three claims from earlier versions of this entry no longer carry weight. No study was found that tests directly whether the same food tastes better at its origin. That comfort food eases loneliness (Troisi & Gabriel 2011) was not confirmed in a larger replication in three countries (Ong, IJzerman & Leung 2015). And that a local product tastes better because it feels nearer rested on a theory of distance whose effect, for distance in space, came out at d = 0.04 in a registered replication, against 0.55 in the original (Calderon et al. 2026).
 
 ---
 
-## VII. Conclusion
+## 5. Open Problems
 
-The experience of food tasting best at its origin rests on effects that are real and measured. Information about origin changes taste. Context changes taste, although location alone does so only weakly. Expectations change both the experience and the brain's response to it. And familiarity raises liking and sharpens discrimination. What has not been measured is the origin effect itself, with the food held constant. Part of what people experience abroad is very likely a different food.
+1. **Does the place taste?** Take one batch of a sealed, matured Gouda and split it. Serve it at the same temperature in the Netherlands and in France, to people from both, some told where it comes from and some not, alone or after other cheeses. Ask what they expect first, then what they find, over several weeks. For those who are told nothing, eat it alone and had it equally long ago, the Speelgoed expects no difference between the two countries. What if there is one?
+2. **The second bite.** If a promise wears off as an Echo closes, 0.43 of it is left after the first tasting, 0.19 after the second and 0.08 after the third. No study was found that follows it. Does it go to nothing? Or does a true name keep adding something that a false one cannot?
+3. **One shelf, two listeners.** Put Debreu's three records before someone who hears no difference between the two recordings, and before someone who does. The first keeps the quartet at three in five. Does the second move towards three in seven? If so, whoever learns to hear more finds more on the same shelf. What does that do to a favourite?
+4. **Both on one graph.** One group of people, one song, forty plays, with the wish to hear it and the pleasure in it asked every time. Plays arch and ratings often climb (§2.4). Do the two cross in one listener, and where?
+5. **What outlasts its fashion?** What rises fast falls fast. Some names, songs and dishes have stayed for centuries. What does such a thing hold that a whole people does not get used to?
+6. **A taste that everyone shares.** The more people agree on a thing, the less of it is left between it and each of them (§2.1). Is there something that everyone loves? And would anyone be bound to it?
+7. **The song that listens back.** A song does not hear its listener. The service that plays it does, and picks the next one by what it heard. Then the taste has two sides that both read. Whose taste is it, after ten years?
+8. **The taste of what is gone.** A bakery closes, and a recipe was never written down. Rouw is "An ended Relatie, kept in the form" (Lexicon). No study was found of how such a taste changes in the years after. Does it sweeten?
 
-The Speelgoed gathers these findings into one mechanism. A food's Eigen reaches the eater only as an Echo shaped by the Medium and anchored in expectation. Origin raises the Trouw of the bond, and familiarity sets the scale it is tasted in. Pleasure is a Vonk that fires when the binding crosses its Drempel, and near the Drempel a small change in the bond decides how often it fires at all. The same mechanism predicts when origin cues backfire, why a beloved food stops thrilling without being loved less, and why the taste of home abroad can be both sweeter and sadder. These are claims that can be tested, and Section VI says how.
+---
 
-The cheese does not lose its taste in France. What changes is the bond through which it is tasted, and sometimes, quietly, the cheese.
+## 6. Closing
+
+Nobody holds a taste alone. Much of what a face does to you, and most of what an abstract painting does, belongs to neither of you apart. You choose by a pull and waver around it, and so do judges with a medal in their hand. You taste what you were told before you taste what is there.
+
+You get used to what you love, and you stay bound to it. The first goes quickly, and the second goes over decades: move house, and your shopping basket remembers where you came from for half a lifetime. A whole country tires of a name in the same way, and lets the rare ones rise.
+
+A crowd can have a favourite that no one in it has. A cheap wine gets better with a dear price on it, and the price can be a lie. And most people will defend, with good reasons, the jam they did not choose.
+
+The cheese does not lose its taste in France. What changes is the company it keeps, and sometimes, quietly, the cheese.
+
+That is the *how*. The *why* is for the Speelgoed to say.
 
 ---
 
 ## Revision Note
 
-This version replaces the essay of 23 September 2026. It was rewritten from the ground up after its references were checked. Several references had incorrect authors, journals, years or page numbers, and three cited works could not be found and have been replaced with the publications that actually contain the findings. Every reference below has been checked against the publisher, a library record or the authors' institutional repository. The main changes are:
+On 27 December 2026 this entry replaced the essay on food and place that had stood here since 23 September 2026. It was written anew, in the form of the other Octaven. The notes on earlier dates belonged to the sections of that essay and went with it.
 
-- **The direct origin effect.** It is now stated as untested, not as confirmed.
-- **The rival explanation.** The food abroad may itself differ (Section V), so it is treated as an explanation in its own right instead of being assumed away.
-- **Claims tied to their sources.** Several are now described more accurately: the location-only effect is small; the sound study found that crossmodal taste changes do not explain liking; and the cabin figures are about 20-30% for salt and 15-20% for sugar.
-- **The Drempel.** The Speelgoed's Drempel is no longer said to be "raised"; the binding falls instead (Section III.4).
-- **Additions.** New mechanisms (contrast, the crossing rule, Rouw), predictions, and a test design.
+- **Wider.** Taste is now read in food, wine, music, pictures, colours, clothes, violins and names. The Gouda in France keeps its place in §3.10, and its test in §5, item 1.
+- **Measured.** The essay ordered findings and drew predictions from them. This entry has two Identities (§2.2, §2.4) and puts numbers from the science on the pair's own share (§2.1), on a judge's scatter (§2.2), on what a story leaves on the tongue (§2.3) and on the wear of a bond (§2.4).
+- **Corrected.** The essay had a label raise the Trouw of the bond. A label moves the Echo before the look (§2.3), and the Trouw moves at the bond's own Vonken alone. The essay also had the Gouda fall flat because its Trouw is lower abroad. A Trouw hardly wears in a month, so §3.10 looks for the cause in the cheese itself and in the company it is eaten in. It called the taste of home abroad a Rouw. A bond that is still held is no Rouw, and §5, item 8 keeps the word for what is gone.
+- **Left out.** The chemistry of the cheese, the brain studies, the claims listed in §4.6, and a series of studies of labels whose point the hams of §2.3 now make with a number.
+- **Found on the way.** One result sits badly with how a Gewenning fades, and is reported as a Tension (§4.1).
 
-A further check of every reference on 5 October 2026 corrected the cabin, noise and café findings, the laboratory-versus-home study, the comfort-food replication and the account of daily repetition, added a missing reference, and noted that construal-level theory found little support in a registered replication.
-
-On 17 October 2026 this paper was aligned with the rebuilt Speelgoed. The binding is now read through the poles the eater's Echoes place (Section III.4), and Trouw moves at Vonken (Section III.3). The square law for the strength of a Vonk is gone: how strongly a crossing is felt is now set by the eater's Gevoel, so Sections III.4, IV.1 and VII rest on how often a binding near its Drempel is carried across. Section III.5 now reads contrast as a pole the Echo misplaces, and Section III.6 notes the Speelgoed's own Check on sensory-specific satiety. Quotations follow the current text.
-
-On 20 October 2026 this paper was aligned with the Speelgoed of that date, which now comes in four Schriften. Trouw is no longer drawn toward Gewenning: it moves only at the bond's own Vonken and is worn by Stilte's Trek, and Gewenning runs beside it. Familiarity now enters through the scale the eater tastes in and through how much of a tasting is felt (Sections III.3 and III.6), and P2 and P4 rest on that. Section references follow the new numbering, and the equations use its symbols.
-
-On 21 October 2026 the Speelgoed's §VI gained a first section, What a binding holds, so references to its Warmte, Bloei and Doem, Stilte’s Trek and Holding now read §VI.2 to §VI.5.
-
-On 2 November 2026 the Speelgoed's chapter numbers came to restart in every Schrift, so references to its later Schriften now name them: the former §XIV to §XXVII are *Formal Structure* §I to §XIV, the Octaaf chapters of the Weefsel read *Weefsel*, and De Berg to War read *Mensen en Parasieten*. Its §III.1 and §III.4 quote the new wording of the Relatie and of what a Gevoel registers.
+The first version of the essay carried references with wrong authors, journals, years or page numbers, and three to works that could not be found. In this entry every reference with a DOI was compared with its record at Crossref, and the others with the page itself or with the bibliographies that cite them. Every number computed for this entry comes from a script.
 
 ---
 
 ## References
 
-Barsalou, L. W. (2003). Situated simulation in the human conceptual system. *Language and Cognitive Processes*, 18(5-6), 513-562. [doi:10.1080/01690960344000026](https://doi.org/10.1080/01690960344000026)
+Askin, N., & Mauskapf, M. (2017). What makes popular culture popular? Product features and optimal differentiation in music. *American Sociological Review*, 82(5), 910-944. [doi:10.1177/0003122417728662](https://doi.org/10.1177/0003122417728662)
 
-Bryła, P. (2015). The role of appeals to tradition in origin food marketing. A survey among Polish consumers. *Appetite*, 91, 302-310. [doi:10.1016/j.appet.2015.04.056](https://doi.org/10.1016/j.appet.2015.04.056)
+Atkin, D. (2016). The caloric costs of culture: Evidence from Indian migrants. *American Economic Review*, 106(4), 1144-1181. [doi:10.1257/aer.20140297](https://doi.org/10.1257/aer.20140297)
 
-Bryła, P. (2017). The perception of EU quality signs for origin and organic food products among Polish consumers. *Quality Assurance and Safety of Crops & Foods*, 9(3), 345-355. [doi:10.3920/qas2016.1038](https://doi.org/10.3920/qas2016.1038)
+Bawa, K. (1990). Modeling inertia and variety seeking tendencies in brand choice behavior. *Marketing Science*, 9(3), 263-278. [doi:10.1287/mksc.9.3.263](https://doi.org/10.1287/mksc.9.3.263)
 
-Bryła, P. (2019). Regional ethnocentrism on the food market as a pattern of sustainable consumption. *Sustainability*, 11(22), 6408. [doi:10.3390/su11226408](https://doi.org/10.3390/su11226408)
+Bentley, R. A., Hahn, M. W., & Shennan, S. J. (2004). Random drift and culture change. *Proceedings of the Royal Society of London B*, 271(1547), 1443-1450. [doi:10.1098/rspb.2004.2746](https://doi.org/10.1098/rspb.2004.2746)
+
+Berger, J., & Heath, C. (2008). Who drives divergence? Identity signaling, outgroup dissimilarity, and the abandonment of cultural tastes. *Journal of Personality and Social Psychology*, 95(3), 593-607. [doi:10.1037/0022-3514.95.3.593](https://doi.org/10.1037/0022-3514.95.3.593)
+
+Berger, J., & Le Mens, G. (2009). How adoption speed affects the abandonment of cultural tastes. *Proceedings of the National Academy of Sciences*, 106(20), 8146-8150. [doi:10.1073/pnas.0812647106](https://doi.org/10.1073/pnas.0812647106)
+
+Bradley, R. A. (1953). Some statistical methods in taste testing and quality evaluation. *Biometrics*, 9(1), 22-38. [doi:10.2307/3001630](https://doi.org/10.2307/3001630)
+
+Bradley, R. A. (1954). Incomplete block rank analysis: On the appropriateness of the model for a method of paired comparisons. *Biometrics*, 10(3), 375-390. [doi:10.2307/3001592](https://doi.org/10.2307/3001592)
+
+Bradley, R. A., & Terry, M. E. (1952). Rank analysis of incomplete block designs: I. The method of paired comparisons. *Biometrika*, 39(3-4), 324-345. [doi:10.1093/biomet/39.3-4.324](https://doi.org/10.1093/biomet/39.3-4.324)
+
+Bronnenberg, B. J., Dubé, J.-P. H., & Gentzkow, M. (2012). The evolution of brand preferences: Evidence from consumer migration. *American Economic Review*, 102(6), 2472-2508. [doi:10.1257/aer.102.6.2472](https://doi.org/10.1257/aer.102.6.2472)
 
 Burdack-Freitag, A., Bullinger, D., Mayer, F., & Breuer, K. (2011). Odor and taste perception at normal and low atmospheric pressure in a simulated aircraft cabin. *Journal für Verbraucherschutz und Lebensmittelsicherheit*, 6(1), 95-109. [doi:10.1007/s00003-010-0630-y](https://doi.org/10.1007/s00003-010-0630-y)
 
 Calderon, S., Mac Giolla, E., Ask, K., et al. (2026). Effects of psychological distance on mental abstraction: A registered report of four tests of construal-level theory. *Advances in Methods and Practices in Psychological Science*, 9(2). [doi:10.1177/25152459251401177](https://doi.org/10.1177/25152459251401177)
 
+Chmiel, A., & Schubert, E. (2017). Back to the inverted-U for music preference: A review of the literature. *Psychology of Music*, 45(6), 886-909. [doi:10.1177/0305735617697507](https://doi.org/10.1177/0305735617697507)
+
+Conrad, F., Corey, J., Goldstein, S., Ostrow, J., & Sadowsky, M. (2019). Extreme re-listening: Songs people love ... and continue to love. *Psychology of Music*, 47(2), 158-172. [doi:10.1177/0305735617751050](https://doi.org/10.1177/0305735617751050)
+
+Croijmans, I., & Majid, A. (2016). Not all flavor expertise is equal: The language of wine and coffee experts. *PLOS ONE*, 11(6), e0155845. [doi:10.1371/journal.pone.0155845](https://doi.org/10.1371/journal.pone.0155845)
+
+Davies, C., Page, B., Driesener, C., Anesbury, Z., Yang, S., & Bruwer, J. (2022). The power of nostalgia: Age and preference for popular music. *Marketing Letters*, 33(4), 681-692. [doi:10.1007/s11002-022-09626-7](https://doi.org/10.1007/s11002-022-09626-7)
+
 de Wijk, R. A., Kaneko, D., Dijksterhuis, G. B., van Zoggel, M., Schiona, I., Visalli, M., & Zandstra, E. H. (2019). Food perception and emotion measured over time in-lab and in-home. *Food Quality and Preference*, 75, 170-178. [doi:10.1016/j.foodqual.2019.02.019](https://doi.org/10.1016/j.foodqual.2019.02.019)
+
+Debreu, G. (1960). Review of *Individual Choice Behavior: A Theoretical Analysis*, by R. D. Luce. *American Economic Review*, 50, 186-188.
 
 Dijksterhuis, G. B., Kaneko, D., de Wijk, R. A., van Zoggel, M., Schiona, I., & Zandstra, E. H. (2019). *Effects of eating context on food perception are not caused by the eating location itself*. Conference abstract, 13th Pangborn Sensory Science Symposium, Edinburgh. [Wageningen University & Research](https://research.wur.nl/en/publications/effects-of-eating-context-on-food-perception-are-not-caused-by-th/)
 
-Fibri, D. L. N., & Frøst, M. B. (2020). Indonesian millennial consumers' perception of tempe – And how it is affected by product information and consumer psychographic traits. *Food Quality and Preference*, 80, 103798. [doi:10.1016/j.foodqual.2019.103798](https://doi.org/10.1016/j.foodqual.2019.103798)
+Fritz, C., Curtin, J., Poitevineau, J., Morrel-Samuels, P., & Tao, F.-C. (2012). Player preferences among new and old violins. *Proceedings of the National Academy of Sciences*, 109(3), 760-763. [doi:10.1073/pnas.1114999109](https://doi.org/10.1073/pnas.1114999109)
 
-Hetherington, M. M., Pirie, L. M., & Nabb, S. (2002). Stimulus satiation: Effects of repeated exposure to foods on pleasantness and intake. *Appetite*, 38(1), 19-28. [doi:10.1006/appe.2001.0442](https://doi.org/10.1006/appe.2001.0442)
+Fritz, C., Curtin, J., Poitevineau, J., Borsarello, H., Wollman, I., Tao, F.-C., & Ghasarossian, T. (2014). Soloist evaluations of six Old Italian and six new violins. *Proceedings of the National Academy of Sciences*, 111(20), 7224-7229. [doi:10.1073/pnas.1323367111](https://doi.org/10.1073/pnas.1323367111)
 
-McClure, S. M., Li, J., Tomlin, D., Cypert, K. S., Montague, L. M., & Montague, P. R. (2004). Neural correlates of behavioral preference for culturally familiar drinks. *Neuron*, 44(2), 379-387. [doi:10.1016/j.neuron.2004.09.019](https://doi.org/10.1016/j.neuron.2004.09.019)
+Fritz, C., Curtin, J., Poitevineau, J., & Tao, F.-C. (2017). Listener evaluations of new and Old Italian violins. *Proceedings of the National Academy of Sciences*, 114(21), 5395-5400. [doi:10.1073/pnas.1619443114](https://doi.org/10.1073/pnas.1619443114)
 
-Merle, A., Herault-Fournier, C., & Werle, C. O. C. (2016). The effects of indication of local geographical origin on food perceptions. *Recherche et Applications en Marketing* (English Edition), 31(1), 26-42. [doi:10.1177/2051570715626367](https://doi.org/10.1177/2051570715626367)
+Galak, J., Redden, J. P., & Kruger, J. (2009). Variety amnesia: Recalling past variety can accelerate recovery from satiation. *Journal of Consumer Research*, 36(4), 575-584. [doi:10.1086/600066](https://doi.org/10.1086/600066)
 
-North, A. C., Hargreaves, D. J., & McKendrick, J. (1997). In-store music affects product choice. *Nature*, 390, 132. [doi:10.1038/36484](https://doi.org/10.1038/36484)
+Gawel, R., & Godden, P. W. (2008). Evaluation of the consistency of wine quality assessments from expert wine tasters. *Australian Journal of Grape and Wine Research*, 14(1), 1-8. [doi:10.1111/j.1755-0238.2008.00001.x](https://doi.org/10.1111/j.1755-0238.2008.00001.x)
+
+Goldstein, R., Almenberg, J., Dreber, A., Emerson, J. W., Herschkowitsch, A., & Katz, J. (2008). Do more expensive wines taste better? Evidence from a large sample of blind tastings. *Journal of Wine Economics*, 3(1), 1-9. [doi:10.1017/S1931436100000523](https://doi.org/10.1017/S1931436100000523)
+
+Guadagni, P. M., & Little, J. D. C. (1983). A logit model of brand choice calibrated on scanner data. *Marketing Science*, 2(3), 203-238. [doi:10.1287/mksc.2.3.203](https://doi.org/10.1287/mksc.2.3.203)
+
+Güçlütürk, Y., & van Lier, R. (2019). Decomposing complexity preferences for music. *Frontiers in Psychology*, 10, 674. [doi:10.3389/fpsyg.2019.00674](https://doi.org/10.3389/fpsyg.2019.00674)
+
+Güçlütürk, Y., Jacobs, R. H. A. H., & van Lier, R. (2016). Liking versus complexity: Decomposing the inverted U-curve. *Frontiers in Human Neuroscience*, 10, 112. [doi:10.3389/fnhum.2016.00112](https://doi.org/10.3389/fnhum.2016.00112)
+
+Hall, L., Johansson, P., Tärning, B., Sikström, S., & Deutgen, T. (2010). Magic at the marketplace: Choice blindness for the taste of jam and the smell of tea. *Cognition*, 117(1), 54-61. [doi:10.1016/j.cognition.2010.06.010](https://doi.org/10.1016/j.cognition.2010.06.010)
+
+Hekkert, P., Snelders, D., & van Wieringen, P. C. W. (2003). 'Most advanced, yet acceptable': Typicality and novelty as joint predictors of aesthetic preference in industrial design. *British Journal of Psychology*, 94(1), 111-124. [doi:10.1348/000712603762842147](https://doi.org/10.1348/000712603762842147)
+
+Hemming, J. (2013). Is there a peak in popular music preference at a certain song-specific age? A replication of Holbrook & Schindler's 1989 study. *Musicae Scientiae*, 17(3), 293-304. [doi:10.1177/1029864913493800](https://doi.org/10.1177/1029864913493800)
+
+Hoch, S. J., & Ha, Y.-W. (1986). Consumer learning: Advertising and the ambiguity of product experience. *Journal of Consumer Research*, 13(2), 221-233. [doi:10.1086/209062](https://doi.org/10.1086/209062)
+
+Hodgson, R. T. (2008). An examination of judge reliability at a major U.S. wine competition. *Journal of Wine Economics*, 3(2), 105-113. [doi:10.1017/S1931436100001152](https://doi.org/10.1017/S1931436100001152)
+
+Hodgson, R. T. (2009). An analysis of the concordance among 13 U.S. wine competitions. *Journal of Wine Economics*, 4(1), 1-9. [doi:10.1017/S1931436100000638](https://doi.org/10.1017/S1931436100000638)
+
+Holbrook, M. B., & Schindler, R. M. (1989). Some exploratory findings on the development of musical tastes. *Journal of Consumer Research*, 16(1), 119-124. [doi:10.1086/209200](https://doi.org/10.1086/209200)
+
+Hönekopp, J. (2006). Once more: Is beauty in the eye of the beholder? Relative contributions of private and shared taste to judgments of facial attractiveness. *Journal of Experimental Psychology: Human Perception and Performance*, 32(2), 199-209. [doi:10.1037/0096-1523.32.2.199](https://doi.org/10.1037/0096-1523.32.2.199)
+
+Hopkins, J. W. (1954). Incomplete block rank analysis: Some taste test results. *Biometrics*, 10(3), 391-399. [doi:10.2307/3001593](https://doi.org/10.2307/3001593)
+
+Hume, D. (1757). Of the standard of taste. In *Four Dissertations*. London: A. Millar. [Fordham University text](https://sourcebooks.fordham.edu/mod/1760hume-taste.asp)
+
+Hume, L., Dodd, C. A., & Grigg, N. P. (2003). In-store selection of wine: No evidence for the mediation of music? *Perceptual and Motor Skills*, 96(3 suppl.), 1252-1254. [doi:10.2466/pms.2003.96.3c.1252](https://doi.org/10.2466/pms.2003.96.3c.1252)
+
+Johansson, P., Hall, L., Tärning, B., Sikström, S., & Chater, N. (2014). Choice blindness and preference change: You will like this paper better if you (believe you) chose to read it! *Journal of Behavioral Decision Making*, 27(3), 281-289. [doi:10.1002/bdm.1807](https://doi.org/10.1002/bdm.1807)
+
+Kopiez, R., Weigang, J., Platz, F., & Düvel, N. (2021). Farewell to Holbrook & Schindler's (1989) "song-specific age"? Little evidence for lifelong influence of age-specific musical preferences. *Music & Science*, 4. [doi:10.1177/20592043211001794](https://doi.org/10.1177/20592043211001794)
+
+Leder, H., Goller, J., Rigotti, T., & Forster, M. (2016). Private and shared taste in art and face appreciation. *Frontiers in Human Neuroscience*, 10, 155. [doi:10.3389/fnhum.2016.00155](https://doi.org/10.3389/fnhum.2016.00155)
+
+Lee, L., Frederick, S., & Ariely, D. (2006). Try it, you'll like it: The influence of expectation, consumption, and revelation on preferences for beer. *Psychological Science*, 17(12), 1054-1058. [doi:10.1111/j.1467-9280.2006.01829.x](https://doi.org/10.1111/j.1467-9280.2006.01829.x)
+
+Levin, I. P., & Gaeth, G. J. (1988). How consumers are affected by the framing of attribute information before and after consuming the product. *Journal of Consumer Research*, 15(3), 374-378. [doi:10.1086/209174](https://doi.org/10.1086/209174)
+
+Lewis, K., Gonzalez, M., & Kaufman, J. (2012). Social selection and peer influence in an online social network. *Proceedings of the National Academy of Sciences*, 109(1), 68-72. [doi:10.1073/pnas.1109739109](https://doi.org/10.1073/pnas.1109739109)
+
+Litt, A., Khan, U., & Shiv, B. (2010). Lusting while loathing: Parallel counterdriving of wanting and liking. *Psychological Science*, 21(1), 118-125. [doi:10.1177/0956797609355633](https://doi.org/10.1177/0956797609355633)
+
+Madison, G., & Schiölde, G. (2017). Repeated listening increases the liking for music regardless of its complexity: Implications for the appreciation and aesthetics of music. *Frontiers in Neuroscience*, 11, 147. [doi:10.3389/fnins.2017.00147](https://doi.org/10.3389/fnins.2017.00147)
+
+McAlister, L. (1982). A dynamic attribute satiation model of variety-seeking behavior. *Journal of Consumer Research*, 9(2), 141-150. [doi:10.1086/208907](https://doi.org/10.1086/208907)
+
+Montoya, R. M., Horton, R. S., Vevea, J. L., Citkowicz, M., & Lauber, E. A. (2017). A re-examination of the mere exposure effect: The influence of repeated exposure on recognition, familiarity, and liking. *Psychological Bulletin*, 143(5), 459-498. [doi:10.1037/bul0000085](https://doi.org/10.1037/bul0000085)
+
+Museum Boijmans Van Beuningen (n.d.). *The Supper at Emmaus*, Han van Meegeren. [Collection page](https://www.boijmans.nl/en/collection/artworks/101464/the-men-at-emmaus)
+
+Muth, C., & Carbon, C.-C. (2013). The aesthetic aha: On the pleasure of having insights into Gestalt. *Acta Psychologica*, 144(1), 25-30. [doi:10.1016/j.actpsy.2013.05.001](https://doi.org/10.1016/j.actpsy.2013.05.001)
+
+Newberry, M. G., & Plotkin, J. B. (2022). Measuring frequency-dependent selection in culture. *Nature Human Behaviour*, 6(8), 1048-1055. [doi:10.1038/s41562-022-01342-6](https://doi.org/10.1038/s41562-022-01342-6)
+
+Newman, G. E., & Bloom, P. (2012). Art and authenticity: The importance of originals in judgments of value. *Journal of Experimental Psychology: General*, 141(3), 558-569. [doi:10.1037/a0026035](https://doi.org/10.1037/a0026035)
+
+North, A. C., Hargreaves, D. J., & McKendrick, J. (1999). The influence of in-store music on wine selections. *Journal of Applied Psychology*, 84(2), 271-276. [doi:10.1037/0021-9010.84.2.271](https://doi.org/10.1037/0021-9010.84.2.271)
 
 Ojeda, M., Etaio, I., Valentin, D., Dacremont, C., Zannoni, M., Tupasela, T., Lilleberg, L., & Pérez-Elortondo, F. J. (2021). Effect of consumers' origin on perceived sensory quality, liking and liking drivers: A cross-cultural study on European cheeses. *Food Quality and Preference*, 87, 104047. [doi:10.1016/j.foodqual.2020.104047](https://doi.org/10.1016/j.foodqual.2020.104047)
 
-Okamoto, M., & Dan, I. (2013). Extrinsic information influences taste and flavor perception: A review from psychological and neuroimaging perspectives. *Seminars in Cell & Developmental Biology*, 24(3), 247-255. [doi:10.1016/j.semcdb.2012.11.001](https://doi.org/10.1016/j.semcdb.2012.11.001)
-
 Ong, L. S., IJzerman, H., & Leung, A. K.-Y. (2015). Is comfort food really good for the soul? A replication of Troisi and Gabriel's (2011) Study 2. *Frontiers in Psychology*, 6, 314. [doi:10.3389/fpsyg.2015.00314](https://doi.org/10.3389/fpsyg.2015.00314)
 
-Papies, E. K., Best, M., Gelibter, E., & Barsalou, L. W. (2017). The role of simulations in consumer experiences and behavior: Insights from the grounded cognition theory of desire. *Journal of the Association for Consumer Research*, 2(4), 402-418. [doi:10.1086/693110](https://doi.org/10.1086/693110)
+Palmer, S. E., & Schloss, K. B. (2010). An ecological valence theory of human color preference. *Proceedings of the National Academy of Sciences*, 107(19), 8877-8882. [doi:10.1073/pnas.0906172107](https://doi.org/10.1073/pnas.0906172107)
+
+Parr, W. V., Heatherbell, D., & White, K. G. (2002). Demystifying wine expertise: Olfactory threshold, perceptual skill and semantic memory in expert and novice wine judges. *Chemical Senses*, 27(8), 747-755. [doi:10.1093/chemse/27.8.747](https://doi.org/10.1093/chemse/27.8.747)
 
 Piqueras-Fiszman, B., & Spence, C. (2015). Sensory expectations based on product-extrinsic food cues: An interdisciplinary review of the empirical evidence and theoretical accounts. *Food Quality and Preference*, 40, 165-179. [doi:10.1016/j.foodqual.2014.09.013](https://doi.org/10.1016/j.foodqual.2014.09.013)
 
-Plassmann, H., O'Doherty, J., Shiv, B., & Rangel, A. (2008). Marketing actions can modulate neural representations of experienced pleasantness. *Proceedings of the National Academy of Sciences*, 105(3), 1050-1054. [doi:10.1073/pnas.0706929105](https://doi.org/10.1073/pnas.0706929105)
+Redden, J. P. (2008). Reducing satiation: The role of categorization level. *Journal of Consumer Research*, 34(5), 624-634. [doi:10.1086/521898](https://doi.org/10.1086/521898)
 
-Pliner, P. (1982). The effects of mere exposure on liking for edible substances. *Appetite*, 3, 283-290. [doi:10.1016/s0195-6663(82)80026-3](https://doi.org/10.1016/s0195-6663%2882%2980026-3)
+Salganik, M. J., Dodds, P. S., & Watts, D. J. (2006). Experimental study of inequality and unpredictability in an artificial cultural market. *Science*, 311(5762), 854-856. [doi:10.1126/science.1121066](https://doi.org/10.1126/science.1121066)
 
-Rahne, T., Köppke, R., Nehring, M., Plontke, S. K., & Fischer, H.-G. (2018). Does ambient noise or hypobaric atmosphere influence olfactory and gustatory function? *PLOS ONE*, 13(1), e0190837. [doi:10.1371/journal.pone.0190837](https://doi.org/10.1371/journal.pone.0190837)
+Schloss, K. B., Poggesi, R. M., & Palmer, S. E. (2011). Effects of university affiliation and "school spirit" on color preferences: Berkeley versus Stanford. *Psychonomic Bulletin & Review*, 18(3), 498-504. [doi:10.3758/s13423-011-0073-1](https://doi.org/10.3758/s13423-011-0073-1)
 
-Schott, L., Britwum, K., & Bernard, J. C. (2022). Can region labeling alter taste impressions and willingness to pay? A field experiment with chocolate bars. *Food Quality and Preference*, 100, 104606. [doi:10.1016/j.foodqual.2022.104606](https://doi.org/10.1016/j.foodqual.2022.104606)
-
-Spence, C. (2017). Tasting in the air: A review. *International Journal of Gastronomy and Food Science*, 9, 10-15. [doi:10.1016/j.ijgfs.2017.05.001](https://doi.org/10.1016/j.ijgfs.2017.05.001)
-
-Spognardi, S., Vistocco, D., Cappelli, L., & Papetti, P. (2021). Impact of organic and "protected designation of origin" labels in the perception of olive oil sensory quality. *British Food Journal*, 123(8), 2641-2669. [doi:10.1108/BFJ-07-2020-0596](https://doi.org/10.1108/BFJ-07-2020-0596)
-
-Swahn, J., Nilsen, A., & Baptista, I. (2025). When the music stops: Crossmodal effects of sounds on taste do not explain changes in liking. *Food Quality and Preference*, 131, 105576. [doi:10.1016/j.foodqual.2025.105576](https://doi.org/10.1016/j.foodqual.2025.105576)
-
-Toelstede, S., Dunkel, A., & Hofmann, T. (2009). A series of kokumi peptides impart the long-lasting mouthfulness of matured Gouda cheese. *Journal of Agricultural and Food Chemistry*, 57, 1440-1448. [doi:10.1021/jf803376d](https://doi.org/10.1021/jf803376d)
-
-Trope, Y., & Liberman, N. (2010). Construal-level theory of psychological distance. *Psychological Review*, 117(2), 440-463. [doi:10.1037/a0018963](https://doi.org/10.1037/a0018963)
+Sguerra, B., Tran, V.-A., & Hennequin, R. (2022). Discovery dynamics: Leveraging repeated exposure for user and music characterization. In *Proceedings of the 16th ACM Conference on Recommender Systems* (pp. 556-561). [doi:10.1145/3523227.3551474](https://doi.org/10.1145/3523227.3551474)
 
 Troisi, J. D., & Gabriel, S. (2011). Chicken soup really is good for the soul: "Comfort food" fulfills the need to belong. *Psychological Science*, 22(6), 747-753. [doi:10.1177/0956797611407931](https://doi.org/10.1177/0956797611407931)
 
-van Bergen, G., Zandstra, E. H., Kaneko, D., Dijksterhuis, G. B., & de Wijk, R. A. (2021). Sushi at the beach: Effects of congruent and incongruent immersive contexts on food evaluations. *Food Quality and Preference*, 91, 104193. [doi:10.1016/j.foodqual.2021.104193](https://doi.org/10.1016/j.foodqual.2021.104193)
+University of Minnesota (2009, May 21). Sick of the same old thing? Researcher finds satiation solution. *ScienceDaily*. [sciencedaily.com](https://www.sciencedaily.com/releases/2009/05/090519134713.htm)
 
-van den Berg, G., Meijer, W. C., Düsterhöft, E.-M., & Smit, G. (2004). Gouda and related cheeses. In P. F. Fox, P. L. H. McSweeney, T. M. Cogan, & T. P. Guinee (Eds.), *Cheese: Chemistry, Physics and Microbiology* (3rd ed., Vol. 2: Major Cheese Groups, pp. 103-140). London: Elsevier Academic Press. [doi:10.1016/S1874-558X(04)80041-1](https://doi.org/10.1016/S1874-558X%2804%2980041-1)
+Vanderhaegen, B., Neven, H., Verachtert, H., & Derdelinckx, G. (2006). The chemistry of beer aging – a critical review. *Food Chemistry*, 95(3), 357-381. [doi:10.1016/j.foodchem.2005.01.006](https://doi.org/10.1016/j.foodchem.2005.01.006)
 
-Vanderhaegen, B., Neven, H., Verachtert, H., & Derdelinckx, G. (2006). The chemistry of beer aging – a critical review. *Food Chemistry*, 95, 357-381. [doi:10.1016/j.foodchem.2005.01.006](https://doi.org/10.1016/j.foodchem.2005.01.006)
+Vessel, E. A., Maurer, N., Denker, A. H., & Starr, G. G. (2018). Stronger shared taste for natural aesthetic domains than for artifacts of human culture. *Cognition*, 179, 121-131. [doi:10.1016/j.cognition.2018.06.009](https://doi.org/10.1016/j.cognition.2018.06.009)
 
-Xu, Y., Hamid, N., Shepherd, D., Kantono, K., & Spence, C. (2019). Changes in flavour, emotion, and electrophysiological measurements when consuming chocolate ice cream in different eating environments. *Food Quality and Preference*, 77, 191-205. [doi:10.1016/j.foodqual.2019.05.002](https://doi.org/10.1016/j.foodqual.2019.05.002)
+Vitale, M., Kallas, Z., Rivera-Toapanta, E., Karolyi, D., Cerjak, M., Lebret, B., Lenoir, H., Pugliese, C., Aquilani, C., Čandek-Potokar, M., Gil, M., & Oliver, M. À. (2020). Consumers' expectations and liking of traditional and innovative pork products from European autochthonous pig breeds. *Meat Science*, 168, 108179. [doi:10.1016/j.meatsci.2020.108179](https://doi.org/10.1016/j.meatsci.2020.108179)
+
+Werner, C. P., Birkhaeuer, J., Locher, C., Gerger, H., Heimgartner, N., Colagiuri, B., & Gaab, J. (2021). Price information influences the subjective experience of wine: A framed field experiment. *Food Quality and Preference*, 92, 104223. [doi:10.1016/j.foodqual.2021.104223](https://doi.org/10.1016/j.foodqual.2021.104223)
 
 Yeomans, M. R., Chambers, L., Blumenthal, H., & Blake, A. (2008). The role of expectancy in sensory and hedonic evaluation: The case of smoked salmon ice-cream. *Food Quality and Preference*, 19(6), 565-573. [doi:10.1016/j.foodqual.2008.02.009](https://doi.org/10.1016/j.foodqual.2008.02.009)
 
----
+Zellner, D., Geller, T., Lyons, S., Pyper, A., & Riaz, K. (2017). Ethnic congruence of music and food affects food selection but not liking. *Food Quality and Preference*, 56, 126-129. [doi:10.1016/j.foodqual.2016.10.004](https://doi.org/10.1016/j.foodqual.2016.10.004)
+
+Zellner, D. A., Rohm, E. A., Bassetti, T. L., & Parker, S. (2003). Compared to what? Effects of categorization on hedonic contrast. *Psychonomic Bulletin & Review*, 10(2), 468-473. [doi:10.3758/BF03196508](https://doi.org/10.3758/BF03196508)

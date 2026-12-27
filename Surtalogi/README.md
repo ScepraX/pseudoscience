@@ -299,7 +299,7 @@ veld.write({ relatie: "Earth", at: 3600, value: { koers: { x: -29.78, y: -0.02, 
 
 - This Wet bends no course. A Lid's Trek runs its Zin and its looks, and "a
   host that runs physics writes that reading into the courses it gives"
-  (*Mensen en Parasieten* §XII.5).
+  (*Mensen en Parasieten* §XI.5).
 - No koers reaches the Medium's pace, `speed`.
 - `read(name).massa` is all the Energie within a Lid: what it is made of, the
   Trouw its Relatie holds and the Warmte inside it. Every Lid declares a
