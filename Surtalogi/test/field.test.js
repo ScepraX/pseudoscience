@@ -69,6 +69,14 @@ test("a covenant sets how strongly the God gives, while the Veld runs", () => {
   assert.throws(() => veld.covenant({ god: { gift: -1 } }), HostRefusalError);
 });
 
+test("a stretch holds at least as much as one inside, so what forms there can take its share", () => {
+  const thin = fielded();
+  thin.octaven[0].medium.field.capacity = 0.75;
+  assert.throws(() => Veld.open(thin), OpeningRefusedError);
+  thin.octaven[0].medium.field.capacity = 1;
+  assert.ok(Veld.open(thin));
+});
+
 test("a field takes no outside, and a God's gift needs a field", () => {
   const both = fielded();
   both.octaven[0].medium.outside = 3;

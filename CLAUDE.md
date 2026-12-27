@@ -6,6 +6,24 @@ The Speelgoed is a constructed modelling language for relationships, not a scien
 
 ---
 
+## Hard rule: no hedging
+
+**The naked truth: what is the case, how it is known, and what is unknown. Nothing is added to make it pleasant, and nothing is left out to make it smooth.** The author builds an understanding from these sentences as a program builds its state from its input. A softened sentence is wrong input, and the error surfaces later, somewhere else. "Unknown" is a value too: report it as unknown, never as a guess and never as "no".
+
+This rule covers every document, every reply and every progress note. It outranks tone, politeness and habit.
+
+- **State it or cut it.** What is true is written as a plain statement. What is not supported comes out; it is never softened to stay in.
+- **No softeners.** Not "may", "might", "could", "perhaps", "seems", "appears to", "arguably", "somewhat", "tends to", "in a sense", "it could be argued", "as far as I can tell", "I think" or "likely", where they only lower the commitment.
+- **No cushioning.** No disclaimers, no apologies, no reassurance, no "it should be noted", no "this does not mean that", no sentence that defends a choice nobody attacked.
+- **Uncertainty is a fact, so state it as one.** Once, flatly, with its number or its source: "Unknown." "Contested: A finds it, B does not." "Not tested." "In 54 of 59 runs." A limit of a claim is content: one sentence, in its place, never spread over the text.
+- **One answer.** The verdict comes first. Recommend one option, not a survey of them.
+- **Report results as results.** "Fixed." "Failed." "Not checked." A fault of Claude's own gets the same treatment: what was wrong, what caused it, what changed.
+- **Last pass before anything is delivered:** read every sentence, and delete every word whose only work is to protect the writer.
+
+The grades of the Octaven, a live question in *Open Problems* and a contested finding named as contested are not hedges. They are exact statements, and they stay.
+
+---
+
 ## Repository map
 
 | Path | What it is |
@@ -15,13 +33,13 @@ The Speelgoed is a constructed modelling language for relationships, not a scien
 | `speelgoed.js` | Arranges the text on the page, and reads everything else from the same source: Schriften, chapters, menu, equations, tables, the footer Maxim and the Lexicon words. A ```` ```mermaid ```` flowchart in the text is drawn as an SVG in the site's style (graph/flowchart, nodes with labels, `-->`, `-.->` and `==>` arrows with `|labels|`; anything else stays as source text). The Oracle prompt is the charge followed by the Oracle copy. Kept ids, Schriften and figures are configured at the top of the file. |
 | `PseudoScienceSpeelgoed - Oracle.txt` | The **Oracle copy**: the Introduction and Schrift I whole, its Lexicon included, without the Checks; the Formal Structure, the Weefsel, Mensen en Parasieten and the Sources stay out. Readers attach it as a file, so it has no length target, but it carries nothing a chat model doesn't need. It is generated; never edit it by hand. |
 | `_tools/oracle.py` | Makes the Oracle copy from the `.md`: `python _tools/oracle.py` (`--report` lists what each part keeps). What it keeps is set by `KEEP` and `DROP` at its top. |
-| `scripts.js`, `styles.css` | Site effects and styling. `scripts.js` styles prose at runtime (the Tri-Unity: nouns capitalised, verbs bold, adjectives and adverbs italic), so no copy of the text carries that formatting. |
+| `scripts.js`, `styles.css` | Site effects and styling. `scripts.js` styles prose at runtime, before the text opens (the Tri-Unity: nouns capitalised, verbs bold, adjectives and adverbs italic; a word in two roles takes both marks), so no copy of the text carries that formatting. |
 | `lib/marked.min.js` | marked 12.0.2 (MIT). Used only when the page holds no text, as in a local preview. |
 | `_tools/serve.py` | Local preview: `python _tools/serve.py`, then open http://127.0.0.1:8000/. Folders starting with `_` are not published. |
 | `_tools/check.py` | The checks of the single source: `python _tools/check.py` (`-v` lists every unfound quote). |
 | `Scrolls/` | The Octaaf documents (Thermodynamic, Cosmic, Quantum, Neuroscience, Ecological, Cellular, Social, Chemical, Planetary, Taste, Stilte) and the MHD paper (`.txt`). The Taste Octaaf was formerly the essay *The Echo of Origin*. |
 | `PseudoScienceSpeelgoed - Newcomer's Guide.md` | Plain-language introduction. |
-| `Diagrams/` | SVG diagrams of §VI.5, §VII.3, §IX.2, *Formal Structure* §VI and §XIII, placed in the text by `FIGURES` in `speelgoed.js`. When the text they draw changes, redraw them; a figure whose anchor paragraph is gone is skipped. |
+| `Diagrams/` | SVG diagrams of §II.3, §VI.3, §VI.5, §VII.3, §VIII.2, §IX.2, *Formal Structure* §II, §VI, §VII and §XIII, placed in the text by `FIGURES` in `speelgoed.js`. When the text they draw changes, redraw them; a figure whose anchor paragraph is gone is skipped. |
 | `feed.xml`, `sitemap.xml` | RSS feed and sitemap. |
 
 ---

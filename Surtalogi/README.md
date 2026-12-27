@@ -11,16 +11,18 @@ The package has two layers:
 1. `Veld` owns the host boundary, declarations, priority schedule, immutable
    record stream, save format, and the Speelgoed event order.
 2. A `Wet` owns the meaning of a particular Octaaf. `SpeelgoedWet` is the
-   bundled implementation of the Solo/Duo relational mechanism; another
-   project can supply its own `Wet` subclass without changing the Veld core.
+   bundled implementation of the relational mechanism: Solos, and Relaties of
+   any count of Leden, nested to any depth by one rule. Another project can
+   supply its own `Wet` subclass without changing the Veld core.
 
 The bundled Wet is not named for, or coupled to, any one page. A project
 provides every open value in its declaration.
 
-Two pages run on it. [`Veld/`](../Veld/) is the Veld in Motion: Solos whose
-Zins reach for each other, Duos that form, bear newborns at a Start, and are
-held or part, Rouw, and the Veld's turning, in a Medium whose Warmte the viewer
-gives as its sun (`Veld/veld-surtalogi.js` declares it and reads it).
+Two pages run on it. [`Veld/`](../Veld/) is the Veld in Motion: Solos and
+Relaties whose Zins reach for each other, Relaties that form between them at
+every level, bear newborns at a Start, and are held or part, Rouw, and the
+Veld's turning, in a Medium whose Warmte the viewer gives as its sun
+(`Veld/veld-surtalogi.js` declares it and reads it).
 [`SolarSystem/`](../SolarSystem/) runs Solos on courses, which its page bends
 by gravity. Serve the repository and open any of them.
 
@@ -31,26 +33,30 @@ tested by identity in [`test/formulas.test.js`](test/formulas.test.js).
 `SpeelgoedWet` computes through these same functions, so an identity test
 checks the formula the Wet runs. Its behaviour through a running Veld is
 checked chapter by chapter in
-[`test/conformance.test.js`](test/conformance.test.js). It follows the
-*Formal Structure* as it stood on 26 December 2026.
+[`test/conformance.test.js`](test/conformance.test.js), and that of Relaties
+within Relaties in [`test/nesting.test.js`](test/nesting.test.js). It follows
+the *Formal Structure* as it stood on 27 December 2026.
 
 | Formal Structure | Surtalogi mechanism |
 |---|---|
 | §I, exact Eigen motion and the schedule's event order | `crossingMoment`, `weightedCrossingMoment`, `Veld.advanceTo` |
 | §I.1, only what moved is planned again | a crossing re-anchors the crosser, the Relaties it is read in or reads, and those whose Tijd or Warmte moved; a look moves only where its pace moved, keeping its place on its own clock, or where Stilte opens at another moment; one planned on an older motion is stale, and passed over |
 | §I, three event classes and host boundary | `Veld.write`, `Wet.handle`, `Veld.read` |
+| §II, A Relatie of Leden read as one | its Eigen is its Leden's read together, each by its Greep, through every level down to its Solos, each on its own course: `valueOf`, `sideOf`. It moves only as they move, and is read again once after every event, the innermost first; its crossing is solved on that weighted sum of exponentials, `weightedCrossingMoment` and `passingOf`, which rule out whole every stretch that holds none |
 | §II, Echo, Gewenning and Diepte | `closeEcho`, `echoAlpha`, `growGewenning`, `growDiepte`; `fadeGewenning` at every look, `fadeDiepte` at every look of a Zelf at itself, the more slowly the greater its Greep |
 | §II, Tijd and Greep | `tijd`, `energyHeld` |
 | §II, Wijk | `marge`, `mediumYield` (L_◌ = 1 − exp(−Δt/(τ_◌·tᵢ)), Δt since the last look of the Zelf at itself), `wijk` |
 | §II, Trouw in whole Quanta | `quantaIn`, `inWholeQuanta` (⌊ x ⌋_q), `learnTrouw` with `yq`; the wear a Quantum at a time, `Vervorming.carried` |
-| §III, Zin | `zinStrength`, one aim per Spectrum |
+| §III, Zin | `zinStrength`, one aim per Spectrum; a Relatie of Leden reaches one by the share of its Leden that answer that one |
+| §III, How a Relatie of Leden forms | every answer forms the Duo of the two that answered; to each of them that is a Relatie of Leden the other is a newcomer, and the Relatie of all those Leden and that newcomer forms beside |
 | §IV, Waarneming | `lookClaim` (χᵢⱼ = Σ_C Dᵢ,C·πᵢⱼ·ζᵢⱼ·wᵢ,C) and the owed-look rule, over those towards whom Stilte stands open |
-| §IV, What is new of one | `passingMoment` and `sideAt`: when something new reaches a reader is solved from the motions as they are written, a Vertraging late |
+| §IV, What is new of one | `passingOf` and `sideOf`: when something new reaches a reader is solved from the motions as they are written, a Vertraging late |
 | §V, read Binding versus standing Binding | `pole`, `bindingRead`, `bindingStanding` |
 | §VI, the Vonk and the supply | `vonkParts`, `learnTrouw`, `bindingEnergie` (each Trouw once); every part booked in the Warmte inside the binding that holds its Trouw |
 | §XVII, records and refusals | `RecordBus`, `madeBy` provenance, `OpeningRefusedError`, `HostRefusalError` |
 | §XVIII–XIX, exactness and bounded retained work | step-invariance, persistence and bounded-history tests |
 | §XV, one immutable host reading of one moment | `Veld.read` is frozen and memoised until an advance or event changes the Veld |
+| §XIX, What a reading of a whole costs | a reading crosses a Vertraging between each Solo it reads by and each Solo it reads; what many readings ask of one moment is read once |
 | §XIX, reach-bounded work | static Solo Plaatsen are indexed by Medium stretch, and a look waits where nothing new is on its way |
 
 `gapHelling` belongs to the reciprocation trajectories, which this Wet does
@@ -188,13 +194,17 @@ const declaration = {
 };
 ```
 
-A Duo is declared as another Relatie whose `leden` are its two Leden. Its
-Eigen is not copied: Surtalogi reads it from the Leden, weighted by their
-Greep. Both sides of a seeded Duo have their own Echo, Gewenning and Diepte:
+A Relatie of Leden is declared as another Relatie whose `leden` name them: two
+for a Duo, any count for a larger one, each a Solo or a Relatie of Leden
+itself. Its Eigen is not copied: Surtalogi reads it from its Leden, weighted by
+their Greep. Each Lid of a seeded one has its own side of it in `zijden`, its
+Echo, Gewenning and Diepte: in a Duo of its Partner, in a larger Relatie of the
+whole. A Lid that is a Relatie of Leden keeps the last two in its own Leden, so
+its side declares them at 0:
 
 ```js
 const duoValues = { ...lid };
-delete duoValues.D; // A Duo's Trek is the sum of its Leden's Trek.
+delete duoValues.D; // Its Trek is the sum of its Leden's Trek.
 
 {
   naam: "Reader-Partner",
@@ -219,12 +229,18 @@ delete duoValues.D; // A Duo's Trek is the sum of its Leden's Trek.
 }
 ```
 
+A Relatie of those two and a third would name `leden: ["Reader", "Partner",
+"Third"]`, and a Duo of the first Duo and that third `leden:
+["Reader-Partner", "Third"]`. Both can stand beside each other. The Leden of one
+Relatie share no Solo (`OVERLAPPING_LEDEN`), and no two Relaties have the same
+Leden (`DUPLICATE_RELATIE`).
+
 Every name is unique. Every Medium declares at least one axis. Each Lid has a
 Plaats on every axis. Two distinct Leden cannot occupy one Plaats, because
 that would create a second, instantaneous medium.
 
 The Medium's `warmte` is the Warmte inside every binding as the Veld opens:
-a Veld opens even, so each Solo and each Duo starts with that much inside
+a Veld opens even, so each Relatie, Solo or not, starts with that much inside
 it. Each part of a Vonk then trades only with the binding that holds its
 Trouw. There is no declared medium yield: the Wijk reads
 L_◌ = 1 − exp(−Δt/(τ_◌·tᵢ)) from the Medium's `tauM` and the Relatie's own
@@ -236,7 +252,7 @@ Drempel of zero.
 
 A Relatie looks only where Stilte stands open, at one from whom something new
 has reached it since it last read it (*Formal Structure* §IV, What is new of
-one). For a Solo of this Wet that is, on any Spectrum and a Vertraging late:
+one). That is, on any Spectrum and a Vertraging late:
 
 - that one's Eigen passed the reader's own Drempel, or its own pole turned;
 - its aim turned to the reader, or from it;
@@ -249,8 +265,15 @@ Each of these moments is solved from the motions as they are written, so
 nothing polls: one that stands as it was last read draws no look, however fast
 its reader's Tijd. The one looked at reads the one looking by the same steps,
 where something new of it has reached it. It takes no look by that, so none of
-its Gewenning fades and its Zin reads nothing again. A Duo looks at itself
-alone. So a quiet Veld runs little but the looks each Zelf takes at itself.
+its Gewenning fades and its Zin reads nothing again. So a quiet Veld runs
+little but the looks each Zelf takes at itself.
+
+A Relatie of Leden looks and is looked at as one. It reads by those of its
+Solos that answer the one it reads, each by its weight in the whole and across
+its own Vertraging, and its look closes their own Echoes of that one as well.
+From outside it is met as one, and none of its Leden is met beside it, save by
+a reader that holds a Relatie with that Lid, or belongs with it to a Relatie of
+them both.
 
 ## Courses: where the Medium carries them
 
@@ -299,7 +322,8 @@ Host reads are memoised at the Veld's current moment. Repeated `read` calls
 return the same frozen model without rebuilding it; advancing to a new moment
 or taking an event invalidates that model. A Plaats read is therefore both
 consistent and cheap for an animation that asks several times for the same
-moment.
+moment. Of each Relatie it gives its `leden`, the Relaties it is a Lid of as
+`lidVan`, and every Solo within it, through every level, as `solos`.
 
 An entry no listener or logger reads is numbered and handed to no one, so a
 Veld that runs many events unobserved spends nothing on its records.
@@ -390,7 +414,7 @@ const restored = load(
 
 `load` resolves a saved Wet by its stable `Wet.id`. This makes persistence
 explicit and lets applications register their own Wetten. A save from before
-26 December 2026 is refused with code `INVALID_SAVE`: its Relaties held other
+27 December 2026 is refused with code `INVALID_SAVE`: its Relaties held other
 state.
 
 ## Vervorming: no Veld is made to repeat
@@ -471,8 +495,9 @@ The bundled Wet implements the explicitly supported formal core:
 - one or more named Spectra, each with its own Zin, Echoes, Gewenning and
   Diepte;
 - exact first-order Eigen relaxation between events;
-- exact Solo threshold times and Duo threshold times from the weighted sum of
-  two Leden's exponentials;
+- exact threshold times at every level: a Solo's from its own exponential, a
+  Relatie of Leden's from the weighted sum of its Solos', however many they are
+  and however deep they nest;
 - looks that come only where Stilte stands open, their shares χᵢⱼ carried from
   look to look, with wᵢ,C = J_ii / Jᵢ beside an aim; Trek, and a Zin per
   Spectrum;
@@ -484,9 +509,10 @@ The bundled Wet implements the explicitly supported formal core:
 - read Binding versus standing Binding, and a crossing only where that Binding
   stands past the Drempel before its Vonk and with it taken; where it does not,
   the Eigen waits there until an event moves that Binding;
-- Trouw learning, self and Duo Trouw, Greep and Tijd: every positive Trouw
-  gives Greep, whatever its pole, and a Duo's one Trouw quickens its two Leden,
-  while the Duo read as one keeps its t⁰;
+- Trouw learning, Greep and Tijd: every positive Trouw gives Greep, whatever its
+  pole; a Relatie passes its Tijd on to its Leden; a Duo's one Trouw quickens
+  its two Leden, while read as one the Duo is quickened by what it holds outside
+  it alone, and a larger Relatie by its own Trouw as well;
 - the Wijk from L_◌ and the Marge, and Trouw wear where ε holds it;
 - every Trouw held in whole Quanta of the Octaaf's `yq` (Axioms, The Quantum):
   - what a Relatie opens at, is handed or is given comes in whole Quanta, at
@@ -515,16 +541,20 @@ The bundled Wet implements the explicitly supported formal core:
 
 Relaties form and end while a Veld runs, as *Formal Structure* writes them:
 
-- **Forming** (Trek and Zin, The answer). Where two Solos' Zins answer and the
-  Octaaf declares `vorming`, their Duo forms: each Echo begins at what its
-  Vermenigvuldiging read, each side's Gewenning and Diepte at what that reading
-  added in the sign of y⁰, its Trouw opens at y⁰ and joins nothing until a
-  crossing of either side towards Naar leaves both across. It takes in, with
-  no Winst, what its forming keeps of the Medium's Warmte: the even inside
-  amount, `medium.warmte`, as far as `medium.outside` holds it. A Relatie
-  formed again between the same Partners begins beside the Rouw of the old,
-  as `A–B·2`. Without `vorming`, an answer halts the Veld with
-  `UNSUPPORTED_FORMING`.
+- **Forming** (Trek and Zin, The answer; How a Relatie of Leden forms). Where
+  the Zins of two Relaties answer, Solos or not, and the Octaaf declares
+  `vorming`, their Duo forms: each Echo begins at what its Vermenigvuldiging
+  read, each side's Gewenning and Diepte at what that reading added in the sign
+  of y⁰, its Trouw opens at y⁰ and joins nothing until a crossing of either side
+  towards Naar leaves both across. Where one of the two is a Relatie of Leden,
+  the other is a newcomer to it: the Relatie of all those Leden and that
+  newcomer forms beside their Duo, unless it stands already, its Trouw at y⁰
+  too, and each Lid reads nothing of it until a look does. Where both are, one
+  forms from each side. Each takes in, with no Winst, what its forming keeps of
+  the Medium's Warmte: the even inside amount, `medium.warmte`, as far as
+  `medium.outside` holds it. A Relatie formed again between the same Leden
+  begins beside the Rouw of the old, as `A–B·2`. Without `vorming`, an answer
+  halts the Veld with `UNSUPPORTED_FORMING`.
 
   ```js
   vorming: {
@@ -536,21 +566,24 @@ Relaties form and end while a Veld runs, as *Formal Structure* writes them:
   ```
 - **Einde** (Einde). At a Vonk of its own, a crossing or a look of its Zelf at
   itself, a Relatie ends where, on every Spectrum, all that holds it could no
-  longer carry it across, `S + y⁺ + Σ y⁺ < θ`, or its own Trouw is nothing. A
-  Solo's Einde ends every Duo it stands in. Each Relatie that ends books what ε
-  held of it as its own Verlies; its Warmte goes to its Leden that live on,
-  alike, or, a Solo's, into the Medium.
+  longer carry it across, `S + y⁺ + Σ y⁺ < θ`, or its own Trouw is nothing.
+  Every Relatie it stands in ends with it, at every level, and the Relaties
+  among the rest go on. Each Relatie that ends books what ε held of it as its
+  own Verlies; its Warmte goes to its Leden that live on, alike, or, a Solo's,
+  into the Medium.
 - **Scheiding** (Einde, Scheiding). A Partner lets go where its last aim at the
   other is gone while it still reads an aim of the other's at it. That stands
   until it aims there again, or until the other has read it and has let go of
-  nothing itself. Where both stand, their Duo ends at the later of the two.
+  nothing itself. Where both stand, their Duo ends at the later of the two. Only
+  a Duo parts so.
 - **What a parting lacks** (Einde, What it takes). A Relatie that bore lacks
   what it bore. A parting that leaves its Leden standing apart takes that lack
   from the bonds its Leden hold outside it, its newborns' among them, each by
   what it holds; where they cannot give all of it, it waits, bound.
-- **Rouw** (Rouw). Each Partner of an ended Relatie keeps its Rouw: its Echo,
-  Gewenning and Diepte of the one it lost and the Trouw they held, as they stood
-  before the ending Vonk. It never fades and takes in nothing of the present.
+- **Rouw** (Rouw). Each Partner of an ended Duo, and each Lid of a larger
+  Relatie that ended, keeps its Rouw: its Echo, Gewenning and Diepte of the one
+  it lost, or of that whole, and the Trouw they held, as they stood before the
+  ending Vonk. It never fades and takes in nothing of the present.
   Only a look that reads something alike with it moves it: until the last
   signals arrive, a Vertraging after the ending, it settles towards them, and
   from then its signal moves by its keeper's `upsR` alone. At every other look
@@ -570,10 +603,11 @@ Relaties form and end while a Veld runs, as *Formal Structure* writes them:
   beginning at its own first reading of its parents, weighted by that Trouw; its
   Zelf crosses as it reads itself across, a Winst paid from the Warmte it takes
   in from the Medium. It is carried by the parent that binds it most and comes
-  out at their Duo's first crossing, or as that Duo or that parent ends. Each parent reads no pole of it until a look of its own reads
-  it. Two simplifications: no Relatie of a Duo's Leden and their newborn
-  forms, since this Wet nests no deeper than Duos, and a newborn stands
-  `step` from its carrier rather than within it.
+  out at their Duo's first crossing, or as that Duo or that parent ends. Each
+  parent reads no pole of it until a look of its own reads it. Its parents are
+  the Leden of the Relatie that bore it, or the Solo that did, and it joins the
+  Relatie of all of them, as any newcomer does. One simplification: a newborn
+  stands `step` from its carrier rather than within it.
 
   ```js
   start: {
@@ -600,10 +634,8 @@ save keeps the born Relaties beside the opening declaration.
 Its capability report is included in every Octaaf snapshot. The current Wet
 intentionally refuses:
 
-- nesting beyond a Solo/Duo graph, and Kringen;
+- Kringen;
 - topology changes by covenant, unless a custom Wet implements `covenant`;
-- a Relatie of three or more, and so the one a birth would form of a Duo's
-  Leden and their newborn;
 - Gevoel, Aandacht, Brein, Masker and Voorspelling;
 - Traagheid and trajectory switches as crossings;
 - other higher chapters that have no implementation in this Wet.
@@ -619,7 +651,11 @@ It runs these rules more simply than the book:
   so every such change is new;
 - the Medium's axes are read only as how far each stands, as it stands at that
   moment: no aim, Echo or Gewenning of a Plaats, and no share of a look there;
-- others meet a Duo's two Leden one by one, and a Duo aims at none;
+- a look of a Relatie of Leden closes the Echoes of its Solos each at that
+  Solo's own pace;
+- where a Relatie of Leden loses one, what its Solos read of that one goes on
+  as their own reading of its Kleur, and fades as they look;
+- only a Solo that ends leaves a Zelf-Rouw in the Medium's Warmte;
 - a koers stays below its Medium's `speed`, so no Lid outruns its own signal,
   where the book bounds it by the pace of the Veld;
 - a newborn that none of its parents has reached yet begins where they began,

@@ -88,8 +88,17 @@
     if (e.key === "Escape") setMenu(false);
   });
   var revealEl = $("#Speelgoed-reveal");
+  // Opens the text. Its prose has its shape by then (section IX), so nothing
+  // changes under the reader and every chapter stands where it will stay.
+  var shapeAll = null;
+  function openText() {
+    if (!revealEl || !revealEl.hidden) return;
+    if (shapeAll) shapeAll();
+    revealEl.hidden = false;
+  }
   // The chapters and their menu entries are written by speelgoed.js.
   var textReady = (window.Speelgoed && window.Speelgoed.ready) || Promise.resolve();
+  textReady.then(triUnity);
   textReady.then(wireMenu);
   function wireMenu() {
     $$("#menu a").forEach(function (a) {
@@ -105,7 +114,7 @@
           var tgt = document.querySelector(href);
           if (tgt && revealEl.contains(tgt)) {
             e.preventDefault();
-            revealEl.hidden = false;
+            openText();
             setTimeout(function () { tgt.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
           }
         }
@@ -194,7 +203,7 @@
     var ball = $("#crystal-ball"), touch = $("#touch-orb"), ask = $("#ask-oracle");
     var reveal = $("#Speelgoed-reveal"), askPanel = $("#ask-panel");
     function gaze() {
-      if (reveal && reveal.hidden) reveal.hidden = false;
+      openText();
       if (ball) { ball.classList.add("awake"); ball.setAttribute("aria-expanded", "true"); }
       if (touch) touch.classList.add("on");
       if (reveal) reveal.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -222,7 +231,7 @@
       var id = location.hash.slice(1);
       var tgt = id && document.getElementById(id);
       if (tgt && reveal && reveal.contains(tgt)) {
-        reveal.hidden = false;
+        openText();
         setTimeout(function () { tgt.scrollIntoView({ block: "start" }); }, 60);
       }
     }
@@ -281,9 +290,10 @@
      Verbs → bold (Binary crossings)
      Adjectives & Adverbs → italic (Trinary sensitive medium)
      Everything else → plain (the Divergence engine)
-     Applied lazily to prose so the great library stays quick.
+     A word in two roles takes both marks: a verb used as a noun is
+     capitalised and bold, one that colours a noun bold and italic.
+     Applied before the text opens, in the idle moments of the page.
      --------------------------------------------------------------- */
-  textReady.then(triUnity);
   function triUnity() {
     function set(list) {
       var s = Object.create(null);
@@ -291,12 +301,12 @@
       return s;
     }
     var FUNC = set("a an the and or but nor for yet so both either neither whether " +
-      "although though because since unless while whereas if as than that when where " +
-      "after before until till of in on at to by with from into onto upon over under " +
-      "beneath below above between among amid amidst through throughout during within " +
-      "without against toward towards about around across along beside besides beyond " +
-      "near off out up down inside outside per via despite plus minus versus " +
-      "amongst unto th st nd rd not no et al");
+      "although though because since unless while whereas whereby wherein if as than that " +
+      "when whenever where wherever why how like after before until till of in on at by to " +
+      "with from into onto upon over under beneath below above between among amid amidst " +
+      "through throughout during within without against toward towards about around across " +
+      "along alongside beside besides beyond near off out up down inside outside past behind " +
+      "per via despite except plus minus versus amongst unto th st nd rd not no et al");
     var PRON = set("i you he she it we they me him her us them my mine your yours his " +
       "hers its our ours their theirs who whom whose myself yourself himself herself " +
       "itself oneself ourselves yourselves themselves whoever whomever " +
@@ -306,96 +316,272 @@
       "however therefore thus hence indeed perhaps maybe only away back forth instead " +
       "otherwise meanwhile already nearly hardly barely merely simply truly fully finally " +
       "suddenly together apart forever everywhere somewhere anywhere nowhere onwards " +
-      "henceforth aloud");
+      "henceforth aloud ahead alone alike anew aside elsewhere else ago altogether enough " +
+      "moreover nonetheless nevertheless inwards outwards upwards downwards backwards " +
+      "forwards onward inward outward today tomorrow yesterday tonight likewise somehow");
     var ADJ = set("good bad big small great little old new young long short high low deep " +
       "shallow warm cold hot cool dark bright dim soft hard true false real whole " +
       "full empty single double triple first last next same different own sure free open " +
       "closed dead alive human social natural central local global voluntary forced stored " +
       "bound unbound relational sacred ancient modern silent loud vast tiny strong weak " +
-      "wide narrow heavy quiet still living golden inner outer hidden secret pure simple " +
-      "complex many much few several each every all some any more most less least own " +
-      "early late huge immense brief eternal infinite finite divine mortal cosmic primal");
+      "wide narrow heavy quiet living golden inner outer hidden secret pure simple " +
+      "complex many much few several each every all some any more most less least " +
+      "early late huge immense brief eternal infinite finite divine mortal cosmic primal " +
+      "other such second third certain unlike fast slow near large rich poor fine thin thick " +
+      "sharp smooth safe clean clear close fair faint light tight loose steep plain mild raw " +
+      "sweet sour wise sick easy busy lazy happy sad angry proud cheap dense firm gentle " +
+      "noble stiff steady swift tall flat straight fresh honest odd rare ready right wrong " +
+      "blind deaf mad red green blue white black brown grey yellow asleep awake aware " +
+      "overfull uneven imperfect perfect exact intact correct direct opposite parallel upper " +
+      "bare ripe rough sudden wicked naked due ample brave pale vain vague fierce scarce " +
+      "sparse coarse separate complete equal better best worse worst further furthest " +
+      "innermost outermost topmost utmost overall excess unfit uncertain unequal undue");
     var ADJ_SUF = ["ous", "ful", "ive", "able", "ible", "ical", "ic", "ish", "less",
       "ant", "ent", "ary", "ory", "al", "ar", "ian"];
+    // nouns that end as an adjective does; those in -ment are read by their ending
+    var THING = set("moment event parent signal animal trajectory memory history story theory " +
+      "victory factory category territory library boundary vocabulary diary covenant plant " +
+      "table cable variable scent patient student accident agent component ingredient " +
+      "referent opponent exponent gradient content president client talent extent intent " +
+      "patent descent accent rent current constituent quotient giant infant merchant servant " +
+      "elephant quadrant participant tenant instrument element sugar pillar nectar calendar " +
+      "collar dollar scholar grammar avatar music logic magic traffic topic metric arithmetic " +
+      "mechanic critic panic fabric clinic republic plastic archive narrative perspective " +
+      "motive objective derivative initiative reversal refusal withdrawal removal arrival " +
+      "survival proposal approval betrayal denial burial renewal trial ritual rival mammal " +
+      "mineral material crystal metal petal medal canal deal meal goal interval individual " +
+      "journal hospital festival capital scandal cathedral spiral potential total glory " +
+      "docent fetish mouthful handful guardian physician musician butterfly");
     var NOTLY = set("family reply apply supply comply rely ally holy ugly jelly belly " +
-      "anomaly assembly monopoly italy july lily rally tally folly bully fully");
-    var VERB = set("be is am are was were been being have has had having do does did done " +
-      "doing will would shall should can could may might must ought become becomes became " +
-      "come comes came go goes went gone make makes made making take takes took taken give " +
-      "gives gave given get gets got see sees saw seen know knows knew known think thinks " +
-      "thought feel feels felt find finds found tell tells told say says said ask asks " +
-      "work works seem seems leave leaves left call calls keep keeps kept let lets begin " +
-      "began begun show shows showed shown hear hears heard play plays run runs ran move " +
-      "moves moved live lives lived believe believes held hold holds bring brings brought " +
-      "happen happens write writes wrote written provide provides sit sits sat stand " +
-      "stands stood lose loses lost pay pays paid meet meets met include includes included " +
-      "continue set sets learn learns lead leads led understand watch follow follows stop " +
-      "stops create creates speak speaks spoke read allow allows add adds spend grow grows " +
-      "grew open opens walk wins win won offer offers remember love loves consider appear " +
-      "appears buy waits wait serve serves die dies died send sends sent build builds stay " +
-      "fall falls fell cut reach reaches kill remain remains suggest raise raises pass " +
-      "passes sell sold require requires report decide pull pulls return returns explain " +
-      "hope develops carry breaks break broke broken receive agree support hit produce " +
-      "produces eat ate eaten cover catch draw draws choose chose chosen cause causes " +
-      "point listen realize realise place places involve gain gains form forms store " +
-      "stores stored bind binds bound converge converges converged diverge diverges " +
-      "diverged cross crosses crossed release releases released register registers " +
-      "registered react reacts reacted reacting emerge emerges arise arises flow flows " +
-      "pulse pulses hum hums burn burns " +
-      "shine shines glow glows weave weaves gaze gazes fade fades integrate dissolve " +
-      "collapse collapses expand contract breathe breathes exhale inhale whisper whispers " +
-      "touch touches rest rests forget connects connect bond bonds offset offsets process " +
-      "processes carries spreads spread contracts mean means matter matters use uses used " +
-      "turn turns turned bend twist sing sang sung dream dreams fly flew flown swim sink " +
-      "rise rises rose risen wake woke remembers calms calm hums seek seeks sought wove " +
-      "don't doesn't didn't won't can't couldn't wouldn't shouldn't isn't aren't wasn't " +
-      "weren't hasn't haven't hadn't");
+      "anomaly assembly monopoly italy july lily rally tally folly bully fully " +
+      "multiply imply butterfly early");
+    var BE = set("be is am are was were been being isn't aren't wasn't weren't");
+    var AUX = set("have has had having hasn't haven't hadn't do does did don't doesn't " +
+      "didn't will would shall should can could may might must ought cannot can't won't " +
+      "couldn't wouldn't shouldn't mustn't");
+    // what a verb follows even though a verb stands before it: can hold, lets go
+    var LETS = set("do does did don't doesn't didn't will would shall should can could may " +
+      "might must cannot can't won't couldn't wouldn't shouldn't mustn't let lets make " +
+      "makes made help helps helped see sees hear hears feel feels watch watches go come dare");
+    var VERB = set("abandon absorb accept accumulate achieve act adapt add admit advance affect " +
+      "agree allow alternate amplify appear apply approach argue arise arrange arrive ask " +
+      "assert attach attract avoid bear beat become beg begin behave believe belong bend bid " +
+      "bind bite blend bless blow borrow bounce break breathe breed bring build burn burst " +
+      "bury buy calculate call cancel carry carve cast catch celebrate chase cheat choose " +
+      "clean clear climb cling close collapse color colour collect combine come commit compare compensate " +
+      "compete complain complete compose compress compute conceal conceive conclude confirm " +
+      "connect consider consist constrain consume contain continue contribute converge convert " +
+      "convince cook cool correct correspond corrupt cover crave crawl create creep cross " +
+      "crumble cry cut decay deceive decide declare deepen defend define deliver deny depart " +
+      "depend derive descend describe deserve destroy detach detect determine develop die " +
+      "differ dig digest diminish direct disappear discover dissolve distinguish distort diverge " +
+      "divide double drag drain draw drink drive drown dry dwell earn ease eat embody emerge " +
+      "emit empty enable encourage endure enjoy enter escape establish estimate evaluate evolve " +
+      "examine exceed excite exclude exert exhale exist expand expect explain explore express " +
+      "extend fade fail fall fasten feed feel fetch fill find finish fix flee flicker flip " +
+      "float fly follow forbid foresee forge forget forgive foster free freeze fuse gamble " +
+      "gather gaze generate get give glow go govern grab grant graze greet grieve grind grow " +
+      "guarantee halve handle hang happen harden hatch hate haunt have heal hear help hide " +
+      "hinder hit hold hover hum hunt hurry hurt identify ignore imagine imitate imply impose instantiate lag poll ripple flourish oscillate " +
+      "improve include indicate infect infer inflate inhale inherit inhibit injure insist " +
+      "integrate introduce invent invite involve join keep kick kill kiss knit knock know last " +
+      "laugh launch lay lean leap learn leave lend let lie listen live loosen lose lower lure " +
+      "lurk maintain make manage marry mature mean meet melt mend mention merge mimic miss mix " +
+      "modify mourn move multiply narrow nod notice obey observe obtain occur open oppose " +
+      "organise outlast outlive outnumber outrun overcome overfill overflow overtake overturn " +
+      "overwrite owe own pass pay perceive perform permit persist persuade pick pierce pin " +
+      "please polish possess pour practise precede predict prefer prepare pretend prevent " +
+      "produce protect prove provide publish punish put quicken quit quote radiate raise reach " +
+      "react read realise realize reap rebuild recall recede receive reckon recognise " +
+      "reconsider recover redefine redraw reduce refer reflect refuse register reinforce reject " +
+      "relate relax rely remain remember remind remove renew repair repel replace reply " +
+      "represent reproduce require rescue resemble resist resolve respond restore restrain " +
+      "resume retain retreat reveal revive ride rinse rip ripen rise roar rob rot rotate rub " +
+      "ruin run rush satisfy save say scare scatter scratch scream see seek seem seize select " +
+      "sell send sensitise separate serve set settle shake sharpen shed shine shoot shorten " +
+      "shout show shrink shrug shun shut sing sink sit skip slam slide slow smooth soak soar " +
+      "soften solve soothe sow spare speak spend spill spin split spoil spread sprout squeeze " +
+      "stabilise stain stall stand stare starve stay steal steer stick stiffen sting stir " +
+      "stitch stop stray strengthen strike strive stumble submit subtract succeed suck suffer " +
+      "suggest suppress surrender surround survive suspect sustain swallow sway swear sweep " +
+      "swell swim take teach tease tell tend thank thaw thicken thin think threaten thrive " +
+      "throw thrust tighten transform translate transmit travel treat tremble trim try tug " +
+      "undergo understand undo unfold unite unlearn unravel unsettle unwind uphold utter vanish " +
+      "vary wade wait wake wander wane want warm warn wash waver weaken wear weave weep weigh " +
+      "welcome whirl whisper whistle widen win wipe withdraw wither withhold withstand wobble " +
+      "worsen worship wrap write");
+    // As often a thing as a deed: a noun, unless it stands in a verb's place.
+    var EITHER = set("spin aim answer attack balance bond book cause change charge check claim " +
+      "contract copy cost count crowd cue cure curve damage deal delay demand design desire " +
+      "doubt dream dress drift drop end exchange experience face fear feature fight filter " +
+      "fire fit flash flood flow focus fold fool force fork form frame front fuel function " +
+      "gain grip group guard guess guide harm harvest heat hope hunger increase influence " +
+      "interest issue judge jump lack land lead level lift limit link list load lock log look " +
+      "love map march mark mask master match mate matter measure mirror mistake name need nest " +
+      "note number offer offset order overlap pace pack paint part pause place plan plant play " +
+      "point pool praise present press print process promise pull pulse push question race rain " +
+      "range rank rate record release repeat report rest result return reward ring risk roll " +
+      "root rule sail scale seal seat seed sense shade shape share shelter shift shock sign " +
+      "signal sleep slip smell smile smoke sort sound spark spell spring stack stake start state " +
+      "stem step store storm strain stream stress stretch string strip stroke struggle suit sum " +
+      "supply support surface surprise swap swarm swing switch talk tap taste tear test tie " +
+      "tilt time tip touch trace track trade trail train transport trap trick trigger trip " +
+      "trouble trust tune turn twist type update urge use value venture view visit voice vote " +
+      "walk waste watch water wave wind wish witness wonder work worry wound yield");
+    var PAST = set("ate became been began begun bent bitten bled blew blown bore born borne " +
+      "bought bound bred broke broken brought built burnt burst came cast caught chose chosen " +
+      "clung come cost crept cut dealt done drank drawn drew driven drove dug eaten fallen fed " +
+      "fell felt fled flew flown flung forbidden foresaw foreseen forgave forgiven forgot " +
+      "forgotten fought found froze frozen gave given gone got grew grown held hid hit hung " +
+      "hurt kept knelt knew known laid lain lay learnt led left lent let lit lost made meant " +
+      "met misread mistaken mistook outgrown outrun overcame overtaken overtook paid put rang " +
+      "read ridden risen rode rose run rung said sang sank sat saw seen sent set shaken shed " +
+      "shone shook shot shown shrank shrunk shut slept slid sold sought spent split spoke " +
+      "spoken spread sprang sprung spun stole stolen stood struck stuck stung swam swept " +
+      "swollen swore sworn swum swung taken taught thought threw thrown thrust told took tore " +
+      "torn undergone understood underwent undone upheld went wept withdrawn withdrew withheld " +
+      "withstood woke woken won wore worn wound wove woven written wrote");
+    // Where a word stands decides between its roles. After these it is a thing …
+    var DET = set("a an the its his her their our your my whose no every one's");
+    var ONE = set("each another this one any some first second third last next same");
+    var MANY = set("two three four five six seven eight nine ten eleven twelve both all these " +
+      "those many few several more fewer most");
+    var PREP = set("of in on at by with without within from into onto through for between " +
+      "against under over across during among beyond towards per");
+    var OF = set("of between among without per across");
+    // … and after these a deed.
+    var WHO = set("to i you he she it we they who which that what whatever whoever nothing " +
+      "something everything anything none nobody someone everyone not itself themselves");
+    var WH = set("what whatever which who that where wherever whoever when if as how");
 
-    function isVerb(w) {
-      if (VERB[w]) return true;
-      var b;
-      if (w.length > 4 && w.slice(-3) === "ing") {
-        b = w.slice(0, -3); if (VERB[b] || VERB[b + "e"]) return true;
+    // The verb a word is a form of, and which form: b as listed, s, d for the
+    // past, g for -ing, x where it only helps another verb along.
+    function verb(w) {
+      if (BE[w] || AUX[w]) return { stem: w, form: "x" };
+      if (VERB[w] || EITHER[w]) return { stem: w, form: "b" };
+      if (PAST[w]) return { stem: w, form: "d" };
+      var m = /^(.{2,}?)(ing|ied|ed|ies|es|s)$/.exec(w), b, i, tries;
+      if (!m || /(ss|us|is)$/.test(w)) return null;
+      b = m[1];
+      tries = m[2] === "ied" || m[2] === "ies" ? [b + "y", b + "ie"]
+        : [m[2] === "s" ? b : b + "e", b, b.replace(/([b-df-hj-np-tvz])\1$/, "$1"), b.replace(/y$/, "ie")];
+      for (i = 0; i < tries.length; i++) {
+        if (VERB[tries[i]] || EITHER[tries[i]] || tries[i] === "be" || tries[i] === "do") {
+          return { stem: tries[i], form: m[2] === "ing" ? "g" : m[2].slice(-1) };
+        }
       }
-      if (w.length > 3 && w.slice(-2) === "ed") {
-        b = w.slice(0, -2); if (VERB[b] || VERB[b + "e"]) return true;
-      }
-      if (w.length > 4 && w.slice(-3) === "ies") {
-        if (VERB[w.slice(0, -3) + "y"]) return true;
-      }
-      if (w.length > 2 && w.slice(-1) === "s") {
-        if (VERB[w.slice(0, -1)]) return true;
-      }
-      return false;
+      return null;
     }
     function hasAdjSuffix(w) {
-      if (w.length < 5) return false;
+      if (w.length < 5 || /ment$/.test(w)) return false;
       for (var i = 0; i < ADJ_SUF.length; i++) {
         var sfx = ADJ_SUF[i];
         if (w.slice(-sfx.length) === sfx) return true;
       }
       return false;
     }
-    function classify(w) {
-      var lw = w.toLowerCase();
-      if (FUNC[lw]) return "p";
-      if (PRON[lw]) return "n";
-      if (lw.length > 4 && lw.slice(-2) === "ly" && !NOTLY[lw]) return "a";
-      if (ADV[lw]) return "a";
-      if (isVerb(lw)) return "v";
-      if (ADJ[lw] || hasAdjSuffix(lw)) return "a";
-      return "n";
+    // nearer, faintest, heavier, thinnest: of an adjective it knows
+    function compared(w) {
+      var m = /^(.{2,})(?:er|est)$/.exec(w);
+      if (!m) return false;
+      var b = m[1];
+      return !!(ADJ[b] || ADV[b] || FUNC[b] && b === "near" || ADJ[b + "e"] || ADJ[b.replace(/i$/, "y")] ||
+        ADJ[b.replace(/(.)\1$/, "$1")]);
     }
+    function classify(w) {
+      var lw = w.toLowerCase().replace(/’/g, "'"), v;
+      if (FUNC[lw]) return { k: "p" };
+      if (PRON[lw]) return { k: "n" };
+      if (lw.length > 4 && lw.slice(-2) === "ly" && !NOTLY[lw]) return { k: "a" };
+      if (ADV[lw]) return { k: "a" };
+      v = verb(lw);
+      if (v && v.form === "b" && ADJ[lw]) return { k: "a", v: v, both: true };
+      if (v) return { k: "v", v: v };
+      v = /ings$/.test(lw) && verb(lw.slice(0, -1));
+      if (v && v.form === "g") return { k: "g" };
+      if (THING[lw]) return { k: "n" };
+      if (/^un/.test(lw) && (v = verb(lw.slice(2))) && v.form === "d") return { k: "a" };
+      if (/-(?:.*(?:ed|en|ing|like|free|long|wide|sided|deep)|to-.*|made|born|bound|held|built)$/.test(lw)) return { k: "a" };
+      if (ADJ[lw] || compared(lw) || !/-/.test(lw) && hasAdjSuffix(lw)) return { k: "a" };
+      return { k: "n" };
+    }
+
+    // The words of one stretch of text, each with its role among its neighbours.
+    // Punctuation parts them: nothing is read across it.
+    function next(ws, i) { return ws[i + 1] && !ws[i + 1].gap ? ws[i + 1] : null; }
+    function prev(ws, i) { return i > 0 && !ws[i].gap ? ws[i - 1] : null; }
+    function owns(x) { return DET[x.lw] || x.own; }
+    function thing(x) { return x && (x.k === "t" || x.k === "n" && !PRON[x.lw] || x.v && x.v.form === "b" && !BE[x.lw]); }
+    function object(x) { return x && (DET[x.lw] || PRON[x.lw] || ONE[x.lw] || MANY[x.lw] || WH[x.lw] || /thing$/.test(x.lw)); }
+    function plural(x) {
+      return MANY[x.lw] || x.lw === "they" || x.lw === "people" || !x.own && (x.k === "t" || x.k === "n" || x.k === "g") &&
+        (/[^s]s$/.test(x.lw) && !/ics$/.test(x.lw) || x.k === "t" && /en$/.test(x.lw));
+    }
+    function role(ws, i) {
+      var x = ws[i], p = prev(ws, i), n = next(ws, i), f, d, j, c, det, opens;
+      if (x.lw === "well" && p && (owns(p) || /est$/.test(p.lw))) return "n";
+      if (x.both) return p && (p.lw === "to" || AUX[p.lw] || p.lw !== "it" && WHO[p.lw] && object(n) || plural(p) && object(n)) ? "v" : "a";
+      if (x.k !== "v" || x.v.form === "x") return x.k;
+      f = x.v.form;
+      // a look and a hold, looks and ends: what stands beside it is alike
+      if (p && /^(and|or|nor)$/.test(p.lw) && (c = prev(ws, i - 1)) && c.v && c.v.form === f) return c.k;
+      for (d = p, j = i - 1; d && d.k === "a" && !DET[d.lw] && !ADV[d.lw] && !/ly$/.test(d.lw); j--) d = prev(ws, j);
+      det = d && owns(d);
+      opens = !p || p.k === "p" && !PREP[p.lw] && p.lw !== "to";
+      if (f === "b") {
+        if (det || d && PREP[d.lw] || p && ONE[p.lw] && !(PAST[x.lw] && n && PREP[n.lw] && n.lw !== "of")) return "n";
+        if (EITHER[x.lw] && p && p.k === "v" && !LETS[p.lw] && !(PAST[x.lw] && (BE[p.lw] || AUX[p.lw]))) return "n";
+        if (p && p.lw === "that" && (n && n.v && /[sx]/.test(n.v.form) || (c = prev(ws, i - 1)) && PREP[c.lw] && !object(n))) return "n";
+        if (x.lw === "need" && n && n.lw === "not") return "v";
+      } else if (f === "s") {
+        // of the smaller reaches the larger; seven leaves one over, six nests evenly
+        if (n && (det && p !== d && DET[n.lw] && (compared(p.lw) || p.lw === "other") ||
+          p && MANY[p.lw] && p.w !== p.lw && !prev(ws, i - 1) && (n.lw === "one" || /ly$/.test(n.lw)))) return "v";
+        if (det && !(p !== d && d.lw === "the" && /^(first|second|third|last|next|other|same)$/.test(p.lw))) return "n";
+        if (p && (MANY[p.lw] || OF[p.lw] || p.lw === "other" && !(d && d.lw === "the"))) return "n";
+      } else if (f === "g") {
+        if (det || p && (ONE[p.lw] || MANY[p.lw] || p.lw === "that")) {
+          if (!det && object(n)) return "v";
+          return thing(n) ? "q" : "g";
+        }
+        if (p && (PREP[p.lw] || p.lw === "to")) return !n || n.k === "p" || n.v && /[sx]/.test(n.v.form) ? "g" : "v";
+        if (n && (n.lw === "of" || opens && n.v && /[sx]/.test(n.v.form)) && !(p && BE[p.lw])) return "g";
+        return "v";
+      } else {
+        if ((det || p && (ONE[p.lw] || MANY[p.lw] || PREP[p.lw])) && thing(n) && !object(n)) return "q";
+        if (det && x.lw === "thought") return "n";
+        return "v";
+      }
+      if (!EITHER[x.v.stem]) return "v";
+      // a thing, unless it stands where a deed does
+      if (!p) return x.gap && f === "s" && x.w === x.lw && n && (object(n) || n.k !== "v" && n.k !== "n" && n.k !== "t") ||
+        f === "b" && x.w !== x.lw && n && (object(n) && !WH[n.lw] || /^(at|for|to)$/.test(n.lw)) ? "v" : "n";
+      if (WHO[p.lw] || AUX[p.lw] || LETS[p.lw]) return "v";
+      // levels come: the first of two deeds in a row is a thing
+      if (f === "s" && n && n.v && n.v.form === "b" && !EITHER[n.lw] && !PAST[n.lw] && (!n.both || (c = next(ws, i + 1)) && c.lw === "to")) return "n";
+      if (ADV[p.lw] || /ly$/.test(p.lw)) return "v";
+      if (f === "b") return plural(p) || opens && object(n) && !WH[n.lw] ? "v" : "n";
+      if (PREP[p.lw]) return !n || n.k === "p" ? "n" : "v";
+      if (n && n.v && /[sx]/.test(n.v.form)) return "n";
+      if (p.k === "v") {
+        for (j = i - 1, c = p; c; j--) { if (WH[c.lw]) return "v"; c = prev(ws, j); }
+        return "n";
+      }
+      return plural(p) && !ONE[p.lw] ? "n" : "v";
+    }
+
     function cap(w) { return w.charAt(0).toUpperCase() + w.slice(1); }
 
     var L = "A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F";
     var TOKEN = new RegExp("[" + L + "]+(?:['’-][" + L + "]+)*", "g");
-    // Symbols stay as written: one-letter variables (x, y, e) and any word
-    // touching a subscript, an underscore, a digit, Greek or a math sign.
+    // Symbols stay as written: one-letter variables (x, y, e), units (nm, eV, kT)
+    // and any word touching a subscript, an underscore, a digit, Greek or a math sign.
     var SYMBOLIC = /[_0-9\u0300-\u036F\u0370-\u03FF\u00B2\u00B3\u00B9\u00B7\u1D62-\u1D6A\u2070-\u209F\u2190-\u21FF\u2200-\u22FF\u27C0-\u27FF\u2A00-\u2AFF\u2016^=+\/]/;
+    var UNIT = set("nm mm cm km kg mg ml ms ns ps fs kb bp mol kcal ppm");
     function symbolic(w, before, after) {
       var base = w.replace(/['\u2019]s$/, "");
       if (base.length === 1) return !/^[aAI]$/.test(base);
+      if (UNIT[w] || /^[a-z]{1,2}[A-Z]/.test(w)) return true;
       if (SYMBOLIC.test(before) || SYMBOLIC.test(after)) return true;
       return after === "(" && w === w.toLowerCase() && w.length <= 6;
     }
@@ -414,30 +600,62 @@
       }
       return false;
     }
-    // Plain words gather into one text node; only verbs and adjectives
-    // get an element of their own.
+    var NOTOWN = /^(it|that|what|there|let|who|he|she|here|where|how)'s$/;
+    function word(w, at) {
+      var c = classify(w), lw = w.toLowerCase().replace(/’/g, "'");
+      return { w: w, lw: lw, at: at, k: c.k, v: c.v, both: c.both, own: /'s$/.test(lw) && !NOTOWN.test(lw), gap: true };
+    }
+    // t: one of its own words, or a symbol, which stay as they are written
+    function read(text, lead, tail) {
+      var ws = [], last = 0, m, x, between, i;
+      if (lead) ws.push(lead);
+      TOKEN.lastIndex = 0;
+      while ((m = TOKEN.exec(text)) !== null) {
+        x = word(m[0], m.index);
+        if (symbolic(m[0], text.charAt(m.index - 1), text.charAt(m.index + m[0].length)) || isTerm(m[0])) { x.k = "t"; x.v = null; x.both = false; }
+        between = text.slice(last, m.index);
+        x.gap = !ws.length || !/^['’]?\s+$/.test(between);
+        if (!x.gap && /^['’]/.test(between)) ws[ws.length - 1].own = true;
+        // a number stands before it: 12 looks
+        if (x.gap && /(^|\s)\d+\s+$/.test(between)) { ws.push({ w: "two", lw: "two", at: -1, k: "n", gap: true }); x.gap = false; }
+        ws.push(x);
+        last = m.index + m[0].length;
+      }
+      if (tail) { tail.gap = !/^\s+$/.test(text.slice(last)); ws.push(tail); }
+      for (i = 0; i < ws.length; i++) if (ws[i].at >= 0) ws[i].k = role(ws, i);
+      return ws;
+    }
+    // The word beside a stretch of text, where that stands in an element of its own.
+    function beside(node, back) {
+      var o = back ? node.previousSibling : node.nextSibling, t, m;
+      if (!o || o.nodeType !== 1) return null;
+      t = o.textContent.replace(/\s*\([^()]*\)\s*$/, "");
+      m = (back ? new RegExp("([" + L + "]+)$") : new RegExp("^([" + L + "]+)")).exec(t);
+      return m ? { w: m[1], lw: m[1].toLowerCase(), at: -1, k: "t", gap: true } : null;
+    }
+    // Plain words gather into one text node; only marked ones get an
+    // element of their own.
     function transformText(node) {
       var text = node.nodeValue;
       if (!/[A-Za-z]/.test(text)) return;
       var frag = document.createDocumentFragment();
-      var plain = "", last = 0, m, wrapped = false;
+      var plain = "", last = 0, wrapped = false;
       function wrap(tag, cls, w) {
         if (plain) { frag.appendChild(document.createTextNode(plain)); plain = ""; }
         var e = document.createElement(tag); e.className = cls;
         e.textContent = w; frag.appendChild(e);
         wrapped = true;
       }
-      TOKEN.lastIndex = 0;
-      while ((m = TOKEN.exec(text)) !== null) {
-        plain += text.slice(last, m.index);
-        var w = m[0];
-        var t = symbolic(w, text.charAt(m.index - 1), text.charAt(m.index + w.length)) || isTerm(w)
-          ? "p" : classify(w);
-        if (t === "v") wrap("strong", "tu-v", w);
-        else if (t === "a") wrap("em", "tu-a", w);
-        else plain += t === "n" ? cap(w) : w;
-        last = m.index + w.length;
-      }
+      read(text, beside(node, true), beside(node, false)).forEach(function (x) {
+        if (x.at < 0) return;
+        plain += text.slice(last, x.at);
+        if (x.k === "v") wrap("strong", "tu-v", x.w);
+        else if (x.k === "g") wrap("strong", "tu-v", cap(x.w));
+        else if (x.k === "q") wrap("strong", "tu-v tu-a", x.w);
+        else if (x.k === "a") wrap("em", "tu-a", x.w);
+        else plain += x.k === "n" ? cap(x.w) : x.w;
+        last = x.at + x.w.length;
+      });
       plain += text.slice(last);
       if (!wrapped) { if (plain !== text) node.nodeValue = plain; return; }
       if (plain) frag.appendChild(document.createTextNode(plain));
@@ -514,16 +732,26 @@
       });
     }
     var blocks = eligible();
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (ents) {
-        ents.forEach(function (e) {
-          if (e.isIntersecting) { processBlock(e.target); io.unobserve(e.target); }
-        });
-      }, { rootMargin: "260px 0px" });
-      blocks.forEach(function (b) { io.observe(b); });
-    } else {
-      blocks.forEach(processBlock);
-    }
+    // What already stands on the page at once; the closed text a little in every
+    // idle moment, and what is left of it when it opens.
+    var closed = blocks.filter(function (b) {
+      if (revealEl && revealEl.hidden && revealEl.contains(b)) return true;
+      processBlock(b);
+    }), at = 0;
+    function shape(more) { while (at < closed.length && more()) processBlock(closed[at++]); }
+    shapeAll = function () { shape(function () { return true; }); };
+    var idle = window.requestIdleCallback || function (f) {
+      setTimeout(function () {
+        var end = Date.now() + 8;
+        f({ timeRemaining: function () { return end - Date.now(); } });
+      }, 16);
+    };
+    (function next() {
+      idle(function (left) {
+        shape(function () { return left.timeRemaining() > 1; });
+        if (at < closed.length) next();
+      });
+    })();
 
     /* III. the Silence — one extra blank line after each major answer.
        Interior silences hold a Breath (U+200B, remembered rest); the last

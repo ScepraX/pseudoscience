@@ -149,7 +149,8 @@ test("§XII, Scheiding: two part where each lets go while it still reads the oth
     return {
       veld,
       parted: records.filter((record) => record.kind === "scheiding"),
-      turned: records.filter((record) => record.moment > 10 && record.what.quantity === "Zin")
+      turned: records.filter((record) =>
+        record.moment > 10 && record.what.quantity === "Zin" && record.relatie !== "AB")
     };
   };
 

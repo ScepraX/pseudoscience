@@ -9,9 +9,10 @@
 
    This module is the page's window onto it. It opens the Veld from the
    page's settings, reads it after every advance, and hands the page what it
-   draws: a view of each Solo and Duo, and the events the Veld recorded. It
-   moves nothing in the Veld but by a Schrift or a covenant. Where it places
-   a node on the canvas, how it frames them and which of them it groups are
+   draws: a view of every Relatie, a Solo, a Duo or one of three Leden and
+   more, each of whose Leden may be a Relatie in turn, and the events the
+   Veld recorded. It moves nothing in the Veld but by a Schrift or a
+   covenant. Where it places a node on the canvas and how it frames them are
    the page's own drawing, read by nothing in the Veld.
    ===================================================================== */
 import { open } from "../Surtalogi/src/index.js";
@@ -27,16 +28,39 @@ const whole = (trouw) => Math.max(1, Math.round(trouw / YQ)) * YQ;
 
 // The values this Instantie opens with (Formal Structure, Open quantities).
 // No Octaaf document gives these numbers; they are characters of the page.
+// Its Warmte stands in a few wide stretches, and its sun crosses them by day.
+// What the sun gives bounds how many Solos the Veld holds: where many draw on
+// it their Winsten wait, and where few are left it warms again. Its Godin
+// takes up little, so it warms until even one deep in its own Trouw can be
+// paid, and a Zelf misreads itself often enough that a last Solo, which
+// nothing else reads, crosses again and bears. So the Veld can die out and
+// turn, and it never stands still for good.
 export const DEFAULTS = {
-  rho: 0.5, y0: 0.6, W: 0.3, reach: 0.35, sun: 0.6, ups: [0.255, 0.425],
-  nInit: 9, thetaNew: 0.601, kMed: 0.5, even: 3, capacity: 3, g: 0.4, takeUp: 0.2,
-  theta: [0.64, 0.84], vol: [0.1, 0.4], volNew: 0.2, D: [0.8, 1.2], t0: [0.8, 1.0],
+  rho: 0.5, y0: 0.48, W: 0.5, reach: 0.5, sun: 0.05, ups: [0.3, 0.38],
+  nInit: 12, thetaNew: 0.42, kMed: 0.2, stretch: 0.5, even: 3, capacity: 1.8, g: 0.6, takeUp: 0.0018,
+  theta: [0.44, 0.56], vol: [0.15, 0.45], volNew: 0.32, D: [1.2, 1.8], t0: [0.8, 1.0],
   lam0: [3.0, 4.0], upsR: [0.02, 0.04], lean: [0.2, 0.6], gR: [0.3, 0.7],
-  thetaA: [0.2, 0.28], etaA: [0.06, 0.1], thetaPi: [0.08, 0.12],
-  speed: 1, fadeTime: 2.5
+  thetaA: [0.15, 0.22], etaA: [0.06, 0.1], thetaPi: [0.08, 0.12],
+  Tt: 3.5, ageMed: 120, tauM: 0.7, beta: 0.05, alpha: 0.3,
+  duoTheta: 0.35, duoLeeg: 0.025, duoUps: [0.24, 0.32], duoPi: [0.34, 0.34], duoA: [0.15, 0.22],
+  day: 120, dawn: 0, speed: 1, fadeTime: 2.5
 };
 
+// What the sun gives through its day, from rising over its highest to setting,
+// and nothing at night. It moves in steps, each a covenant on what the Veld's
+// God gives; a day of 0 seconds holds it at its highest.
+export const HOURS = 24;
+export function giftAt(P, t) {
+  if (!(P.day > 0)) return P.sun;
+  const hour = Math.floor(HOURS * t / P.day) + 0.5;
+  return P.sun * Math.max(0, Math.sin(2 * Math.PI * (hour / HOURS + P.dawn)));
+}
+
 const RECORD_KINDS = ["look", "zelf look", "vonk", "wait", "forming", "einde", "scheiding", "start"];
+
+// What a viewer sees happen, beside an Eigen's crossing: the moment of the last
+// one is a Lezing the page keeps its pace by.
+const STIRS = new Set(["forming", "einde", "scheiding", "start"]);
 
 const pick = (range, unit) => range[0] + (range[1] - range[0]) * unit;
 const pos = (v) => (v > 0 ? v : 0);
@@ -63,8 +87,16 @@ export function valueAt(s, t) {
   return s.target + (s.x0 - s.target) * Math.exp(-(t - s.t0) / s.T);
 }
 // What a binding holds, ε: read from the Veld, each Trouw once.
-export function duoEps(d) {
+export function held(d) {
   return d.energie ?? 0;
+}
+
+// A place in the field's square, moved into a circle of the same room.
+function inRound(x, y, w, h, m) {
+  const u = (2 * x - w) / (w - 2 * m);
+  const v = (2 * y - h) / (h - 2 * m);
+  const r = (Math.min(w, h) - 2 * m) / Math.sqrt(Math.PI);
+  return [w / 2 + r * u * Math.sqrt(1 - v * v / 2), h / 2 + r * v * Math.sqrt(1 - u * u / 2)];
 }
 
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -76,6 +108,7 @@ export class Field {
     this.H = opts.height || 600;
     this.carry = +opts.carry || 0;
     this.layout = opts.seed || 1;
+    this.round = !!opts.round;   // seen through a round glass
     this.reset();
   }
 
@@ -89,8 +122,9 @@ export class Field {
       const u = (k) => unit(i, k, this.layout);
       const m = 0.1;
       const offset = this.layout * 7;
-      const x = m + halton(i + 1 + offset, 2) * (this.bw - 2 * m);
-      const y = m + halton(i + 1 + offset, 3) * (this.bh - 2 * m);
+      let x = m + halton(i + 1 + offset, 2) * (this.bw - 2 * m);
+      let y = m + halton(i + 1 + offset, 3) * (this.bh - 2 * m);
+      if (this.round) [x, y] = inRound(x, y, this.bw, this.bh, m);
       const v = pick(P.vol, u(1));
       const leeg = S0 * (1 - v);
       relaties.push({
@@ -126,10 +160,10 @@ export class Field {
         spectra: [SPECTRUM],
         vervorming: { shape: "normal" },
         waarden: {
-          rho: P.rho, gZ: 0.08, gz: 0.08, kZ: 0.02, kz: 0.03, zeta: 1, alpha: 0.3,
-          Tt: 3, beta: 0.05, kMed: P.kMed, ageMed: 120, S0, Y0, yq: YQ
+          rho: P.rho, gZ: 0.08, gz: 0.08, kZ: 0.02, kz: 0.03, zeta: 1, alpha: P.alpha,
+          Tt: P.Tt, beta: P.beta, kMed: P.kMed, ageMed: P.ageMed, S0, Y0, yq: YQ
         },
-        vorming: { y0: whole(P.y0), drempel: 0.535 * P.y0, leeg: 0.025, waarden: duoValues },
+        vorming: { y0: whole(P.y0), drempel: P.duoTheta * P.y0, leeg: P.duoLeeg, waarden: { ...duoValues, ups: mid(P.duoUps), thetaPi: mid(P.duoPi), thetaA: mid(P.duoA) } },
         start: {
           W: whole(P.W), thetaNew: P.thetaNew, step: 0.05,
           nieuw: {
@@ -138,12 +172,15 @@ export class Field {
           }
         },
         ...(this.carry ? { stilte: { [SPECTRUM]: this.carry } } : {}),
-        god: { gift: P.sun },
+        god: { gift: giftAt(P, 0) },
         godin: { takeUp: P.takeUp },
         medium: {
-          naam: "Medium", axes: ["x", "y"], tauM: 0.7, speed: P.speed, reach: P.reach, warmte: 1,
+          naam: "Medium", axes: ["x", "y"], tauM: P.tauM, speed: P.speed, reach: P.reach, warmte: 1,
           field: {
-            size: 0.1, extent: { x: [0, this.bw], y: [0, this.bh] },
+            // at most three stretches along its longer side, whatever its shape,
+            // so a wide field holds no more Warmte: the last reaches its edge
+            size: P.stretch,
+            extent: { x: [0, Math.min(this.bw, 3 * P.stretch)], y: [0, Math.min(this.bh, 3 * P.stretch)] },
             even: P.even, capacity: P.capacity, g: P.g
           }
         }
@@ -154,13 +191,16 @@ export class Field {
 
   reset() {
     this.veld = open(this.declaration());
+    this.gift = giftAt(this.P, 0);
     this.records = [];
     // only the kinds this page reads: the Veld builds no record nobody takes
-    for (const kind of RECORD_KINDS) this.veld.onRecord((record) => this.records.push(record), kind);
+    for (const kind of RECORD_KINDS) this.veld.onRecord((record) => this.take(record), kind);
     this.t = 0;
     this.views = new Map();
-    this.nodes = [];
-    this.duos = [];
+    this.nodes = [];   // every Solo
+    this.wholes = [];  // every Relatie of Leden, inner before outer
+    this.duos = [];    // those of two, drawn as a line
+    this.many = [];    // those of three and more, drawn as an outline
     this.events = [];
     this.looks = [];
     this.nextId = 1;
@@ -172,6 +212,8 @@ export class Field {
     };
     this.carried = this.carry;
     this.left = 0;
+    this.stirredAt = 0;
+    this.hungeredAt = 0;
     this.sync(0);
     this.records = [];
     this.place(0);
@@ -184,36 +226,69 @@ export class Field {
     this.snapshot = read.octaven.Veld.snapshot;
     this.base = this.snapshot.telraam;
     const relaties = read.relaties;
-    for (const [name, r] of Object.entries(relaties)) {
+    // inner first: a Lid holds fewer Solos than what it is a Lid of
+    const inner = Object.entries(relaties).sort(([, a], [, b]) => a.solos.length - b.solos.length);
+    for (const [name, r] of inner) {
       if (r.leden.length === 0) this.syncNode(name, r);
-    }
-    for (const [name, r] of Object.entries(relaties)) {
-      if (r.leden.length === 2) this.syncDuo(name, r, dt);
+      else this.syncWhole(name, r, dt);
     }
     for (const view of this.views.values()) {
-      if (view.kind === "solo") {
-        if (!relaties[view.name] && view.state === "live") view.state = "departing";
-        view.duos = (view.lidVan ?? []).map((n) => this.views.get(n)).filter((d) => d && d.state === "live");
-        view.aim = view.aimName ? this.views.get(view.aimName) ?? null : null;
-      } else {
-        if (!relaties[view.name] && view.state === "live") view.state = "ended";
-        view.duos = (view.lidVan ?? []).map((n) => this.views.get(n)).filter((d) => d && d.state === "live");
-      }
+      if (relaties[view.name] || view.state !== "live") continue;
+      if (view.kind === "solo") view.state = "departing";
+      else this.over(view, "einde", this.t);
     }
+    for (const [name, view] of this.views) {
+      if (view.state === "gone" || (view.state === "ended" && this.t - view.endedAt > 60)) this.views.delete(name);
+      view.within = (view.lidVan ?? []).map((n) => this.views.get(n)).filter((d) => d && d.state === "live");
+      view.aim = view.aimName ? this.views.get(view.aimName) ?? null : null;
+    }
+    this.list();
+  }
+
+  // What stands, by how it is drawn.
+  list() {
     this.nodes = [...this.views.values()].filter((v) => v.kind === "solo" && v.state !== "gone");
-    this.duos = [...this.views.values()].filter((v) => v.kind === "duo" && v.state === "live");
+    this.wholes = [...this.views.values()].filter((v) => v.kind !== "solo" && v.state === "live")
+      .sort((a, b) => a.solos.length - b.solos.length);
+    this.duos = this.wholes.filter((v) => v.kind === "duo");
+    this.many = this.wholes.filter((v) => v.kind === "many");
+  }
+
+  // What every view reads alike, whatever its count.
+  syncAny(v, r) {
+    const b = r.spectra[SPECTRUM];
+    v.read = r;
+    v.th = b.drempel;
+    v.e = { x0: b.eigen, t0: this.t, target: b.bindingRead, T: 1, th: b.drempel, n: b.pole, wait: b.wait };
+    v.zs = { x0: b.zelfEigen, t0: this.t, target: b.zelfEigen, T: 1, th: 0.5 * b.trouw, n: b.zelfPole, wait: null };
+    v.trouw = b.trouw;
+    v.S = b.leeg;
+    v.vol = b.trouw / Y0;
+    v.eS = b.zelfEcho;
+    v.energie = b.energie;
+    v.z = r.diepte;
+    v.rouw = r.rouw.map((ro) => ({ name: ro.of, y: ro.spectra[SPECTRUM].trouw, ang: 6.283 * unit(ro.endedAt * 7.1, 3, ro.of.length) }));
+    v.tijd = r.tijd;
+    v.Lhat = b.wijk;
+    v.eta = b.eta;
+    v.aimName = b.zin;
+    v.lidVan = r.lidVan;
+    v.temperature = r.temperature;
+    v.hist.push({ t: this.t, x: b.eigen });
+    while (v.hist.length > 2 && v.hist[1].t < this.t - 6) v.hist.shift();
   }
 
   syncNode(name, r) {
     let n = this.views.get(name);
-    const b = r.spectra[SPECTRUM];
+    // one that came and went between two readings is never drawn
+    if (!n && r.state !== "live") return;
     if (!n) {
       const id = this.nextId++;
       const u = (k) => unit(id, k + 40, 0);
       n = {
         kind: "solo", id, name, hx: r.plaats.x, hy: r.plaats.y, x: 0, y: 0, dx: 0, dy: 0,
         born: this.t, state: "live", fade: 0, r: 0, R: 0, flash: 0, zPulse: 0, lookPulse: 0, zflash: 0,
-        sparkW: 0, sparkV: 0, hist: [], carried: 0,
+        sparkW: 0, sparkV: 0, hist: [],
         w1: 0.13 + 0.12 * u(1), w2: 0.11 + 0.12 * u(2), p1: 6.283 * u(3), p2: 6.283 * u(4), spin: 6.283 * u(5)
       };
       this.views.set(name, n);
@@ -226,102 +301,51 @@ export class Field {
       n.hx = r.plaats.x;
       n.hy = r.plaats.y;
     }
-    n.read = r;
-    n.th = b.drempel;
-    n.e = { x0: b.eigen, t0: this.t, target: b.bindingRead, T: 1, th: b.drempel, n: b.pole, wait: b.wait, ver: 0 };
-    n.zs = { x0: b.zelfEigen, t0: this.t, target: b.zelfEigen, T: 1, th: 0.5 * b.trouw, n: b.zelfPole, wait: null, ver: 0 };
-    n.yS = b.trouw;
-    n.S = b.leeg;
-    n.vol = b.trouw / Y0;
-    n.eS = b.zelfEcho;
-    n.ex = b.eigen;
-    n.xs = b.zelfEigen;
-    n.energie = b.energie;
-    n.z = r.diepte;
-    n.rouw = r.rouw.map((ro) => ({ name: ro.of, y: ro.spectra[SPECTRUM].trouw, ang: 6.283 * unit(ro.endedAt * 7.1, 3, ro.of.length) }));
-    n.tijd = r.tijd;
-    n.Lhat = b.wijk;
-    n.eta = b.eta;
-    n.aimName = b.zin;
-    n.lidVan = r.lidVan;
-    n.temperature = r.temperature;
     n.carriedBy = r.carriedBy;
-    n.hist.push({ t: this.t, x: b.eigen });
-    while (n.hist.length > 2 && n.hist[1].t < this.t - 6) n.hist.shift();
+    this.syncAny(n, r);
   }
 
-  syncDuo(name, r, dt) {
+  // A Relatie of Leden, read as one: of two, a line between them; of three and
+  // more, an outline round every Solo within it. A Lid may be a Relatie in
+  // turn, standing at the middle of its own Leden.
+  syncWhole(name, r, dt) {
     let d = this.views.get(name);
     const b = r.spectra[SPECTRUM];
-    const [aName, bName] = r.leden;
+    if (!d && r.state !== "live") return;
     if (!d) {
       d = {
-        kind: "duo", id: this.nextId++, name, born: this.t, state: "live",
+        kind: r.leden.length === 2 ? "duo" : "many", id: this.nextId++, name, born: this.t, state: "live",
+        x: 0, y: 0, hx: 0, hy: 0, r: 2, R: 4, hist: [],
         gap: [], xh: [], uh: [], gapT: 0, traj: "'", trajT: 0,
         sparkW: 0, sparkV: 0, flash: 0, zflash: 0, bound: false
       };
+      // its Leden never change, and each stands while it stands
+      d.leden = r.leden.map((lid) => this.views.get(lid));
+      d.solos = r.solos.map((lid) => this.views.get(lid));
+      [d.a, d.b] = d.leden;
+      d.level = 1 + Math.max(...d.leden.map((lid) => lid.level ?? 0));
       this.views.set(name, d);
     }
-    d.a = this.pin(this.views.get(aName));
-    d.b = this.pin(this.views.get(bName));
     if (r.state !== "live") {
-      d.state = "ended";
+      if (d.state === "live") this.over(d, "einde", this.t);
       return;
     }
     d.state = "live";
-    d.read = r;
-    d.y = b.trouw;
-    d.th = b.drempel;
-    d.e = { x0: b.eigen, t0: this.t, target: b.bindingRead, T: 1, th: b.drempel, n: b.pole, wait: b.wait, ver: 0 };
-    d.zs = { x0: b.zelfEigen, t0: this.t, target: b.zelfEigen, T: 1, th: 0.5 * b.trouw, n: b.zelfPole, wait: null, ver: 0 };
-    d.E = { ab: b.sides[aName].echo, ba: b.sides[bName].echo };
-    d.Z = { ab: b.sides[aName].Z, ba: b.sides[bName].Z };
-    d.z = { ab: b.sides[aName].z, ba: b.sides[bName].z };
-    d.S = b.leeg;
-    d.tijd = r.tijd;
+    this.syncAny(d, r);
+    d.sides = b.sides;
     d.bore = r.bore;
-    d.Lhat = b.wijk;
-    d.eta = b.eta;
-    d.ex = b.eigen;
-    d.energie = b.energie;
     d.joined = b.joined;
     if (d.bound && this.t - d.boundAt > 3) d.bound = false;
-    // read as one, a Duo may itself be a Lid: of the Relatie it bears into
-    d.yS = b.trouw;
-    d.vol = b.trouw / Y0;
-    d.eS = b.zelfEcho;
-    d.rouw = r.rouw.map((ro) => ({ name: ro.of, y: ro.spectra[SPECTRUM].trouw, ang: 0 }));
-    d.lidVan = r.lidVan;
-    d.temperature = r.temperature;
+    const two = d.kind === "duo";
     d.gapT += dt;
     while (d.gapT >= 0.1) {
       d.gapT -= 0.1;
-      d.gap.push(d.E.ab - d.E.ba);
-      d.xh.push(d.ex);
-      d.uh.push(d.e.target);
-      if (d.gap.length > 300) {
-        d.gap.shift();
-        d.xh.shift();
-        d.uh.shift();
-      }
+      d.xh.push(b.eigen);
+      d.uh.push(b.bindingRead);
+      if (two) d.gap.push(b.sides[d.a.name].echo - b.sides[d.b.name].echo);
+      for (const past of [d.gap, d.xh, d.uh]) if (past.length > 300) past.shift();
     }
-    this.trajectory(d, dt);
-  }
-
-  // A Duo that is a Lid, as the Relatie it bears into is drawn: the Duo
-  // itself in every reading, standing at the middle of its own Leden.
-  pin(view) {
-    if (!view || view.kind !== "duo") return view;
-    if (!view.pinned) {
-      view.pinned = new Proxy(view, {
-        get(target, key) {
-          if (key === "x") return target.px ?? 0;
-          if (key === "y") return target.py ?? 0;
-          return target[key];
-        }
-      });
-    }
-    return view.pinned;
+    if (two) this.trajectory(d, dt);
   }
 
   // Its trajectory (Formal Structure §VII), read from outside on the gap
@@ -336,7 +360,7 @@ export class Field {
     if (n < 30) return;
     const now = g[n - 1];
     const then = g[n - 30];
-    const marge = Math.max(0.02, 0.5 * Math.abs(d.y));
+    const marge = Math.max(0.02, 0.5 * Math.abs(d.trouw));
     let lo = Infinity;
     let hi = -Infinity;
     for (let i = n - 30; i < n; i += 1) {
@@ -349,10 +373,19 @@ export class Field {
     else if (prev !== "?" || d.trajT > 6) d.traj = "'";
     if (d.traj !== prev) {
       d.trajT = 0;
-      this.events.push({ kind: "traj", duo: d, traj: d.traj });
+      this.events.push({ kind: "traj", rel: d, traj: d.traj });
     } else {
       d.trajT += dt;
     }
+  }
+
+  // A record as it comes, kept until the page reads it; what a viewer would see
+  // happen is noted at once, so a quiet stretch can be passed up to that moment.
+  take(record) {
+    this.records.push(record);
+    const crossing = record.kind === "vonk" && !record.what.wear && record.what.which !== "zelf";
+    if (crossing || STIRS.has(record.kind)) this.stirredAt = record.moment;
+    if (record.kind === "wait" && record.what.cause === "hunger") this.hungeredAt = record.moment;
   }
 
   // What the Veld recorded, as the page reads it.
@@ -414,7 +447,7 @@ export class Field {
             // it asks again at every look while it stays bound: told once
             if (!owner.bound) {
               this.stats.bound += 1;
-              this.events.push({ kind: "bound", duo: owner, cause: what.ending, lack: what.lack });
+              this.events.push({ kind: "bound", rel: owner, cause: what.ending, lack: what.lack });
             }
             owner.bound = true;
             owner.boundAt = r.moment;
@@ -422,43 +455,29 @@ export class Field {
           break;
         }
         case "forming":
-          if (what.birth) break;
-          if (owner) {
-            this.stats.relaties += 1;
-            this.events.push({ kind: "relatie", duo: owner, T: 0 });
-          }
+          if (what.birth || !owner) break;
+          this.stats.relaties += 1;
+          this.events.push({ kind: "relatie", rel: owner });
           break;
-        case "einde": {
-          if (!r.relatie) break;
-          if (owner?.kind === "duo") {
-            this.stats.eindes += 1;
-            owner.state = "ended";
-            owner.ended = "einde";
-            this.events.push({ kind: "end", duo: owner, cause: "einde", paid: what.paid ?? 0 });
-          } else if (owner) {
-            for (const ended of what.ended ?? []) {
-              if (ended === owner.name) continue;
-              const duo = this.views.get(ended);
-              if (!duo) continue;
-              duo.state = "ended";
-              duo.ended = "partner";
-              this.stats.partners += 1;
-              this.events.push({ kind: "end", duo, cause: "partner", departed: owner });
-            }
+        case "einde":
+        case "scheiding": {
+          // what ended with it: every Relatie it stood in, at every level
+          const also = (what.ended ?? []).filter((name) => name !== r.relatie)
+            .map((name) => this.views.get(name)).filter(Boolean);
+          for (const each of also) this.over(each, "lid", r.moment);
+          this.stats.partners += also.length;
+          if (!owner) break;
+          if (owner.kind === "solo") {
             this.stats.perfectus += 1;
             if (owner.state === "live") owner.state = "departing";
-            this.events.push({ kind: "perfectus", node: owner });
+            this.events.push({ kind: "perfectus", node: owner, also });
+          } else {
+            this.stats[r.kind === "einde" ? "eindes" : "scheidingen"] += 1;
+            this.over(owner, r.kind, r.moment);
+            this.events.push({ kind: "end", rel: owner, cause: r.kind, paid: what.paid ?? 0, also });
           }
           break;
         }
-        case "scheiding":
-          if (owner) {
-            this.stats.scheidingen += 1;
-            owner.state = "ended";
-            owner.ended = "scheiding";
-            this.events.push({ kind: "end", duo: owner, cause: "scheiding", paid: what.paid ?? 0 });
-          }
-          break;
         case "start": {
           const born = (what.newborns ?? []).map((name) => this.views.get(name)).filter(Boolean);
           this.stats.starts += 1;
@@ -467,7 +486,6 @@ export class Field {
           // frame and so have no view: it is still told, by name
           this.events.push({
             kind: "start",
-            duo: owner?.kind === "duo" ? owner : null,
             parent: owner ?? null,
             parentName: r.relatie,
             newborns: what.newborns ?? [],
@@ -480,7 +498,13 @@ export class Field {
       }
     }
     this.looks = this.looks.filter((look) => look.t > this.t - 2);
-    this.duos = this.duos.filter((d) => d.state === "live");
+    this.list();
+  }
+
+  over(view, how, moment) {
+    view.state = "ended";
+    view.ended = how;
+    view.endedAt = moment;
   }
 
   // --- advancing --------------------------------------------------------------
@@ -489,6 +513,7 @@ export class Field {
   // is read once a frame, at settle().
   advance(dt) {
     try {
+      this.shine();
       this.veld.advanceTo(this.t + dt);
     } catch (error) {
       this.halted = error.message;
@@ -514,8 +539,9 @@ export class Field {
       n.zflash = Math.max(0, (n.zflash || 0) - dt * 2);
     }
     this.nodes = this.nodes.filter((n) => n.state !== "gone");
-    for (const d of this.duos) {
+    for (const d of this.wholes) {
       d.flash = Math.max(0, d.flash - dt * 2.5);
+      d.zPulse = Math.max(0, (d.zPulse || 0) - dt * 3);
       d.zflash = Math.max(0, (d.zflash || 0) - dt * 2);
     }
   }
@@ -545,9 +571,17 @@ export class Field {
     }
   }
 
-  // The viewer is the sun: how strongly the Veld's God gives, a covenant.
-  setSun(gift) {
-    this.P.sun = gift;
+  // The viewer is the sun: how strongly the Veld's God gives, where it stands.
+  setSun(strength) {
+    this.P.sun = strength;
+    this.shine();
+  }
+
+  // What it gives now, a covenant wherever that has moved.
+  shine() {
+    const gift = giftAt(this.P, this.t);
+    if (gift === this.gift) return;
+    this.gift = gift;
     this.veld.covenant({ god: { gift } });
   }
 
@@ -581,6 +615,26 @@ export class Field {
     let sum = 0;
     for (const [, warmte] of this.snapshot?.field?.cells ?? []) sum += warmte;
     return sum;
+  }
+
+  // Each stretch of the Medium: its middle, how wide it is, and the Warmte it
+  // holds.
+  stretches() {
+    return (this.snapshot?.field?.cells ?? []).map(([key, warmte]) => {
+      const [i, j] = key.split(",").map(Number);
+      return { x: (i + 0.5) * this.P.stretch, y: (j + 0.5) * this.P.stretch, size: this.P.stretch, warmte };
+    });
+  }
+
+  // Where the sun stands on its way across the day, from 0 where it rises to 1
+  // where it sets, and how strongly it gives there against its highest.
+  sunlight() {
+    const { sun, day, dawn } = this.P;
+    if (!(sun > 0)) return { at: 0.5, light: 0 };
+    if (!(day > 0)) return { at: 0.5, light: 1 };
+    const turn = this.t / day + dawn;
+    const at = 2 * (turn - Math.floor(turn));
+    return { at, light: at < 1 ? Math.sin(Math.PI * at) : 0 };
   }
 
   temperature() {
@@ -627,7 +681,7 @@ export class Field {
     return null;
   }
 
-  bindingSolo(n) {
+  bindingRead(n) {
     return n.read?.spectra[SPECTRUM].bindingRead ?? 0;
   }
 
@@ -635,10 +689,11 @@ export class Field {
     return n.read?.spectra[SPECTRUM].bindingStanding ?? 0;
   }
 
+  // All that could hold it across: its Leeg, its Zelf, and each Duo it stands
+  // in. A Relatie of three or more is no term of its Leden's Binding.
   holdAll(o) {
-    if (o.kind === "duo") return o.S + pos(o.y);
-    let held = o.S + pos(o.yS);
-    for (const d of o.duos ?? []) held += pos(d.y);
+    let held = o.S + pos(o.trouw);
+    for (const d of o.within ?? []) if (d.kind === "duo") held += pos(d.trouw);
     return held;
   }
 
@@ -649,7 +704,7 @@ export class Field {
   marge(n) {
     if (!n.e.n) return this.holdAll(n) - n.th;
     const u = this.standing(n);
-    return Math.min(u - n.th, 0.5 * n.yS + pos(u - n.yS * n.zs.n - n.th));
+    return Math.min(u - n.th, 0.5 * n.trouw + pos(u - n.trouw * n.zs.n - n.th));
   }
 
   // --- the drawing room, read by nothing in the Veld -------------------------------
@@ -667,7 +722,8 @@ export class Field {
     let y0 = Infinity;
     let x1 = -Infinity;
     let y1 = -Infinity;
-    let m = 0.09;
+    // room for the widest outline round them
+    let m = 0.1 + 0.007 * this.many.reduce((most, d) => Math.max(most, d.solos.length), 0);
     for (const n of this.nodes) {
       if (n.state !== "live") continue;
       x0 = Math.min(x0, n.hx);
@@ -680,6 +736,15 @@ export class Field {
     }
     x0 -= m; x1 += m; y0 -= m; y1 += m;
     let c;
+    if (this.round) {
+      // the furthest of them stands within the glass, which shows 100 of its picture's 112
+      const cx = (x0 + x1) / 2;
+      const cy = (y0 + y1) / 2;
+      let r = 0;
+      for (const n of this.nodes) if (n.state === "live") r = Math.max(r, Math.hypot(n.hx - cx, n.hy - cy));
+      r = 1.12 * (r + m);
+      x0 = cx - r; x1 = cx + r; y0 = cy - r; y1 = cy + r;
+    }
     if (x1 - x0 < 0.4 * this.bw) { c = (x0 + x1) / 2; x0 = c - 0.2 * this.bw; x1 = c + 0.2 * this.bw; }
     if (y1 - y0 < 0.4 * this.bh) { c = (y0 + y1) / 2; y0 = c - 0.2 * this.bh; y1 = c + 0.2 * this.bh; }
     const k = dt > 0 ? 1 - Math.exp(-dt / 4) : 1;
@@ -702,6 +767,8 @@ export class Field {
     const s = f.s;
     const nodes = this.nodes;
     const t = this.t;
+    // the clock of their drift, which keeps its calm however fast the Veld runs
+    const drift = this.drift = (this.drift ?? 0) + Math.min(dt, 0.1);
     const L = Math.min(this.W, this.H);
     const ease = dt > 0 ? 1 - Math.exp(-dt / 0.9) : 1;
     for (const a of nodes) {
@@ -711,19 +778,18 @@ export class Field {
       let tx = 0;
       let ty = 0;
       let wsum = 0;
-      for (const d of a.duos ?? []) {
-        const m = this.partner(d, a);
-        if (!m) continue;
-        const wt = pos(d.y);
+      for (const d of a.within ?? []) {
+        const m = d.kind === "duo" ? this.partner(d, a) : d;
+        const wt = pos(d.trouw);
         tx += wt * (m.hx - a.hx);
         ty += wt * (m.hy - a.hy);
         wsum += wt;
       }
-      const lean = 0.18 * wsum / (1 + wsum);
+      const lean = 0.36 * wsum / (1 + wsum);
       if (wsum > 0) { tx *= lean / wsum; ty *= lean / wsum; }
-      const wob = 0.012 * ((a.duos ?? []).length ? 0.6 : 1);
-      tx += wob * Math.sin(t * a.w1 + a.p1);
-      ty += wob * Math.cos(t * a.w2 + a.p2);
+      const wob = 0.012 * ((a.within ?? []).length ? 0.6 : 1);
+      tx += wob * Math.sin(drift * a.w1 + a.p1);
+      ty += wob * Math.cos(drift * a.w2 + a.p2);
       a.dx += (tx - a.dx) * ease;
       a.dy += (ty - a.dy) * ease;
       a.x = f.ox + s * (a.hx + a.dx);
@@ -745,15 +811,11 @@ export class Field {
         }
       }
     }
-    // a Duo held as a Lid is drawn at the middle of its own Leden
-    for (const d of this.views.values()) {
-      if (d.kind !== "duo" || !d.a || !d.b) continue;
-      d.px = (d.a.x + d.b.x) / 2;
-      d.py = (d.a.y + d.b.y) / 2;
-      d.hx = (d.a.hx + d.b.hx) / 2;
-      d.hy = (d.a.hy + d.b.hy) / 2;
-      d.r = 2;
-      d.R = 4;
+    // a Relatie stands at the middle of its Leden, inner before outer
+    for (const d of this.wholes) {
+      for (const at of ["x", "y", "hx", "hy"]) {
+        d[at] = d.leden.reduce((sum, lid) => sum + lid[at], 0) / d.leden.length;
+      }
     }
   }
 
@@ -784,52 +846,9 @@ export class Field {
     }
     return best;
   }
-
-  // Relaties of three or more bound in Naar that stay connected whichever
-  // single Lid wavers: the blocks of the Duos standing across, read from
-  // outside.
-  groups() {
-    const adj = {};
-    const disc = {};
-    const low = {};
-    let clock = 0;
-    const stack = [];
-    const out = [];
-    for (const b of this.duos) {
-      if (!b.e?.n || !b.a || !b.b) continue;
-      (adj[b.a.id] = adj[b.a.id] || []).push(b.b);
-      (adj[b.b.id] = adj[b.b.id] || []).push(b.a);
-    }
-    const visit = (u, parent) => {
-      disc[u.id] = low[u.id] = ++clock;
-      for (const v of adj[u.id]) {
-        if (!disc[v.id]) {
-          stack.push([u, v]);
-          visit(v, u);
-          low[u.id] = Math.min(low[u.id], low[v.id]);
-          if (low[v.id] >= disc[u.id]) {
-            const seen = {};
-            const members = [];
-            let e;
-            do {
-              e = stack.pop();
-              if (!seen[e[0].id]) { seen[e[0].id] = 1; members.push(e[0]); }
-              if (!seen[e[1].id]) { seen[e[1].id] = 1; members.push(e[1]); }
-            } while (!(e[0] === u && e[1] === v));
-            if (members.length >= 3) out.push({ members });
-          }
-        } else if (v !== parent && disc[v.id] < disc[u.id]) {
-          stack.push([u, v]);
-          low[u.id] = Math.min(low[u.id], disc[v.id]);
-        }
-      }
-    };
-    for (const n of this.nodes) if (adj[n.id] && !disc[n.id]) visit(n, null);
-    return out;
-  }
 }
 
-window.VeldSim = { Field, DEFAULTS, valueAt, duoEps };
+window.VeldSim = { Field, DEFAULTS, valueAt, held };
 const page = document.createElement("script");
 page.src = "veld.js";
 document.body.append(page);

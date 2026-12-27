@@ -20,13 +20,14 @@ import {
   lookClaim,
   marge,
   mediumYield,
-  passingMoment,
+  passingOf,
   pole,
   positivePart,
   quantaIn,
   QUANTUM_HAIR,
-  sideAt,
+  sideOf,
   tijd,
+  valueOf,
   vonkParts,
   weightedCrossingMoment,
   wijk,
@@ -112,23 +113,47 @@ function heldAt(past, moment) {
   return past[indexAt(past, moment)];
 }
 
+function newest(past) {
+  return past[past.length - 1];
+}
+
+// What a kept course runs between, from where it stood to where it heads: of a
+// whole, what all its Solos run between.
+function runs({ wait, th, x0, target, between }) {
+  if (wait !== null) return [th, th];
+  return between ?? (x0 < target ? [x0, target] : [target, x0]);
+}
+
+// Whether two readings of a whole read the same Leden, each by the same weight
+// and on the same course, or held at the same Drempel.
+function readsAlike(before, after) {
+  return before.length === after.length && before.every((term, k) =>
+    term.weight === after[k].weight && (term.motion === after[k].motion ||
+      (term.motion.held === true && after[k].motion.held === true && term.motion.th === after[k].motion.th)));
+}
+
+// Who they are, whatever order they are named in.
+function keyOf(leden) {
+  return [...leden].sort().join("\0");
+}
+
 export class SpeelgoedWet extends Wet {
   static id = "surtalogi.speelgoed";
   static capabilities = Object.freeze({
     spectra: "multiple, each with its own Zin, Echoes, Gewenning and Diepte",
-    topology: "seeded Solo/Duo graph",
-    looks: "a Solo looks only where Stilte stands open: at one from whom something new has reached it since it last read it; a Duo looks at itself alone",
+    topology: "Solos, Duos, Relaties of all of three or more, and Relaties of Relaties, at any depth, seeded or formed",
+    looks: "every Relatie looks at its own pace, and only where Stilte stands open: at one from whom something new has reached it since it last read it",
     warmte: "kept inside each binding; a declared Medium field or outside supply is traded at crossings",
     courses: "a Solo's Plaats held as its course where its Medium carries courses, until a Schrift writes another; this Wet bends none",
-    forming: "a Duo forms where two Zins answer, its Trouw at y⁰, where the Octaaf declares vorming; otherwise the Veld halts with a refusal",
-    einde: "a Relatie ends at a Vonk of its own that leaves it unable to hold; every Relatie it ends leaves its Rouw",
+    forming: "where two Zins answer, the Duo of the two that answered forms, and beside it, where one is a Relatie of Leden, the Relatie of all those Leden and the other; each Trouw at y⁰, where the Octaaf declares vorming; otherwise the Veld halts with a refusal",
+    einde: "a Relatie ends at a Vonk of its own that leaves it unable to hold, and every Relatie it stands in ends with it, at every level; each leaves its Rouw",
     scheiding: "a Duo parts where each lets go of its last aim at the other while it still reads an aim of the other's, at the later of the two or once what the parting lacks can be given",
     lack: "a parting takes what it lacks from the bonds its Leden hold outside it, and waits, bound, where they cannot give it",
-    start: "a Winst past the Vol pole bears a newborn for each θ_new of its excess, bound to each parent by its share and carried by the one that binds it most; no Relatie of a Duo's Leden and their newborn is formed",
+    start: "a Winst past the Vol pole bears a newborn for each θ_new of its excess, bound to each parent by its share and carried by the one that binds it most; the Relatie of the parents and the newborn forms beside",
     turning: "where no Solo lives, the Veld turns: it records what Stilte carries, its Zelf-Rouw, for a next Veld to open with as its first Solos' Trouw",
-    rouw: "kept by each Partner and never fading; it moves only at the looks that read something alike with it, and past the last signals by its keeper's Vervorming alone; what reads alike is one; it leans its keeper's Zelf",
+    rouw: "kept by each Partner, and by each Lid of a larger Relatie, and never fading; it moves only at the looks that read something alike with it, and past the last signals by its keeper's Vervorming alone; what reads alike is one; it leans its keeper's Zelf",
     zelfRouw: "an ended holder's Zelf-Rouw rests in the Medium's Warmte, one of each sign, and a forming binds of it by the share of that Warmte it takes in",
-    nesting: "unsupported by this Wet: others meet a Duo's two Leden one by one, and a Duo aims at none",
+    nesting: "in full, at every level by one rule: a Relatie of Leden is read, looks, aims, answers, crosses, bears and ends as one; it reads by those of its Leden that answer, and from outside none of its Leden is met beside it",
     kringen: "unsupported by this Wet: no Medium lays one",
     axes: "read only as where each stands: no aim, Echo or Gewenning of a Plaats is kept",
     reinkarnatie: "an ended holder leaves Zelf-Rouw in the Medium, and a later forming binds its share",
@@ -139,11 +164,14 @@ export class SpeelgoedWet extends Wet {
   #octaaf;
   #state = new BookOrder();
   // Relaties that may wait on Warmte for a crossing, or for a wear: a
-  // superset, kept as they begin to wait and pruned where they no longer do.
+  // superset, kept as they begin to wait and pruned where they no longer do;
+  // and the Duos both sides have let go of, waiting on what they lack.
   #hungry = new Set();
   #wearWaiting = new Set();
+  #parting = new Set();
   #plans = 0;
-  #pairByMembers = new Map();
+  // Every Relatie of Leden that stands, by who its Leden are.
+  #byLeden = new Map();
   #noise;
   // Formal Structure §VI, The supply: the Warmte inside each binding, kept by
   // the Relatie that holds its Trouw.
@@ -153,7 +181,6 @@ export class SpeelgoedWet extends Wet {
   #ledger = new Map();
   #maximumDelay = 0;
   #statistics = {};
-  #moved = new Set();
   #now = 0;
   // The Warmte the Medium keeps outside every binding, and the Zelf-Rouw
   // resting in it, one of each sign of Trouw.
@@ -163,19 +190,34 @@ export class SpeelgoedWet extends Wet {
   #cells = new Map();
   #fieldOf = null;
   // Where each Solo stands, by stretches of the Medium's reach, the farthest
-  // any Waarneming reaches, and for each Solo those that hear of it.
+  // any Waarneming reaches, and for each Relatie those that may hear of it.
   #index = new Map();
   #widest = 0;
   #heard = new Map();
-  // What an event moved: the Solos others may hear of, and those whose next
-  // look is planned again.
+  // What an event moved, read again once it is done: the bindings whose Warmte
+  // it moved; those whose Binding, Trouw or Tijd it moved, which travel anew;
+  // those a whole reads otherwise from now; those whose Tijd it reads anew;
+  // those others may hear of; and those whose next look is planned again.
+  #moved = new Set();
+  #bent = new Set();
+  #reread = new Set();
+  #paced = new Set();
   #stirred = new Set();
   #waking = new Set();
+  // Lezingen kept until what they are read from moves: each one's Greep and
+  // how it weighs its Leden, until a Trouw moves; the Relaties each stands in,
+  // until one forms or ends; and what the Medium sets between two that stand
+  // still, until one is set down elsewhere.
+  #greeps = new Map();
+  #weights = new Map();
+  #aboves = new Map();
+  #sides = new Map();
+  #gaps = new WeakMap();
+  #overlaps = new WeakMap();
   #gift = 0;
   #giftIn = new CompensatedSum();
   #takenUp = new CompensatedSum();
   #ended = [];
-  #formed = new Map();
   #births = 0;
   #turned = null;
 
@@ -190,8 +232,7 @@ export class SpeelgoedWet extends Wet {
   }
 
   validateOpening(runtime, relaties) {
-    const result = validateSpeelgoedOpening(this.#octaaf, relaties);
-    this.#pairByMembers = result.pairByMembers;
+    validateSpeelgoedOpening(this.#octaaf, relaties);
   }
 
   // One value on each Spectrum.
@@ -201,66 +242,82 @@ export class SpeelgoedWet extends Wet {
     return out;
   }
 
-  // What a Relatie holds as it stands, however it came to be.
+  // What a Relatie holds as it stands, however it came to be: one form for
+  // every kind, at every level (Formal Structure §II.1, What a Relatie holds).
   #stand({ naam, kind, octaaf, leden, waarden, plaats = null, koers = null, massa = null, comes = null }) {
     const now = this.#now;
+    const lids = leden.map((lid) => this.#state.get(lid));
     const state = {
       naam,
       kind,
       octaaf,
       leden: [...leden],
       lidVan: [],
+      // The Solos it is made of, through every level, and how many levels deep
+      // it nests: its Leden never change, so neither do these.
+      solos: lids.length === 0 ? [naam] : lids.flatMap((lid) => lid.solos),
+      level: lids.reduce((level, lid) => Math.max(level, lid.level + 1), 0),
       waarden: copy(waarden),
       spectra: Object.create(null),
       state: "live",
+      // How often each Relatie it was the first of has formed (#nameOf).
+      formed: Object.create(null),
       born: now,
       endedAt: null,
+      // When it came to stand where others read it, where the Veld saw it come,
+      // and when it last came out of a whole it was read in.
+      comes,
+      bare: null,
       tijd: waarden.t0,
       bore: 0,
       rouw: [],
       lastZelfLook: now,
       nextZelfLook: null,
-      zelfLookVersion: 0
+      zelfLookVersion: 0,
+      // What it last read of each one it perceives, when Stilte opens towards
+      // each, and what each is owed of its looks.
+      read: Object.create(null),
+      opens: Object.create(null),
+      owed: Object.create(null),
+      due: now,
+      nextLook: null,
+      lookVersion: 0
     };
     if (leden.length > 0) {
-      // Each side's own of the other, and who has let go of whom.
+      // Formal Structure §III, Trek: a whole pulls with its Leden's Trek read
+      // together, D_K = Σ D_l.
+      state.waarden.D = lids.reduce((sum, lid) => sum + lid.waarden.D, 0);
+      // Each side's own of what it reads there, and who has let go of whom.
       return Object.assign(state, { sides: Object.create(null), loose: Object.create(null) });
     }
     return Object.assign(state, {
       // Where it stands and, on a Medium that carries courses, how it moves
-      // from there since; and when it came to stand there, where the Veld saw
-      // it come.
+      // from there since.
       plaats: { ...plaats },
       koers: koers ? { ...koers } : null,
       since: now,
-      comes,
       massa,
       carried: null,
       carriedDuo: null,
-      // What it last read of each one in its reach or bound to it, when Stilte
-      // opens towards each, and what each is owed of its looks.
-      read: Object.create(null),
-      opens: Object.create(null),
-      owed: Object.create(null),
-      // Its readings of Vreemdelingen, one for each Kleur it reads them in.
+      // Its readings of Vreemdelingen, one for each Kleur it reads them in, and
+      // its Diepte as it stood, as far back as a reader can still ask for it.
       kept: Object.create(null),
-      depths: [{ t0: now, z: 0 }],
-      due: now,
-      nextLook: null,
-      lookVersion: 0
+      depths: [{ t0: now, z: 0 }]
     });
   }
 
   #spectrum({
-    naam, eigen, drempel, leeg, trouw, joined = false, zelfEigen, zelfEcho = eigen,
+    naam, eigen = 0, drempel, leeg, trouw, joined = false, zelfEigen, zelfEcho = eigen,
     pole: n = pole(eigen, drempel), zelfPole = pole(zelfEigen, 0.5 * trouw)
   }) {
     const motion = { ...eigenMotion(eigen, drempel, n), t0: this.#now };
     return {
       naam,
       motion,
+      // The run of motions it took, or, of a Relatie of Leden, the readings of
+      // its Leden together, as far back as a signal can still be on its way.
       history: [{ ...motion }],
-      zelf: { ...eigenMotion(zelfEigen, 0.5 * trouw, zelfPole), t0: this.#now },
+      zelf: { ...eigenMotion(zelfEigen, 0.5 * trouw, zelfPole), t0: this.#now, planned: null },
       zelfEcho,
       leeg,
       trouw,
@@ -280,7 +337,12 @@ export class SpeelgoedWet extends Wet {
     this.#now = moment;
     const relaties = runtime.relaties();
     const solos = relaties.filter((relatie) => relatie.leden.length === 0).length;
-    for (const relatie of relaties) {
+    // Each enters in the order it is declared, and stands once its Leden do.
+    for (const { naam } of relaties) this.#state.set(naam, null);
+    const declared = new Map(relaties.map((relatie) => [relatie.naam, relatie]));
+    const stand = (relatie) => {
+      if (this.#state.get(relatie.naam) !== null) return;
+      for (const lid of relatie.leden) stand(declared.get(lid));
       const solo = relatie.leden.length === 0;
       const state = this.#stand(relatie);
       for (const naam of this.#octaaf.spectra) {
@@ -293,45 +355,52 @@ export class SpeelgoedWet extends Wet {
         state.spectra[naam] = this.#spectrum({ ...values, naam, eigen: solo ? values.eigen : 0, trouw });
       }
       for (const lid of relatie.leden) {
-        state.sides[lid] = { lastLook: moment, spectra: this.#each((naam) => ({ ...relatie.spectra[naam].zijden[lid] })) };
+        state.sides[lid] = {
+          lastLook: moment,
+          spectra: this.#each((naam) => ({ Z: 0, z: 0, ...relatie.spectra[naam].zijden[lid] }))
+        };
       }
       this.#state.set(state.naam, state);
-    }
-    for (const state of this.#state.values()) {
+    };
+    relaties.forEach(stand);
+    const states = [...this.#state.values()];
+    const wholes = states.filter((state) => state.leden.length > 0);
+    for (const state of wholes) {
       for (const lid of state.leden) this.#state.get(lid).lidVan.push(state.naam);
+      this.#byLeden.set(keyOf(state.leden), state.naam);
     }
     this.#noise = new Vervorming();
     // Formal Structure §VI, Where it stands: a Veld opens even, every inside
     // holding the Warmte its Medium declares at the opening temperature.
-    for (const state of this.#state.values()) {
+    for (const state of states) {
       const sum = new CompensatedSum();
       sum.add(this.#octaaf.medium.warmte);
       this.#inside.set(state.naam, sum);
     }
     this.#openMedium(moment);
-    for (const state of this.#solos()) this.#enter(state);
+    for (const state of [...this.#solos(), ...wholes]) this.#enter(state);
     if (!Number.isFinite(this.#maximumDelay)) {
       throw new OpeningRefusedError(
         `${this.#octaaf.naam}: the Medium cannot represent the Vertraging between its opening Plaatsen.`,
         { code: "INVALID_MEDIUM" }
       );
     }
-    for (const state of this.#state.values()) {
-      if (state.leden.length === 2) {
-        const [a, b] = state.leden.map((lid) => this.#state.get(lid));
-        this.#acquaint(a, b);
-        this.#acquaint(b, a);
-        this.#readLeden(state);
-      } else {
-        state.depths = [{ t0: moment, z: this.#depth(state) }];
-        this.#readTijd(state);
-        state.due = moment + this.#step(state);
+    for (const state of this.#outward(wholes)) this.#readLeden(state);
+    for (const state of wholes) {
+      for (const lid of state.leden) {
+        const reader = this.#state.get(lid);
+        this.#acquaint(reader, state.leden.length === 2 ? this.#partner(state, lid) : state);
       }
     }
-    for (const state of this.#state.values()) {
-      this.#anchorAll(state, runtime);
+    for (const state of this.#solos()) state.depths = [{ t0: moment, z: this.#depth(state) }];
+    for (const state of this.#outward(states).reverse()) {
+      this.#readTijd(state);
+      state.due = moment + this.#step(state);
+    }
+    for (const state of states) {
+      this.#bent.add(state);
       this.#planZelfLook(state, runtime);
-      this.#bindingBase.set(state.naam, this.#bindingTotal(state) + this.#insideOf(state.naam));
+      this.#openBooks(state.naam, this.#bindingTotal(state) + this.#insideOf(state.naam));
     }
     this.#settle(runtime);
     this.#base = this.#energy() + this.#warmteTotal() + this.#mediumTotal();
@@ -340,8 +409,14 @@ export class SpeelgoedWet extends Wet {
     });
   }
 
+  // From the innermost out, each level in the book's order.
+  #outward(states) {
+    return [...states].sort((a, b) => a.level - b.level);
+  }
+
   handle(event, runtime) {
     this.#now = runtime.moment;
+    this.#moved.clear();
     const state = this.#state.get(event.relatie);
     if (!state || state.state !== "live") return false;
     const result = this.#handle(state, event, runtime);
@@ -380,9 +455,9 @@ export class SpeelgoedWet extends Wet {
         relatie: event.relatie
       });
     }
-    if (state.leden.length === 2) {
+    if (state.leden.length > 0) {
       return runtime.refuse(
-        "A Schrift cannot replace a Duo's Eigen; its Eigen is read from its Leden.",
+        "A Schrift cannot replace the Eigen of a Relatie of Leden; its Eigen is read from its Leden.",
         { relatie: state.naam, code: "UNSUPPORTED_DUO_SCHRIFT" }
       );
     }
@@ -404,19 +479,13 @@ export class SpeelgoedWet extends Wet {
         { relatie: event.relatie, spectrum: event.spectrum }
       );
     }
-    const before = eigenValueAt(spectrum.motion, this.#now);
-    spectrum.motion.x0 = before + event.carries;
-    spectrum.motion.t0 = this.#now;
-    spectrum.motion.version += 1;
-    this.#rememberMotion(state, spectrum);
+    // It waits, where it waited, until it is written (§II.1): what is written
+    // carries it from where it stood, and every Relatie it is read in with it.
+    const { motion } = spectrum;
+    const before = eigenValueAt(motion, this.#now);
+    Object.assign(motion, { x0: before + event.carries, t0: this.#now, wait: null, version: motion.version + 1 });
     this.#change(runtime, state, spectrum, "Eigen", before, before + event.carries);
-    this.#planCrossing(state, spectrum, runtime);
-    // A Schrift moves the Eigen of its Relatie, so every Relatie whose Eigen
-    // is read from it moves with it.
-    for (const naam of state.lidVan) {
-      const duo = this.#state.get(naam);
-      this.#anchor(duo, duo.spectra[spectrum.naam], runtime);
-    }
+    this.#bent.add(state);
     this.#settle(runtime);
     return true;
   }
@@ -447,11 +516,11 @@ export class SpeelgoedWet extends Wet {
     if (!state) {
       throw new InvariantViolationError(`No state for Relatie ${name}.`);
     }
-    const duo = state.leden.length === 2;
+    const whole = state.leden.length > 0;
     const spectra = {};
     for (const spectrum of Object.values(state.spectra)) {
       setOwn(spectra, spectrum.naam, {
-        eigen: this.#relatieEigenValue(state, spectrum, runtime.moment),
+        eigen: this.#eigen(state, spectrum),
         pole: spectrum.motion.n,
         drempel: spectrum.motion.th,
         bindingRead: this.#bindingRead(state, spectrum),
@@ -463,7 +532,7 @@ export class SpeelgoedWet extends Wet {
         zelfPole: spectrum.zelf.n,
         zelfEcho: spectrum.zelfEcho,
         zin: spectrum.aim,
-        ...(duo ? {
+        ...(whole ? {
           sides: Object.fromEntries(state.leden.map((lid) => [lid, { ...state.sides[lid].spectra[spectrum.naam] }]))
         } : {}),
         eta: spectrum.eta,
@@ -480,9 +549,10 @@ export class SpeelgoedWet extends Wet {
       state: state.state,
       leden: [...state.leden],
       lidVan: [...state.lidVan],
-      plaats: duo ? null : this.#plaatsOf(state),
+      solos: [...state.solos],
+      plaats: whole ? null : this.#plaatsOf(state),
       tijd: state.tijd,
-      trek: this.#trek(state),
+      trek: state.waarden.D,
       greep: this.#greep(state),
       diepte: this.#depth(state),
       warmte: this.#insideOf(state.naam),
@@ -534,10 +604,9 @@ export class SpeelgoedWet extends Wet {
       giftIn: this.#giftIn.save(),
       takenUp: this.#takenUp.save(),
       ended: copy(this.#ended),
-      formed: Object.fromEntries(this.#formed),
       births: this.#births,
       turned: this.#turned,
-      bindingBase: Object.fromEntries(this.#bindingBase),
+      bindingBase: sums(this.#bindingBase),
       base: this.#base,
       ledger: sums(this.#ledger),
       maximumDelay: this.#maximumDelay,
@@ -553,7 +622,7 @@ export class SpeelgoedWet extends Wet {
       !Array.isArray(saved.state) ||
       !saved.inside ||
       !saved.bindingBase ||
-      !saved.state.every((state) => state.leden.length > 0 ? state.sides : state.read && state.kept)
+      !saved.state.every((state) => Array.isArray(state.solos) && state.read && (state.leden.length > 0 ? state.sides : state.kept))
     ) {
       throw new OpeningRefusedError("Invalid SpeelgoedWet save.", {
         code: "INVALID_SAVE"
@@ -584,10 +653,9 @@ export class SpeelgoedWet extends Wet {
     this.#takenUp = new CompensatedSum();
     if (saved.takenUp) this.#takenUp.restore(saved.takenUp);
     this.#ended = copy(saved.ended ?? []);
-    this.#formed = new Map(Object.entries(saved.formed ?? {}));
     this.#births = saved.births ?? 0;
     this.#turned = saved.turned ?? null;
-    this.#bindingBase = new Map(Object.entries(saved.bindingBase));
+    this.#bindingBase = sums(saved.bindingBase);
     this.#base = saved.base;
     this.#ledger = sums(saved.ledger);
     this.#maximumDelay = saved.maximumDelay;
@@ -598,25 +666,30 @@ export class SpeelgoedWet extends Wet {
     for (const state of this.#state.values()) {
       spread(state);
       for (const rouw of state.rouw) spread(rouw);
-      if (state.leden.length === 2) {
-        state.sides = dictionary(state.sides);
-        for (const side of Object.values(state.sides)) spread(side);
-        state.loose = dictionary(state.loose);
-        if (state.state === "live") this.#pairByMembers.set([...state.leden].sort().join("\0"), state.naam);
+      for (const field of ["read", "opens", "owed", "formed"]) state[field] = dictionary(state[field]);
+      for (const read of Object.values(state.read)) {
+        for (const field of ["reach", "shown", "pull", "answers", "echo"]) if (read[field]) read[field] = dictionary(read[field]);
+      }
+      if (state.leden.length === 0) {
+        state.kept = dictionary(state.kept);
+        for (const kept of Object.values(state.kept)) spread(kept);
         continue;
       }
-      for (const field of ["read", "opens", "owed", "kept"]) state[field] = dictionary(state[field]);
-      for (const kept of Object.values(state.kept)) spread(kept);
-      for (const read of Object.values(state.read)) {
-        for (const field of ["shown", "pull", "echo"]) if (read[field]) read[field] = dictionary(read[field]);
-      }
+      state.sides = dictionary(state.sides);
+      for (const side of Object.values(state.sides)) spread(side);
+      state.loose = dictionary(state.loose);
+      if (state.state === "live") this.#byLeden.set(keyOf(state.leden), state.naam);
     }
-    for (const state of this.#solos()) this.#enter(state);
-    this.#hungry = new Set([...this.#state.values()]
-      .filter((state) => state.state === "live" && this.#waitsOnWarmte(state)).map((state) => state.naam));
-    this.#wearWaiting = new Set([...this.#state.values()]
-      .filter((state) => state.state === "live" && Object.values(state.spectra).some((spectrum) => spectrum.wearWait))
-      .map((state) => state.naam));
+    const live = [...this.#state.values()].filter((state) => state.state === "live");
+    for (const state of this.#outward(live)) {
+      this.#enter(state);
+      if (this.#waitsOnWarmte(state)) this.#hungry.add(state.naam);
+      if (Object.values(state.spectra).some((spectrum) => spectrum.wearWait)) this.#wearWaiting.add(state.naam);
+      if (state.leden.length === 2 && state.leden.every((lid) => lid in state.loose)) this.#parting.add(state.naam);
+    }
+    for (const state of live) {
+      for (const naam in state.read) this.#heard.get(naam)?.add(state);
+    }
   }
 
   // --- Where each stands ----------------------------------------------------
@@ -649,10 +722,6 @@ export class SpeelgoedWet extends Wet {
     return thetaPi >= 1 ? 0 : thetaPi > 0 ? -Math.log(thetaPi) * this.#octaaf.medium.reach : Infinity;
   }
 
-  #within(reader, other) {
-    return this.#reach(reader, other) > reader.waarden.thetaPi;
-  }
-
   #stretch(value) {
     return Math.floor(value / this.#octaaf.medium.reach);
   }
@@ -683,36 +752,57 @@ export class SpeelgoedWet extends Wet {
       .filter((other) => other !== state && other.state === "live");
   }
 
-  // One comes to stand where it stands: who hears of whom is read, both ways.
-  // Where no Waarneming reaches another, no one hears of any.
+  // The Solos that may stand within reach of any one is made of, or it of
+  // them, its own apart.
+  #near(state) {
+    const near = new Set();
+    for (const naam of state.solos) {
+      for (const other of this.#around(this.#state.get(naam))) near.add(other);
+    }
+    for (const naam of state.solos) near.delete(this.#state.get(naam));
+    return near;
+  }
+
+  // One comes to stand where it stands: who may hear of whom is read, both
+  // ways. A Relatie of Leden hears only by its Leden, so it joins as they come
+  // to answer (#answered). Where no Waarneming reaches another, no one hears
+  // of any.
   #enter(state) {
     this.#heard.set(state.naam, new Set());
-    this.#widest = Math.max(this.#widest, this.#span(state));
+    const solo = state.leden.length === 0;
+    if (solo) this.#widest = Math.max(this.#widest, this.#span(state));
     if (this.#widest === 0) return;
-    for (const other of this.#solos()) {
-      if (other !== state) this.#maximumDelay = Math.max(this.#maximumDelay, this.#delay(state, other));
-    }
-    if (!state.koers) {
-      const key = this.#stretchOf(state.plaats);
-      if (!this.#index.has(key)) this.#index.set(key, new Set());
-      this.#index.get(key).add(state);
-    } else if (Number.isFinite(this.#widest)) {
-      this.#maximumDelay = Math.max(this.#maximumDelay, this.#widest / this.#octaaf.medium.speed);
-    }
-    const hears = (reader, other) => {
-      if (this.#span(reader) > 0 && (reader.koers || this.#within(reader, other))) {
-        this.#heard.get(other.naam)?.add(reader);
+    if (solo) {
+      for (const other of this.#solos()) {
+        if (other !== state) this.#maximumDelay = Math.max(this.#maximumDelay, this.#between(state, other).delay);
       }
-    };
-    for (const other of this.#around(state)) {
-      hears(state, other);
-      hears(other, state);
+      if (!state.koers) {
+        const key = this.#stretchOf(state.plaats);
+        if (!this.#index.has(key)) this.#index.set(key, new Set());
+        this.#index.get(key).add(state);
+      } else if (Number.isFinite(this.#widest)) {
+        this.#maximumDelay = Math.max(this.#maximumDelay, this.#widest / this.#octaaf.medium.speed);
+      }
     }
+    for (const other of this.#near(state)) {
+      this.#mayHear(other, state);
+      if (!solo) continue;
+      this.#mayHear(state, other);
+      for (const whole of this.#above(other)) this.#mayHear(state, whole);
+    }
+    if (state.leden.length > 2) {
+      for (const naam of state.solos) this.#mayHear(this.#state.get(naam), state);
+    }
+  }
+
+  #mayHear(solo, other) {
+    if (this.#span(solo) === 0) return;
+    if (solo.koers || this.#between(solo, other).falls > solo.waarden.thetaPi) this.#heard.get(other.naam)?.add(solo);
   }
 
   // It stands there no more, and reads no one from there.
   #leave(state) {
-    if (!state.koers) this.#index.get(this.#stretchOf(state.plaats))?.delete(state);
+    if (state.leden.length === 0 && !state.koers) this.#index.get(this.#stretchOf(state.plaats))?.delete(state);
     for (const readers of this.#heard.values()) readers.delete(state);
   }
 
@@ -737,26 +827,33 @@ export class SpeelgoedWet extends Wet {
       refuse(`${state.naam}: no koers reaches the Medium's pace.`, "INVALID_KOERS");
     }
     const before = { plaats: this.#plaatsOf(state), koers: state.koers };
-    if (this.#widest > 0) this.#leave(state);
+    if (this.#widest > 0) for (const each of [state, ...this.#above(state)]) this.#leave(each);
     state.plaats = next.plaats ?? before.plaats;
     state.koers = next.koers ?? before.koers;
     state.since = this.#now;
-    if (next.plaats) state.comes = this.#now;
     for (const [quantity, part] of [["Plaats", "plaats"], ["koers", "koers"]]) {
       if (next[part]) runtime.emit("change", { relatie: state.naam, what: { quantity, before: before[part], after: next[part] } });
     }
     if (this.#widest === 0) return;
-    this.#enter(state);
     // What is still on its way to it now comes to where it stands, an ending
-    // among it.
+    // among it; and every Relatie it is read in stands otherwise with it.
+    const moved = [state, ...this.#above(state)];
+    this.#gaps = new WeakMap();
+    for (const each of moved) {
+      if (next.plaats) each.comes = this.#now;
+      this.#enter(each);
+    }
     for (const other of this.#state.values()) {
-      if (other === state || other.leden.length > 0) continue;
-      this.#hear(state, other, Boolean(next.plaats));
-      if (other.state !== "live") continue;
-      this.#hear(other, state, Boolean(next.plaats));
+      if (moved.includes(other)) continue;
+      for (const each of moved) {
+        if (each.naam in other.read) this.#heard.get(each.naam).add(other);
+        if (other.naam in each.read) this.#heard.get(other.naam)?.add(each);
+        this.#hear(each, other, Boolean(next.plaats));
+        this.#hear(other, each, Boolean(next.plaats));
+      }
       this.#waking.add(other);
     }
-    this.#waking.add(state);
+    for (const each of moved) this.#waking.add(each);
   }
 
   // --- Schedule -------------------------------------------------------------
@@ -820,17 +917,34 @@ export class SpeelgoedWet extends Wet {
 
   // Formal Structure §I.1: a look falls where it falls on its Relatie's own
   // clock, so a pace that moves moves it, and only then. What remains of the
-  // step to its next look is read at the new pace.
+  // step to its next look is read at the new pace, and however little of it
+  // is left, that look still lies ahead.
   #repace(state, previousTijd, runtime) {
-    const moved = (next) => this.#now + (next - this.#now) * previousTijd / state.tijd;
+    const moved = (next) => this.#now + Math.max(this.#hair, (next - this.#now) * previousTijd / state.tijd);
     if (state.nextZelfLook > this.#now) this.#planZelfLook(state, runtime, moved(state.nextZelfLook));
     if (state.due > this.#now) state.due = moved(state.due);
     this.#waking.add(state);
   }
 
-  // After every event: those who may hear of what it moved read when Stilte
-  // opens to them, and each look that moved with it is planned again.
+  // After every event, once: each Eigen and Zelf it bent travels anew from
+  // where it stands; each Relatie of Leden read from what it moved is read
+  // again, the innermost first (§II.1, A reading of many at one moment is one
+  // reading); those who may hear of any of these read when Stilte opens to
+  // them; and each look that moved with it is planned again.
   #settle(runtime) {
+    this.#readTijden(runtime);
+    if (this.#moved.size > 0) this.#feed();
+    for (const state of this.#bent) if (state.state === "live") this.#bend(state, runtime);
+    this.#bent.clear();
+    if (this.#reread.size > 0) {
+      const wholes = new Set();
+      for (const state of this.#reread) {
+        if (state.leden.length > 0) wholes.add(state);
+        for (const whole of this.#above(state)) wholes.add(whole);
+      }
+      this.#reread.clear();
+      for (const whole of this.#outward(wholes)) if (whole.state === "live") this.#readAgain(whole, runtime);
+    }
     for (const state of this.#stirred) {
       this.#waking.add(state);
       for (const reader of this.#heard.get(state.naam) ?? []) {
@@ -845,45 +959,129 @@ export class SpeelgoedWet extends Wet {
     this.#waking.clear();
   }
 
-  #anchorAll(state, runtime) {
-    for (const spectrum of Object.values(state.spectra)) this.#anchor(state, spectrum, runtime);
+  // Each that waits on Warmte this event moved reads again whether it can pay.
+  #feed() {
+    for (const naam of this.#state.inOrder(this.#hungry)) {
+      const state = this.#state.get(naam);
+      if (state.state !== "live" || !this.#waitsOnWarmte(state)) {
+        this.#hungry.delete(naam);
+        continue;
+      }
+      const waits = Object.values(state.spectra).flatMap(({ motion, zelf }) => [motion, zelf]);
+      if (waits.some(({ wait, waitNeeds }) => wait === "hunger" && waitNeeds.some((need) => this.#moved.has(need.binding)))) {
+        this.#bent.add(state);
+      }
+    }
   }
 
-  #anchor(state, spectrum, runtime) {
-    const { motion, zelf } = spectrum;
+  // What an event bent travels anew from where it stands: a Solo's Eigen after
+  // the Binding it reads, every Zelf after its Trouw, each at its own Tijd. One
+  // that nothing moved keeps its course, and its plan with it.
+  #bend(state, runtime) {
     const T = this.#octaaf.medium.tauM * state.tijd;
-    const x0 = this.#relatieEigenValue(state, spectrum, this.#now);
-    const binding = this.#bindingRead(state, spectrum);
-    Object.assign(motion, {
-      x0,
-      t0: this.#now,
-      target: state.leden.length === 2 ? this.#relatieEigenTarget(state, spectrum) : binding,
-      T,
-      version: motion.version + 1
-    });
-    motion.wait = this.#remainingWait(motion, binding);
-    this.#rememberMotion(state, spectrum);
-
-    Object.assign(zelf, {
-      x0: eigenValueAt(zelf, this.#now),
-      t0: this.#now,
-      th: 0.5 * spectrum.trouw,
-      target: this.#zelfBinding(spectrum),
-      T,
-      version: zelf.version + 1
-    });
-    zelf.wait = this.#remainingWait(zelf, zelf.target);
-    if (motion.wait === "hunger" || zelf.wait === "hunger") this.#hungry.add(state.naam);
-    this.#planCrossing(state, spectrum, runtime);
-    this.#planCrossing(state, spectrum, runtime, "zelf");
+    const bends = (motion, target, planned) => {
+      const leads = motion.waitDirection * (target - motion.th) > 0;
+      const wait = this.#stillWaits(motion, target, leads);
+      if (planned === motion.version && motion.target === target && motion.T === T && motion.wait === wait) return false;
+      const x0 = eigenValueAt(motion, this.#now);
+      Object.assign(motion, { x0, t0: this.#now, target, T, wait, version: motion.version + 1 });
+      return true;
+    };
+    for (const spectrum of Object.values(state.spectra)) {
+      const { motion, zelf, history } = spectrum;
+      if (state.leden.length > 0) {
+        this.#reread.add(state);
+      } else if (bends(motion, this.#bindingRead(state, spectrum), newest(history).version)) {
+        // A Solo's motion as others will read it, a Vertraging late.
+        history.push({ ...motion });
+        this.#trim(history);
+        this.#reread.add(state);
+        this.#stirred.add(state);
+        this.#planCrossing(state, spectrum, runtime);
+      }
+      if (bends(zelf, this.#zelfBinding(spectrum), zelf.planned)) {
+        zelf.planned = zelf.version;
+        this.#planCrossing(state, spectrum, runtime, "zelf");
+      }
+      if (motion.wait === "hunger" || zelf.wait === "hunger") this.#hungry.add(state.naam);
+    }
   }
 
-  // A Solo's motion as others will read it, a Vertraging late.
-  #rememberMotion(state, spectrum) {
-    if (state.leden.length === 2) return;
-    spectrum.history.push({ ...spectrum.motion });
-    this.#trim(spectrum.history);
-    this.#stirred.add(state);
+  // Formal Structure §II, A Relatie of Leden read as one: its Eigen is its
+  // Leden's read together, each by its Greep, and moves only as they move; so
+  // it is kept as that reading, from each moment one of them bent or weighed
+  // otherwise.
+  #readAgain(state, runtime) {
+    for (const spectrum of Object.values(state.spectra)) {
+      const { motion, history } = spectrum;
+      const terms = this.#terms(state, spectrum.naam);
+      const leads = motion.wait !== null && sideOf(terms, this.#now, motion.th, 1 - motion.n) !== motion.n;
+      const wait = this.#stillWaits(motion, this.#bindingRead(state, spectrum), leads);
+      const last = newest(history);
+      if (last.version === motion.version && wait === motion.wait && readsAlike(last.terms, terms)) continue;
+      motion.wait = wait;
+      motion.version += 1;
+      history.push(this.#readTogether(motion, terms));
+      this.#trim(history);
+      this.#stirred.add(state);
+      this.#planCrossing(state, spectrum, runtime);
+    }
+  }
+
+  #readTogether({ n, th, wait, version }, terms) {
+    const spans = terms.map(({ motion }) => runs(motion));
+    const between = [Math.min(...spans.map(([low]) => low)), Math.max(...spans.map(([, high]) => high))];
+    return { t0: this.#now, n, th, wait, version, terms, between };
+  }
+
+  // The Solos a Relatie of Leden is read by on a Spectrum, each on its own
+  // course and by its weight through every level. A whole among its Leden that
+  // waits is read at its Drempel, whatever its own Leden do.
+  #terms(state, name, weight = 1, held = null, terms = []) {
+    const shares = this.#shares(state);
+    state.leden.forEach((naam, k) => {
+      const lid = this.#state.get(naam);
+      const { motion, history } = lid.spectra[name];
+      if (lid.leden.length === 0) {
+        terms.push({ naam, weight: weight * shares[k], motion: held ?? newest(history) });
+      } else {
+        const waits = motion.wait === null ? null : { held: true, wait: motion.wait, th: motion.th, t0: this.#now };
+        this.#terms(lid, name, weight * shares[k], held ?? waits, terms);
+      }
+    });
+    return terms;
+  }
+
+  // How a whole weighs its Leden: each by its Greep, alike where none holds any.
+  #shares(state) {
+    let shares = this.#weights.get(state);
+    if (!shares) {
+      const greeps = state.leden.map((naam) => this.#greep(this.#state.get(naam)));
+      const total = greeps.reduce((sum, greep) => sum + greep, 0);
+      shares = greeps.map((greep) => (total > 0 ? greep / total : 1 / greeps.length));
+      this.#weights.set(state, shares);
+    }
+    return shares;
+  }
+
+  // As it comes to stand, its Leden's Eigens read together from the start, and
+  // its pole that Eigen against its own Drempel.
+  #readLeden(state) {
+    for (const spectrum of Object.values(state.spectra)) {
+      const { motion } = spectrum;
+      const terms = this.#terms(state, spectrum.naam);
+      const eigen = valueOf(terms, this.#now);
+      Object.assign(motion, { x0: eigen, target: eigen, n: pole(eigen, motion.th) });
+      // No crossing of it is planned yet: the first reading after this does.
+      spectrum.history = [{ ...this.#readTogether(motion, terms), version: null }];
+    }
+  }
+
+  // Where a Relatie stands on a Spectrum now.
+  #eigen(state, { motion, history }) {
+    return state.leden.length === 0 || motion.wait !== null
+      ? eigenValueAt(motion, this.#now)
+      : valueOf(newest(history).terms, this.#now);
   }
 
   // A past is kept only as far back as a signal can still be on its way: one
@@ -895,15 +1093,15 @@ export class SpeelgoedWet extends Wet {
     if (gone > 0) past.splice(0, gone);
   }
 
+  // The next crossing of an Eigen or a Zelf; and of a whole that waits at its
+  // Drempel, the moment its Leden carry it back to its own side of it.
   #planCrossing(state, spectrum, runtime, which = "motion") {
     const motion = which === "zelf" ? spectrum.zelf : spectrum.motion;
-    const planned = which === "motion" && state.leden.length === 2
-      ? motion.wait === null && weightedCrossingMoment(
-          this.#weightedLeden(state, spectrum),
-          motion.th,
-          motion.n,
-          this.#now
-        )
+    const read = which === "motion" && state.leden.length > 0;
+    const returns = motion.wait !== null;
+    if (returns && !read) return;
+    const planned = read
+      ? weightedCrossingMoment(newest(spectrum.history).terms, motion.th, returns ? 1 - motion.n : motion.n, this.#now)
       : crossingMoment(motion, this.#now);
     if (!planned) return;
     const target = which === "motion" ? this.#bindingRead(state, spectrum) : motion.target;
@@ -915,11 +1113,159 @@ export class SpeelgoedWet extends Wet {
       version: motion.version,
       rank: (motion.n === 0 ? 1 : -1) * (target - motion.th),
       carries: which,
-      payload: { met: planned.met }
+      payload: { met: planned.met, ...(returns ? { returns } : {}) }
     }, runtime);
   }
 
   // --- Stilte, and the looks that cross it ------------------------------------
+
+  // Every Relatie one stands in, at every level of nesting.
+  #above(state) {
+    let above = this.#aboves.get(state);
+    if (!above) {
+      above = new Set();
+      for (const naam of state.lidVan) {
+        const whole = this.#state.get(naam);
+        above.add(whole);
+        for (const each of this.#above(whole)) above.add(each);
+      }
+      this.#aboves.set(state, above);
+    }
+    return above;
+  }
+
+  #overlap(a, b) {
+    let row = this.#overlaps.get(a);
+    if (!row) this.#overlaps.set(a, row = new WeakMap());
+    let shared = row.get(b);
+    if (shared === undefined) row.set(b, shared = a.solos.some((naam) => b.solos.includes(naam)));
+    return shared;
+  }
+
+  // Schrift I §VIII.2, Scale invariance: from outside, a Relatie of Leden is
+  // perceived as one, and none of its Leden beside it, save one its reader
+  // holds a Relatie with or belongs with to a Relatie of them both. A reader
+  // perceives each Relatie of three or more it belongs to as well; a Duo it
+  // reads by itself and its Partner.
+  #perceives(reader, other) {
+    const above = this.#above(reader);
+    if (above.has(other)) return other.leden.length > 2;
+    if (this.#overlap(reader, other)) return false;
+    let hidden = false;
+    for (const naam of other.lidVan) {
+      const whole = this.#state.get(naam);
+      if (above.has(whole)) return true;
+      hidden ||= !this.#overlap(reader, whole) &&
+        (whole.comes === null || whole.comes <= this.#left(reader, whole));
+    }
+    return !hidden;
+  }
+
+  // The Relatie a look at one is layered on: the Duo the two hold, or the
+  // whole itself where its reader is a Lid of it.
+  #relation(reader, other) {
+    return reader.lidVan.includes(other.naam) ? other : this.#pair(reader, other);
+  }
+
+  // What the Medium sets between two: how much of the one falls on the other,
+  // and the least Vertraging between them. A Relatie of Leden stands where its
+  // Leden stand, and at no distance from itself.
+  #between(reader, other) {
+    const { reach, speed, course } = this.#octaaf.medium;
+    let row = this.#gaps.get(reader);
+    const known = row?.get(other);
+    if (known) return known;
+    let falls = 0;
+    let least = null;
+    let most = 0;
+    for (const from of reader.solos) {
+      for (const to of other.solos) {
+        if (from === to) {
+          least = 0;
+          continue;
+        }
+        const apart = this.#distance(this.#state.get(from), this.#state.get(to));
+        falls += Math.exp(-apart / reach);
+        least = least === null ? apart : Math.min(least, apart);
+        most = Math.max(most, apart);
+      }
+    }
+    const between = { falls, delay: (least ?? 0) / speed, longest: most / speed };
+    if (!course) {
+      if (!row) this.#gaps.set(reader, row = new WeakMap());
+      row.set(other, between);
+    }
+    return between;
+  }
+
+  // Formal Structure §III, Zin: how much of one reaches its reader on each
+  // Spectrum, π̂ᵢⱼ. A Solo takes in all that reaches it of each Solo that one is
+  // made of; a Relatie of Leden the share of its Leden that answer it, each by
+  // its own Zin, at its own scale.
+  #reach(reader, other) {
+    if (reader.leden.length === 0) {
+      const { falls } = this.#between(reader, other);
+      return this.#each(() => falls);
+    }
+    const reads = reader.leden.map((naam) => this.#state.get(naam).read[other.naam]);
+    return this.#each((name) => reads.reduce((count, read) => count + (read?.answers[name] ? 1 : 0), 0) / reads.length);
+  }
+
+  #reaches(reader, reach) {
+    return this.#octaaf.spectra.some((name) => reach[name] > reader.waarden.thetaPi);
+  }
+
+  // How much of one reaches it as its reader holds it between its looks: a
+  // Solo as it last read that one; a Relatie of Leden by those of its Leden
+  // that answer now, or, where none does any more, as it last read it.
+  #reachRead(reader, other) {
+    const read = reader.read[other.naam];
+    if (read && reader.leden.length === 0) return read.reach;
+    const reach = this.#reach(reader, other);
+    return read && !this.#octaaf.spectra.some((name) => reach[name] > 0) ? read.reach : reach;
+  }
+
+  // The Solos one is read by: a Solo reads by itself, a Relatie of Leden by
+  // those of its Solos that answer that one, each by its weight in the whole,
+  // and by all of them where none does.
+  #readsBy(reader, other) {
+    if (reader.leden.length === 0) return [[reader, 1]];
+    const { terms } = newest(reader.spectra[this.#octaaf.spectra[0]].history);
+    const all = terms.map(({ naam, weight }) => [this.#state.get(naam), weight]);
+    const answering = all.filter(([solo]) => {
+      const read = solo.read[other.naam];
+      return read && this.#octaaf.spectra.some((name) => read.answers[name]);
+    });
+    const reads = answering.length > 0 ? answering : all;
+    return reads.some(([, weight]) => weight > 0) ? reads : reads.map(([solo]) => [solo, 1]);
+  }
+
+  // The ways a reading of one crosses: between each Solo it is read by and
+  // each it is made of, each at its own Vertraging (§XIX, What a reading of a
+  // whole costs).
+  #ways(reader, other) {
+    return this.#readsBy(reader, other).flatMap(([from, share]) => other.solos.map((naam, at) => ({
+      at,
+      share,
+      delay: naam === from.naam ? 0 : this.#between(from, this.#state.get(naam)).delay
+    })));
+  }
+
+  // What reaches a reader along those ways at a moment: each Solo on the
+  // course it ran, and by the weight it held, when that left it.
+  #arriving(ways, other, name, moment) {
+    const { history } = other.spectra[name];
+    return ways.map(({ at, share, delay }) =>
+      this.#partOf(heldAt(history, moment - delay + this.#hair), at, share, delay));
+  }
+
+  // What one of the Solos another is made of brings along a way: a Solo its own
+  // course, one of a whole's the course it runs there, by the weight it holds.
+  #partOf(entry, at, share, delay) {
+    if (!entry.terms) return { weight: share, motion: entry, delay };
+    const { weight, motion } = entry.terms[at];
+    return { weight: share * weight, motion: entry.wait === null ? motion : entry, delay };
+  }
 
   // The moment what reaches a reader now left the one it reads, its digits
   // kept, so that what turned as it left has turned as it arrives.
@@ -928,52 +1274,154 @@ export class SpeelgoedWet extends Wet {
   }
 
   // Formal Structure §IV, What is new of one: what a reader reads another by,
-  // as that one stood at a moment. On each Spectrum: the side of the reader's
-  // own Drempel it stood on, its own pole, and whether it aimed at the reader.
-  #shown(reader, other, moment) {
-    return this.#each((naam) => {
-      const { history, aimHistory } = other.spectra[naam];
-      const motion = heldAt(history, moment);
-      const side = sideAt(motion, moment, reader.spectra[naam].motion.th);
-      return `${side}${motion.n}${heldAt(aimHistory, moment).naam === reader.naam ? 1 : 0}`;
+  // as that one stood when what reaches it now left it. On each Spectrum: the
+  // side of the reader's own Drempel it stood on, its own pole, and whether it
+  // aimed at the reader.
+  #shown(reader, other, arrives) {
+    const left = this.#left(reader, other);
+    return this.#each((name) => {
+      const { history, aimHistory } = other.spectra[name];
+      const { n } = heldAt(history, left);
+      const side = sideOf(arrives[name], this.#now, reader.spectra[name].motion.th, n);
+      return `${side}${n}${heldAt(aimHistory, left).naam === reader.naam ? 1 : 0}`;
     });
   }
 
   // The first moment something new of another reaches a reader: where what
   // reaches it first differs from what it last read, found on that one's
-  // motions and aims as they are written, a Vertraging late; or none.
+  // motions, poles and aims as they are written, a Vertraging late; or none.
   #turns(reader, other, shown) {
     const from = this.#left(reader, other);
+    const delay = this.#delay(reader, other);
+    let ways = null;
     let first = Infinity;
-    for (const naam of this.#octaaf.spectra) {
-      const { history, aimHistory } = other.spectra[naam];
-      const level = reader.spectra[naam].motion.th;
-      const [side, n, aims] = shown[naam];
-      for (let k = indexAt(history, from); k < history.length; k += 1) {
-        const motion = history[k];
-        const start = Math.max(from, motion.t0);
-        if (start >= first) break;
-        if (motion.n !== +n || sideAt(motion, start, level) !== +side) {
-          first = start;
-          break;
-        }
-        const passing = (motion.target > level ? 1 : 0) === +side ? null : passingMoment(motion, level, start);
-        if (passing !== null && passing < (history[k + 1]?.t0 ?? Infinity)) {
-          first = Math.min(first, passing);
-          break;
-        }
+    const turned = (past, turns) => {
+      for (let k = indexAt(past, from); k < past.length; k += 1) {
+        if (turns(past[k])) return Math.max(from, past[k].t0) + delay;
       }
-      const turned = aimHistory.slice(indexAt(aimHistory, from)).find((entry) => (entry.naam === reader.naam) !== (aims === "1"));
-      if (turned) first = Math.min(first, Math.max(from, turned.t0));
+      return Infinity;
+    };
+    for (const name of this.#octaaf.spectra) {
+      const { history, aimHistory } = other.spectra[name];
+      const [side, n, aims] = shown[name];
+      first = Math.min(
+        first,
+        turned(history, (entry) => entry.n !== +n),
+        turned(aimHistory, (entry) => (entry.naam === reader.naam) !== (aims === "1"))
+      );
+      const stays = this.#staysOn(reader, other, name);
+      if (stays === null) {
+        ways ??= this.#ways(reader, other);
+        first = Math.min(first, this.#passesDrempel(reader, other, name, +side, ways, first));
+      } else if (stays !== +side) {
+        first = Math.min(first, this.#now);
+      }
     }
-    return first + this.#delay(reader, other);
+    return first;
+  }
+
+  // The side of the reader's own Drempel that all still on its way from another
+  // stands on, whichever way it comes; or none, where it runs across it.
+  #staysOn(reader, other, name) {
+    const { history } = other.spectra[name];
+    const { th } = reader.spectra[name].motion;
+    const oldest = this.#now - this.#between(reader, other).longest;
+    const near = 1e-9 * Math.max(1, Math.abs(th));
+    let low = Infinity;
+    let high = -Infinity;
+    for (let k = history.length - 1; k >= 0; k -= 1) {
+      const [from, to] = runs(history[k]);
+      if (from < low) low = from;
+      if (to > high) high = to;
+      if (low < th + near && high > th - near) return null;
+      if (history[k].t0 <= oldest) break;
+    }
+    return low > th ? 1 : 0;
+  }
+
+  // The first moment, before one given, at which what reaches a reader of
+  // another passes the reader's own Drempel on a Spectrum. What comes along
+  // each way runs one course from one moment to the next that moved it; a
+  // stretch over which all of it together cannot come across holds no
+  // passing, and any other is halved, the nearer half first.
+  #passesDrempel(reader, other, name, side, ways, before) {
+    const { history } = other.spectra[name];
+    const level = reader.spectra[name].motion.th;
+    const moments = new Set([this.#now]);
+    const comes = ways.map(({ at, share, delay }) => {
+      const parts = [];
+      for (let k = indexAt(history, this.#now - delay + this.#hair); k < history.length; k += 1) {
+        const from = parts.length === 0 ? this.#now : history[k].t0 + delay;
+        if (from >= before) break;
+        const part = this.#partOf(history[k], at, share, delay);
+        const last = parts[parts.length - 1];
+        if (last && last.motion === part.motion && last.weight === part.weight) continue;
+        moments.add(from);
+        parts.push({ ...part, from });
+        // One that came to stand after what reaches its reader now left it is
+        // read as it came to stand, and moves from when that arrives.
+        const { motion } = part;
+        const moves = motion.t0 + delay;
+        if (last || motion.wait !== null || moves <= from || moves >= before) continue;
+        parts[0].motion = { ...motion, target: motion.x0 };
+        moments.add(moves);
+        parts.push({ ...part, from: moves });
+      }
+      return parts;
+    });
+    const starts = [...moments].sort((a, b) => a - b);
+    const ranges = [starts.length, 0];
+    while (ranges.length > 0) {
+      const first = ranges.pop();
+      const last = ranges.pop();
+      const end = starts[last] ?? before;
+      if (!this.#mayCross(comes, level, side, starts[first], end)) continue;
+      if (last - first > 1) {
+        const middle = (first + last) >> 1;
+        ranges.push(last, middle, middle, first);
+        continue;
+      }
+      const start = starts[first];
+      const terms = comes.map((parts) => parts.findLast(({ from }) => from <= start));
+      if (sideOf(terms, start, level, side) !== side) return start;
+      const at = passingOf(terms, level, side, start, end);
+      if (at !== null) return at;
+    }
+    return Infinity;
+  }
+
+  // Whether what comes along all its ways can, between two moments, stand
+  // together on the other side of a level: each at the end of its course
+  // there that brings it furthest across.
+  #mayCross(comes, level, side, start, end) {
+    const towards = side === 1 ? -1 : 1;
+    let most = 0;
+    let whole = 0;
+    for (const parts of comes) {
+      let best = -Infinity;
+      let heaviest = 0;
+      for (let k = parts.length - 1; k >= 0; k -= 1) {
+        const { from, weight, motion, delay } = parts[k];
+        const until = Math.min(end, parts[k + 1]?.from ?? Infinity);
+        if (from >= end && k > 0) continue;
+        const one = eigenValueAt(motion, Math.max(start - delay, from - delay, motion.t0));
+        const two = eigenValueAt(motion, Math.max(until - delay, motion.t0));
+        best = Math.max(best, weight * towards * ((towards * one > towards * two ? one : two) - level));
+        heaviest = Math.max(heaviest, weight);
+        if (from <= start) break;
+      }
+      most += best;
+      whole += heaviest;
+    }
+    return most > -1e-9 * whole * Math.max(1, Math.abs(level));
   }
 
   // Where courses move them: the next moment one passes the edge of the
-  // reader's reach, as that reaches it.
+  // reader's reach, as that reaches it. Read between Solos alone.
   #passes(reader, other) {
+    if (!reader.koers || !other.koers) return Infinity;
     const span = this.#span(reader);
-    if (!reader.koers || !Number.isFinite(span)) return Infinity;
+    if (!Number.isFinite(span)) return Infinity;
     const [a, b] = [this.#plaatsOf(reader), this.#plaatsOf(other)];
     let [square, half, rest] = [0, 0, -span * span];
     for (const axis of this.#octaaf.medium.axes) {
@@ -994,35 +1442,76 @@ export class SpeelgoedWet extends Wet {
   // read again as either moves, until it has left: from then it is on its way,
   // and only one that is itself set down elsewhere meets it at another moment.
   #hear(reader, other, elsewhere = false) {
-    const planned = reader.opens[other.naam];
-    if (planned <= this.#now || (!elsewhere && planned - this.#delay(reader, other) <= this.#now)) return;
-    const read = reader.read[other.naam];
-    const within = other.state === "live" && this.#within(reader, other);
+    if (reader.state !== "live") return;
+    const { naam } = other;
+    const planned = reader.opens[naam];
+    if (planned <= this.#now) return;
+    const delay = this.#delay(reader, other);
+    if (!elsewhere && planned - delay <= this.#now) return;
+    const read = reader.read[naam];
+    const live = other.state === "live";
+    const perceives = live && this.#perceives(reader, other);
+    if (live && !perceives && read?.within) {
+      // It stands in a whole now, which its reader reads as one from its first
+      // look at that whole, and until then reads this one as it knew it. Where
+      // it reads that whole already, this one is read apart no more.
+      const reads = [...this.#above(other)].some((whole) => whole.naam in reader.read);
+      if (reads) reader.opens[naam] = this.#now;
+      else delete reader.opens[naam];
+      return;
+    }
+    const reach = perceives ? this.#reach(reader, other) : null;
+    const within = perceives && this.#reaches(reader, reach);
+    const whole = reader.leden.length > 0;
     let opens = this.#passes(reader, other);
     if (within !== Boolean(read?.within)) {
       // It came within reach, or left it, or ended: from one written away,
-      // the last of what it sent comes from where its reader read it.
-      const since = other.endedAt ?? other.comes;
-      const left = !within && other.endedAt === null;
-      const way = left ? -Math.log(read.reach) * this.#octaaf.medium.reach / this.#octaaf.medium.speed : this.#delay(reader, other);
-      opens = since === null ? this.#now : Math.max(this.#now, since + way);
+      // the last of what it sent comes from where its reader read it. What
+      // more or fewer of a whole's own Leden answer, it holds at once.
+      const since = other.endedAt ?? Math.max(other.comes ?? -Infinity, other.bare ?? -Infinity);
+      const way = live && !within ? read.way : delay;
+      opens = (live && whole) || since === -Infinity ? this.#now : Math.max(this.#now, since + way);
     } else if (within) {
-      opens = Math.min(opens, this.#turns(reader, other, read.shown));
+      opens = whole && this.#octaaf.spectra.some((name) => reach[name] !== read.reach[name])
+        ? this.#now
+        : Math.min(opens, this.#turns(reader, other, read.shown));
     }
-    if (opens === Infinity) delete reader.opens[other.naam];
-    else reader.opens[other.naam] = opens;
+    if (opens === Infinity) delete reader.opens[naam];
+    else reader.opens[naam] = opens;
   }
 
-  // A Partner is held by the Relatie, read or not: until a look reads it, its
-  // reader knows it by that Relatie's own side alone.
+  // One it holds a Relatie with is held by that Relatie, read or not: until a
+  // look reads it, its reader knows it by that Relatie's own side alone.
   #acquaint(reader, other) {
-    reader.read[other.naam] ??= { within: false, reach: this.#reach(reader, other), aims: false, kleur: null };
+    reader.read[other.naam] ??= {
+      within: false,
+      reach: this.#reach(reader, other),
+      way: this.#delay(reader, other),
+      aims: false,
+      kleur: null,
+      pull: this.#each(() => false),
+      answers: this.#each(() => false)
+    };
   }
 
   // A Vreemdeling out of reach is held apart no longer: what its reader's
   // form keeps of it stays, by its Kleur.
   #letPass(reader, naam) {
     for (const held of [reader.read, reader.opens, reader.owed]) delete held[naam];
+  }
+
+  // Its reader reads one no more: a Partner stays known, past reach, and every
+  // other passes. Where it answered that one, each whole that reads by it
+  // hears of it.
+  #loses(reader, other) {
+    const read = reader.read[other.naam];
+    const answered = read && this.#octaaf.spectra.some((name) => read.answers[name]);
+    if (read && this.#relation(reader, other)) {
+      Object.assign(read, { within: false, answers: this.#each(() => false) });
+    } else {
+      this.#letPass(reader, other.naam);
+    }
+    if (answered) this.#answered(reader, other);
   }
 
   #look(state, runtime) {
@@ -1038,13 +1527,17 @@ export class SpeelgoedWet extends Wet {
     // something new of it has reached it within its own reach; it took no
     // look, so none of its Gewenning fades and its Zin reads nothing again.
     // One that has ended, its last still on its way, reads no one any more.
-    if (met && other.state === "live" && other.opens[state.naam] <= this.#now && this.#within(other, state)) {
+    if (
+      met && other.state === "live" && other.opens[state.naam] <= this.#now &&
+      this.#perceives(other, state) && this.#reaches(other, this.#reach(other, state))
+    ) {
       this.#take(other, state, this.#view(other), runtime);
       this.#increment("answered look");
       this.#waking.add(other);
     }
     // Formal Structure §II: every Gewenning i holds fades at every look it
-    // takes, one rule at one event, recorded once.
+    // takes, one rule at one event, recorded once; a whole's is its Leden's,
+    // and fades by theirs.
     const held = this.#fading(state);
     if (held.length > 0) {
       const { kZ } = this.#octaaf.waarden;
@@ -1059,8 +1552,7 @@ export class SpeelgoedWet extends Wet {
     this.#gatherRouw(state);
     this.#readAims(state, runtime);
     if (met) this.#answer(state, other, runtime);
-    this.#reopen(state);
-    this.#reopen(other);
+    this.#reopenBy(other.state === "live" ? [state, other] : [state]);
     return other.naam;
   }
 
@@ -1068,7 +1560,7 @@ export class SpeelgoedWet extends Wet {
   // draws χᵢⱼ / Σₖ χᵢₖ of a look, χᵢⱼ = Σ_C Dᵢ,C·π̂ᵢⱼ·ζᵢⱼ·wᵢ,C, and none draws
   // any beside them.
   #view(reader) {
-    const held = this.#held(reader);
+    const at = new Map();
     const greep = this.#greep(reader);
     const greepZelf = this.#greepZelf(reader);
     const shares = [];
@@ -1076,14 +1568,19 @@ export class SpeelgoedWet extends Wet {
     for (const naam in reader.opens) {
       if (reader.opens[naam] > this.#now) continue;
       const other = this.#state.get(naam);
-      const used = this.#used(reader, other, held);
+      if (other.state === "live" && !this.#perceives(reader, other)) {
+        // It stands in a whole that has reached its reader by now.
+        delete reader.opens[naam];
+        continue;
+      }
+      const used = this.#used(reader, other, at);
       const reach = this.#reachRead(reader, other);
       let value = 0;
       for (const name of this.#octaaf.spectra) {
         const { aim } = reader.spectra[name];
         value += lookClaim({
           trek: reader.waarden.D,
-          reach,
+          reach: reach[name],
           gewenning: used[name].Z,
           diepte: used[name].z,
           decay: this.#octaaf.waarden.zeta,
@@ -1095,7 +1592,7 @@ export class SpeelgoedWet extends Wet {
       total += value;
       shares.push({ other, value, kleur: reader.read[naam]?.kleur ?? null });
     }
-    return { held, shares, total };
+    return { at, shares, total };
   }
 
   // Each look goes to the one owed most of its shares so far; what one
@@ -1117,32 +1614,56 @@ export class SpeelgoedWet extends Wet {
   // One side's reading of the other at a look, and all it leaves: what it
   // reads of that one from now, and what it moves in the reader's form; or
   // nothing, where that one stands past its reach.
-  #take(reader, other, { held, shares, total }, runtime) {
+  #take(reader, other, { at, shares, total }, runtime) {
     const { naam } = other;
-    const pair = this.#pair(reader, other);
     const left = this.#left(reader, other);
     delete reader.opens[naam];
-    if (!this.#within(reader, other) || (other.endedAt ?? Infinity) <= left) {
+    const reach = this.#reach(reader, other);
+    if (
+      (other.endedAt ?? Infinity) <= left ||
+      (other.state === "live" && !this.#perceives(reader, other)) ||
+      !this.#reaches(reader, reach)
+    ) {
       // Beyond reach, or ended, too little of it arrives for a Vermenigvuldiging
       // to form: the look takes nothing of it in.
-      if (pair) reader.read[naam].within = false;
-      else this.#letPass(reader, naam);
+      this.#loses(reader, other);
       if (other.state === "live") this.#hear(reader, other);
       return false;
     }
-    const read = this.#takeDown(reader, other, pair, held);
+    const first = reader.read[naam] === undefined;
+    const relation = this.#relation(reader, other);
+    // A whole reads by its Leden: each of its Solos that answers that one
+    // reads it here too, at its own Vertraging, as at a look of its own (§II,
+    // One it knows).
+    if (reader.leden.length > 0) {
+      for (const [solo] of this.#readsBy(reader, other)) {
+        this.#take(solo, other, { at, shares: [{ other, value: 1, kleur: null }], total: 1 }, runtime);
+        this.#waking.add(solo);
+      }
+    }
+    const read = this.#takeDown(reader, other, relation, at, reach);
     // An Echo closes at the pace of all the looks that serve it: the share of
     // its reader's own looks that go to this one and to those it knows alike.
     const alike = shares.reduce((sum, share) =>
       share.other === other || share.kleur === read.kleur ? sum + share.value : sum, 0);
     const pace = total > 0 ? reader.waarden.lam0 * reader.tijd * alike / total : 0;
-    this.#serve(reader, other, pair, pace, runtime);
+    this.#serve(reader, other, relation, pace, runtime);
+    // What it is used to has moved, and with it what each whole that reads by
+    // it is used to.
+    for (const each of [reader, ...this.#above(reader)]) at.delete(each);
+    if (first && other.leden.length > 0) {
+      // What stands in it, its reader reads from now in it alone.
+      for (const name of Object.keys(reader.read)) {
+        const each = this.#state.get(name);
+        if (each.state === "live" && !this.#perceives(reader, each)) this.#loses(reader, each);
+      }
+    }
     this.#hear(reader, other);
     this.#deepen(reader);
     // A letting go stands no longer once the other has read it and has none
     // of its own (§XII, Scheiding).
-    if (pair && !read.aims && pair.loose[naam] <= left && pair.loose[reader.naam] === undefined) {
-      delete pair.loose[naam];
+    if (relation && !read.aims && relation.loose[naam] <= left && relation.loose[reader.naam] === undefined) {
+      delete relation.loose[naam];
     }
     return true;
   }
@@ -1152,22 +1673,26 @@ export class SpeelgoedWet extends Wet {
   // carrying the Vervorming of this look, in the Kleur it reads that in; what
   // that one showed; and its own pull at that one, on each side of θ_A, as
   // this look finds it.
-  #takeDown(reader, other, pair, held) {
-    const left = this.#left(reader, other);
-    const pull = this.#pull(reader, other, held);
-    const colour = this.#octaaf.waarden.beta * (this.#depth(reader) - heldAt(other.depths, left).z);
-    const distortion = this.#distortion(reader, other, pair);
+  #takeDown(reader, other, relation, at, reach = this.#reach(reader, other)) {
+    const pull = this.#pull(reader, other, at);
+    const ways = this.#ways(reader, other);
+    const arrives = this.#each((name) => this.#arriving(ways, other, name, this.#now));
+    const colour = this.#octaaf.waarden.beta *
+      (this.#depth(reader) - this.#depthAt(other, this.#left(reader, other)));
+    const distortion = this.#distortion(reader, other, relation, ways);
     const echo = this.#each((name) =>
-      this.#pastEigen(other, name, left) + colour + distortion * this.#noise.normal());
-    const shown = this.#shown(reader, other, left);
+      valueOf(arrives[name], this.#now) + colour + distortion * this.#noise.normal());
+    const shown = this.#shown(reader, other, arrives);
     reader.read[other.naam] = {
       at: this.#now,
       within: true,
-      reach: this.#reach(reader, other),
+      reach,
+      way: this.#delay(reader, other),
       aims: Object.values(shown).some((each) => each[2] === "1"),
       kleur: this.#kleurOf(reader, (name) => echo[name]),
       shown,
       pull: this.#each((name) => pull[name] > reader.waarden.thetaA),
+      answers: reader.read[other.naam]?.answers ?? this.#each(() => false),
       echo
     };
     return reader.read[other.naam];
@@ -1177,39 +1702,48 @@ export class SpeelgoedWet extends Wet {
   // layered on and everything else its form knows that one by, each Echo there
   // closing and its Gewenning and Diepte growing in the sign of the Relatie it
   // is kept in. Where it serves nothing, its reader keeps the reading in its
-  // own form. A Rouw takes in nothing: it looks at the present through it.
-  #serve(reader, other, pair, pace, runtime) {
+  // own form. A Rouw takes in nothing: it looks at the present through it. A
+  // Relatie of Leden keeps each Echo as one, and its Gewenning and Diepte in
+  // its Leden, which read by these same steps.
+  #serve(reader, other, relation, pace, runtime) {
     const { gZ, gz, alpha: width } = this.#octaaf.waarden;
     const { kleur, reach, echo } = reader.read[other.naam];
+    const solo = reader.leden.length === 0;
     const served = [];
     for (const naam of reader.lidVan) {
-      const duo = this.#state.get(naam);
-      const side = this.#side(duo, reader.naam);
-      if (duo === pair || this.#kleur(reader, side) === kleur) served.push([side, duo]);
+      const holds = this.#state.get(naam);
+      const side = this.#side(holds, reader.naam);
+      if (holds === relation || this.#kleur(reader, side) === kleur) served.push([side, holds]);
     }
-    if (served.length === 0) {
-      reader.kept[kleur] ??= { unread: true, spectra: this.#each((name) => ({ echo: echo[name], Z: 0, z: 0 })) };
+    if (solo) {
+      if (served.length === 0) {
+        reader.kept[kleur] ??= { unread: true, spectra: this.#each((name) => ({ echo: echo[name], Z: 0, z: 0 })) };
+      }
+      if (reader.kept[kleur]) served.push([reader.kept[kleur], null]);
     }
-    if (reader.kept[kleur]) served.push([reader.kept[kleur], null]);
-    for (const [kept, duo] of served) {
-      const of = duo ? this.#partner(duo, reader.naam) : other;
-      const alpha = kept.unread ? 1 : echoAlpha({ reach, lookPace: pace, elapsed: this.#now - kept.lastLook });
+    for (const [kept, holds] of served) {
+      const of = holds ? this.#readIn(holds, reader.naam) : other;
+      const elapsed = this.#now - (kept.lastLook ?? this.#now);
       for (const name of this.#octaaf.spectra) {
         const each = kept.spectra[name];
         const before = { ...each };
         // How near it finds its Echo of that one; at a first reading, as near
         // as can be, since that Echo begins at what it reads.
         const near = kept.unread ? 1 : Math.exp(-((echo[name] - each.echo) ** 2) / (2 * width ** 2));
-        const signTrouw = this.#growsBy(duo?.spectra[name].trouw);
+        const signTrouw = this.#growsBy(holds?.spectra[name].trouw);
+        const alpha = echoAlpha({ reach: reach[name], lookPace: pace, elapsed });
         each.echo = kept.unread ? echo[name] : closeEcho({ echo: each.echo, reading: echo[name], alpha });
-        each.Z = growGewenning({ gewenning: before.Z, gain: gZ, signTrouw, reach, near });
-        each.z = growDiepte({ diepte: before.z, gain: gz, signTrouw, reach, near, gewenning: before.Z });
+        if (solo) {
+          each.Z = growGewenning({ gewenning: before.Z, gain: gZ, signTrouw, reach: reach[name], near });
+          each.z = growDiepte({ diepte: before.z, gain: gz, signTrouw, reach: reach[name], near, gewenning: before.Z });
+        }
         const spectrum = reader.spectra[name];
         this.#change(runtime, reader, spectrum, "Echo", kept.unread ? null : before.echo, each.echo, of.naam);
         this.#change(runtime, reader, spectrum, "Gewenning", before.Z, each.Z, of.naam);
         this.#change(runtime, reader, spectrum, "Diepte", before.z, each.z, of.naam);
+        // A Partner's pole as it reads it now moves its Binding.
         const { th } = of.spectra[name].motion;
-        if (duo && pole(before.echo, th) !== pole(each.echo, th)) this.#anchor(reader, spectrum, runtime);
+        if (holds?.leden.length === 2 && pole(before.echo, th) !== pole(each.echo, th)) this.#bent.add(reader);
       }
       kept.lastLook = this.#now;
       delete kept.unread;
@@ -1217,6 +1751,12 @@ export class SpeelgoedWet extends Wet {
     for (const rouw of reader.rouw) {
       if (this.#kleur(reader, rouw) === kleur) this.#rouwLook(reader, rouw, reach, pace);
     }
+  }
+
+  // What a side of a Relatie reads there: a Duo's the Partner, a larger
+  // Relatie's the whole.
+  #readIn(relation, member) {
+    return relation.leden.length === 2 ? this.#partner(relation, member) : relation;
   }
 
   // The sign Gewenning and Diepte grow in: the Trouw's, and at none, y⁰'s.
@@ -1235,19 +1775,21 @@ export class SpeelgoedWet extends Wet {
   }
 
   // All a Solo's form keeps that fades: its own side of each Relatie, and its
-  // readings of Vreemdelingen. A Rouw's never does.
+  // readings of Vreemdelingen. A Rouw's never does, and a Relatie of Leden
+  // keeps none of its own beside its Leden's.
   #fading(state) {
+    if (state.leden.length > 0) return [];
     return [
       ...state.lidVan.map((naam) => this.#side(this.#state.get(naam), state.naam)),
       ...Object.values(state.kept)
     ];
   }
 
-  // All its form keeps, a Rouw's among it, read together by Kleur.
-  #held(reader) {
+  // All a Solo's form keeps, a Rouw's among it, read together by Kleur.
+  #heldOf(solo) {
     const held = new Map();
-    for (const kept of [...this.#fading(reader), ...reader.rouw]) {
-      const kleur = this.#kleur(reader, kept);
+    for (const kept of [...this.#fading(solo), ...solo.rouw]) {
+      const kleur = this.#kleur(solo, kept);
       if (kleur === null) continue;
       if (!held.has(kleur)) held.set(kleur, this.#each(() => ({ Z: 0, z: 0 })));
       for (const name of this.#octaaf.spectra) {
@@ -1259,12 +1801,31 @@ export class SpeelgoedWet extends Wet {
   }
 
   // What it is used to of one, Ẑᵢⱼ and ẑᵢⱼ: over the Relatie between them and
-  // everything it knows that one by, as its last look at that one read it.
-  #used(reader, other, held) {
+  // everything it knows that one by, as its last look at that one read it; of
+  // a Relatie of Leden, its Leden's read together, as its Eigen is. What many
+  // readings ask of one moment is read once, and kept in `at` while they ask.
+  #used(reader, other, at) {
+    let used = at.get(reader);
+    if (!used) at.set(reader, used = new Map());
+    if (!used.has(other)) used.set(other, this.#usedTo(reader, other, at));
+    return used.get(other);
+  }
+
+  #usedTo(reader, other, at) {
+    if (reader.leden.length > 0) {
+      const shares = this.#shares(reader);
+      const used = reader.leden.map((naam) => this.#used(this.#state.get(naam), other, at));
+      return this.#each((name) => used.reduce((sum, each, k) => ({
+        Z: sum.Z + shares[k] * each[name].Z,
+        z: sum.z + shares[k] * each[name].z
+      }), { Z: 0, z: 0 }));
+    }
+    const kept = at.get(reader);
+    if (!kept.has(reader)) kept.set(reader, this.#heldOf(reader));
     const kleur = reader.read[other.naam]?.kleur ?? null;
-    const known = kleur === null ? null : held.get(kleur);
-    const pair = this.#pair(reader, other);
-    const own = pair ? this.#side(pair, reader.naam) : null;
+    const known = kleur === null ? null : kept.get(reader).get(kleur);
+    const relation = this.#relation(reader, other);
+    const own = relation ? this.#side(relation, reader.naam) : null;
     const apart = own !== null && this.#kleur(reader, own) !== kleur;
     return this.#each((name) => ({
       Z: (known?.[name].Z ?? 0) + (apart ? Math.abs(own.spectra[name].Z) : 0),
@@ -1272,45 +1833,81 @@ export class SpeelgoedWet extends Wet {
     }));
   }
 
-  // How much of one reaches it, as it last read that, or as it would arrive
-  // where it has read none.
-  #reachRead(reader, other) {
-    return reader.read[other.naam]?.reach ?? this.#reach(reader, other);
-  }
-
   // Formal Structure §III, Zin: its pull at one on each Spectrum, Dᵢ·π̂ᵢⱼ·ζᵢⱼ.
-  #pull(reader, other, held) {
-    const used = this.#used(reader, other, held);
+  #pull(reader, other, at) {
+    const used = this.#used(reader, other, at);
     const reach = this.#reachRead(reader, other);
     return this.#each((name) => zinStrength({
       trek: reader.waarden.D,
-      reach,
+      reach: reach[name],
       gewenning: used[name].Z,
       diepte: used[name].z,
       decay: this.#octaaf.waarden.zeta
     }));
   }
 
-  // Its pull at each one a Zin of it can rest on: its Partners, and every
-  // Vreemdeling it has read within its reach.
-  #pulls(reader) {
-    const held = this.#held(reader);
+  // Its pull at each one it reads: its Partners, every Vreemdeling it has read
+  // within its reach, and each whole it belongs to.
+  #pulls(reader, at = new Map()) {
     return Object.keys(reader.read).map((naam) => {
       const other = this.#state.get(naam);
-      return { other, at: this.#pull(reader, other, held) };
+      return { other, at: this.#pull(reader, other, at) };
     });
   }
 
+  // What these are used to has moved, and with it what each whole that reads by
+  // them is used to.
+  #reopenBy(states) {
+    const readers = new Set();
+    for (const state of states) {
+      for (const naam of state.solos) {
+        const solo = this.#state.get(naam);
+        readers.add(solo);
+        for (const whole of this.#above(solo)) readers.add(whole);
+      }
+    }
+    const now = new Map();
+    for (const reader of readers) this.#reopen(reader, now);
+  }
+
   // Where what it is used to of one has carried its own pull at that one
-  // across θ_A since it last read it, that turn is new to it too.
-  #reopen(reader) {
+  // across θ_A since it last read it, that turn is new to it too, and to each
+  // whole that reads by it.
+  #reopen(reader, now) {
     if (reader.state !== "live") return;
     this.#waking.add(reader);
-    for (const { other, at } of this.#pulls(reader)) {
-      const { within, pull } = reader.read[other.naam];
-      if (within && this.#octaaf.spectra.some((name) => (at[name] > reader.waarden.thetaA) !== pull[name])) {
+    for (const { other, at } of this.#pulls(reader, now)) {
+      const read = reader.read[other.naam];
+      if (!read) continue;
+      if (read.within && this.#octaaf.spectra.some((name) => (at[name] > reader.waarden.thetaA) !== read.pull[name])) {
         reader.opens[other.naam] = Math.min(this.#now, reader.opens[other.naam] ?? Infinity);
       }
+      this.#answersBy(reader, other, at);
+    }
+  }
+
+  // Formal Structure §III, Zin: a Lid answers one where that one stands within
+  // its reach and its own pull at it, past what it is used to, passes its own
+  // θ_A. Where that turns, each whole that reads by it reads that one by more
+  // or fewer of its Leden, and a whole that holds that whole hears of it only
+  // where it turns that whole's own answer.
+  #answersBy(reader, other, at) {
+    const read = reader.read[other.naam];
+    const answers = this.#each((name) => read.within && at[name] > reader.waarden.thetaA);
+    if (this.#octaaf.spectra.every((name) => answers[name] === read.answers[name])) return;
+    read.answers = answers;
+    this.#answered(reader, other);
+  }
+
+  #answered(lid, other) {
+    for (const naam of lid.lidVan) {
+      const whole = this.#state.get(naam);
+      if (whole.state !== "live" || whole === other) continue;
+      if (!(other.naam in whole.read) && !(other.state === "live" && this.#perceives(whole, other))) continue;
+      this.#heard.get(other.naam)?.add(whole);
+      this.#hear(whole, other);
+      this.#waking.add(whole);
+      if (whole.read[other.naam]) this.#answersBy(whole, other, this.#pull(whole, other, new Map()));
     }
   }
 
@@ -1321,10 +1918,11 @@ export class SpeelgoedWet extends Wet {
   // Formal Structure §III, Zin: on each Spectrum, the aim goes to the one its
   // pull reaches most past what it is used to there, past θ_A, and turns to
   // another only past η_A; it is lost where that pull falls below θ_A, or
-  // where the one it rests on is read no more.
+  // where the one it rests on is read no more. A Zin is aimed at one other,
+  // never at a whole its holder stands in.
   #readAims(reader, runtime) {
     const { thetaA, etaA } = reader.waarden;
-    const pulls = this.#pulls(reader);
+    const pulls = this.#pulls(reader).filter(({ other }) => !this.#overlap(reader, other));
     const before = new Set();
     for (const spectrum of Object.values(reader.spectra)) {
       let best = null;
@@ -1353,7 +1951,9 @@ export class SpeelgoedWet extends Wet {
     }
     for (const naam of reader.lidVan) {
       const duo = this.#state.get(naam);
-      if (this.#aimsAt(reader, this.#partner(duo, reader.naam).naam)) delete duo.loose[reader.naam];
+      if (duo.leden.length === 2 && this.#aimsAt(reader, this.#partner(duo, reader.naam).naam)) {
+        delete duo.loose[reader.naam];
+      }
     }
   }
 
@@ -1365,7 +1965,8 @@ export class SpeelgoedWet extends Wet {
       other.state !== "live" ||
       !this.#aimsAt(state, other.naam) ||
       !state.read[other.naam]?.aims ||
-      !other.read[state.naam]?.aims
+      !other.read[state.naam]?.aims ||
+      this.#overlap(state, other)
     ) {
       return;
     }
@@ -1384,9 +1985,8 @@ export class SpeelgoedWet extends Wet {
   #zelfLook(state, runtime) {
     // A look of a Zelf at itself is a Vermenigvuldiging, and so a Vonk: its
     // inside trades with the Medium where it stands.
-    this.#moved = new Set();
     this.#trade(state, runtime);
-    const solo = state.leden.length === 0;
+    this.#bent.add(state);
     const stood = this.#each((naam) => state.spectra[naam].trouw);
     const elapsed = Math.max(1e-12, this.#now - state.lastZelfLook);
     state.lastZelfLook = this.#now;
@@ -1394,18 +1994,17 @@ export class SpeelgoedWet extends Wet {
     // The self-Echo closes on where the Relatie stands, over the time since
     // its Zelf last looked at itself, its Vervorming leaning towards its Rouw.
     for (const spectrum of Object.values(state.spectra)) {
-      const x = this.#relatieEigenValue(state, spectrum, this.#now);
+      const x = this.#eigen(state, spectrum);
       const reading =
         x + this.#rouwLean(state, spectrum.naam, x) + state.waarden.ups * this.#noise.normal();
       const before = spectrum.zelfEcho;
       spectrum.zelfEcho += -Math.expm1(-elapsed * state.tijd) * (reading - before);
       this.#change(runtime, state, spectrum, "zelfEcho", before, spectrum.zelfEcho);
-      this.#anchor(state, spectrum, runtime);
     }
     // Every Diepte it holds fades at the looks its Zelf takes at itself, the
     // more slowly the greater its Greep, each Y₀ of it as much again; a Rouw's
-    // never does.
-    const held = solo ? this.#fading(state) : [];
+    // never does, and a whole's, which its Leden hold, fades by theirs.
+    const held = this.#fading(state);
     if (held.length > 0) {
       const { kz, Y0 } = this.#octaaf.waarden;
       const greep = this.#greep(state);
@@ -1423,7 +2022,7 @@ export class SpeelgoedWet extends Wet {
     }
     this.#after(state, runtime, stood);
     if (state.state !== "live") return;
-    if (solo) this.#reopen(state);
+    if (held.length > 0) this.#reopenBy([state]);
     this.#planZelfLook(state, runtime);
   }
 
@@ -1497,7 +2096,7 @@ export class SpeelgoedWet extends Wet {
     this.#setTrouw(state, spectrum, proposed);
     const T = this.#bindingEnergieOf(state, spectrum) - energyBefore;
     if (T > this.#insideOf(state.naam)) {
-      this.#restore(spectrum, kept);
+      this.#restore(state, spectrum, kept);
       spectrum.wearWait = { binding: state.naam, before, proposed, energie: T };
       this.#wearWaiting.add(state.naam);
       runtime.emit("wait", {
@@ -1514,12 +2113,13 @@ export class SpeelgoedWet extends Wet {
       what: { wear: true, parts: [{ binding: state.naam, energie: T }] }
     });
     this.#bookPart(state.naam, T, runtime);
+    this.#pacedBy(state);
     this.#change(runtime, state, spectrum, "Trouw", before, spectrum.trouw);
     this.#change(runtime, state, spectrum, "Leeg", kept.leeg, spectrum.leeg);
   }
 
   // ε holds a Relatie's own Trouw where it is joined and every side it binds
-  // stands across: a Solo's Eigen and Zelf, a Duo's two Leden.
+  // stands across: a Duo's two Leden, any other's Eigen and Zelf.
   #trouwHeld(state, spectrum) {
     return state.state === "live" &&
       spectrum.joined &&
@@ -1538,27 +2138,32 @@ export class SpeelgoedWet extends Wet {
     const spectrum = state.spectra[event.spectrum];
     if (!spectrum) return false;
     const which = event.carries;
-    const motion = which === "zelf" ? spectrum.zelf : spectrum.motion;
-    if (motion.version !== event.version || motion.wait !== null) return false;
-    this.#moved = new Set();
+    const own = which === "motion";
+    const motion = own ? spectrum.motion : spectrum.zelf;
+    if (motion.version !== event.version) return false;
+    if (event.payload.returns) {
+      // Its Leden have carried a Relatie that waited back to its own side.
+      this.#reread.add(state);
+      return false;
+    }
+    if (motion.wait !== null) return false;
     const direction = motion.n === 0 ? 1 : -1;
     const isDuo = state.leden.length === 2;
     const stood = this.#each((naam) => state.spectra[naam].trouw);
 
     // The bindings this crossing joins or leaves: the Relatie's own, and for
-    // a Lid's Eigen, every Duo it stands in.
-    const pairs = !isDuo && which === "motion"
-      ? state.lidVan.map((name) => this.#state.get(name))
-      : [];
+    // its Eigen, every Duo it is a side of.
+    const pairs = own ? this.#duos(state) : [];
     const bindings = [state, ...pairs];
     const before = bindings.map((relation) =>
       this.#bindingEnergieOf(relation, relation.spectra[spectrum.naam])
     );
     const kept = this.#keep(spectrum);
     const keptPairs = pairs.map((pair) => pair.spectra[spectrum.naam].joined);
+    this.#bent.add(state);
 
     const undo = () => {
-      this.#restore(spectrum, kept);
+      this.#restore(state, spectrum, kept);
       pairs.forEach((pair, index) => {
         pair.spectra[spectrum.naam].joined = keptPairs[index];
       });
@@ -1575,7 +2180,6 @@ export class SpeelgoedWet extends Wet {
         version: motion.version + 1
       });
       if (cause === "hunger") this.#hungry.add(state.naam);
-      if (which === "motion") this.#rememberMotion(state, spectrum);
       runtime.emit("wait", {
         relatie: state.naam,
         spectrum: spectrum.naam,
@@ -1588,17 +2192,18 @@ export class SpeelgoedWet extends Wet {
     // Binding it reads stands past the Drempel it crosses, before its Vonk and
     // with it taken; where it does not, the Eigen waits at its Drempel until
     // an event moves that Binding.
-    const binding = () => which === "zelf" ? this.#zelfBinding(spectrum) : this.#bindingRead(state, spectrum);
+    const binding = () => own ? this.#bindingRead(state, spectrum) : this.#zelfBinding(spectrum);
     const carried = () => direction * (binding() - motion.th) > 0;
     if (!carried()) return waitAt("balans", {});
 
     // Its pole parts, on the poles and the Trouw as they stood (§VI). One
-    // towards Van leaves only what stands joined.
+    // towards Van leaves only what stands joined, save a Duo's own Zelf term,
+    // which moves its Trouw either way, wherever its sides stand.
     const moves = (held) => direction > 0 || held.joined ? held.trouw : 0;
     const parts = vonkParts({
       direction,
-      eigenTrouw: moves(spectrum),
-      eigenZelfPole: which === "zelf" ? spectrum.motion.n : spectrum.zelf.n,
+      eigenTrouw: isDuo ? spectrum.trouw : moves(spectrum),
+      eigenZelfPole: own ? spectrum.zelf.n : spectrum.motion.n,
       partners: pairs.map((pair) => ({
         trouw: moves(pair.spectra[spectrum.naam]),
         poleStanding: this.#partner(pair, state.naam).spectra[spectrum.naam].motion.n
@@ -1607,16 +2212,11 @@ export class SpeelgoedWet extends Wet {
     motion.n += direction;
     this.#setTrouw(state, spectrum, learnTrouw(spectrum.trouw, parts, this.#octaaf.waarden.rho, this.#yq));
     // A Trouw is joined at a crossing towards Naar that leaves both its sides
-    // across: a Solo's by its Eigen or its Zelf, a Duo's by its sides alone.
+    // across: a Duo's by its sides alone, any other's by its Eigen or its Zelf.
     if (direction > 0) {
-      if (!isDuo && spectrum.motion.n === 1 && spectrum.zelf.n === 1) {
-        spectrum.joined = true;
-      }
-      for (const pair of pairs) {
-        const pairSpectrum = pair.spectra[spectrum.naam];
-        if (this.#bindingPoles(pair, pairSpectrum).every((pole) => pole === 1)) {
-          pairSpectrum.joined = true;
-        }
+      for (const relation of isDuo ? pairs : bindings) {
+        const held = relation.spectra[spectrum.naam];
+        if (this.#bindingPoles(relation, held).every((pole) => pole === 1)) held.joined = true;
       }
     }
     const vonk = bindings
@@ -1639,14 +2239,12 @@ export class SpeelgoedWet extends Wet {
       return waitAt("hunger", { needs });
     }
 
-    motion.wait = null;
     motion.x0 = event.payload.met
       ? motion.th
-      : which === "motion"
-        ? this.#relatieEigenValue(state, spectrum, this.#now)
-        : eigenValueAt(motion, this.#now);
+      : own ? this.#eigen(state, spectrum) : eigenValueAt(motion, this.#now);
     motion.t0 = this.#now;
     motion.version += 1;
+    this.#pacedBy(state);
     const what = { direction, which, parts: vonk };
     runtime.emit("vonk", { relatie: state.naam, spectrum: spectrum.naam, what });
     for (const part of vonk) this.#bookPart(part.binding, part.energie, runtime);
@@ -1660,7 +2258,7 @@ export class SpeelgoedWet extends Wet {
     if (isDuo) this.#comeOut(state, runtime);
     this.#change(
       runtime, state, spectrum,
-      which === "zelf" ? "Zelf pole" : "pole",
+      own ? "pole" : "Zelf pole",
       motion.n - direction, motion.n
     );
     this.#change(runtime, state, spectrum, "Trouw", kept.trouw, spectrum.trouw);
@@ -1674,65 +2272,19 @@ export class SpeelgoedWet extends Wet {
     return { what };
   }
 
-  // Formal Structure §I: after every event, the next crossing is read again
-  // for each Eigen whose value, Binding, Drempel or Tijd moved, and for each
-  // that waits on Warmte where the Warmte moved, and for no other; a look is
-  // planned again only where its pace moved. Only what the event could reach
-  // is read again: the Relatie it fell to, the Relaties it is read in or reads,
-  // and those whose Warmte or Tijd it moved.
+  // What a Vonk of one leaves to be done at that moment: a wear that waited is
+  // taken where its Warmte came, the books of every binding it moved close, a
+  // Relatie it leaves unable to hold ends, and a parting both have let go to
+  // ends once what it lacks can be given. What it moved is read again once all
+  // of it stands (#settle).
   #after(origin, runtime, stood) {
-    const touched = new Set([origin.naam, ...origin.lidVan, ...origin.leden]);
-    if (this.#wearWaiting.size > 0) {
-      for (const name of this.#retryWear(runtime)) {
-        const relation = this.#state.get(name);
-        for (const each of [name, ...relation.lidVan, ...relation.leden]) touched.add(each);
-      }
-    }
-    const scope = new Set(touched);
-    for (const name of touched) {
-      const relation = this.#state.get(name);
-      for (const each of [...relation.leden, ...relation.lidVan]) scope.add(each);
-      for (const duo of relation.lidVan) {
-        for (const lid of this.#state.get(duo).leden) scope.add(lid);
-      }
-    }
-    const repaced = this.#readTijden(scope, runtime);
-    for (const [relation] of repaced) touched.add(relation.naam);
-    if (this.#moved.size > 0) {
-      for (const name of this.#state.inOrder(this.#hungry)) {
-        const relation = this.#state.get(name);
-        if (relation.state !== "live" || !this.#waitsOnWarmte(relation)) {
-          this.#hungry.delete(name);
-          continue;
-        }
-        for (const spectrum of Object.values(relation.spectra)) {
-          for (const motion of [spectrum.motion, spectrum.zelf]) {
-            if (
-              motion.wait === "hunger" &&
-              (motion.waitNeeds ?? []).some((need) => this.#moved.has(need.binding))
-            ) {
-              touched.add(relation.naam);
-            }
-          }
-        }
-      }
-    }
-    for (const name of touched) {
-      const relation = this.#state.get(name);
-      if (relation.state === "live") this.#anchorAll(relation, runtime);
-    }
-    for (const [relation, previous] of repaced) {
-      this.#repace(relation, previous, runtime);
-    }
-    this.#assertTelraam(new Set([...touched, ...this.#moved].filter((name) => this.#state.get(name)?.state === "live")));
+    if (this.#wearWaiting.size > 0) this.#retryWear(runtime);
+    this.#assertTelraam([origin.naam, ...origin.leden, ...origin.lidVan, ...this.#moved]);
     if (origin.state === "live" && this.#cannotHold(origin)) this.#einde(origin, "einde", runtime, { stood });
-    // A parting both have let go to, waiting on what it lacks, is asked again
-    // where the bonds that could give it moved.
-    for (const name of scope) {
-      const relation = this.#state.get(name);
-      if (relation?.state === "live" && relation.leden.length === 2 && relation.leden.every((lid) => lid in relation.loose)) {
-        this.#einde(relation, "scheiding", runtime, { quiet: true });
-      }
+    for (const naam of [...this.#parting]) {
+      const duo = this.#state.get(naam);
+      if (duo?.state !== "live" || !duo.leden.every((lid) => lid in duo.loose)) this.#parting.delete(naam);
+      else this.#einde(duo, "scheiding", runtime, { quiet: true });
     }
     this.#letGo(runtime);
   }
@@ -1744,7 +2296,6 @@ export class SpeelgoedWet extends Wet {
   }
 
   #retryWear(runtime) {
-    const worn = [];
     for (const name of this.#state.inOrder(this.#wearWaiting)) {
       const state = this.#state.get(name);
       if (state.state !== "live" || !Object.values(state.spectra).some((spectrum) => spectrum.wearWait)) {
@@ -1765,7 +2316,7 @@ export class SpeelgoedWet extends Wet {
         const actual = this.#bindingEnergieOf(state, spectrum) - energyBefore;
         const scale = Math.max(1, Math.abs(wait.energie));
         if (Math.abs(actual - wait.energie) > ARITHMETIC_EPSILON * scale) {
-          this.#restore(spectrum, kept);
+          this.#restore(state, spectrum, kept);
           spectrum.wearWait = null;
           continue;
         }
@@ -1780,21 +2331,21 @@ export class SpeelgoedWet extends Wet {
           }
         });
         this.#bookPart(wait.binding, actual, runtime);
+        this.#pacedBy(state);
         this.#change(runtime, state, spectrum, "Trouw", wait.before, spectrum.trouw);
-        worn.push(state.naam);
       }
     }
-    return worn;
   }
 
   // A wait is a state, never a poll: one on a Binding stands until that
-  // Binding or its Drempel has moved, one on Warmte until the Warmte can pay.
-  #remainingWait(motion, binding) {
+  // Binding or its Drempel has moved, one on Warmte while what carries it leads
+  // on across and the Warmte cannot pay.
+  #stillWaits(motion, binding, leads) {
     if (motion.wait === null) return null;
     if (motion.wait === "balans") {
       return motion.waitBinding === binding && motion.x0 === motion.th ? "balans" : null;
     }
-    if (motion.waitDirection * (motion.target - motion.th) <= 0) return null;
+    if (!leads) return null;
     // A part asked of a binding that has since ended no longer stands.
     const needs = (motion.waitNeeds ?? []).filter(
       (need) => this.#state.get(need.binding)?.state === "live"
@@ -1806,71 +2357,121 @@ export class SpeelgoedWet extends Wet {
 
   // A side as a first reading leaves it (§III, The answer): its Echo at what
   // was read, its Gewenning and Diepte at what that reading added, or at
-  // nothing where the look between them read nothing new on it.
-  #firstSide(echo, reach, signOf) {
+  // nothing where the look between them read nothing new on it. A Relatie of
+  // Leden keeps those two in its Leden.
+  #firstSide(reader, echo, reach, signOf) {
     const { gZ, gz } = this.#octaaf.waarden;
+    const solo = reader.leden.length === 0;
     return {
       lastLook: this.#now,
       spectra: this.#each((name) => ({
         echo: echo[name],
-        Z: growGewenning({ gewenning: 0, gain: gZ, signTrouw: signOf(name), reach, near: 1 }),
-        z: growDiepte({ diepte: 0, gain: gz, signTrouw: signOf(name), reach, near: 1, gewenning: 0 })
+        Z: solo ? growGewenning({ gewenning: 0, gain: gZ, signTrouw: signOf(name), reach: reach[name], near: 1 }) : 0,
+        z: solo ? growDiepte({ diepte: 0, gain: gz, signTrouw: signOf(name), reach: reach[name], near: 1, gewenning: 0 }) : 0
       }))
     };
   }
 
-  // A Duo that comes to stand between two: what it opens at on each Spectrum,
-  // and each side's own of the other.
-  #duo(a, b, opensAt, sideOf, runtime) {
+  // A side nothing has been read on yet: it reads no pole there, its Echo
+  // standing short of one until a look reads it.
+  #unreadSide() {
+    return {
+      unread: true,
+      lastLook: this.#now,
+      spectra: this.#each((name) => ({ echo: -1 - 2 * Math.abs(this.#octaaf.vorming.drempel), Z: 0, z: 0 }))
+    };
+  }
+
+  // A Relatie that comes to stand between Leden that stand, with its Octaaf's
+  // values: what it opens at on each Spectrum, and each side's own of what it
+  // reads there.
+  #bond(leden, opensAt, sideOf, runtime) {
     const { drempel, leeg, waarden } = this.#octaaf.vorming;
-    const leden = [a.naam, b.naam];
-    const naam = this.#duoName(...leden);
-    const state = this.#stand({ naam, kind: "Duo", octaaf: a.octaaf, leden, waarden });
+    const names = leden.map((lid) => lid.naam);
+    const naam = this.#nameOf(names);
+    const kind = names.length === 2 ? "Duo" : "Relatie";
+    const state = this.#stand({ naam, kind, octaaf: leden[0].octaaf, leden: names, waarden, comes: this.#now });
     for (const name of this.#octaaf.spectra) {
       state.spectra[name] = this.#spectrum({
         naam: name, eigen: 0, drempel, leeg, zelfEigen: 0, zelfPole: 0, ...opensAt(name)
       });
     }
-    state.sides[a.naam] = sideOf(a, b);
-    state.sides[b.naam] = sideOf(b, a);
+    leden.forEach((lid, k) => {
+      state.sides[lid.naam] = names.length === 2 ? sideOf(lid, leden[1 - k]) : this.#unreadSide();
+      lid.lidVan.push(naam);
+    });
     this.#state.set(naam, state);
-    this.#pairByMembers.set([...leden].sort().join("\0"), naam);
-    a.lidVan.push(naam);
-    b.lidVan.push(naam);
-    runtime.declare({ naam, kind: "Duo", leden });
-    this.#readLeden(state);
-    for (const spectrum of Object.values(state.spectra)) spectrum.zelfEcho = spectrum.motion.x0;
+    this.#byLeden.set(keyOf(names), naam);
+    this.#regroup();
+    runtime.declare({ naam, kind, leden: names });
     return state;
   }
 
-  // A Duo's Eigen as it comes to stand: its Leden's, read together.
-  #readLeden(state) {
-    for (const spectrum of Object.values(state.spectra)) {
-      const eigen = this.#relatieEigenValue(state, spectrum, this.#now);
-      Object.assign(spectrum.motion, { x0: eigen, target: eigen, n: pole(eigen, spectrum.motion.th) });
+  // Formal Structure §III, How a Relatie of Leden forms: a newcomer to a whole
+  // joins, at its own scale, the Relatie of all that whole's Leden and itself,
+  // which forms beside it, its Trouw at y⁰, unless it stands already.
+  #bondOfAll(whole, newcomer, runtime) {
+    if (whole.leden.length === 0 || this.#byLeden.has(keyOf([...whole.leden, newcomer.naam]))) return [];
+    const leden = [...whole.leden.map((naam) => this.#state.get(naam)), newcomer];
+    return [this.#bond(leden, () => ({ trouw: this.#octaaf.vorming.y0 }), null, runtime)];
+  }
+
+  // What has formed stands: its Leden read together from the start, it is
+  // heard of where it reaches, and it hears of all its Leden answer. Each of
+  // three or more, its Leden read as well, beside one another.
+  #stands(formed, runtime) {
+    for (const state of formed) {
+      this.#readLeden(state);
+      for (const spectrum of Object.values(state.spectra)) spectrum.zelfEcho = spectrum.motion.x0;
+      state.due = this.#now + this.#step(state);
+      this.#enter(state);
+      for (const naam of state.leden) {
+        const lid = this.#state.get(naam);
+        this.#acquaint(lid, state.leden.length === 2 ? this.#partner(state, naam) : state);
+        for (const name in lid.read) {
+          const other = this.#state.get(name);
+          if (Object.values(lid.read[name].answers).some(Boolean) && !this.#overlap(state, other)) {
+            this.#heard.get(name)?.add(state);
+            this.#hear(state, other);
+          }
+        }
+        this.#reread.add(lid);
+        this.#bent.add(lid);
+      }
+      this.#bent.add(state);
+      this.#stirred.add(state);
+      this.#pacedBy(state);
+      this.#planZelfLook(state, runtime);
     }
   }
 
-  // Formal Structure §III, The answer: where two aims answer, their Relatie
-  // forms, its Trouw at y⁰ and joined to nothing yet. It takes in what its
-  // forming keeps of the Medium's Warmte, and with it its share of every
-  // Zelf-Rouw resting there.
+  // Formal Structure §III, The answer: where two aims answer, their Duo forms,
+  // its Trouw at y⁰ and joined to nothing yet; and to each of the two that is
+  // a Relatie of Leden the other is a newcomer. All that forms stands, then
+  // each takes in what its forming keeps of the Medium's Warmte, and with it
+  // its share of every Zelf-Rouw resting there.
   #form(a, b, runtime) {
     const { y0 } = this.#octaaf.vorming;
-    const state = this.#duo(a, b, () => ({ trouw: y0 }), (reader, other) => {
-      const { at, echo, reach } = reader.read[other.naam];
-      return this.#firstSide(echo, at === this.#now ? reach : 0, () => sign(y0));
-    }, runtime);
+    const nothing = this.#each(() => 0);
+    const formed = [
+      this.#bond([a, b], () => ({ trouw: y0 }), (reader, other) => {
+        const { at, echo, reach } = reader.read[other.naam];
+        return this.#firstSide(reader, echo, at === this.#now ? reach : nothing, () => sign(y0));
+      }, runtime),
+      ...this.#bondOfAll(a, b, runtime),
+      ...this.#bondOfAll(b, a, runtime)
+    ];
+    this.#stands(formed, runtime);
+    for (const state of formed) this.#takesIn(state, runtime);
+    for (const naam of [...a.solos, ...b.solos]) this.#deepen(this.#state.get(naam));
+  }
+
+  #takesIn(state, runtime, what = {}) {
     const { taken, bound } = this.#takeIn(state);
     runtime.emit("forming", {
       relatie: state.naam,
-      what: { leden: [...state.leden], trouw: y0, warmte: taken, zelfRouw: bound }
+      what: { leden: [...state.leden], trouw: this.#octaaf.vorming.y0, warmte: taken, zelfRouw: bound, ...what }
     });
-    this.#readTijden([a.naam, b.naam], runtime).forEach(([lid, previous]) => this.#repace(lid, previous, runtime));
-    for (const relation of [state, a, b]) this.#anchorAll(relation, runtime);
-    this.#planZelfLook(state, runtime);
-    this.#deepen(a);
-    this.#deepen(b);
   }
 
   // Formal Structure §XIII, Reïncarnatie: a forming binds of each Zelf-Rouw
@@ -1905,24 +2506,33 @@ export class SpeelgoedWet extends Wet {
 
   // What a parting lacks: its books at its forming less its books now.
   #lack(state) {
-    return this.#bindingBase.get(state.naam) - (this.#bindingTotal(state) + this.#insideOf(state.naam));
+    return this.#booksOf(state.naam) - (this.#bindingTotal(state) + this.#insideOf(state.naam));
   }
 
-  // An ending, an Einde or a Scheiding. Every Relatie it ends books what ε
-  // held of it, each part its own, in its own binding; leaves every sum it
-  // stood in; stays in its Leden as Rouw; and its Warmte goes to its Leden
-  // that live on, alike, or, a Solo's, into the Medium where it ended. What
-  // stood is its Trouw as it was before the Vonk that ends it.
+  // An ending, an Einde or a Scheiding. Where a Lid ends, every Relatie it
+  // stands in ends with it, at every level, and the rest go on. Each it ends
+  // books what ε held of it, each part its own, in its own binding; leaves
+  // every sum it stood in; stays in its Leden as Rouw; and its Warmte goes to
+  // its Leden that live on, alike, or, a Solo's, into the Medium where it
+  // ended. What stood is its Trouw as it was before the Vonk that ends it.
   #einde(state, cause, runtime, { stood = null, quiet = false } = {}) {
-    const duo = state.leden.length === 2;
-    const ending = [state, ...state.lidVan.map((name) => this.#state.get(name))];
+    const solo = state.leden.length === 0;
+    const ending = [state, ...this.#above(state)];
+    const partsOf = () => ending.flatMap((relation) => Object.values(relation.spectra)
+      .map((spectrum) => ({ binding: relation.naam, energie: -this.#bindingEnergieOf(relation, spectrum) }))
+      .filter((part) => part.energie !== 0));
+    // A part of it that is a Winst, where what it ends held an enmity, is paid
+    // by the Warmte inside that binding, or the ending waits.
+    const costs = new Map();
+    for (const { binding, energie } of partsOf()) costs.set(binding, (costs.get(binding) ?? 0) + Math.max(0, energie));
+    if ([...costs].some(([binding, energie]) => energie > this.#insideOf(binding))) return false;
     // Formal Structure §XII, What it takes: a parting that leaves its Leden
     // standing apart takes what it lacks from the Relaties that meet it from
-    // outside, the bonds its Leden hold with others, its newborns' among
-    // them; where they cannot give all of it, it waits, bound.
-    const owed = duo ? this.#lack(state) : 0;
-    const paid = owed > ARITHMETIC_EPSILON * Math.max(1, Math.abs(this.#bindingBase.get(state.naam))) ? owed : 0;
-    if (duo && !this.#payLack(state, runtime)) {
+    // outside, what holds it and the bonds its Leden hold with others, its
+    // newborns' among them; where they cannot give all of it, it waits, bound.
+    const owed = solo ? 0 : this.#lack(state);
+    const paid = owed > ARITHMETIC_EPSILON * Math.max(1, Math.abs(this.#booksOf(state.naam))) ? owed : 0;
+    if (!solo && !this.#payLack(state, runtime)) {
       if (!quiet) {
         runtime.emit("wait", {
           relatie: state.naam,
@@ -1934,27 +2544,23 @@ export class SpeelgoedWet extends Wet {
     const now = this.#now;
     const names = new Set(ending.map((relation) => relation.naam));
 
-    // Each Partner of every Relatie that ends keeps its Rouw, as it stood
-    // before the Vonk that ended it.
+    // Each Lid that lives on keeps its Rouw of every Relatie that ends, as it
+    // stood before the Vonk that ended it: of a Duo its Partner, of a larger
+    // Relatie that one itself.
     const keepers = new Map();
     for (const relation of ending) {
-      for (const name of relation.leden) {
-        if (names.has(name)) continue;
-        const keeper = this.#state.get(name);
-        const lost = this.#partner(relation, name);
+      for (const naam of relation.leden) {
+        if (names.has(naam)) continue;
+        const keeper = this.#state.get(naam);
+        const lost = this.#readIn(relation, naam);
         this.#keepRouw(keeper, lost, relation, relation === state ? stood : null);
-        keepers.set(keeper, lost);
+        if (!keepers.has(keeper)) keepers.set(keeper, []);
+        keepers.get(keeper).push(lost);
       }
     }
-    if (!duo) this.#restZelfRouw(state, stood);
+    if (solo) this.#restZelfRouw(state, stood);
 
-    const parts = [];
-    for (const relation of ending) {
-      for (const spectrum of Object.values(relation.spectra)) {
-        const held = this.#bindingEnergieOf(relation, spectrum);
-        if (held !== 0) parts.push({ binding: relation.naam, energie: -held });
-      }
-    }
+    const parts = partsOf();
     runtime.emit(cause, {
       relatie: state.naam,
       what: { ended: [...names], parts, ...(paid > 0 ? { paid } : {}) }
@@ -1964,62 +2570,63 @@ export class SpeelgoedWet extends Wet {
     for (const relation of ending) {
       relation.state = "ended";
       relation.endedAt = now;
+    }
+    for (const relation of ending) {
       const warmte = this.#insideOf(relation.naam);
-      const heirs = relation.leden
-        .map((name) => this.#state.get(name))
-        .filter((lid) => lid.state === "live" && !names.has(lid.naam));
+      const leden = relation.leden.map((naam) => this.#state.get(naam));
+      const heirs = leden.filter((lid) => lid.state === "live");
       this.#inside.get(relation.naam).add(-warmte);
-      if (heirs.length > 0) {
-        for (const heir of heirs) {
-          this.#inside.get(heir.naam).add(warmte / heirs.length);
-          this.#bindingBase.set(heir.naam, this.#bindingBase.get(heir.naam) + warmte / heirs.length);
-        }
-      } else {
-        this.#giveBack(relation, warmte);
+      for (const heir of heirs) {
+        this.#inside.get(heir.naam).add(warmte / heirs.length);
+        this.#bindingBase.get(heir.naam).add(warmte / heirs.length);
+        this.#moved.add(heir.naam);
       }
+      if (heirs.length === 0) this.#giveBack(relation, warmte);
       this.#bindingBase.delete(relation.naam);
       runtime.emit("change", {
         relatie: relation.naam,
         what: { quantity: "Warmte", before: warmte, after: 0, to: heirs.length > 0 ? heirs.map((heir) => heir.naam) : "Medium" }
       });
-      if (relation.leden.length === 2) {
-        this.#pairByMembers.delete([...relation.leden].sort().join("\0"));
-        for (const lidName of relation.leden) {
-          const lid = this.#state.get(lidName);
-          lid.lidVan = lid.lidVan.filter((name) => name !== relation.naam);
-        }
-      } else {
-        // It is heard of a Vertraging later, and reads no one any more.
-        this.#leave(relation);
-        this.#stirred.add(relation);
-      }
-      runtime.cancel((event) => event.relatie === relation.naam);
+      // It is heard of a Vertraging later, and reads no one any more.
+      this.#leave(relation);
+      this.#stirred.add(relation);
+      if (leden.length > 0) this.#byLeden.delete(keyOf(relation.leden));
+      for (const lid of leden) lid.lidVan = lid.lidVan.filter((naam) => naam !== relation.naam);
       this.#ended.push({ naam: relation.naam, forgetAt: now + 1.25 * this.#maximumDelay + 1e-9 });
     }
+    this.#regroup();
+    runtime.cancel((event) => names.has(event.relatie));
 
     for (const relation of this.#solos()) {
       if (relation.carried && (names.has(relation.carried) || names.has(relation.carriedDuo))) {
         this.#release(relation, runtime);
       }
     }
-    if (!duo) this.#turnIfEmpty(runtime);
+    if (solo) this.#turnIfEmpty(runtime);
 
-    // What the ending moved is read again: every Lid that lives on. The one it
-    // lost is a Vreemdeling to it from now, known as its form knows it.
-    for (const [keeper, lost] of keepers) {
-      if (!keeper.read[lost.naam].within) this.#letPass(keeper, lost.naam);
+    // What the ending moved is read again: every Lid that lives on. A Partner
+    // it lost is a Vreemdeling to it from now, known as its form knows it, and
+    // from outside it is met on its own again, a Vertraging later.
+    for (const [keeper, all] of keepers) {
+      for (const lost of all) {
+        if (lost.leden.includes(keeper.naam) || !keeper.read[lost.naam]?.within) this.#letPass(keeper, lost.naam);
+      }
+      keeper.bare = now;
       this.#gatherRouw(keeper);
       this.#deepen(keeper);
-      this.#reopen(keeper);
-      this.#readTijden([keeper.naam], runtime).forEach(([lid, previous]) => this.#repace(lid, previous, runtime));
-      this.#anchorAll(keeper, runtime);
+      this.#paced.add(keeper);
+      this.#bent.add(keeper);
+      this.#reread.add(keeper);
+      this.#stirred.add(keeper);
     }
+    this.#reopenBy([...keepers.keys()]);
     return true;
   }
 
   // Formal Structure §XIII: a Rouw keeps its keeper's Echo, Gewenning and
-  // Diepte of the Partner it lost, and the Trouw their Relatie held, re-homed
-  // to the keeper alone. The lost one's last signal is where it stood then.
+  // Diepte of the one it lost, and the Trouw their Relatie held, re-homed to
+  // the keeper alone. The lost one's last signal is where it stood then. A
+  // Relatie of Leden keeps the Echo and the Trouw, and the rest in its Leden.
   #keepRouw(keeper, lost, relation, stood) {
     const side = this.#side(relation, keeper.naam);
     keeper.rouw.push({
@@ -2029,7 +2636,7 @@ export class SpeelgoedWet extends Wet {
       lastLook: side.lastLook,
       spectra: this.#each((name) => {
         const { echo, Z, z } = side.spectra[name];
-        const signal = this.#pastEigen(lost, name, this.#now);
+        const signal = this.#eigen(lost, lost.spectra[name]);
         return { trouw: stood?.[name] ?? relation.spectra[name].trouw, Z, z, echo: side.unread ? signal : echo, signal };
       })
     });
@@ -2042,12 +2649,13 @@ export class SpeelgoedWet extends Wet {
   // Vervorming alone, υᴿ. At every other look it waits.
   #rouwLook(keeper, rouw, reach, pace) {
     const lost = this.#now < rouw.until ? this.#state.get(rouw.of) : null;
-    const alpha = echoAlpha({ reach, lookPace: pace, elapsed: this.#now - rouw.lastLook });
+    const ways = lost ? this.#ways(keeper, lost) : null;
+    const elapsed = this.#now - rouw.lastLook;
     rouw.lastLook = this.#now;
     for (const [name, kept] of Object.entries(rouw.spectra)) {
       if (!lost) kept.signal += keeper.waarden.upsR * this.#noise.normal();
-      const reading = lost ? this.#pastEigen(lost, name, this.#left(keeper, lost)) : kept.signal;
-      kept.echo = closeEcho({ echo: kept.echo, reading, alpha });
+      const reading = lost ? valueOf(this.#arriving(ways, lost, name, this.#now), this.#now) : kept.signal;
+      kept.echo = closeEcho({ echo: kept.echo, reading, alpha: echoAlpha({ reach: reach[name], lookPace: pace, elapsed }) });
     }
   }
 
@@ -2121,21 +2729,25 @@ export class SpeelgoedWet extends Wet {
     const pair = other && this.#pair(state, other);
     if (!pair || !state.read[other.naam]?.aims) return;
     pair.loose[state.naam] = this.#now;
-    if (other.naam in pair.loose) this.#einde(pair, "scheiding", runtime);
+    if (other.naam in pair.loose && !this.#einde(pair, "scheiding", runtime)) this.#parting.add(pair.naam);
   }
 
   // An ended Relatie is let go once no signal of it can still be on its way,
-  // and no look at it is still to come.
+  // no look at it is still to come, and no whole it is read in is kept.
   #letGo(runtime) {
     while (this.#ended.length > 0 && this.#ended[0].forgetAt <= this.#now) {
       const { naam } = this.#ended.shift();
-      const referenced = this.#solos().some((state) =>
-        naam in state.opens || state.rouw.some((rouw) => rouw.of === naam && this.#now < rouw.until));
+      let referenced = this.#ended.some((each) => this.#state.get(each.naam).leden.includes(naam));
+      for (const state of this.#state.values()) {
+        if (referenced) break;
+        referenced = state.state === "live" &&
+          (naam in state.opens || state.rouw.some((rouw) => rouw.of === naam && this.#now < rouw.until));
+      }
       if (referenced) {
         this.#ended.push({ naam, forgetAt: this.#now + this.#maximumDelay + 1e-9 });
         break;
       }
-      for (const state of this.#solos()) this.#letPass(state, naam);
+      for (const state of this.#state.values()) this.#letPass(state, naam);
       this.#heard.delete(naam);
       // A Relatie born in the Veld is let go whole; one its opening declared
       // stays in the declaration, ended, holding nothing that moves.
@@ -2163,7 +2775,11 @@ export class SpeelgoedWet extends Wet {
     const spectrum = parent.spectra[spectrumName];
     const held = this.#bindingEnergieOf(parent, spectrum);
     const excess = held - start.W;
-    const count = Math.floor(excess / start.thetaNew);
+    // Each newborn is handed at least one Quantum by each parent.
+    const count = Math.min(
+      Math.floor(excess / start.thetaNew),
+      Math.floor(Math.round(excess / this.#yq) / Math.max(1, parent.leden.length))
+    );
     if (!(count >= 1)) return;
     const kept = this.#keep(spectrum);
     // ε = y·Π poles, every pole across: its Trouw falls back to W.
@@ -2196,22 +2812,28 @@ export class SpeelgoedWet extends Wet {
   #bornOf(parent, leden, shares, spectrumName, handed, runtime) {
     const { nieuw, thetaNew, step } = this.#octaaf.start;
     this.#births += 1;
-    // Carried within the Lid that binds it by the largest share: it stands
-    // a step from where that one stands, the least the Medium carries.
+    // Carried within the parent that binds it by the largest share, and in a
+    // Relatie of Leden where the Lid that one holds most stands, down to a
+    // Solo: it stands a step from there, the least the Medium carries.
     const carrier = leden[shares.indexOf(Math.max(...shares))];
-    // Named by the one that carries it and the count of births in the Veld.
-    const stem = carrier.naam.replace(/\d+$/, "");
+    let host = carrier;
+    while (host.leden.length > 0) {
+      const holds = this.#shares(host);
+      host = this.#state.get(host.leden[holds.indexOf(Math.max(...holds))]);
+    }
+    // Named by the one it stands with and the count of births in the Veld.
+    const stem = host.naam.replace(/\d+$/, "");
     while (this.#state.has(`${stem}${this.#births}`)) this.#births += 1;
     const naam = `${stem}${this.#births}`;
     const angle = this.#births * 2.399963229728653;
-    const from = this.#plaatsOf(carrier);
+    const from = this.#plaatsOf(host);
     const plaats = Object.fromEntries(this.#octaaf.medium.axes.map((axis, index) => [
       axis,
       from[axis] + step * (index === 0 ? Math.cos(angle) : index === 1 ? Math.sin(angle) : 0)
     ]));
     const state = this.#stand({
       naam, kind: "Solo", octaaf: parent.octaaf, leden: [], waarden: nieuw.waarden, plaats,
-      koers: carrier.koers, massa: carrier.koers ? 0 : null, comes: this.#now
+      koers: host.koers, massa: host.koers ? 0 : null, comes: this.#now
     });
     state.carried = carrier.naam;
     const begins = (eigenOf) => Object.assign(state.spectra, this.#each((name) => this.#spectrum({
@@ -2229,69 +2851,69 @@ export class SpeelgoedWet extends Wet {
     // has reached it, weighted by its Trouw with that one; where none has, at
     // where they began.
     const reached = leden.filter((lid) =>
-      this.#within(state, lid) && (lid.comes === null || lid.comes <= this.#left(state, lid)));
+      this.#reaches(state, this.#reach(state, lid)) && (lid.comes === null || lid.comes <= this.#left(state, lid)));
     const read = reached.length > 0 ? reached : leden;
-    const held = this.#held(state);
-    for (const lid of read) this.#takeDown(state, lid, null, held);
+    const at = new Map();
+    for (const lid of read) this.#takeDown(state, lid, null, at);
     const weight = (lid) => handed[leden.indexOf(lid)];
     const whole = read.reduce((sum, lid) => sum + weight(lid), 0);
     begins((name) => read.reduce((sum, lid) => sum + weight(lid) * state.read[lid.naam].echo[name], 0) / whole);
 
     // Its bond with each parent holds that parent's share of its excess,
-    // joined from its first moment. Each parent reads no pole of it until a
-    // look of its own reads it.
-    leden.forEach((lid, index) => {
-      const duo = this.#bindNewborn(lid, state, spectrumName, handed[index], runtime);
-      if (lid === carrier) state.carriedDuo = duo;
+    // joined from its first moment, on the Spectrum that bore it, and nothing
+    // on any other; each parent reads no pole of it until a look of its own
+    // reads it. It joins its parents' Relatie as a newcomer does.
+    const bonds = leden.map((lid, index) => this.#bond(
+      [lid, state],
+      (name) => (name === spectrumName ? { trouw: handed[index], joined: true } : { trouw: 0 }),
+      (reader, other) => {
+        const reading = reader.read[other.naam];
+        if (!reading) return this.#unreadSide();
+        return this.#firstSide(reader, reading.echo, reading.reach, (name) =>
+          this.#growsBy(name === spectrumName ? handed[index] : 0));
+      },
+      runtime
+    ));
+    state.carriedDuo = bonds[leden.indexOf(carrier)].naam;
+    const joins = this.#bondOfAll(parent, state, runtime);
+    this.#stands([...bonds, ...joins], runtime);
+    bonds.forEach((bond, index) => {
+      // It holds what it was handed, and takes in nothing beside it: in ε while
+      // both its sides stand across, and until then as the Warmte inside it.
+      const sum = new CompensatedSum();
+      sum.add(handed[index] - this.#bindingTotal(bond));
+      this.#inside.set(bond.naam, sum);
+      this.#openBooks(bond.naam, handed[index]);
+      runtime.emit("forming", {
+        relatie: bond.naam,
+        what: { leden: [...bond.leden], trouw: handed[index], birth: true }
+      });
     });
-    const moved = this.#readTijden([naam, ...leden.map((lid) => lid.naam)], runtime);
-    for (const [lid, previous] of moved) if (lid !== state) this.#repace(lid, previous, runtime);
-    state.due = this.#now + this.#step(state);
+    for (const relation of joins) this.#takesIn(relation, runtime, { birth: true });
     this.#deepen(state);
-    const bonds = state.lidVan.map((name) => this.#state.get(name));
-    for (const relation of [state, ...leden, ...bonds]) this.#anchorAll(relation, runtime);
-    for (const relation of [state, ...bonds]) this.#planZelfLook(relation, runtime);
-    for (const other of this.#around(state)) this.#hear(state, other);
-    this.#reopen(state);
+    this.#bent.add(state);
+    this.#planZelfLook(state, runtime);
+    for (const other of this.#near(state)) {
+      for (const each of [other, ...this.#above(other)]) this.#hear(state, each);
+    }
+    this.#reopenBy([state]);
     return naam;
   }
 
-  // A newborn's bond holds the excess it was handed, on the Spectrum that
-  // excess bore it on, and nothing on any other.
-  #bindNewborn(parent, newborn, spectrumName, trouw, runtime) {
-    const opensAt = (name) => (name === spectrumName ? { trouw, joined: true } : { trouw: 0 });
-    const state = this.#duo(parent, newborn, opensAt, (reader, other) => {
-      const read = reader.read[other.naam];
-      if (read) return this.#firstSide(read.echo, read.reach, (name) => this.#growsBy(opensAt(name).trouw));
-      // Nothing of that one has reached it yet, so it reads no pole of it: its
-      // Echo stands short of it until a look reads it.
-      this.#acquaint(reader, other);
-      return {
-        unread: true,
-        lastLook: this.#now,
-        spectra: this.#each((name) => ({ echo: -1 - 2 * Math.abs(other.spectra[name].motion.x0), Z: 0, z: 0 }))
-      };
-    }, runtime);
-    this.#inside.set(state.naam, new CompensatedSum());
-    this.#bindingBase.set(state.naam, this.#bindingTotal(state));
-    runtime.emit("forming", {
-      relatie: state.naam,
-      what: { leden: [...state.leden], trouw, birth: true }
-    });
-    return state.naam;
-  }
-
-  // Every Duo between the same two is named by them, sorted, and one formed
-  // again beside an older one's Rouw by its count: A–B, A–B·2.
-  #duoName(a, b) {
-    const key = [a, b].sort().join("\0");
-    let count = this.#formed.get(key) ?? 0;
+  // A Duo is named by its two and a Relatie of more by all its Leden, sorted,
+  // each whole among them in brackets, and one formed again beside an older
+  // one's Rouw by its count: A–B, A–B·2, A–B–C, (A–B)–C.
+  #nameOf(names) {
+    const stem = names
+      .map((naam) => (this.#state.get(naam).leden.length > 0 ? `(${naam})` : naam))
+      .sort()
+      .join("–");
+    const { formed } = this.#state.get([...names].sort()[0]);
     let naam;
     do {
-      count += 1;
-      naam = `${[a, b].sort().join("–")}${count > 1 ? `·${count}` : ""}`;
+      formed[stem] = (formed[stem] ?? 0) + 1;
+      naam = `${stem}${formed[stem] > 1 ? `·${formed[stem]}` : ""}`;
     } while (this.#state.has(naam));
-    this.#formed.set(key, count);
     return naam;
   }
 
@@ -2314,21 +2936,23 @@ export class SpeelgoedWet extends Wet {
     });
   }
 
-  // What the bonds its Leden hold outside it give, each from what it holds,
-  // goes into the Medium inside it, so its Leden stand apart as they stood.
+  // What the Relaties that meet it from outside give, each from what it
+  // holds, goes into the Medium inside it, so its Leden stand apart as they
+  // stood.
   #payLack(state, runtime) {
     const lack = this.#lack(state);
-    const tolerance = ARITHMETIC_EPSILON * Math.max(1, Math.abs(this.#bindingBase.get(state.naam)));
+    const tolerance = ARITHMETIC_EPSILON * Math.max(1, Math.abs(this.#booksOf(state.naam)));
     if (!(lack > tolerance)) return true;
+    // What its Leden hold with one another stands inside it, and gives nothing.
+    const meets = new Set([state, ...state.leden.map((naam) => this.#state.get(naam))]
+      .flatMap((each) => each.lidVan)
+      .map((naam) => this.#state.get(naam)));
     const givers = [];
-    for (const lidName of state.leden) {
-      for (const pairName of this.#state.get(lidName).lidVan) {
-        if (pairName === state.naam) continue;
-        const pair = this.#state.get(pairName);
-        for (const spectrum of Object.values(pair.spectra)) {
-          const holds = this.#bindingEnergieOf(pair, spectrum);
-          if (holds > 0) givers.push({ pair, spectrum, holds });
-        }
+    for (const pair of meets) {
+      if (pair.solos.every((naam) => state.solos.includes(naam))) continue;
+      for (const spectrum of Object.values(pair.spectra)) {
+        const holds = this.#bindingEnergieOf(pair, spectrum);
+        if (holds > 0) givers.push({ pair, spectrum, holds });
       }
     }
     // What each bond gives is a step in its Trouw, so it comes in whole Quanta:
@@ -2360,6 +2984,7 @@ export class SpeelgoedWet extends Wet {
       this.#setTrouw(giver.pair, giver.spectrum, (Math.round(before / yq) - Math.sign(before) * gives[index]) * yq);
       giver.pair.bore += part;
       given += part;
+      this.#pacedBy(giver.pair);
       this.#change(runtime, giver.pair, giver.spectrum, "Trouw", before, giver.spectrum.trouw);
     });
     this.#inside.get(state.naam).add(given);
@@ -2503,17 +3128,16 @@ export class SpeelgoedWet extends Wet {
   // the capacity of a stretch.
   #temperatureAt(state) {
     if (!this.#fieldOf) return this.#warmteTotal() / Math.max(1, this.#inside.size);
-    const places = this.#places(state);
-    let sum = 0;
-    for (const plaats of places) sum += this.#warmteNow(this.#cells.get(this.#cellKey(plaats)));
-    return sum / places.length / this.#fieldOf.capacity;
+    const sum = this.#places(state).reduce((sum, { plaats, weight }) =>
+      sum + weight * this.#warmteNow(this.#cells.get(this.#cellKey(plaats))), 0);
+    return sum / this.#fieldOf.capacity;
   }
 
   // What a Relatie that forms or is born takes in where it stands: as every
   // inside holds at the temperature around it, a stretch's Warmte over its
-  // capacity, shared over its Leden; with it, its share of the Zelf-Rouw
-  // resting there. A Medium of one stretch gives the even amount, as far as
-  // it holds it.
+  // capacity, at each of its Leden by its weight; with it, its share of the
+  // Zelf-Rouw resting there. A Medium of one stretch gives the even amount, as
+  // far as it holds it.
   #takeIn(state) {
     let taken = 0;
     let bound = [];
@@ -2524,11 +3148,10 @@ export class SpeelgoedWet extends Wet {
       cell.sum.add(-taken);
       bound = this.#bindZelfRouw(state, cell, available > 0 ? taken / available : 0);
     } else {
-      const places = this.#places(state);
-      for (const plaats of places) {
+      for (const { plaats, weight } of this.#places(state)) {
         const cell = this.#cellAt(plaats);
         const available = cell.sum.value;
-        const part = Math.max(0, available / this.#fieldOf.capacity / places.length);
+        const part = Math.max(0, weight * available / this.#fieldOf.capacity);
         cell.sum.add(-part);
         taken += part;
         for (const signName of this.#bindZelfRouw(state, cell, available > 0 ? part / available : 0)) {
@@ -2539,37 +3162,38 @@ export class SpeelgoedWet extends Wet {
     const sum = new CompensatedSum();
     sum.add(taken);
     this.#inside.set(state.naam, sum);
-    this.#bindingBase.set(state.naam, this.#bindingTotal(state) + taken);
+    this.#openBooks(state.naam, this.#bindingTotal(state) + taken);
     return { taken, bound };
   }
 
   // What an ending with no Lid to take it leaves goes into the Medium where
-  // it ended, alike at each of its Leden.
+  // it ended.
   #giveBack(state, warmte) {
-    const places = this.#places(state);
-    for (const plaats of places) this.#cellAt(plaats).sum.add(warmte / places.length);
+    for (const { plaats, weight } of this.#places(state)) this.#cellAt(plaats).sum.add(warmte * weight);
   }
 
   // At a crossing, each inside it moves and the Medium where it stands trade
   // a share g of what stands between what the inside holds and what it
-  // would hold at their one temperature, before its parts are booked.
+  // would hold at their one temperature, before its parts are booked: a
+  // Relatie of Leden at each of them, by the weights its Eigen is read by.
   #trade(state, runtime) {
     if (!this.#fieldOf || state.state !== "live") return;
-    const g = this.#fieldOf.g;
-    const capacity = this.#fieldOf.capacity;
-    const places = this.#places(state);
-    for (const plaats of places) {
+    const { g, capacity } = this.#fieldOf;
+    const holds = this.#insideOf(state.naam);
+    let moved = 0;
+    for (const { plaats, weight } of this.#places(state)) {
+      if (weight === 0) continue;
       const cell = this.#cellAt(plaats);
-      const inside = this.#insideOf(state.naam) / places.length;
-      const together = inside + cell.sum.value;
-      const settled = together / (1 + capacity);
+      const inside = holds * weight;
+      const settled = (inside + cell.sum.value) * weight / (weight + capacity);
       const moves = g * (settled - inside);
-      if (moves === 0) continue;
-      this.#inside.get(state.naam).add(moves);
       cell.sum.add(-moves);
-      this.#bindingBase.set(state.naam, this.#bindingBase.get(state.naam) + moves);
-      this.#moved.add(state.naam);
+      moved += moves;
     }
+    if (moved === 0) return;
+    this.#inside.get(state.naam).add(moved);
+    this.#bindingBase.get(state.naam).add(moved);
+    this.#moved.add(state.naam);
   }
 
   // --- Books --------------------------------------------------------------
@@ -2584,12 +3208,24 @@ export class SpeelgoedWet extends Wet {
     };
   }
 
-  #restore(spectrum, kept) {
+  #restore(state, spectrum, kept) {
+    this.#reweigh(state);
     spectrum.trouw = kept.trouw;
     spectrum.leeg = kept.leeg;
     spectrum.joined = kept.joined;
     Object.assign(spectrum.motion, kept.motion);
     Object.assign(spectrum.zelf, kept.zelf);
+  }
+
+  // A Trouw that moves moves the Binding of those that read it, its own and, of
+  // a Duo, both its sides', and how every whole weighs those it gives Greep.
+  #reweigh(state) {
+    this.#greeps.clear();
+    this.#weights.clear();
+    for (const each of [state, ...state.leden.map((naam) => this.#state.get(naam))]) {
+      this.#bent.add(each);
+      this.#reread.add(each);
+    }
   }
 
   #setTrouw(state, spectrum, value) {
@@ -2607,6 +3243,7 @@ export class SpeelgoedWet extends Wet {
     }
     value = Math.round(count) * this.#yq;
     const old = spectrum.trouw;
+    this.#reweigh(state);
     spectrum.trouw = value;
     spectrum.leeg =
       spectrum.born.leeg -
@@ -2661,15 +3298,15 @@ export class SpeelgoedWet extends Wet {
   }
 
   #bindingPoles(state, spectrum) {
-    if (state.leden.length === 0) return [spectrum.motion.n, spectrum.zelf.n];
+    if (state.leden.length !== 2) return [spectrum.motion.n, spectrum.zelf.n];
     return state.leden.map(
       (name) => this.#state.get(name).spectra[spectrum.naam].motion.n
     );
   }
 
   // Formal Structure §VI: ε(n) = Σᵢ y_ii·nᵢ·n_ii + Σᵢ<ⱼ y_ij·nᵢ·nⱼ, each
-  // Trouw once, where it is held: a Solo's as its Zelf's, a Duo's as the bond
-  // of its two sides.
+  // Trouw once, where it is held: a Duo's as the bond of its two sides, any
+  // other's as its Zelf's.
   #bindingEnergieOf(state, spectrum) {
     if (state.state !== "live") return 0;
     return bindingEnergie({
@@ -2693,6 +3330,18 @@ export class SpeelgoedWet extends Wet {
     return total.value;
   }
 
+  // What a binding's books must come to: what it held as it formed, and all
+  // that has crossed its edge since, its digits kept however long it stands.
+  #openBooks(naam, value) {
+    const sum = new CompensatedSum();
+    sum.add(value);
+    this.#bindingBase.set(naam, sum);
+  }
+
+  #booksOf(naam) {
+    return this.#bindingBase.get(naam).value;
+  }
+
   // Each binding's books close at every Vonk, ε + T_◌ the same there before
   // and after it, and so do the Veld's.
   #assertTelraam(names = null) {
@@ -2701,7 +3350,7 @@ export class SpeelgoedWet extends Wet {
       : [...this.#state.values()];
     for (const state of states) {
       if (state.state !== "live") continue;
-      const base = this.#bindingBase.get(state.naam);
+      const base = this.#booksOf(state.naam);
       const closure = this.#bindingTotal(state) + this.#insideOf(state.naam) + state.bore - base;
       if (Math.abs(closure) > ARITHMETIC_EPSILON * Math.max(1, Math.abs(base))) {
         throw new InvariantViolationError(
@@ -2723,20 +3372,19 @@ export class SpeelgoedWet extends Wet {
 
   // Formal Structure §II, Tijd: tᵢ = t̄ᵢ · exp( εᵢ / T_t ), t̄ᵢ read from what
   // it stands across in that gives it Greep: its Zelf at t⁰ᵢ, by its Trouw
-  // with itself wherever its pole stands, and each Duo it is a side of, by the
-  // bond that Duo holds on every Spectrum this side stands across on. A Duo's
-  // one Trouw quickens its two sides, so the Duo read as one, which holds
-  // nothing outside it under this Wet, keeps its own t⁰.
+  // with itself wherever its pole stands, and each Relatie it is a Lid of at
+  // that one's own Tijd, by the Trouw that one holds on every Spectrum this
+  // Lid stands across on.
   #readTijd(state) {
     const { t0 } = state.waarden;
     let weight = this.#greepZelf(state);
     let sum = weight * t0;
-    for (const pairName of state.lidVan) {
-      const pair = this.#state.get(pairName);
+    for (const naam of state.lidVan) {
+      const whole = this.#state.get(naam);
       for (const name of this.#octaaf.spectra) {
-        const hold = positivePart(pair.spectra[name].trouw) * state.spectra[name].motion.n;
+        const hold = positivePart(whole.spectra[name].trouw) * state.spectra[name].motion.n;
         weight += hold;
-        sum += hold * pair.tijd;
+        sum += hold * whole.tijd;
       }
     }
     state.tijd = tijd({
@@ -2751,42 +3399,50 @@ export class SpeelgoedWet extends Wet {
     }
   }
 
-  // The Solos among these read their Tijd anew; those whose pace moved are
-  // given back with the pace they had.
-  #readTijden(names, runtime) {
-    const moved = [];
-    for (const name of names) {
-      const state = this.#state.get(name);
-      if (state.leden.length !== 0) continue;
+  // A Tijd steps at a Vonk on one of the Relaties its holder stands in: what a
+  // Vonk of one moved is read by itself, its Partners and its own Leden, and
+  // those nested deeper keep theirs until a Vonk of their own.
+  #pacedBy(state) {
+    this.#paced.add(state);
+    for (const naam of state.leden) this.#paced.add(this.#state.get(naam));
+    for (const duo of this.#duos(state)) this.#paced.add(this.#partner(duo, state.naam));
+  }
+
+  // Each reads its Tijd anew, the outermost first, since a Relatie passes its
+  // own on to its Leden.
+  #readTijden(runtime) {
+    if (this.#paced.size === 0) return;
+    for (const state of this.#outward(this.#paced).reverse()) {
+      if (state.state !== "live") continue;
       const before = state.tijd;
       this.#readTijd(state);
       if (state.tijd === before) continue;
-      moved.push([state, before]);
+      this.#bent.add(state);
+      this.#repace(state, before, runtime);
       runtime.emit("change", {
         relatie: state.naam,
         what: { quantity: "Tijd", before, after: state.tijd }
       });
     }
-    return moved;
+    this.#paced.clear();
   }
 
-  // εᵢ = nᵢ · ( y⁺_ii·n_ii + Σⱼ y⁺_ij·nⱼ ), each Trouw only once joined.
+  // εᵢ = nᵢ · ( y⁺_ii·n_ii + Σⱼ y⁺_ij·nⱼ ), each Trouw only once joined. A
+  // Duo's one Trouw quickens its two sides, so read as one it holds only what
+  // it holds outside it.
   #positiveHeld(state) {
     let value = 0;
+    const duos = this.#duos(state);
     for (const name of this.#octaaf.spectra) {
       const spectrum = state.spectra[name];
       value += energyHeld({
         eigen: spectrum.motion.n,
-        trouwZelf: spectrum.joined ? spectrum.trouw : 0,
+        trouwZelf: spectrum.joined && state.leden.length !== 2 ? spectrum.trouw : 0,
         poleZelf: spectrum.zelf.n,
-        partners: state.lidVan.map((pairName) => {
-          const pair = this.#state.get(pairName);
-          const pairSpectrum = pair.spectra[spectrum.naam];
-          return {
-            trouw: pairSpectrum.joined ? pairSpectrum.trouw : 0,
-            poleOther: this.#partner(pair, state.naam).spectra[spectrum.naam].motion.n
-          };
-        })
+        partners: duos.map((duo) => ({
+          trouw: duo.spectra[name].joined ? duo.spectra[name].trouw : 0,
+          poleOther: this.#partner(duo, state.naam).spectra[name].motion.n
+        }))
       });
     }
     return value;
@@ -2812,9 +3468,10 @@ export class SpeelgoedWet extends Wet {
     });
   }
 
+  // Its Binding reads its Duos alone: a larger Relatie it belongs to holds it
+  // through its own Trouw, and is no term of it.
   #sidesOf(state, spectrum) {
-    return state.lidVan.map((pairName) => {
-      const pair = this.#state.get(pairName);
+    return this.#duos(state).map((pair) => {
       const otherSpectrum = this.#partner(pair, state.naam).spectra[spectrum.naam];
       return {
         trouw: pair.spectra[spectrum.naam].trouw,
@@ -2828,9 +3485,7 @@ export class SpeelgoedWet extends Wet {
   // could still carry it across, Sᵢ + y⁺_ii + Σⱼ y⁺_ij − θᵢ (§II, Wijk).
   #holdAll(state, spectrum) {
     let held = spectrum.leeg + positivePart(spectrum.trouw);
-    for (const pairName of state.lidVan) {
-      held += positivePart(this.#state.get(pairName).spectra[spectrum.naam].trouw);
-    }
+    for (const pair of this.#duos(state)) held += positivePart(pair.spectra[spectrum.naam].trouw);
     return held;
   }
 
@@ -2841,22 +3496,50 @@ export class SpeelgoedWet extends Wet {
   }
 
   #greep(state) {
-    return state.lidVan.reduce((sum, name) => sum + this.#greepZelf(this.#state.get(name)), this.#greepZelf(state));
+    let greep = this.#greeps.get(state);
+    if (greep === undefined) {
+      greep = state.lidVan.reduce((sum, name) => sum + this.#greepZelf(this.#state.get(name)), this.#greepZelf(state));
+      this.#greeps.set(state, greep);
+    }
+    return greep;
   }
 
   // Formal Structure §II, Diepte: zᵢ = Σⱼ z⁺_ij + g_R · Σ_R z⁺_R, over its
-  // Partners, the Vreemdelingen its form keeps and its Rouwen.
+  // Partners, the Relaties it belongs to, the Vreemdelingen its form keeps and
+  // its Rouwen. A Relatie of Leden keeps it in its Leden, read together as its
+  // Eigen is, beside the Rouw its own Zelf bound.
   #depth(state, spectra = this.#octaaf.spectra) {
     const deep = (kept) => spectra.reduce((sum, name) => sum + positivePart(kept.spectra[name].z), 0);
-    const reads = state.leden.length === 0 ? this.#fading(state) : [];
-    return reads.reduce((sum, kept) => sum + deep(kept), 0) +
-      state.waarden.gR * state.rouw.reduce((sum, kept) => sum + deep(kept), 0);
+    const own = state.waarden.gR * state.rouw.reduce((sum, kept) => sum + deep(kept), 0);
+    if (state.leden.length > 0) {
+      const shares = this.#shares(state);
+      return state.leden.reduce((sum, naam, k) => sum + shares[k] * this.#depth(this.#state.get(naam), spectra), own);
+    }
+    return this.#fading(state).reduce((sum, kept) => sum + deep(kept), own);
   }
 
-  // Its Diepte as others will read it, a Vertraging late.
+  // Its Diepte as it stood at a moment gone by: a whole's by the weights its
+  // Eigen was then read by, on what each of its Solos had kept.
+  #depthAt(state, moment) {
+    if (state.leden.length === 0) return heldAt(state.depths, moment).z;
+    const { terms } = heldAt(state.spectra[this.#octaaf.spectra[0]].history, moment);
+    const weights = new Map(terms.map(({ naam, weight }) => [naam, weight]));
+    const bound = (whole) => {
+      if (whole.leden.length === 0) return 0;
+      const weight = whole.solos.reduce((sum, naam) => sum + weights.get(naam), 0);
+      const own = whole.rouw.reduce((sum, kept) =>
+        sum + Object.values(kept.spectra).reduce((z, each) => z + positivePart(each.z), 0), 0);
+      return whole.leden.reduce((sum, naam) => sum + bound(this.#state.get(naam)), weight * whole.waarden.gR * own);
+    };
+    return terms.reduce((sum, { naam, weight }) =>
+      sum + weight * heldAt(this.#state.get(naam).depths, moment).z, bound(state));
+  }
+
+  // A Solo's Diepte as others will read it, a Vertraging late.
   #deepen(state) {
+    if (state.leden.length > 0) return;
     const z = this.#depth(state);
-    if (z === state.depths[state.depths.length - 1].z) return;
+    if (z === newest(state.depths).z) return;
     state.depths.push({ t0: this.#now, z });
     this.#trim(state.depths);
   }
@@ -2865,28 +3548,29 @@ export class SpeelgoedWet extends Wet {
   // reads: each Echo's, its Zelf's among them, as far as a misread of it moves
   // that Binding, by its Trouw, gathered by their squares.
   #sigmaOf(state, spectrum) {
-    return Math.hypot(spectrum.trouw * state.waarden.ups, ...state.lidVan.map((pairName) => {
-      const pair = this.#state.get(pairName);
-      return pair.spectra[spectrum.naam].trouw *
-        this.#distortion(state, this.#partner(pair, state.naam), pair);
-    }));
+    return Math.hypot(spectrum.trouw * state.waarden.ups, ...this.#duos(state).map((pair) =>
+      pair.spectra[spectrum.naam].trouw * this.#distortion(state, this.#partner(pair, state.naam), pair)));
   }
 
-  // The Medium's share of the Vervorming grows with how warm it stands, read
-  // as the mean Warmte its bindings hold.
-  #distortion(reader, other, pair) {
-    const medium =
-      this.#octaaf.waarden.kMed *
-      this.#temperatureAt(reader) *
-      Math.sqrt(this.#distance(reader, other) / this.#octaaf.medium.reach) *
-      (1 + (pair ? this.#now - pair.born : 0) / this.#octaaf.waarden.ageMed);
+  // The Medium's share of the Vervorming grows with how warm it stands, with
+  // how far it carries what is read, and with the age of the Relatie that is
+  // read by it: along each way a reading takes, weighed as that way is in it,
+  // and gathered by their squares. The Waarneming's share is its reader's own,
+  // once.
+  #distortion(reader, other, relation, ways = this.#ways(reader, other)) {
+    const { kMed, ageMed } = this.#octaaf.waarden;
+    const { reach, speed } = this.#octaaf.medium;
+    const { terms } = newest(other.spectra[this.#octaaf.spectra[0]].history);
+    let square = 0;
+    let whole = 0;
+    for (const { at, share, delay } of ways) {
+      const weight = share * (terms ? terms[at].weight : 1);
+      square += weight * weight * delay * speed / reach;
+      whole += weight;
+    }
+    const medium = kMed * this.#temperatureAt(reader) * Math.sqrt(square) / whole *
+      (1 + (relation ? this.#now - relation.born : 0) / ageMed);
     return Math.hypot(reader.waarden.ups, medium);
-  }
-
-  #trek(state) {
-    return state.leden.length === 0
-      ? state.waarden.D
-      : state.leden.reduce((sum, name) => sum + this.#trek(this.#state.get(name)), 0);
   }
 
   #distance(a, b) {
@@ -2894,27 +3578,40 @@ export class SpeelgoedWet extends Wet {
     return Math.sqrt(this.#octaaf.medium.axes.reduce((sum, axis) => sum + (from[axis] - to[axis]) ** 2, 0));
   }
 
-  // How much of one reaches another, falling with their distance.
-  #reach(a, b) {
-    return Math.exp(-this.#distance(a, b) / this.#octaaf.medium.reach);
-  }
-
   // The Vertraging is how long the Medium takes to carry a signal between
-  // two Plaatsen.
-  #delay(from, to) {
-    return this.#distance(from, to) / this.#octaaf.medium.speed;
+  // two: what is a Relatie's own reaches its reader from the nearest of its
+  // Leden.
+  #delay(reader, other) {
+    return this.#between(reader, other).delay;
   }
 
-  // Where a Relatie stands: a Solo at its Plaats, a Duo at each of its Leden.
+  // Where a Relatie stands, and how much of it there: a Solo at its Plaats, a
+  // Relatie of Leden at each of its Solos, by the weights its Eigen is read by.
   #places(state) {
-    return state.leden.length === 0
-      ? [this.#plaatsOf(state)]
-      : state.leden.map((name) => this.#plaatsOf(this.#state.get(name)));
+    if (state.leden.length === 0) return [{ plaats: this.#plaatsOf(state), weight: 1 }];
+    return newest(state.spectra[this.#octaaf.spectra[0]].history).terms.map(({ naam, weight }) => ({
+      plaats: this.#plaatsOf(this.#state.get(naam)),
+      weight
+    }));
+  }
+
+  // Who stands in what, and what that weighs, is read anew.
+  #regroup() {
+    for (const kept of [this.#aboves, this.#sides, this.#greeps, this.#weights]) kept.clear();
+  }
+
+  // The Duos it is a side of.
+  #duos(state) {
+    let duos = this.#sides.get(state);
+    if (!duos) {
+      duos = state.lidVan.map((naam) => this.#state.get(naam)).filter((relation) => relation.leden.length === 2);
+      this.#sides.set(state, duos);
+    }
+    return duos;
   }
 
   #pair(a, b) {
-    const name = this.#pairByMembers.get([a.naam, b.naam].sort().join("\0"));
-    return name ? this.#state.get(name) : null;
+    return this.#duos(a).find((duo) => duo.leden.includes(b.naam)) ?? null;
   }
 
   #partner(pair, member) {
@@ -2925,44 +3622,6 @@ export class SpeelgoedWet extends Wet {
     const side = pair.sides[member];
     if (!side) throw new InvariantViolationError(`${pair.naam} has no side for ${member}.`);
     return side;
-  }
-
-  // Where a Solo's Eigen stood on a Spectrum at a moment gone by.
-  #pastEigen(state, name, moment) {
-    const motion = heldAt(state.spectra[name].history, moment);
-    return eigenValueAt(motion, Math.max(moment, motion.t0));
-  }
-
-  #relatieEigenValue(state, spectrum, moment) {
-    if (state.leden.length === 0) return eigenValueAt(spectrum.motion, moment);
-    if (spectrum.motion.wait !== null) return spectrum.motion.th;
-    const weight = this.#normalisedLeden(state, spectrum);
-    return weight.reduce(
-      (sum, term) => sum + term.weight * eigenValueAt(term.motion, moment),
-      0
-    );
-  }
-
-  #relatieEigenTarget(state, spectrum) {
-    const weight = this.#normalisedLeden(state, spectrum);
-    return weight.reduce((sum, term) => sum + term.weight * term.motion.target, 0);
-  }
-
-  #normalisedLeden(state, spectrum) {
-    const weighted = this.#weightedLeden(state, spectrum);
-    const total = weighted.reduce((sum, term) => sum + term.weight, 0);
-    const terms = total > 0
-      ? weighted
-      : weighted.map((term) => ({ ...term, weight: 1 }));
-    const denominator = terms.reduce((sum, term) => sum + term.weight, 0);
-    return terms.map((term) => ({ ...term, weight: term.weight / denominator }));
-  }
-
-  #weightedLeden(state, spectrum) {
-    return state.leden.map((name) => {
-      const lid = this.#state.get(name);
-      return { weight: this.#greep(lid), motion: lid.spectra[spectrum.naam].motion };
-    });
   }
 
   #change(runtime, state, spectrum, quantity, before, after, other = null) {

@@ -25,6 +25,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -35,7 +36,10 @@ body {
   font-size: 18px;
   line-height: 1.72;
   letter-spacing: .1px;
+  /* clipped here, nothing makes the page wider than a phone, and the menu
+     button stays on its screen */
   overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -457,6 +461,12 @@ body.menu-open .menu {
   padding: .2em 0 .4em;
 }
 
+/* a link to a chapter or a drawing leaves its head clear of the top bar */
+.m-section,
+.diagram-figure {
+  scroll-margin-top: 64px;
+}
+
 /* the Overture keeps its verse lines */
 .m-section.overture p {
   white-space: pre-line;
@@ -647,7 +657,7 @@ blockquote {
 }
 
 /* long addresses in the Sources break instead of running off a phone */
-#m-sources a {
+#m-sources {
   overflow-wrap: anywhere;
 }
 
@@ -2241,6 +2251,11 @@ body.spiral .spiral-flash {
 .tu-a {
   font-style: italic;
   color: inherit;
+}
+
+/* A verb that colours a noun carries both. */
+.tu-v.tu-a {
+  color: var(--white);
 }
 
 /* The Zero — an extra blank line, the silence after each major answer.

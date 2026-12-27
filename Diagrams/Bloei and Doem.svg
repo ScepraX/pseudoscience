@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" role="img" aria-labelledby="title" aria-describedby="desc" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif">
+  <title id="title">Bloei and Doem: twelve Leden, built crossing by crossing and gone in one cascade</title>
+  <desc id="desc">Twelve Leden with one Trouw between every two, one run of the crossings of the landscape in Formal Structure §VI of the Speelgoed. Left, the Bloei, over 300 looks: each Lid stands short of its Drempel by 0.6 until one before it has crossed, so every step waits on a misread over that Marge, and the Relatie is whole after 219 looks. Right, the Doem, with the scale of looks stretched: at look 300 a pull of −3 comes from outside. It is stronger than the Marge of the last Lid alone, which lets go; the one it held then stands past its own Marge and lets go in turn, down to the first, in 11 looks. Above, the Energie the bindings hold (gold), the Warmte their Medium keeps (light), and their sum, which never moves: the Telraam. Below, a bar for each Lid while it stands across. Drawn with a Trouw of 1 between two Leden and 3 in each Zelf, Drempels at 0.6, 1.6 and so on to 11.6, Vervorming 0.25 and a Medium that starts with 120. A look is one of each Lid and of each Zelf. Over 400 runs the middle values are 220 looks to build and 12 to fall.</desc>
+  <defs>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="720">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="vignette" cx="50%" cy="42%" r="75%">
+      <stop offset="0%" stop-color="#16130c"/>
+      <stop offset="100%" stop-color="#0c0b09"/>
+    </radialGradient>
+    <marker id="arrowFaint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8d877c"/></marker>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#f1d27c"/></marker>
+    <marker id="arrowDim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#cfcac0"/></marker>
+  </defs>
+  <rect width="1000" height="720" fill="url(#vignette)"/>
+  <text x="500.0" y="56.0" font-size="32" fill="#f1d27c" text-anchor="middle">Bloei and Doem</text>
+  <text x="500.0" y="86.0" font-size="13.5" fill="#8d877c" text-anchor="middle" letter-spacing="2.2">§VI.3  ·  FORMAL STRUCTURE §VI, §XII  ·  THE SAME TWELVE LEDEN, BUILT UP AND LET GO</text>
+  <line x1="440.0" y1="102.0" x2="560.0" y2="102.0" stroke="#d4af37" stroke-width="1" opacity="0.45"/>
+  <rect x="70.0" y="118.0" width="560.0" height="432.0" fill="none" stroke="#4a3f22" stroke-width="1"/>
+  <rect x="660.0" y="118.0" width="270.0" height="432.0" fill="none" stroke="#4a3f22" stroke-width="1"/>
+  <text x="350.0" y="147.0" font-size="20" fill="#efebe2" text-anchor="middle">Bloei: whole after 219 looks</text>
+  <text x="350.0" y="168.0" font-size="15" fill="#cfcac0" text-anchor="middle" font-style="italic">every step waits on a Marge</text>
+  <text x="795.0" y="147.0" font-size="20" fill="#efebe2" text-anchor="middle">Doem: gone in 11</text>
+  <text x="795.0" y="168.0" font-size="15" fill="#cfcac0" text-anchor="middle" font-style="italic">each forced by the one before it</text>
+  <line x1="110.0" y1="197.6" x2="600.0" y2="197.6" stroke="#8d877c" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <path d="M110.0,197.6 L189.8,197.6 L189.8,202.5 L216.5,202.5 L216.5,204.1 L217.2,204.1 L217.2,202.5 L256.0,202.5 L256.0,204.1 L256.4,204.1 L256.4,208.9 L259.4,208.9 L259.4,217.0 L260.7,217.0 L260.7,221.9 L262.1,221.9 L262.1,228.4 L263.1,228.4 L263.1,233.2 L265.2,233.2 L265.2,238.1 L272.5,238.1 L272.5,246.2 L272.8,246.2 L272.8,238.1 L277.5,238.1 L277.5,246.2 L277.5,246.2 L277.5,238.1 L277.9,238.1 L277.9,246.2 L278.4,246.2 L278.4,251.1 L291.1,251.1 L291.1,260.8 L291.5,260.8 L291.5,251.1 L294.8,251.1 L294.8,260.8 L294.8,260.8 L294.8,265.6 L307.0,265.6 L307.0,277.0 L307.1,277.0 L307.1,265.6 L327.1,265.6 L327.1,277.0 L327.3,277.0 L327.3,281.8 L343.9,281.8 L343.9,294.8 L344.2,294.8 L344.2,299.7 L350.9,299.7 L350.9,314.2 L351.1,314.2 L351.1,299.7 L352.6,299.7 L352.6,314.2 L353.6,314.2 L353.6,299.7 L359.3,299.7 L359.3,314.2 L361.6,314.2 L361.6,319.1 L381.7,319.1 L381.7,335.3 L384.6,335.3 L384.6,319.1 L394.5,319.1 L394.5,335.3 L394.8,335.3 L394.8,340.2 L467.9,340.2 L467.9,358.0 L467.9,358.0 L467.9,362.8 L496.6,362.8 L496.6,358.0 L500.2,358.0 L500.2,362.8 L548.9,362.8 L548.9,358.0 L548.9,358.0 L548.9,362.8 L573.8,362.8 L573.8,358.0 L574.0,358.0 L574.0,362.8 L598.4,362.8 L598.4,358.0 L599.2,358.0 L599.2,362.8 L600.0,362.8" fill="none" stroke="#cfcac0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M110.0,392.0 L189.8,392.0 L189.8,387.1 L216.5,387.1 L216.5,385.5 L217.2,385.5 L217.2,387.1 L256.0,387.1 L256.0,385.5 L256.4,385.5 L256.4,380.7 L259.4,380.7 L259.4,372.6 L260.7,372.6 L260.7,367.7 L262.1,367.7 L262.1,361.2 L263.1,361.2 L263.1,356.4 L265.2,356.4 L265.2,351.5 L272.5,351.5 L272.5,343.4 L272.8,343.4 L272.8,351.5 L277.5,351.5 L277.5,343.4 L277.5,343.4 L277.5,351.5 L277.9,351.5 L277.9,343.4 L278.4,343.4 L278.4,338.5 L291.1,338.5 L291.1,328.8 L291.5,328.8 L291.5,338.5 L294.8,338.5 L294.8,328.8 L294.8,328.8 L294.8,324.0 L307.0,324.0 L307.0,312.6 L307.1,312.6 L307.1,324.0 L327.1,324.0 L327.1,312.6 L327.3,312.6 L327.3,307.8 L343.9,307.8 L343.9,294.8 L344.2,294.8 L344.2,289.9 L350.9,289.9 L350.9,275.4 L351.1,275.4 L351.1,289.9 L352.6,289.9 L352.6,275.4 L353.6,275.4 L353.6,289.9 L359.3,289.9 L359.3,275.4 L361.6,275.4 L361.6,270.5 L381.7,270.5 L381.7,254.3 L384.6,254.3 L384.6,270.5 L394.5,270.5 L394.5,254.3 L394.8,254.3 L394.8,249.4 L467.9,249.4 L467.9,231.6 L467.9,231.6 L467.9,226.8 L496.6,226.8 L496.6,231.6 L500.2,231.6 L500.2,226.8 L548.9,226.8 L548.9,231.6 L548.9,231.6 L548.9,226.8 L573.8,226.8 L573.8,231.6 L574.0,231.6 L574.0,226.8 L598.4,226.8 L598.4,231.6 L599.2,231.6 L599.2,226.8 L600.0,226.8" fill="none" stroke="#d4af37" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+  <line x1="110.0" y1="392.0" x2="608.0" y2="392.0" stroke="#8d877c" stroke-width="1.2" marker-end="url(#arrowFaint)"/>
+  <rect x="136.5" y="520.0" width="1.0" height="6.0" fill="#d4af37" opacity="0.42"/>
+  <rect x="188.7" y="520.0" width="411.3" height="6.0" fill="#d4af37" opacity="0.42"/>
+  <rect x="216.5" y="510.4" width="0.7" height="6.0" fill="#d4af37" opacity="0.46499999999999997"/>
+  <rect x="256.0" y="510.4" width="344.0" height="6.0" fill="#d4af37" opacity="0.46499999999999997"/>
+  <rect x="260.7" y="500.8" width="339.3" height="6.0" fill="#d4af37" opacity="0.51"/>
+  <rect x="259.4" y="491.2" width="340.6" height="6.0" fill="#d4af37" opacity="0.5549999999999999"/>
+  <rect x="262.1" y="481.6" width="337.9" height="6.0" fill="#d4af37" opacity="0.6"/>
+  <rect x="277.9" y="472.0" width="322.1" height="6.0" fill="#d4af37" opacity="0.645"/>
+  <rect x="294.8" y="462.4" width="305.2" height="6.0" fill="#d4af37" opacity="0.69"/>
+  <rect x="327.1" y="452.8" width="272.9" height="6.0" fill="#d4af37" opacity="0.735"/>
+  <rect x="343.9" y="443.2" width="256.1" height="6.0" fill="#d4af37" opacity="0.78"/>
+  <rect x="352.6" y="433.6" width="1.0" height="6.0" fill="#d4af37" opacity="0.825"/>
+  <rect x="359.3" y="433.6" width="240.7" height="6.0" fill="#d4af37" opacity="0.825"/>
+  <rect x="381.7" y="424.0" width="2.9" height="6.0" fill="#d4af37" opacity="0.8699999999999999"/>
+  <rect x="394.5" y="424.0" width="205.5" height="6.0" fill="#d4af37" opacity="0.8699999999999999"/>
+  <rect x="467.9" y="414.4" width="132.1" height="6.0" fill="#d4af37" opacity="0.915"/>
+  <line x1="684.0" y1="197.6" x2="906.0" y2="197.6" stroke="#8d877c" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <path d="M684.0,362.8 L708.6,362.8 L708.6,358.0 L715.2,358.0 L715.2,362.8 L733.5,362.8 L733.5,340.2 L749.9,340.2 L749.9,319.1 L751.3,319.1 L751.3,340.2 L760.3,340.2 L760.3,319.1 L765.4,319.1 L765.4,299.7 L765.8,299.7 L765.8,281.8 L775.7,281.8 L775.7,265.6 L782.1,265.6 L782.1,251.1 L803.3,251.1 L803.3,238.1 L806.1,238.1 L806.1,226.8 L816.7,226.8 L816.7,217.0 L849.6,217.0 L849.6,208.9 L852.8,208.9 L852.8,202.5 L855.6,202.5 L855.6,197.6 L906.0,197.6" fill="none" stroke="#cfcac0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M684.0,226.8 L708.6,226.8 L708.6,231.6 L715.2,231.6 L715.2,226.8 L733.5,226.8 L733.5,249.4 L749.9,249.4 L749.9,270.5 L751.3,270.5 L751.3,249.4 L760.3,249.4 L760.3,270.5 L765.4,270.5 L765.4,289.9 L765.8,289.9 L765.8,307.8 L775.7,307.8 L775.7,324.0 L782.1,324.0 L782.1,338.5 L803.3,338.5 L803.3,351.5 L806.1,351.5 L806.1,362.8 L816.7,362.8 L816.7,372.6 L849.6,372.6 L849.6,380.7 L852.8,380.7 L852.8,387.1 L855.6,387.1 L855.6,392.0 L906.0,392.0" fill="none" stroke="#d4af37" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+  <line x1="684.0" y1="392.0" x2="914.0" y2="392.0" stroke="#8d877c" stroke-width="1.2" marker-end="url(#arrowFaint)"/>
+  <rect x="684.0" y="520.0" width="171.6" height="6.0" fill="#d4af37" opacity="0.42"/>
+  <rect x="684.0" y="510.4" width="168.8" height="6.0" fill="#d4af37" opacity="0.46499999999999997"/>
+  <rect x="684.0" y="500.8" width="165.6" height="6.0" fill="#d4af37" opacity="0.51"/>
+  <rect x="684.0" y="491.2" width="132.7" height="6.0" fill="#d4af37" opacity="0.5549999999999999"/>
+  <rect x="684.0" y="481.6" width="122.1" height="6.0" fill="#d4af37" opacity="0.6"/>
+  <rect x="684.0" y="472.0" width="119.3" height="6.0" fill="#d4af37" opacity="0.645"/>
+  <rect x="684.0" y="462.4" width="98.1" height="6.0" fill="#d4af37" opacity="0.69"/>
+  <rect x="684.0" y="452.8" width="91.7" height="6.0" fill="#d4af37" opacity="0.735"/>
+  <rect x="684.0" y="443.2" width="81.8" height="6.0" fill="#d4af37" opacity="0.78"/>
+  <rect x="684.0" y="433.6" width="65.9" height="6.0" fill="#d4af37" opacity="0.825"/>
+  <rect x="751.3" y="433.6" width="14.2" height="6.0" fill="#d4af37" opacity="0.825"/>
+  <rect x="684.0" y="424.0" width="76.3" height="6.0" fill="#d4af37" opacity="0.8699999999999999"/>
+  <rect x="684.0" y="414.4" width="49.5" height="6.0" fill="#d4af37" opacity="0.915"/>
+  <line x1="721.0" y1="186.0" x2="721.0" y2="534.0" stroke="#f1d27c" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.8"/>
+  <text x="729.0" y="214.0" font-size="14" fill="#cfcac0"></text>
+  <text x="90.0" y="300.0" font-size="14.5" fill="#8d877c" text-anchor="middle" transform="rotate(-90 90.0 300.0)">Energie</text>
+  <text x="90.0" y="474.0" font-size="14.5" fill="#8d877c" text-anchor="middle" transform="rotate(-90 90.0 474.0)">the twelve</text>
+  <text x="118.0" y="188.6" font-size="14.5" fill="#8d877c">their sum, the Telraam, never moves</text>
+  <text x="598.0" y="248.8" font-size="14.5" fill="#f1d27c" text-anchor="end">what the</text>
+  <text x="598.0" y="266.8" font-size="14.5" fill="#f1d27c" text-anchor="end">bindings hold</text>
+  <text x="598.0" y="334.8" font-size="14.5" fill="#cfcac0" text-anchor="end">the Warmte their</text>
+  <text x="598.0" y="352.8" font-size="14.5" fill="#cfcac0" text-anchor="end">Medium keeps</text>
+  <text x="118.0" y="432.0" font-size="14" fill="#cfcac0" font-style="italic">a bar for each Lid while it stands across</text>
+  <text x="813.0" y="320.0" font-size="14" fill="#f1d27c" font-style="italic">one pull</text>
+  <text x="813.0" y="337.0" font-size="14" fill="#f1d27c" font-style="italic">from outside</text>
+  <text x="500.0" y="588.0" font-size="22" fill="#f1d27c" text-anchor="middle">Δ( <tspan font-style="italic">ε</tspan><tspan font-size="70%" dy="4">K</tspan><tspan dy="-4">​</tspan> + <tspan font-style="italic">T</tspan><tspan font-size="70%" dy="4">◌K</tspan><tspan dy="-4">​</tspan> ) = 0</text>
+  <text x="500.0" y="620.0" font-size="15.5" fill="#cfcac0" text-anchor="middle">Each Lid that crosses holds the next, so the first steps are small and the last ones large.</text>
+  <text x="500.0" y="643.0" font-size="15.5" fill="#cfcac0" text-anchor="middle">The pull from outside can move only the last Lid. The one it held then loses its own hold, and so on, down to the first.</text>
+  <text x="500.0" y="674.0" font-size="16.5" fill="#d4af37" text-anchor="middle" font-style="italic">It falls faster than it was built.</text>
+  <text x="500.0" y="700.0" font-size="13" fill="#8d877c" text-anchor="middle">One run of the crossings of §VI’s landscape, with chosen values. Over 400 runs: about 220 looks to build, 12 to fall.</text>
+</svg>

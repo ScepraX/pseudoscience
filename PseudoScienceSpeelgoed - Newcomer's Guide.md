@@ -179,7 +179,9 @@ An aim can drop. Your pull at them may fall short, or they may be gone for good.
 
 You read ahead, too. From the order things have come in before, you see the next one coming: a **Voorspelling** (prediction). Where what you see coming shows the bond made, you cross on it now, and gain only what is really there. Where it does not come, you cross back at the look that finds it missing. Set on a burger, someone is lit up all afternoon, flat the moment the plan falls through, and asking for days when it will be.
 
-**In play.** Goodwill towards everyone is Trek: the ground alliances grow from. An alliance begins where two aims answer.
+Some will not move. What they see coming pulls them on, and what holds them where they are pulls them back. They cross where the first outweighs the second, and mostly leave the rest alone. So show them what waits past the line, and have it there when they come: where it is missing, they go back. Go first yourself: one crossing can set off the next. And cut a long way into short ones, each with a gain of its own, for every gain makes the next one easier.
+
+**In play.** Goodwill towards everyone is Trek: the ground alliances grow from. An alliance begins where two aims answer. An army that balks at the whole war may still march for the next bridge, and then for the one after it.
 
 **In ordinary life.** A newborn turns towards any face. Within days, towards its mother's.
 
@@ -256,7 +258,13 @@ Two needs both. In three, one can waver and the others carry it. Many hold by ne
 | 9 | Novo | 19,369,200 |
 | 10 | Deco | 424,941,481 |
 
-Six nests evenly, as three Duos or two Trios, and everyone can stand alike. Seven leaves one over either way, so once a seven nests, someone in it always stands unlike the rest.
+**Even, odd and prime.** An even crew can be all Duos: everyone has somebody. It is calm, it keeps what it has, and it can do without others. It can also get stuck, half against half, with no one between them.
+
+An odd crew always has someone left over. That one looks round, moves first and meets the strangers, and then it can be someone else's turn. So an odd crew keeps moving, and it is easier to join.
+
+A prime crew, such as five, seven or eleven, cannot be split into equal groups. Six nests evenly, as three Duos or two Trios, and everyone can stand alike. Seven leaves one over either way, so once a seven nests, someone in it always stands unlike the rest: ahead, between or outside.
+
+None of them is the better crew. Pick the one that does what you need.
 
 A family of seven could hold 64,499 Relaties: each of them with each other, a parent with the children, the parents with the children, the twins with their parents, and more. It lives by the few that have met.
 
@@ -268,9 +276,9 @@ Remove one Lid and the Relatie of all of them ends. What outlives it is the form
 
 Whatever keeps breaking into a Relatie from outside belongs to a larger Relatie nobody counted.
 
-**In play.** A crew of nine where everyone answers to everyone reads each bond rarely. Three teams of three read theirs often.
+**In play.** A crew of nine where everyone answers to everyone reads each bond rarely. Three teams of three read theirs often. To hold what you have, an even crew is calm. To find others, leave one over. And before a crew of seven splits up, choose who goes between.
 
-**In ordinary life.** A dinner for four is one conversation. A dinner for twelve is several.
+**In ordinary life.** A dinner for four is one conversation. A dinner for twelve is several. If you came alone, you are the one who can talk to everybody.
 
 ---
 

@@ -242,15 +242,16 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
   // stretch by stretch names the size of a stretch, the extent its Leden
   // cover, the Warmte each holds as the Veld opens, a stretch's capacity
   // against an inside's, and g, the share of their difference a crossing
-  // trades. Its Warmte comes from what the God it relies on gives, and leaves
-  // towards its Godin.
+  // trades. A stretch holds at least as much as one inside at its temperature,
+  // or it could not give what forms there its share. Its Warmte comes from
+  // what the God it relies on gives, and leaves towards its Godin.
   if (octaaf.medium.field !== undefined) {
     const field = requireObject(`${octaaf.naam}.medium.field`, octaaf.medium.field);
     requireKeys(`${octaaf.naam}.medium.field`, field, ["size", "extent", "even", "capacity", "g"]);
     rejectUnknownKeys(`${octaaf.naam}.medium.field`, field, ["size", "extent", "even", "capacity", "g"]);
     finite(`${octaaf.naam}.medium.field.size`, field.size, { min: Number.MIN_VALUE });
     finite(`${octaaf.naam}.medium.field.even`, field.even, { min: 0 });
-    finite(`${octaaf.naam}.medium.field.capacity`, field.capacity, { min: Number.MIN_VALUE });
+    finite(`${octaaf.naam}.medium.field.capacity`, field.capacity, { min: 1 });
     finite(`${octaaf.naam}.medium.field.g`, field.g, { min: 0, max: 1 });
     const extent = requireObject(`${octaaf.naam}.medium.field.extent`, field.extent);
     requireKeys(`${octaaf.naam}.medium.field.extent`, extent, octaaf.medium.axes);
@@ -327,7 +328,10 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
   }
 
   const byName = new Map(relaties.map((relatie) => [relatie.naam, relatie]));
-  const pairByMembers = new Map();
+  const solosOf = (relatie) => (relatie.leden.length === 0
+    ? [relatie.naam]
+    : relatie.leden.flatMap((lid) => solosOf(byName.get(lid))));
+  const byLeden = new Set();
   const signatures = new Set();
   for (const relatie of relaties) {
     rejectUnknownKeys(relatie.naam, relatie, [
@@ -341,29 +345,31 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
       "waarden",
       "spectra"
     ]);
-    if (relatie.leden.length !== 0 && relatie.leden.length !== 2) {
+    // Formal Structure, Composition: Relaties that share no Lid, each read as
+    // one, can hold a Relatie of all of them, two or more, at every level; and
+    // the same Leden hold one.
+    if (relatie.leden.length === 1) {
       throw new OpeningRefusedError(
-        `${relatie.naam}: this Wet supports Solo and Duo structure, not ${relatie.leden.length} Leden.`,
+        `${relatie.naam}: a Relatie of Leden holds two or more; one alone is itself.`,
         { code: "UNSUPPORTED_RELATIE" }
       );
     }
-    if (relatie.leden.length === 2) {
-      for (const lid of relatie.leden) {
-        if (byName.get(lid)?.leden.length !== 0) {
-          throw new OpeningRefusedError(
-            `${relatie.naam}: a Duo member must be an undecomposed Relatie under this Wet.`,
-            { code: "UNSUPPORTED_NESTING" }
-          );
-        }
-      }
-      const key = [...relatie.leden].sort().join("\0");
-      if (pairByMembers.has(key)) {
+    if (relatie.leden.length > 1) {
+      const solos = solosOf(relatie);
+      if (new Set(solos).size !== solos.length) {
         throw new OpeningRefusedError(
-          `${relatie.naam}: the same two Leden already stand in a Duo.`,
-          { code: "DUPLICATE_DUO" }
+          `${relatie.naam}: its Leden share a Lid, at some level; what overlaps is related through that Lid, and holds no Relatie of its own.`,
+          { code: "OVERLAPPING_LEDEN" }
         );
       }
-      pairByMembers.set(key, relatie.naam);
+      const key = [...relatie.leden].sort().join("\0");
+      if (byLeden.has(key)) {
+        throw new OpeningRefusedError(
+          `${relatie.naam}: the same Leden already hold a Relatie of all of them.`,
+          { code: "DUPLICATE_RELATIE" }
+        );
+      }
+      byLeden.add(key);
     }
 
     requireObject(`${relatie.naam}.waarden`, relatie.waarden);
@@ -458,7 +464,7 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
           { code: "INVALID_SPEELGOED_VALUE" }
         );
       }
-      if (relatie.leden.length === 2) {
+      if (relatie.leden.length > 0) {
         validateSideValues(
           `${relatie.naam}.spectra.${spectrum}`,
           values,
@@ -466,7 +472,7 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
         );
       }
       if (
-        relatie.leden.length === 2 &&
+        relatie.leden.length > 0 &&
         Object.prototype.hasOwnProperty.call(values, "eigen")
       ) {
         throw new OpeningRefusedError(
@@ -520,12 +526,12 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
       }
     } else if (relatie.koers !== undefined || relatie.massa !== undefined) {
       throw new OpeningRefusedError(
-        `${relatie.naam}: a Duo stands at its Leden; it holds no course of its own.`,
+        `${relatie.naam}: a Relatie of Leden stands at its Leden; it holds no course of its own.`,
         { code: "INVALID_MEDIUM" }
       );
     } else if (relatie.plaats !== undefined) {
       throw new OpeningRefusedError(
-        `${relatie.naam}: a Duo stands at its Leden and cannot declare its own Plaats.`,
+        `${relatie.naam}: a Relatie of Leden stands at its Leden and cannot declare its own Plaats.`,
         { code: "INVALID_MEDIUM" }
       );
     }
@@ -544,7 +550,5 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
     }
     signatures.add(signature);
   }
-
-  return { pairByMembers };
 }
 

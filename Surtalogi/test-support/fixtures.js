@@ -89,7 +89,9 @@ export function makeDeclaration({ crossings = false, spectra = ["Band"] } = {}) 
     ["A", "C", 2]
   ]) {
     const name = left + right;
-    const duoValues = relationValues(3 + suffix);
+    // Read as one, each of these Duos takes in no one from outside: no share
+    // of its Leden passes a θ_π of 1.
+    const duoValues = { ...relationValues(3 + suffix), thetaPi: 1 };
     delete duoValues.D;
     relations.push({
       naam: name,

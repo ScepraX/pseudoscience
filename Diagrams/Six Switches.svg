@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" role="img" aria-labelledby="title" aria-describedby="desc" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif">
+  <title id="title">The six switches: three trajectories, two Drempels between them, and a Vonk at each line crossed</title>
+  <desc id="desc">The switches between the three trajectories, from §IX.2 and the table in Formal Structure §VII of the Speelgoed, drawn as three floors with two Drempels between them. Dood, below: the gap has stopped short of parity. Zweven, in the middle: the gap still moves. Leven, above: the gap has run through parity and the Partners have swapped. The lower Drempel, θ_λ, is crossed where the gap starts or stops moving; the upper, parity, where the two Echoes meet or part. Upwards, a Winst for each line crossed: Ontdooiing from Dood to Zweven, Ontwaking from Zweven to Leven, and Herrijzenis from Dood to Leven, which crosses both and brings two. Downwards, a Verlies for each: Verstijving from Zweven to Dood, Bezinking from Leven to Zweven, and Verkwisting from Leven to Dood, which crosses both and costs two. Where the Trouw that moves is an enmity, each turns over.</desc>
+  <defs>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="720">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="vignette" cx="50%" cy="42%" r="75%">
+      <stop offset="0%" stop-color="#16130c"/>
+      <stop offset="100%" stop-color="#0c0b09"/>
+    </radialGradient>
+    <marker id="arrowFaint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8d877c"/></marker>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#f1d27c"/></marker>
+    <marker id="arrowDim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#cfcac0"/></marker>
+  </defs>
+  <rect width="1000" height="720" fill="url(#vignette)"/>
+  <text x="500.0" y="56.0" font-size="32" fill="#f1d27c" text-anchor="middle">The six switches</text>
+  <text x="500.0" y="86.0" font-size="13.5" fill="#8d877c" text-anchor="middle" letter-spacing="2.2">§IX.2  ·  FORMAL STRUCTURE §VII  ·  THREE TRAJECTORIES, TWO DREMPELS BETWEEN THEM</text>
+  <line x1="440.0" y1="102.0" x2="560.0" y2="102.0" stroke="#d4af37" stroke-width="1" opacity="0.45"/>
+  <rect x="70.0" y="118.0" width="860.0" height="432.0" fill="none" stroke="#4a3f22" stroke-width="1"/>
+  <rect x="90.0" y="148.0" width="820.0" height="96.0" fill="#d4af37" opacity="0.05"/>
+  <text x="112.0" y="182.0" font-size="23" fill="#f1d27c">Leven</text>
+  <text x="112.0" y="205.0" font-size="14.5" fill="#cfcac0" font-style="italic">its gap ran through parity:</text>
+  <text x="112.0" y="223.0" font-size="14.5" fill="#cfcac0" font-style="italic">the Partners have swapped</text>
+  <rect x="90.0" y="286.0" width="820.0" height="96.0" fill="#d4af37" opacity="0.05"/>
+  <text x="112.0" y="320.0" font-size="23" fill="#efebe2">Zweven</text>
+  <text x="112.0" y="343.0" font-size="14.5" fill="#cfcac0" font-style="italic">its gap still moves,</text>
+  <text x="112.0" y="361.0" font-size="14.5" fill="#cfcac0" font-style="italic">short of parity</text>
+  <rect x="90.0" y="424.0" width="820.0" height="96.0" fill="#d4af37" opacity="0.05"/>
+  <text x="112.0" y="458.0" font-size="23" fill="#efebe2">Dood</text>
+  <text x="112.0" y="481.0" font-size="14.5" fill="#cfcac0" font-style="italic">its gap has stopped,</text>
+  <text x="112.0" y="499.0" font-size="14.5" fill="#cfcac0" font-style="italic">short of parity</text>
+  <line x1="90.0" y1="265.0" x2="910.0" y2="265.0" stroke="#d4af37" stroke-width="1.4" stroke-dasharray="7 5"/>
+  <line x1="90.0" y1="403.0" x2="910.0" y2="403.0" stroke="#d4af37" stroke-width="1.4" stroke-dasharray="7 5"/>
+  <text x="112.0" y="257.0" font-size="15" fill="#d4af37">parity</text>
+  <text x="160.0" y="257.0" font-size="14" fill="#d4af37" font-style="italic">where its two Echoes meet</text>
+  <text x="112.0" y="395.0" font-size="16" fill="#d4af37"><tspan font-style="italic">θ</tspan><tspan font-size="70%" dy="4">λ</tspan><tspan dy="-4">​</tspan></text>
+  <text x="140.0" y="395.0" font-size="14" fill="#d4af37" font-style="italic">where its gap starts or stops moving</text>
+  <line x1="318.0" y1="202.0" x2="430.0" y2="202.0" stroke="#8d877c" stroke-width="1" stroke-dasharray="3 4"/>
+  <path d="M318.0,166.7 L319.4,168.9 L320.8,171.0 L322.2,173.0 L323.6,175.0 L325.0,176.9 L326.4,178.7 L327.8,180.4 L329.2,182.1 L330.6,183.7 L332.0,185.2 L333.4,186.7 L334.8,188.1 L336.2,189.5 L337.6,190.8 L339.0,192.1 L340.4,193.3 L341.8,194.5 L343.2,195.6 L344.6,196.7 L346.0,197.8 L347.4,198.8 L348.8,199.8 L350.2,200.7 L351.6,201.6 L353.0,202.5 L354.4,203.3 L355.8,204.1 L357.2,204.9 L358.6,205.6 L360.0,206.3 L361.4,207.0 L362.8,207.7 L364.2,208.3 L365.6,208.9 L367.0,209.5 L368.4,210.0 L369.8,210.6 L371.2,211.1 L372.6,211.6 L374.0,212.1 L375.4,212.6 L376.8,213.0 L378.2,213.4 L379.6,213.8 L381.0,214.2 L382.4,214.6 L383.8,215.0 L385.2,215.4 L386.6,215.7 L388.0,216.0 L389.4,216.3 L390.8,216.6 L392.2,216.9 L393.6,217.2 L395.0,217.5 L396.4,217.7 L397.8,218.0 L399.2,218.2 L400.6,218.5 L402.0,218.7 L403.4,218.9 L404.8,219.1 L406.2,219.3 L407.6,219.5 L409.0,219.7 L410.4,219.9 L411.8,220.0 L413.2,220.2 L414.6,220.3 L416.0,220.5 L417.4,220.6 L418.8,220.8 L420.2,220.9 L421.6,221.0 L423.0,221.2 L424.4,221.3 L425.8,221.4 L427.2,221.5 L428.6,221.6 L430.0,221.7" fill="none" stroke="#f1d27c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="318.0" y1="348.0" x2="430.0" y2="348.0" stroke="#8d877c" stroke-width="1" stroke-dasharray="3 4"/>
+  <path d="M318.0,313.8 L319.4,313.5 L320.8,313.2 L322.2,312.9 L323.6,312.7 L325.0,312.6 L326.4,312.6 L327.8,312.7 L329.2,312.9 L330.6,313.2 L332.0,313.6 L333.4,314.1 L334.8,314.7 L336.2,315.4 L337.6,316.2 L339.0,317.0 L340.4,317.8 L341.8,318.7 L343.2,319.5 L344.6,320.3 L346.0,321.1 L347.4,321.8 L348.8,322.4 L350.2,322.9 L351.6,323.4 L353.0,323.7 L354.4,323.9 L355.8,324.1 L357.2,324.1 L358.6,324.1 L360.0,323.9 L361.4,323.7 L362.8,323.5 L364.2,323.3 L365.6,323.0 L367.0,322.8 L368.4,322.6 L369.8,322.4 L371.2,322.3 L372.6,322.3 L374.0,322.4 L375.4,322.5 L376.8,322.8 L378.2,323.1 L379.6,323.6 L381.0,324.1 L382.4,324.7 L383.8,325.4 L385.2,326.1 L386.6,326.8 L388.0,327.6 L389.4,328.4 L390.8,329.1 L392.2,329.9 L393.6,330.5 L395.0,331.1 L396.4,331.7 L397.8,332.1 L399.2,332.5 L400.6,332.8 L402.0,333.0 L403.4,333.1 L404.8,333.1 L406.2,333.1 L407.6,333.0 L409.0,332.8 L410.4,332.7 L411.8,332.5 L413.2,332.3 L414.6,332.2 L416.0,332.1 L417.4,332.0 L418.8,332.0 L420.2,332.0 L421.6,332.2 L423.0,332.4 L424.4,332.7 L425.8,333.1 L427.2,333.5 L428.6,334.1 L430.0,334.6" fill="none" stroke="#efebe2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="318.0" y1="486.0" x2="430.0" y2="486.0" stroke="#8d877c" stroke-width="1" stroke-dasharray="3 4"/>
+  <path d="M318.0,450.7 L319.4,452.0 L320.8,453.1 L322.2,454.2 L323.6,455.2 L325.0,456.1 L326.4,457.0 L327.8,457.8 L329.2,458.5 L330.6,459.2 L332.0,459.8 L333.4,460.4 L334.8,461.0 L336.2,461.5 L337.6,462.0 L339.0,462.4 L340.4,462.8 L341.8,463.2 L343.2,463.5 L344.6,463.8 L346.0,464.1 L347.4,464.4 L348.8,464.7 L350.2,464.9 L351.6,465.1 L353.0,465.4 L354.4,465.5 L355.8,465.7 L357.2,465.9 L358.6,466.0 L360.0,466.2 L361.4,466.3 L362.8,466.4 L364.2,466.5 L365.6,466.7 L367.0,466.7 L368.4,466.8 L369.8,466.9 L371.2,467.0 L372.6,467.1 L374.0,467.1 L375.4,467.2 L376.8,467.3 L378.2,467.3 L379.6,467.4 L381.0,467.4 L382.4,467.5 L383.8,467.5 L385.2,467.5 L386.6,467.6 L388.0,467.6 L389.4,467.6 L390.8,467.7 L392.2,467.7 L393.6,467.7 L395.0,467.7 L396.4,467.7 L397.8,467.8 L399.2,467.8 L400.6,467.8 L402.0,467.8 L403.4,467.8 L404.8,467.8 L406.2,467.8 L407.6,467.9 L409.0,467.9 L410.4,467.9 L411.8,467.9 L413.2,467.9 L414.6,467.9 L416.0,467.9 L417.4,467.9 L418.8,467.9 L420.2,467.9 L421.6,467.9 L423.0,467.9 L424.4,467.9 L425.8,467.9 L427.2,468.0 L428.6,468.0 L430.0,468.0" fill="none" stroke="#8d877c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M455.0,312.0 L455.0,222.0" fill="none" stroke="#f1d27c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" marker-end="url(#arrowGold)"/>
+  <circle cx="455.0" cy="265.0" r="6" fill="#f1d27c" filter="url(#glow)"/>
+  <circle cx="455.0" cy="265.0" r="11" fill="none" stroke="#f1d27c" stroke-width="1.5" opacity="0.55"/>
+  <text x="470.0" y="236.0" font-size="17" fill="#f1d27c">Ontwaking</text>
+  <text x="470.0" y="255.0" font-size="14" fill="#cfcac0" font-style="italic">a Winst</text>
+  <path d="M572.0,218.0 L572.0,308.0" fill="none" stroke="#cfcac0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDim)"/>
+  <circle cx="572.0" cy="265.0" r="6" fill="#cfcac0" filter="url(#glow)"/>
+  <circle cx="572.0" cy="265.0" r="11" fill="none" stroke="#cfcac0" stroke-width="1.5" opacity="0.55"/>
+  <text x="587.0" y="236.0" font-size="17" fill="#cfcac0">Bezinking</text>
+  <text x="587.0" y="255.0" font-size="14" fill="#cfcac0" font-style="italic">a Verlies</text>
+  <path d="M455.0,450.0 L455.0,360.0" fill="none" stroke="#f1d27c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" marker-end="url(#arrowGold)"/>
+  <circle cx="455.0" cy="403.0" r="6" fill="#f1d27c" filter="url(#glow)"/>
+  <circle cx="455.0" cy="403.0" r="11" fill="none" stroke="#f1d27c" stroke-width="1.5" opacity="0.55"/>
+  <text x="470.0" y="374.0" font-size="17" fill="#f1d27c">Ontdooiing</text>
+  <text x="470.0" y="393.0" font-size="14" fill="#cfcac0" font-style="italic">a Winst</text>
+  <path d="M572.0,356.0 L572.0,446.0" fill="none" stroke="#cfcac0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDim)"/>
+  <circle cx="572.0" cy="403.0" r="6" fill="#cfcac0" filter="url(#glow)"/>
+  <circle cx="572.0" cy="403.0" r="11" fill="none" stroke="#cfcac0" stroke-width="1.5" opacity="0.55"/>
+  <text x="587.0" y="374.0" font-size="17" fill="#cfcac0">Verstijving</text>
+  <text x="587.0" y="393.0" font-size="14" fill="#cfcac0" font-style="italic">a Verlies</text>
+  <path d="M682.0,450.0 L682.0,222.0" fill="none" stroke="#f1d27c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" marker-end="url(#arrowGold)"/>
+  <circle cx="682.0" cy="265.0" r="6" fill="#f1d27c" filter="url(#glow)"/>
+  <circle cx="682.0" cy="265.0" r="11" fill="none" stroke="#f1d27c" stroke-width="1.5" opacity="0.55"/>
+  <circle cx="682.0" cy="403.0" r="6" fill="#f1d27c" filter="url(#glow)"/>
+  <circle cx="682.0" cy="403.0" r="11" fill="none" stroke="#f1d27c" stroke-width="1.5" opacity="0.55"/>
+  <text x="697.0" y="330.0" font-size="17" fill="#f1d27c">Herrijzenis</text>
+  <text x="697.0" y="349.0" font-size="14" fill="#cfcac0" font-style="italic">two Winsten</text>
+  <path d="M793.0,218.0 L793.0,446.0" fill="none" stroke="#cfcac0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDim)"/>
+  <circle cx="793.0" cy="265.0" r="6" fill="#cfcac0" filter="url(#glow)"/>
+  <circle cx="793.0" cy="265.0" r="11" fill="none" stroke="#cfcac0" stroke-width="1.5" opacity="0.55"/>
+  <circle cx="793.0" cy="403.0" r="6" fill="#cfcac0" filter="url(#glow)"/>
+  <circle cx="793.0" cy="403.0" r="11" fill="none" stroke="#cfcac0" stroke-width="1.5" opacity="0.55"/>
+  <text x="808.0" y="330.0" font-size="17" fill="#cfcac0">Verkwisting</text>
+  <text x="808.0" y="349.0" font-size="14" fill="#cfcac0" font-style="italic">two Verliezen</text>
+  <text x="500.0" y="588.0" font-size="20" fill="#f1d27c" text-anchor="middle">A Vonk at every line it crosses: up a Winst, down a Verlies.</text>
+  <text x="500.0" y="620.0" font-size="15" fill="#cfcac0" text-anchor="middle">Both lines are Drempels of the Relatie itself. The lower one asks whether its gap still moves, the upper one whether its two Echoes</text>
+  <text x="500.0" y="642.0" font-size="15" fill="#cfcac0" text-anchor="middle">have met. From Dood to Leven, or back, it crosses both, so it takes two. Where the Trouw is an enmity, each turns over.</text>
+  <text x="500.0" y="676.0" font-size="16.5" fill="#d4af37" text-anchor="middle" font-style="italic">From each of the three, both other ways stay open.</text>
+</svg>

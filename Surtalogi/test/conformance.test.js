@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 import { Veld } from "../src/veld.js";
 import { OpeningRefusedError } from "../src/errors.js";
+import { learnTrouw } from "../src/formulas.js";
 import { makeDeclaration } from "../test-support/fixtures.js";
 
 function recorded(declaration) {
@@ -243,7 +244,8 @@ test("supported capabilities name the mechanisms the Wet actually runs", () => {
   const capabilities = Veld.open(makeDeclaration()).read().octaven.General.snapshot.capabilities;
   assert.match(capabilities.start, /newborn/i);
   assert.match(capabilities.reinkarnatie, /Zelf-Rouw/i);
-  assert.match(capabilities.nesting, /unsupported/i);
+  assert.match(capabilities.nesting, /at every level/i);
+  assert.match(capabilities.gevoelen, /unsupported/i);
 });
 
 test("§XIX: an unindexable finite Plaats falls back without hanging", () => {
@@ -314,6 +316,73 @@ test("§VI: each part of a Vonk is booked in the binding that holds its Trouw", 
       assert.ok(["A", "AB", "AC"].includes(part.binding));
     }
   }
+});
+
+test("§VI, The Vonk: a Duo's Zelf term moves its Trouw either way, wherever its sides stand", () => {
+  // One side stands across, the other short and past its reach, so no crossing
+  // joins their bond, while the Duo read as one stands across, near its
+  // Drempel: its Zelf alone crosses, again and again, by the Vervorming of its
+  // looks at itself.
+  const declaration = makeDeclaration();
+  const { waarden } = declaration.octaven[0];
+  waarden.kMed = 0;
+  const [a, b] = declaration.relaties;
+  const duo = declaration.relaties.find((relation) => relation.naam === "AB");
+  declaration.relaties = [a, b, duo];
+  for (const lid of [a, b]) Object.assign(lid.waarden, { ups: 1e-9, thetaA: 1e6 });
+  Object.assign(a.spectra.Band, { eigen: 7, drempel: 0.6, leeg: 2, trouw: 5, zelfEigen: 5, zelfEcho: 7 });
+  Object.assign(b.spectra.Band, { eigen: 0, drempel: 5, leeg: 0, trouw: 5.2, zelfEigen: 0, zelfEcho: 0, joined: false });
+  b.plaats = { x: 10, y: 0 };
+  duo.waarden.ups = 0.6;
+  Object.assign(duo.spectra.Band, { drempel: 3.4, leeg: 4, trouw: 1, zelfEigen: 0, zelfEcho: 3.4, joined: false });
+  const { veld, records } = recorded(declaration);
+  veld.advanceTo(200);
+  let last = null;
+  const steps = { up: 0, back: 0 };
+  let largest = 1;
+  for (const record of records) {
+    if (record.relatie !== "AB") continue;
+    if (record.kind === "vonk") last = record.what;
+    if (record.kind !== "change" || record.what.quantity !== "Trouw") continue;
+    const { before, after } = record.what;
+    assert.equal(last.which, "zelf");
+    assert.ok(Math.abs(after - learnTrouw(before, [last.direction * before], waarden.rho, waarden.yq)) < 1e-9,
+      `a crossing ${last.direction} moved ${before} to ${after}`);
+    steps[last.direction > 0 ? "up" : "back"] += 1;
+    largest = Math.max(largest, after);
+  }
+  assert.ok(steps.up > 3 && steps.back > 3, JSON.stringify(steps));
+  assert.ok(largest <= 1 + waarden.rho + 1e-9, `its Trouw ran up to ${largest}`);
+  assert.equal(veld.read("AB").spectra.Band.joined, false);
+});
+
+test("§I.1: a look a hair away still lies ahead when its Relatie's pace moves", () => {
+  // B stands across; A comes across at the last moment before B looks at
+  // itself, and their bond quickens B: what is left of B's step is less than
+  // the least a moment can move by.
+  const declaration = makeDeclaration();
+  declaration.octaven[0].waarden.kMed = 0;
+  const [a, b] = declaration.relaties;
+  const duo = declaration.relaties.find((relation) => relation.naam === "AB");
+  declaration.relaties = [a, b, duo];
+  for (const lid of [a, b]) {
+    Object.assign(lid.waarden, { ups: 1e-9, thetaA: 1e6 });
+    Object.assign(lid.spectra.Band, { eigen: 1, drempel: 0.6, leeg: 0.7, trouw: 0.3, zelfEigen: 0.3, zelfEcho: 1 });
+  }
+  Object.assign(a.spectra.Band, { eigen: -5, leeg: 2, zelfEigen: 0, zelfEcho: -5, joined: false });
+  duo.spectra.Band.trouw = 3;
+  const { veld, records } = recorded(declaration);
+  const before = veld.read("B").tijd;
+  const look = 1 / before;
+  const bits = new BigUint64Array(new Float64Array([look]).buffer);
+  bits[0] -= 1n;
+  const [moment] = new Float64Array(bits.buffer);
+  assert.ok(moment < look);
+  veld.write({ relatie: "A", spectrum: "Band", value: 1, at: moment });
+  veld.advanceTo(3);
+  assert.ok(records.some((record) => record.kind === "crossing" && record.relatie === "A" && record.moment === moment));
+  assert.ok(veld.read("B").tijd > 2 * before);
+  assert.ok(records.filter((record) => record.kind === "zelf look" && record.relatie === "B").length > 2);
 });
 
 test("§I.1: a crossing replans no look of an unrelated Relatie", () => {

@@ -79,111 +79,140 @@ export function sideAt(motion, moment, level) {
   return motion.target > level ? 1 : 0;
 }
 
-export function weightedCrossingMoment(terms, threshold, pole, moment) {
-  if (terms.length !== 2) {
-    throw new TypeError("A weighted Duo crossing needs exactly two terms.");
+// Where what several motions come to together stands against a level, each by
+// its weight and as it stood its delay before, and how fast that moves.
+function together(terms, moment, level) {
+  let above = 0;
+  let slope = 0;
+  let whole = 0;
+  for (const { weight, motion, delay = 0 } of terms) {
+    const x = eigenValueAt(motion, Math.max(moment - delay, motion.t0));
+    above += weight * (x - level);
+    whole += weight;
+    if (motion.wait === null) slope += weight * (motion.target - x) / motion.T;
   }
-  const totalWeight = terms.reduce((sum, term) => sum + term.weight, 0);
-  const weightedTerms = totalWeight > 0
-    ? terms
-    : terms.map((term) => ({ ...term, weight: 1 }));
-  const weightSum = weightedTerms.reduce(
-    (sum, term) => sum + term.weight,
-    0
-  );
-  const normalized = weightedTerms.map((term) => ({
-    weight: term.weight / weightSum,
-    motion: term.motion
-  }));
-  const direction = pole === 0 ? 1 : -1;
-  const valueAt = (time) => normalized.reduce(
-    (sum, term) =>
-      sum + term.weight * eigenValueAt(term.motion, time),
-    0
-  );
-  const atStart = direction * (valueAt(moment) - threshold);
-  if (atStart > 0) return { moment, met: false };
-  if (atStart === 0) return { moment, met: true };
+  return { above: above / whole, slope: slope / whole };
+}
 
-  const components = normalized.map(({ weight, motion }) => {
-    if (motion.wait !== null) {
-      return {
-        constant: weight * motion.th,
-        amplitude: 0,
-        rate: 0
-      };
-    }
-    const elapsedValue = eigenValueAt(motion, moment);
-    return {
-      constant: weight * motion.target,
-      amplitude: weight * (elapsedValue - motion.target),
-      rate: 1 / motion.T
-    };
-  });
-  const valueAfter = (elapsed) =>
-    components.reduce(
-      (sum, component) =>
-        sum +
-        component.constant +
-        component.amplitude * Math.exp(-component.rate * elapsed),
-      0
-    ) - threshold;
-  const directed = (elapsed) => direction * valueAfter(elapsed);
-  const infinity = components.reduce(
-    (sum, component) => sum + component.constant,
-    0
-  ) - threshold;
+// What several motions come to together at a moment.
+export function valueOf(terms, moment) {
+  return together(terms, moment, 0).above;
+}
 
-  const turningPoints = [];
-  const [a, b] = components;
-  if (a.rate !== b.rate && a.amplitude !== 0 && b.amplitude !== 0) {
-    const ratio = -b.amplitude * b.rate / (a.amplitude * a.rate);
-    if (ratio > 0) {
-      const elapsed = -Math.log(ratio) / (a.rate - b.rate);
-      if (elapsed > 0 && Number.isFinite(elapsed)) turningPoints.push(elapsed);
+const AT_LEVEL = 1e-12;
+
+// Which side of a level they stand on together. At the level itself it is the
+// side they are heading for, and where nothing moves them, the pole given.
+export function sideOf(terms, moment, level, pole) {
+  const { above, slope } = together(terms, moment, level);
+  if (Math.abs(above) > AT_LEVEL * Math.max(1, Math.abs(level))) return above > 0 ? 1 : 0;
+  return Math.abs(slope) > AT_LEVEL ? (slope > 0 ? 1 : 0) : pole;
+}
+
+// Where a sum c + Σ aₖ·e^(−rₖ·τ) that only rises between two moments passes
+// nothing there.
+function passingBetween(rest, rates, parts, left, right) {
+  let at = (left + right) / 2;
+  for (let step = 0; step < 200; step += 1) {
+    let value = rest;
+    let slope = 0;
+    for (let k = 0; k < rates.length; k += 1) {
+      const part = parts[k] * Math.exp(-rates[k] * at);
+      value += part;
+      slope -= rates[k] * part;
     }
+    if (value > 0) right = at;
+    else left = at;
+    const near = at - value / slope;
+    // Every third step halves what is left, however slowly the others close.
+    const next = step % 3 < 2 && near > left && near < right ? near : (left + right) / 2;
+    if (Math.abs(next - at) <= 2 * Number.EPSILON * Math.max(1, at)) return next;
+    at = next;
   }
-  turningPoints.push(Infinity);
+  return at;
+}
 
-  let left = 0;
-  let leftValue = directed(left);
-  for (const rawRight of turningPoints) {
-    let right = rawRight;
-    const rightValue = rawRight === Infinity
-      ? direction * infinity
-      : directed(rawRight);
-    if (rightValue > 0) {
-      if (rawRight === Infinity) {
-        right = Math.max(
-          1 / Math.max(a.rate, b.rate),
-          Number.EPSILON
-        );
-        while (directed(right) <= 0 && right < Number.MAX_VALUE / 2) {
-          right *= 2;
-        }
-        if (!(directed(right) > 0)) return null;
-      }
-      if (leftValue === 0) return { moment: moment + left, met: true };
-      for (let iteration = 0; iteration < 80; iteration += 1) {
-        const middle = (left + right) / 2;
-        const middleValue = directed(middle);
-        if (middleValue > 0) {
-          right = middle;
-        } else {
-          left = middle;
-          leftValue = middleValue;
-        }
-        if (right - left <= Number.EPSILON * Math.max(1, right)) break;
-      }
-      return {
-        moment: moment + (left + right) / 2,
-        met: false
-      };
+// The first moment from `from` on, and before `until`, at which several motions
+// together pass a level, away from the side they stand on, or null where they
+// do not. What they come to is c + Σ aₖ·e^(−rₖ·τ), read here above nothing once
+// it has passed. Over a stretch each part lies between what it is at its two
+// ends, so the sum and its slope do as well: a stretch over which it cannot
+// come above nothing, or only falls, holds no passing; one over which it only
+// rises holds one at most; and any other is halved, the nearer half first.
+export function passingOf(terms, level, side, from, until = Infinity) {
+  if (terms.length === 1) {
+    const [{ motion, delay = 0 }] = terms;
+    const at = passingMoment(motion, level, from - delay);
+    if (at === null || (motion.target > level ? 1 : 0) === side) return null;
+    return at + delay < until ? at + delay : null;
+  }
+  const direction = side === 1 ? -1 : 1;
+  const rates = [];
+  const parts = [];
+  let rest = 0;
+  let above = 0;
+  let below = 0;
+  let slowest = Infinity;
+  for (const { weight, motion, delay = 0 } of terms) {
+    const x = eigenValueAt(motion, Math.max(from - delay, motion.t0));
+    const target = motion.wait === null ? motion.target : x;
+    const part = direction * weight * (x - target);
+    rest += direction * weight * (target - level);
+    if (part === 0) continue;
+    rates.push(1 / motion.T);
+    parts.push(part);
+    slowest = Math.min(slowest, 1 / motion.T);
+    if (part > 0) above += part;
+    else below -= part;
+  }
+  if (!(rest + above > 0) || parts.length === 0) return null;
+  // Past here it stands on one side for good. Where one part alone still
+  // moves it passes exactly there, so the end lies a hair further.
+  const settled = rest < 0 ? Math.log(above / -rest) : rest > 0 ? Math.log(below / rest) : 700;
+  const end = Math.min(until - from, (Math.max(0, settled) + 1e-9) / slowest);
+  const stretches = [end, 0];
+  while (stretches.length > 0) {
+    const left = stretches.pop();
+    const right = stretches.pop();
+    let most = rest;
+    let last = rest;
+    let fastest = 0;
+    let least = 0;
+    for (let k = 0; k < rates.length; k += 1) {
+      const before = parts[k] * Math.exp(-rates[k] * left);
+      const after = parts[k] * Math.exp(-rates[k] * right);
+      last += after;
+      most += Math.max(before, after);
+      fastest -= rates[k] * Math.min(before, after);
+      least -= rates[k] * Math.max(before, after);
     }
-    left = right;
-    leftValue = rightValue;
+    if (!(most > 0) || !(fastest > 0)) continue;
+    const middle = (left + right) / 2;
+    const whole = !(middle > left && middle < right) || right - left <= 4 * Number.EPSILON * Math.max(1, from + right);
+    if (least >= 0 || whole) {
+      if (last > 0) return from + (whole ? right : passingBetween(rest, rates, parts, left, right));
+      continue;
+    }
+    stretches.push(right, middle, middle, left);
   }
   return null;
+}
+
+// The moment a Relatie of Leden crosses: where its Leden's Eigens, read
+// together, reach its Drempel from the side its pole stands on.
+export function weightedCrossingMoment(terms, threshold, pole, moment) {
+  const weighed = terms.some((term) => term.weight > 0)
+    ? terms
+    : terms.map((term) => ({ ...term, weight: 1 }));
+  const direction = pole === 0 ? 1 : -1;
+  const { above, slope } = together(weighed, moment, threshold);
+  if (Math.abs(above) > AT_LEVEL * Math.max(1, Math.abs(threshold))) {
+    if (direction * above > 0) return { moment, met: false };
+  } else if (direction * slope > AT_LEVEL) {
+    return { moment, met: true };
+  }
+  const at = passingOf(weighed, threshold, pole, moment);
+  return at === null ? null : { moment: at, met: false };
 }
 
 export class CompensatedSum {

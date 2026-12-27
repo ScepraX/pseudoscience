@@ -23,7 +23,7 @@
       title: "The Veld in Motion",
       short: "Veld",
       still: "Veld/still.jpg",
-      embed: "Veld/?embed=1&speed=4&warm=40"
+      embed: "Veld/?embed=1&speed=2&warm=40"
     },
     {
       id: "solar",

@@ -3,7 +3,10 @@ import {
   eigenValueAt,
   crossingMoment,
   passingMoment,
+  passingOf,
   sideAt,
+  sideOf,
+  valueOf,
   weightedCrossingMoment,
   positivePart
 } from "./math.js";
@@ -187,7 +190,10 @@ export {
   eigenValueAt,
   crossingMoment,
   passingMoment,
+  passingOf,
   sideAt,
+  sideOf,
+  valueOf,
   weightedCrossingMoment,
   positivePart
 };

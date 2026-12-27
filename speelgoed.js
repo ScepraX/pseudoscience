@@ -80,6 +80,14 @@
   // paragraph is gone is skipped with a console warning, so after a rewrite
   // of the text, check that each `after` still matches (and the diagram too).
   var FIGURES = [
+    { src: "Diagrams/Gewenning%20and%20Diepte.svg",
+      after: "What becomes form is what a look brings beyond what the Gewenning already holds",
+      caption: "The same twelve looks — crowded, four shape the form; spread out, all twelve",
+      alt: "The Gewenning and the Diepte of a Relatie over the same twelve looks. In one stretch the Gewenning climbs past what a look takes in, so only four looks reach the Diepte; with pauses it springs back each time and all twelve do, leaving the Diepte nearly four times as deep" },
+    { src: "Diagrams/Bloei%20and%20Doem.svg",
+      after: "A cascade of divergence crossings running the same links the other way",
+      caption: "Bloei and Doem — built crossing by crossing, gone in one cascade",
+      alt: "Twelve Leden held by one another. On the left each crosses after a wait of its own, and the Energie of their bindings rises as the Warmte of their Medium falls, their sum unmoved; on the right one pull from outside moves the last of them, and the others let go in turn, in a twentieth of the looks it took to build" },
     { src: "Diagrams/Suppression%20Greep.svg",
       after: "the Marge η that holds it, over the strength",
       caption: "L ∝ exp(−η / ‖υ‖) — suppressed, never abolished",
@@ -88,14 +96,26 @@
       after: "The chair is taken",
       caption: "Reactie meets Signaal — four readings of one momentary Relatie",
       alt: "Reactie, the Reiziger's Eigen, against Signaal, the Kruispunt's Eigen, each with its own Drempel: nothing resolves, Doorgang, Doorbraak, and the Weigering as a path that crosses twice and resolves nothing" },
+    { src: "Diagrams/Nesting.svg",
+      after: "seven Leden nested as Trios of Trios of Trios",
+      caption: "Twenty-seven Leden — 351 Duos flat, 39 nested",
+      alt: "Twenty-seven Leden twice: in one ring with a line between every two, 351 Duos; and as Trios of Trios of Trios, 39 Duos in 13 Relaties on three levels, where one Lid reaches a far one only through the Relaties between" },
     { src: "Diagrams/Reciprocation%20Trajectories.svg",
       after: "every trajectory applies to the Zelf as well",
       caption: "Dood (!) · Leven (?) · Zweven (') — the gap of one Relatie over its life",
       alt: "Three panels of the gap between what each side holds of the other: in Dood it stops short of parity, in Leven it runs through parity, in Zweven it keeps moving, never settled and never flipped" },
+    { src: "Diagrams/Marge%20Loop.svg",
+      after: "A Relatie stands past its Drempel when its pull does",
+      caption: "One Drempel, met twice — the crossing back is never where the crossing over was",
+      alt: "A Relatie's Eigen while its pull rises and falls: it crosses towards Naar at its Drempel and back towards Van only once its pull has fallen further by its Zelf's Trouw, the Marge. Beside it, the same loop with the pull moving slower and slower: the loop narrows as Vervorming carries the Relatie over sooner" },
     { src: "Diagrams/Duo%20Landscape.svg",
       after: "so it is the landscape of its Zelf, nested in it",
-      caption: "A Duo's landscape — two modes, a Drempel between, a Marge on each side",
-      alt: "The heights of a Duo's four patterns: Van and Naar are its modes, the Drempel between them is the shallowest pattern on the deepest path, and the Marge out of each differs; beside it, how often each pattern is visited" },
+      caption: "A Duo's landscape — two Kamers, a Drempel between, a Marge on each side",
+      alt: "The heights of a Duo's four patterns: Van and Naar are the floors of its two Kamers, the Drempel between them is the shallowest pattern on the deepest path, and the Marge out of each differs; beside it, how often each pattern is visited" },
+    { src: "Diagrams/Six%20Switches.svg",
+      after: "Where the Trouw it moves is an enmity, each turns over",
+      caption: "The six switches — a Vonk at every line crossed",
+      alt: "Dood, Zweven and Leven as three floors with two Drempels between them: the lower where the gap starts or stops moving, the upper parity, where the two Echoes meet. Going up brings a Winst for each line crossed, going down a Verlies; between Dood and Leven both lines are crossed" },
     { src: "Diagrams/Echo%20and%20Rouw.svg",
       after: "So the Rouw drifts as it looks",
       caption: "Relaties end; Echoes do not",
@@ -676,6 +696,8 @@
     if (!target) { console.warn("Speelgoed: no paragraph for figure " + f.src); return; }
     var fig = el("figure", "diagram-figure",
       '<a class="diagram-link" target="_blank" rel="noopener"></a><figcaption></figcaption>');
+    // its address: Diagrams/Marge%20Loop.svg stands at #fig-marge-loop
+    fig.id = "fig-" + f.src.replace(/^.*\/|\.svg$/g, "").replace(/%20/g, "-").toLowerCase();
     var a = $("a", fig);
     a.href = f.src;
     a.setAttribute("aria-label", "Open " + f.caption);

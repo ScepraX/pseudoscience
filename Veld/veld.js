@@ -9,7 +9,7 @@
   "use strict";
   var Sim = window.VeldSim;
   if (!Sim) return;
-  var Field = Sim.Field, valueAt = Sim.valueAt, duoEps = Sim.duoEps;
+  var Field = Sim.Field, valueAt = Sim.valueAt, held = Sim.held;
 
   var GOLD = "212,175,55", GOLDB = "241,210,124", WHITE = "255,255,255";
   var SERIF = '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif';
@@ -27,11 +27,12 @@
   }
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  // canvas text with a dark halo, so lines and dots never strike it through
-  function halo(g, text, x, y) {
+  // canvas text with a dark halo, so lines and dots never strike it through; one
+  // that fades takes its halo with it
+  function halo(g, text, x, y, a) {
     g.lineJoin = "round";
     g.lineWidth = 3;
-    g.strokeStyle = "rgba(0,0,0,0.85)";
+    g.strokeStyle = rgba("0,0,0", 0.85 * (a === undefined ? 1 : a));
     g.strokeText(text, x, y);
     g.fillText(text, x, y);
   }
@@ -54,8 +55,8 @@
   var ctx = canvas.getContext("2d");
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // ?embed=1 shows the field alone, as a card on the homepage runs it;
-  // ?speed=4 opens it at that speed
+  // ?embed=1 shows the field alone and round, as the crystal ball on the homepage
+  // runs it: no names, and no marks of the panel; ?speed=4 opens it at that speed
   var opening = new URLSearchParams(location.search), embedded = opening.get("embed") === "1";
   if (embedded) document.body.classList.add("embed");
 
@@ -64,8 +65,11 @@
     seed: 1, carry: 0, turn: null, genus: null
   };
   var TURN = 5, GENUS = 3;   // the pause of a turning, and how long its Genus is named, in seconds of the page
+  // after so many seconds of the page in which nothing crosses, forms or ends, it
+  // passes on at this speed, doubled with every second more, up to this one
+  var QUIET = 5, PASS = 64, PASS_MOST = 16384;
   var field = null, cssW = 0, cssH = 0, dpr = 1, L = 400;
-  var parts = [], rings = [], labels = [], logLines = [];
+  var parts = [], rings = [], labels = [], ghosts = [], tags = [], logLines = [];
 
   /* ------------------------------ sizing ------------------------------ */
   function resize() {
@@ -95,18 +99,16 @@
     if (!keepSeed) { state.seed = urlSeed || (field ? state.seed + 1 : 1); urlSeed = 0; }
     if (!keepSeed && !turning) state.carry = 0;
     resize();
-    field = new Field({ seed: state.seed, width: cssW, height: cssH, params: sliderParams(), carry: state.carry });
-    parts.length = 0; rings.length = 0; labels.length = 0;
+    field = new Field({ seed: state.seed, width: cssW, height: cssH, params: sliderParams(), carry: state.carry, round: embedded });
+    parts.length = 0; rings.length = 0; labels.length = 0; ghosts.length = 0;
     if (!turning) logLines.length = 0;
     state.sel = null; state.selNode = null; state.follow = true;
-    state.turn = null; state.genus = turning ? { t: 0 } : null;
+    state.turn = null; state.genus = turning ? { t: 0 } : null; quiet = 0;
     $("seed").textContent = "field " + state.seed;
     pending.textContent = "";
     // ?warm=60 starts the field 60 seconds in; with reduced motion it starts 30 s in
-    var warm = turning ? 0 : Math.min(+(query.get("warm") || (reduce ? 30 : 0)), 1800), opened = field.nodes.length;
-    for (var w = 0; w < warm * 10; w++) { field.advance(0.1); if (w % 10 === 9) field.settle(); }
-    field.settle();
-    field.events = [];
+    warming = turning ? 0 : Math.min(+(query.get("warm") || (reduce ? 30 : 0)), 1800);
+    var opened = field.nodes.length;
     if (turning) addLog("The Genus of a new Veld: its " + field.nodes.length + " Solos begin with the old one's Rouw as their Trouw, " +
       fmt(field.carried, 3) + " shared among them, on top of what each opens with.");
     else addLog("A new field: " + opened + " Solos, each held by its Zelf, none bound yet.");
@@ -115,31 +117,41 @@
   }
 
   /* ------------------------------ effects ----------------------------- */
-  function mid(d) { return { x: (d.a.x + d.b.x) / 2, y: (d.a.y + d.b.y) / 2 }; }
-
   function ring(x, y, r0, r1, life, color, kind) {
     rings.push({ x: x, y: y, r0: r0, r1: r1, life: life, max: life, color: color, kind: kind || "ring" });
     if (rings.length > 80) rings.shift();
   }
 
   function label(text, x, y, color) {
+    if (embedded) {   // within the round glass
+      var dx = x - cssW / 2, dy = y - cssH / 2, far = Math.sqrt(dx * dx + dy * dy) / (0.34 * L);
+      if (far > 1) { x = cssW / 2 + dx / far; y = cssH / 2 + dy / far; }
+    }
     for (var i = 0; i < labels.length; i++) {
       var l = labels[i];
       if (Math.abs(l.x - x) < 70 && Math.abs(l.y - y) < 16) y = l.y - 16;
     }
     labels.push({ text: text, x: x, y: y, life: 2.4, max: 2.4, color: color });
-    if (labels.length > 7) labels.shift();
+    // a small picture holds few words, as the crystal ball's does
+    while (labels.length > Math.max(2, Math.min(7, Math.round(L / 110)))) labels.shift();
   }
 
   // a Winst leaves gold sparks where it binds; a Verlies gives its Energie
-  // to the Medium as Warmte, white motes that drift off and spread
+  // to the Medium as Warmte, white motes that drift off and spread: along the
+  // line of a Duo, round a Solo, and on the outline of a larger Relatie
   function spark(o, gain) {
     var x, y, nx, ny;
+    if (o.kind === "many" && !o.hull) return;
     if (o.kind === "duo") {
       var u = 0.2 + 0.6 * Math.random(), dx = o.b.x - o.a.x, dy = o.b.y - o.a.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
       x = o.a.x + dx * u; y = o.a.y + dy * u;
       var side = Math.random() < 0.5 ? -1 : 1;
       nx = -dy / d * side; ny = dx / d * side;
+    } else if (o.kind === "many") {
+      var k = Math.floor(Math.random() * o.hull.length), p = o.hull[k], q = o.hull[(k + 1) % o.hull.length], f = Math.random();
+      x = p[0] + (q[0] - p[0]) * f; y = p[1] + (q[1] - p[1]) * f;
+      var ox = x - o.x, oy = y - o.y, od = Math.sqrt(ox * ox + oy * oy) || 1;
+      nx = ox / od; ny = oy / od;
     } else {
       var a = Math.random() * 6.283;
       nx = Math.cos(a); ny = Math.sin(a);
@@ -174,31 +186,37 @@
     logDirty = false;
     $("log").innerHTML = logLines.map(function (l) { return "<li>" + l + "</li>"; }).join("");
   }
-  function nm(n) { return "<b>" + esc(n.name) + "</b>"; }
-  function pair(d) { return nm(d.a) + "–" + nm(d.b); }
+  // a Relatie by its Leden, as the Veld names it: A–B, A–B–C, (A–B)–C
+  function named(name) { return esc(name).replace(/·\d+/g, "").replace(/[^–()]+/g, "<b>$&</b>"); }
+  function nm(o) { return named(o.name); }
+  function list(all) { return all.map(nm).join(", "); }
+  // what ends with the one that ended: every Relatie it was a Lid of
+  function withIt(also) {
+    return also.length ? " With it " + (also.length > 1 ? "end " : "ends ") + list(also) + ", whose Leden keep Rouw." : "";
+  }
 
   function consume() {
-    var evs = field.events, i, ev, p, d;
+    var evs = field.events, i, ev, d;
     field.events = [];
     for (i = 0; i < evs.length; i++) {
-      ev = evs[i]; d = ev.duo;
+      ev = evs[i]; d = ev.rel;
       switch (ev.kind) {
         case "vonk":
           var o = ev.owner;
           if (o.state === "gone") break;
           if (ev.which === "zs") break;            // a Zelf's crossing shows as its ring
-          p = o.kind === "duo" ? mid(o) : o;
           if (o.kind === "solo") {
-            ring(p.x, p.y, o.r, o.r + L * 0.05, 1.0, ev.up ? GOLDB : WHITE, ev.up ? "rays" : "jag");
-            label(ev.up ? "Winst" : "Verlies", p.x, p.y - o.R - 8, ev.up ? GOLDB : WHITE);
+            ring(o.x, o.y, o.r, o.r + L * 0.05, 1.0, ev.up ? GOLDB : WHITE, ev.up ? "rays" : "jag");
+            label(ev.up ? "Winst" : "Verlies", o.x, o.y - o.R - 8, ev.up ? GOLDB : WHITE);
             addLog(nm(o) + (ev.up ? " crosses its Drempel towards Naar: a Winst of " : " falls back across its Drempel towards Van: a Verlies of ") + fmt(Math.abs(ev.T), 3) + ".");
           } else {
-            ring(p.x, p.y, 3, L * 0.035, 0.8, ev.up ? GOLDB : WHITE, ev.up ? "rays" : "jag");
-            if (o === state.sel) addLog(pair(o) + (ev.up ? ", read as one, crosses towards Naar." : ", read as one, crosses back towards Van."));
+            if (o.kind === "duo") ring(o.x, o.y, 3, L * 0.035, 0.8, ev.up ? GOLDB : WHITE, ev.up ? "rays" : "jag");
+            if (o === state.sel) addLog(nm(o) + (ev.up ? ", read as one, crosses towards Naar." : ", read as one, crosses back towards Van."));
           }
           break;
         case "hunger":
-          if (ev.owner.kind === "solo" && ev.which === "e") label("hunger", ev.owner.x, ev.owner.y - ev.owner.R - 8, WHITE);
+          // its dotted ring shows it; only the one being read is told
+          if (ev.owner === state.selNode && ev.which === "e") label("hunger", ev.owner.x, ev.owner.y - ev.owner.R - 8, WHITE);
           break;
         case "rest":
           if (ev.owner.kind === "solo" && ev.which === "e" && ev.owner.state === "live") {
@@ -208,62 +226,56 @@
           }
           break;
         case "bound":
-          p = mid(d);
-          label("bound", p.x, p.y - 12, WHITE);
-          addLog(pair(d) + (ev.cause === "scheiding" ? " withdraw their Zin at once" : ": all that holds it could no longer carry it back across") +
+          label("bound", d.x, d.y - 12, WHITE);
+          addLog(nm(d) + (ev.cause === "scheiding" ? " withdraw their Zin at once" : ": all that holds it could no longer carry it back across") +
             ", but the Relaties that meet it from outside cannot give the " + fmt(ev.lack, 3) +
             " it bore away past its Vol. Nothing parts, and it stays bound.");
           break;
         case "relatie":
-          ring(d.a.x, d.a.y, d.a.r, d.a.r + L * 0.03, 0.8, WHITE, "ring");
-          ring(d.b.x, d.b.y, d.b.r, d.b.r + L * 0.03, 0.8, WHITE, "ring");
-          addLog(pair(d) + ": each reads the other's Zin on it, and a Relatie forms" +
-            (ev.T > 0 ? ". Both stand across: Genus joins its first Trouw at once." : ", its first Trouw not yet joined."));
+          if (d.kind === "duo") {
+            ring(d.a.x, d.a.y, d.a.r, d.a.r + L * 0.03, 0.8, WHITE, "ring");
+            ring(d.b.x, d.b.y, d.b.r, d.b.r + L * 0.03, 0.8, WHITE, "ring");
+            addLog(nm(d.a) + " and " + nm(d.b) + ": each reads the other's Zin on it, and a Relatie forms, its first Trouw not yet joined.");
+          } else {
+            d.flash = 1;
+            addLog("And of all their Leden, read as one, a " + countName(d.leden.length) + ": " + nm(d) + ".");
+          }
           // one that formed and ended within the frame is told, not followed
-          if (state.follow && d.state === "live" && d.e && (!state.sel || state.sel.state !== "live")) { state.sel = d; if (!state.selNode) updatePanel(true); }
+          if (state.follow && d.state === "live" && (!state.sel || state.sel.state !== "live")) { state.sel = d; if (!state.selNode) updatePanel(true); }
           break;
         case "end":
           drainSparks(d, true);
-          p = mid(d);
+          [d].concat(ev.also).forEach(ghost);
+          var back = ev.paid > 0 ? " The Relaties that meet it from outside give back the " + fmt(ev.paid, 3) + " it bore away past its Vol." : "";
           if (ev.cause === "scheiding") {
-            label("Scheiding", p.x, p.y - 12, WHITE);
-            addLog(pair(d) + " withdraw their Zin at once: a Scheiding." + (ev.paid > 0
-              ? " The Relaties that meet it from outside give back the " + fmt(ev.paid, 3) + " it bore away past its Vol." : "") +
-              " Both keep the other as Rouw.");
-          } else if (ev.cause === "partner") {
-            var s = ev.departed === d.a ? d.b : d.a;
-            addLog(nm(s) + " keeps the last Echo of " + nm(ev.departed) + ", as Rouw.");
+            label("Scheiding", d.x, d.y - 12, WHITE);
+            addLog(nm(d) + " withdraw their Zin at once: a Scheiding, and both keep the other as Rouw." + back + withIt(ev.also));
           } else {
-            label("Einde", p.x, p.y - 12, WHITE);
-            addLog(pair(d) + ": nothing that holds it could carry it back across any more." + (ev.paid > 0
-              ? " The Relaties that meet it from outside give back the " + fmt(ev.paid, 3) + " it bore away past its Vol, and it ends: an Einde, and both keep Rouw."
-              : " An Einde, and both keep Rouw."));
+            label("Einde", d.x, d.y - 12, WHITE);
+            addLog(nm(d) + ": nothing that holds it could carry it back across any more. An Einde, and its Leden keep Rouw." + back + withIt(ev.also));
           }
-          if (d === state.sel) state.endedAt = field.t;
+          if (d === state.sel || ev.also.indexOf(state.sel) >= 0) state.endedAt = field.t;
           break;
         case "start":
           ev.nodes.forEach(function (c) {
             ring(c.x, c.y, 2, L * 0.09, 1.4, GOLDB, "rays");
             label("Start", c.x, c.y - 16, GOLDB);
           });
-          var born = ev.newborns.map(function (n) { return "<b>" + esc(n) + "</b>"; }).join(", ");
-          var many = ev.newborns.length > 1;
-          if (d || (!ev.parent && ev.parentName.indexOf("–") >= 0)) addLog("Start: " + (d ? pair(d) : "<b>" + esc(ev.parentName) + "</b>") +
-            " hold more than their Vol pole, and " + born +
-            (many ? " are born, each bound to the two of them as one." : " is born, bound to the two of them as one."));
-          else addLog("Start: " + (ev.parent ? nm(ev.parent) : "<b>" + esc(ev.parentName) + "</b>") + " holds more than its Vol pole, and " + born +
-            (many ? " are born, each bound to it alone." : " is born, bound to it alone."));
+          var born = ev.newborns.map(named).join(", "), many = ev.newborns.length > 1, of = ev.parentName.indexOf("–") >= 0;
+          addLog("Start: " + named(ev.parentName) + (of ? " hold more than their Vol pole, and " : " holds more than its Vol pole, and ") + born +
+            (many ? " are born, each bound " : " is born, bound ") + (of ? "to each of them and to all of them as one." : "to it alone."));
           break;
         case "perfectus":
+          ev.also.forEach(ghost);
           ring(ev.node.x, ev.node.y, L * 0.07, 2, 2.2, WHITE, "ring");
           label("Perfectus", ev.node.x, ev.node.y - 16, WHITE);
-          addLog(nm(ev.node) + ": nothing that holds it could carry it across any more. Its Zelf leaves its Zelf-Rouw, resting in Stilte.");
+          addLog(nm(ev.node) + ": nothing that holds it could carry it across any more. Its Zelf leaves its Zelf-Rouw, resting in Stilte." + withIt(ev.also));
+          if (ev.also.indexOf(state.sel) >= 0) state.endedAt = field.t;
           break;
         case "traj":
           if (ev.traj === "?") {
-            p = mid(d);
-            label("Leven ?", p.x, p.y - 12, GOLDB);
-            if (d === state.sel) addLog(pair(d) + ": the gap between their Echoes runs through parity. Leven.");
+            label("Leven ?", d.x, d.y - 12, GOLDB);
+            if (d === state.sel) addLog(nm(d) + ": the gap between their Echoes runs through parity. Leven.");
           }
           break;
         case "moved":
@@ -348,32 +360,16 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = "#000";
     ctx.fillRect(0, 0, cssW, cssH);
-    var g = ctx.createRadialGradient(cssW / 2, cssH * 0.45, 0, cssW / 2, cssH * 0.45, Math.max(cssW, cssH) * 0.7);
-    g.addColorStop(0, rgba(GOLD, 0.03 + 0.04 * clamp(field.warmte / Math.max(1, field.live()), 0, 1.5)));
-    g.addColorStop(1, rgba(GOLD, 0));
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, cssW, cssH);
+    drawMedium();
 
-    // Relaties of three or more bound in Naar that stay whole whichever single Lid wavers
-    var groups = field.groups();
-    ctx.font = "italic 12px " + SERIF;
-    ctx.textAlign = "center";
-    for (i = 0; i < groups.length; i++) {
-      var m = groups[i].members, hull = outline(m, L * 0.03);
-      ctx.setLineDash([3, 5]);
-      ctx.strokeStyle = rgba(GOLD, 0.5);
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      for (k = 0; k < hull.length; k++) { if (k === 0) ctx.moveTo(hull[k][0], hull[k][1]); else ctx.lineTo(hull[k][0], hull[k][1]); }
-      ctx.closePath();
-      ctx.stroke();
-      ctx.setLineDash([]);
-      var top = hull[0];
-      for (k = 1; k < hull.length; k++) if (hull[k][1] < top[1]) top = hull[k];
-      ctx.fillStyle = rgba(GOLD, 0.75);
-      halo(ctx, countName(m.length), clamp(top[0], 30, cssW - 30), Math.max(12, top[1] - 5));
+    // the larger Relaties lie beneath the lines, the widest lowest
+    for (k = 0; k < field.many.length; k++) {
+      n = field.many[k];
+      n.hull = outline(n.solos, L * (0.006 + 0.007 * n.solos.length + 0.006 * (n.level - 1)));
     }
-
+    tags.length = 0;
+    for (k = field.many.length - 1; k >= 0; k--) drawMany(field.many[k], t);
+    drawGhosts();
     for (k = 0; k < field.duos.length; k++) drawDuo(field.duos[k], t);
 
     // looks at a Vreemdeling: a Vermenigvuldiging at a Kruispunt, gone as it closes
@@ -384,22 +380,24 @@
       ctx.setLineDash([1, 5]);
       ctx.strokeStyle = rgba(WHITE, 0.22 * (1 - age / 0.35));
       ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(lk.from.x, lk.from.y); ctx.lineTo(lk.to.x, lk.to.y); ctx.stroke();
+      var seen = span(lk.from, lk.to);
+      ctx.beginPath(); ctx.moveTo(seen[0], seen[1]); ctx.lineTo(seen[2], seen[3]); ctx.stroke();
       ctx.setLineDash([]);
     }
 
-    // Zin: Trek aimed at one other
-    for (i = 0; i < field.nodes.length; i++) {
-      n = field.nodes[i];
+    // Zin: Trek aimed at one other, a Relatie's own from its middle
+    var aims = field.nodes.concat(field.wholes);
+    for (i = 0; i < aims.length; i++) {
+      n = aims[i];
       if (!n.aim || n.state !== "live" || n.aim.state !== "live") continue;
-      var T = n.aim, dx = T.x - n.x, dy = T.y - n.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
-      var ux = dx / d, uy = dy / d, x1 = T.x - ux * (T.R + 3), y1 = T.y - uy * (T.R + 3);
-      if (d < n.R + T.R + 6) continue;
+      var T = n.aim, way = span(n, T, 3), dx = way[2] - way[0], dy = way[3] - way[1], d = Math.sqrt(dx * dx + dy * dy) || 1;
+      var ux = dx / d, uy = dy / d, x1 = way[2], y1 = way[3];
+      if (d < 6) continue;
       if (!field.duoOf(n, T)) {
         ctx.setLineDash([1.5, 4]);
-        ctx.strokeStyle = rgba(GOLD, 0.6);
+        ctx.strokeStyle = rgba(GOLD, n.kind === "solo" ? 0.55 : 0.4);
         ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.moveTo(n.x + ux * n.R, n.y + uy * n.R); ctx.lineTo(x1, y1); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(way[0], way[1]); ctx.lineTo(x1, y1); ctx.stroke();
         ctx.setLineDash([]);
       }
       ctx.fillStyle = rgba(GOLD, 0.8);
@@ -455,7 +453,7 @@
     for (i = 0; i < labels.length; i++) {
       var lb = labels[i], lf = lb.life / lb.max;
       ctx.fillStyle = rgba(lb.color, Math.min(1, lf * 2.2) * 0.95);
-      halo(ctx, lb.text, clamp(lb.x, 40, cssW - 40), clamp(lb.y - (1 - lf) * 14, 14, cssH - 6));
+      halo(ctx, lb.text, clamp(lb.x, 40, cssW - 40), clamp(lb.y - (1 - lf) * 14, 14, cssH - 6), Math.min(1, lf * 2.2));
     }
 
     // the Veld's turning: Stilte, a pause, and the Genus of a new Veld
@@ -473,11 +471,164 @@
     }
   }
 
+  // the Medium: each stretch glows with the Warmte it holds, and the sun that
+  // fills them crosses above the field by day, as bright as what it gives
+  function drawMedium() {
+    var all = field.stretches(), f = field.frame(), k, g, x, y, r;
+    for (k = 0; k < all.length; k++) {
+      x = f.ox + f.s * all[k].x; y = f.oy + f.s * all[k].y; r = f.s * all[k].size * 1.05;
+      g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, rgba(GOLD, 0.15 * (1 - Math.exp(-all[k].warmte / 2.5))));
+      g.addColorStop(1, rgba(GOLD, 0));
+      ctx.fillStyle = g;
+      ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+    }
+    var sun = field.sunlight();
+    if (!(sun.light > 0)) return;
+    var high = Math.sin(Math.PI * sun.at), size = L * (0.006 + 0.045 * Math.sqrt(field.P.sun));
+    x = cssW * (0.03 + 0.94 * sun.at); y = cssH * (0.16 - 0.12 * high); r = Math.max(cssW, cssH) * 0.62;
+    // in the round glass it follows the rim
+    if (embedded) { x = cssW * (0.5 - 0.39 * Math.cos(Math.PI * sun.at)); y = cssH * (0.5 - 0.39 * Math.sin(Math.PI * sun.at)); }
+    g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, rgba(GOLDB, 0.2 * sun.light));
+    g.addColorStop(0.25, rgba(GOLD, 0.07 * sun.light));
+    g.addColorStop(1, rgba(GOLD, 0));
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, cssW, cssH);
+    g = ctx.createRadialGradient(x, y, 0, x, y, size * 2.4);
+    g.addColorStop(0, rgba("255,244,205", 0.95 * Math.min(1, 0.25 + sun.light)));
+    g.addColorStop(0.4, rgba(GOLDB, 0.75 * Math.min(1, 0.2 + sun.light)));
+    g.addColorStop(1, rgba(GOLD, 0));
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, size * 2.4, 0, 6.283); ctx.fill();
+  }
+
+  // a soft line round an outline, through the middles of its sides, drawn as
+  // much wider than it stands as asked
+  function trace(h, x, y, wider) {
+    var n = h.length, k, p, q;
+    function at(v) { return [x + (v[0] - x) * wider, y + (v[1] - y) * wider]; }
+    ctx.beginPath();
+    for (k = 0; k < n; k++) {
+      p = at(h[k]); q = at(h[(k + 1) % n]);
+      if (k === 0) { var z = at(h[n - 1]); ctx.moveTo((z[0] + p[0]) / 2, (z[1] + p[1]) / 2); }
+      ctx.quadraticCurveTo(p[0], p[1], (p[0] + q[0]) / 2, (p[1] + q[1]) / 2);
+    }
+    ctx.closePath();
+  }
+
+  // where a line from elsewhere meets one: a Solo at its rim, a Duo at the
+  // middle of its line, a larger Relatie at its outline
+  function rim(o, fx, fy, room) {
+    var dx = fx - o.x, dy = fy - o.y, d = Math.sqrt(dx * dx + dy * dy) || 1, k;
+    if (o.kind === "solo") return [o.x + dx / d * (room ? o.R + room : o.r), o.y + dy / d * (room ? o.R + room : o.r)];
+    if (o.kind === "many" && o.hull) {
+      var far = null, h = o.hull;
+      for (k = 0; k < h.length; k++) {
+        var p = h[k], q = h[(k + 1) % h.length], ex = q[0] - p[0], ey = q[1] - p[1], den = dx * ey - dy * ex;
+        if (Math.abs(den) < 1e-9) continue;
+        var u = ((p[0] - o.x) * ey - (p[1] - o.y) * ex) / den, v = ((p[0] - o.x) * dy - (p[1] - o.y) * dx) / den;
+        if (u > 0 && u < 1 && v >= 0 && v <= 1 && (far === null || u > far)) far = u;
+      }
+      if (far !== null) return [o.x + dx * far + dx / d * (room || 0), o.y + dy * far + dy / d * (room || 0)];
+    }
+    return [o.x + dx / d * (room || 0), o.y + dy / d * (room || 0)];
+  }
+  // the stretch between two, from rim to rim; from middle to middle where
+  // their outlines run through each other
+  function span(a, c, room) {
+    var p = rim(a, c.x, c.y, 0), q = rim(c, a.x, a.y, room);
+    if ((q[0] - p[0]) * (c.x - a.x) + (q[1] - p[1]) * (c.y - a.y) > 0) return [p[0], p[1], q[0], q[1]];
+    if (a.kind === "many") p = [a.x, a.y];
+    if (c.kind === "many") q = [c.x, c.y];
+    return [p[0], p[1], q[0], q[1]];
+  }
+
+  // A Relatie of three Leden and more, read as one: an outline round every Solo
+  // within it, gold in Naar and as strong as its Trouw, white at Van, whole
+  // where its Zelf holds it and dotted where it does not. It lights at each look
+  // its Zelf takes at itself, and a Vonk of its own runs out from it. Within it
+  // lies a glow, so that one within another shows brighter
+  function drawMany(d, t) {
+    var naar = d.e.n === 1, sel = d === state.sel && !embedded, w = clamp(Math.abs(d.trouw) / 0.5, 0, 1);
+    var here = clamp((t - d.born) / 0.8, 0, 1), come = 1 - Math.pow(1 - here, 3), beat = d.zPulse || 0;
+    trace(d.hull, d.x, d.y, 0.7 + 0.3 * come);
+    ctx.fillStyle = naar ? rgba(GOLD, (0.045 + 0.05 * d.flash + 0.018 * beat) * come) : rgba(WHITE, 0.014 * come);
+    ctx.fill();
+    if (!d.zs.n) ctx.setLineDash([2, 5]);
+    ctx.strokeStyle = sel ? rgba(GOLDB, 0.95 * come)
+      : rgba(naar ? GOLD : WHITE, ((naar ? 0.3 + 0.35 * w : 0.14 + 0.2 * w) + 0.3 * d.flash + 0.14 * beat) * come);
+    ctx.lineWidth = sel ? 1.8 : 1 + 0.5 * beat;
+    ctx.stroke();
+    ctx.setLineDash([]);
+    if (d.flash > 0 && here === 1) {
+      trace(d.hull, d.x, d.y, 1 + 0.1 * (1 - d.flash));
+      ctx.strokeStyle = rgba(naar ? GOLDB : WHITE, 0.6 * d.flash);
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+    name(d, naar, sel, come);
+  }
+
+  // the count of a larger Relatie, at the side of its outline where no other
+  // name stands; a small picture names the outermost alone
+  function name(d, naar, sel, come) {
+    var h = d.hull, k, i, at, free = null, text = countName(d.leden.length);
+    if (embedded || L < 340 && !sel && d.within.some(function (o) { return o.kind === "many"; })) return;
+    var top = h[0], low = h[0], left = h[0], right = h[0];
+    for (k = 1; k < h.length; k++) {
+      if (h[k][1] < top[1]) top = h[k];
+      if (h[k][1] > low[1]) low = h[k];
+      if (h[k][0] < left[0]) left = h[k];
+      if (h[k][0] > right[0]) right = h[k];
+    }
+    var sides = [[top[0], top[1] - 6, "center"], [low[0], low[1] + 15, "center"], [right[0] + 7, right[1] + 4, "left"], [left[0] - 7, left[1] + 4, "right"]];
+    for (k = 0; k < 4 && !free; k++) {
+      at = sides[k];
+      if (at[0] < 34 || at[0] > cssW - 34 || at[1] < 12 || at[1] > cssH - 6) continue;
+      for (i = 0; i < tags.length && at; i++) if (Math.abs(tags[i][0] - at[0]) < 54 && Math.abs(tags[i][1] - at[1]) < 15) at = null;
+      free = at;
+    }
+    if (!free) return;
+    tags.push(free);
+    ctx.font = "italic 12px " + SERIF;
+    ctx.textAlign = free[2];
+    ctx.fillStyle = rgba(naar ? GOLD : WHITE, (sel ? 0.95 : naar ? 0.7 : 0.4) * come);
+    halo(ctx, text, free[0], free[1], come);
+  }
+
+  // what has ended leaves the field: a line lets go in its middle and draws
+  // back to both its ends, an outline opens outwards and is gone
+  function ghost(d) {
+    if (d.kind === "duo" ? !d.ends : !d.hull) return;
+    ghosts.push({ duo: d.kind === "duo", ends: d.ends, hull: d.hull, x: d.x, y: d.y, naar: d.e.n === 1, life: 1, max: 1 });
+    if (ghosts.length > 40) ghosts.shift();
+  }
+  function drawGhosts() {
+    for (var i = 0; i < ghosts.length; i++) {
+      var g = ghosts[i], f = g.life / g.max;
+      ctx.strokeStyle = rgba(g.naar ? GOLD : WHITE, 0.55 * f * f);
+      ctx.lineWidth = 1.2;
+      if (g.duo) {
+        var e = g.ends, half = 0.5 * f;
+        ctx.beginPath();
+        ctx.moveTo(e[0], e[1]); ctx.lineTo(e[0] + (e[2] - e[0]) * half, e[1] + (e[3] - e[1]) * half);
+        ctx.moveTo(e[2], e[3]); ctx.lineTo(e[2] + (e[0] - e[2]) * half, e[3] + (e[1] - e[3]) * half);
+        ctx.stroke();
+      } else {
+        trace(g.hull, g.x, g.y, 1 + 0.14 * (1 - f));
+        ctx.setLineDash([2, 3 + 9 * (1 - f)]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+  }
+
   function drawDuo(d, t) {
-    var a = d.a, c = d.b, dx = c.x - a.x, dy = c.y - a.y, dist = Math.sqrt(dx * dx + dy * dy) || 1;
-    var ux = dx / dist, uy = dy / dist, nx = -uy, ny = ux;
-    var x0 = a.x + ux * a.r, y0 = a.y + uy * a.r, x1 = c.x - ux * c.r, y1 = c.y - uy * c.r;
-    var naar = d.e.n === 1, sel = d === state.sel, w = clamp(Math.abs(d.y) / 0.5, 0, 1), neg = d.y < 0;
+    var a = d.a, c = d.b, ends = d.ends = span(a, c), x0 = ends[0], y0 = ends[1], x1 = ends[2], y1 = ends[3];
+    var dx = x1 - x0, dy = y1 - y0, dist = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / dist, uy = dy / dist, nx = -uy, ny = ux;
+    var come = clamp((t - d.born) / 0.6, 0, 1);
+    var naar = d.e.n === 1, sel = d === state.sel && !embedded, w = clamp(Math.abs(d.trouw) / 0.5, 0, 1), neg = d.trouw < 0;
     if (sel) {
       ctx.strokeStyle = rgba(GOLDB, 0.95);
       ctx.lineWidth = 1.5;
@@ -496,7 +647,7 @@
     // as wide as its Trouw; its two Leden both across, holding its Trouw
     // between them: a thin gold line; otherwise white and dashed, as faint as
     // its Trouw is worn
-    var held = d.a.e.n && d.b.e.n;
+    var both = d.a.e.n && d.b.e.n;
     if (d.bound) {
       ctx.strokeStyle = rgba(WHITE, 0.5 + 0.3 * d.flash);
       ctx.lineWidth = 1;
@@ -508,7 +659,7 @@
     } else if (naar) {
       ctx.strokeStyle = rgba(neg ? WHITE : GOLD, 0.4 + 0.5 * w + 0.3 * d.flash);
       ctx.lineWidth = 1 + 3.2 * w;
-    } else if (held && !neg) {
+    } else if (both && !neg) {
       ctx.strokeStyle = rgba(GOLD, 0.25 + 0.4 * w + 0.3 * d.flash);
       ctx.lineWidth = 1;
     } else {
@@ -516,8 +667,21 @@
       ctx.strokeStyle = rgba(WHITE, 0.08 + 0.45 * w + 0.3 * d.flash);
       ctx.lineWidth = 1;
     }
-    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    ctx.beginPath();
+    if (come < 1) {
+      // it forms from both sides, and meets in its middle
+      ctx.moveTo(x0, y0); ctx.lineTo(x0 + dx * come / 2, y0 + dy * come / 2);
+      ctx.moveTo(x1, y1); ctx.lineTo(x1 - dx * come / 2, y1 - dy * come / 2);
+    } else { ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); }
+    ctx.stroke();
     ctx.setLineDash([]);
+    // a Lid that is a Duo itself is held at the middle of its line, and a larger
+    // one at its middle where the line begins within its outline
+    ctx.fillStyle = rgba(naar || both ? GOLD : WHITE, 0.75);
+    [[a, x0, y0], [c, x1, y1]].forEach(function (end) {
+      if (end[0].kind === "solo" || Math.abs(end[0].x - end[1]) + Math.abs(end[0].y - end[2]) > 1) return;
+      ctx.beginPath(); ctx.arc(end[1], end[2], 2.4, 0, 6.283); ctx.fill();
+    });
 
     // signals crossing the Medium, one lane each way, a Vertraging late: gold
     // where the sender stood past its Drempel when it left, white where it did not
@@ -604,8 +768,8 @@
     // its Zelf: an inner ring, whole where it holds the Solo across, broken
     // where it does not, off centre by the self-gap
     var off = clamp((n.eS - x) * r * 0.8, -r * 0.45, r * 0.45), dark = n.vol > 0.18;
-    var held = 0.12 + 0.88 * clamp(Math.abs(n.yS) / 0.3, 0, 1);   // fainter as its Trouw wears
-    ctx.strokeStyle = rgba(dark ? "0,0,0" : WHITE, (n.zs.n ? 0.75 : 0.4) * held * fade);
+    var strong = 0.12 + 0.88 * clamp(Math.abs(n.trouw) / 0.3, 0, 1);   // fainter as its Trouw wears
+    ctx.strokeStyle = rgba(dark ? "0,0,0" : WHITE, (n.zs.n ? 0.75 : 0.4) * strong * fade);
     ctx.lineWidth = 1;
     if (!n.zs.n) ctx.setLineDash([1.5, 2]);
     ctx.beginPath(); ctx.arc(n.x, n.y - off, r * 0.42, 0, 6.283); ctx.stroke();
@@ -637,12 +801,13 @@
       ctx.lineWidth = 1;
       ctx.beginPath(); ctx.arc(n.x, n.y, n.R + 4, 0, 6.283); ctx.stroke();
     }
+    if (embedded) return;
     ctx.font = "11px " + SERIF;
     ctx.textAlign = "center";
     ctx.fillStyle = rgba(WHITE, (sel ? 0.95 : 0.6) * fade);
     var ly = n.y + n.R + 12;
     if (ly > cssH - 4) ly = n.y - n.R - 5;
-    halo(ctx, n.name + (n.rouw.length > 36 ? " · " + n.rouw.length : ""), n.x, ly);
+    halo(ctx, n.name + (n.rouw.length > 36 ? " · " + n.rouw.length : ""), n.x, ly, fade);
   }
 
   function stepEffects(dt) {
@@ -657,6 +822,7 @@
     }
     for (i = rings.length - 1; i >= 0; i--) { rings[i].life -= dt; if (rings[i].life <= 0) rings.splice(i, 1); }
     for (i = labels.length - 1; i >= 0; i--) { labels[i].life -= dt; if (labels[i].life <= 0) labels.splice(i, 1); }
+    for (i = ghosts.length - 1; i >= 0; i--) { ghosts[i].life -= dt; if (ghosts[i].life <= 0) ghosts.splice(i, 1); }
   }
 
   /* ------------------------------ panel ------------------------------- */
@@ -674,48 +840,54 @@
     return m;
   }
 
-  // each Lid's Eigen against its Drempel, where the other reads it, and
-  // the Duo's own Eigen against its own Drempel
+  // each Lid's Eigen against its Drempel, and the Relatie's own against its
+  // own; of a Duo, where the Partner reads each, of a larger one, where its
+  // Leden read the whole
   function drawSpectrum(d) {
+    var rows = d.leden.length + 1, two = rows === 3, c = $("c-spectrum");
+    if (c) c.style.height = (two ? 96 : 34 + 24 * (rows - 1)) + "px";
     var m = miniCanvas("c-spectrum");
     if (!m) return;
-    var g = m.ctx, w = m.w, h = m.h, t = field.t, padL = 30, padR = 10;
-    var xa = valueAt(d.a.e, t), xb = valueAt(d.b.e, t), xk = valueAt(d.e, t);
-    var hi = Math.max(1.6, xa, xb, xk, d.E.ab, d.E.ba, d.a.th, d.b.th) * 1.08, lo = Math.min(0, xa, xb, xk, d.E.ab, d.E.ba);
-    var X = function (v) { return padL + (clamp(v, lo, hi) - lo) / (hi - lo) * (w - padL - padR); };
+    var g = m.ctx, w = m.w, h = m.h, t = field.t, padR = 10, i, all = d.leden.concat([d]);
+    var at = all.map(function (o) { return valueAt(o.e, t); });
+    var echo = d.leden.map(function (lid) { return d.sides[lid.name].echo; });
+    var hi = Math.max.apply(null, at.concat(echo, all.map(function (o) { return o.th; }), 1.6)) * 1.08;
+    var lo = Math.min.apply(null, at.concat(echo, 0));
     g.font = "11px " + SERIF;
+    function short(o) { return o === d ? countName(d.leden.length) : o.kind === "solo" ? o.name : countName(o.leden.length) + " " + o.solos[0].name + "…"; }
+    var names = all.map(short), padL = 8 + Math.max(22, Math.max.apply(null, names.map(function (n) { return g.measureText(n).width; })));
+    var X = function (v) { return padL + (clamp(v, lo, hi) - lo) / (hi - lo) * (w - padL - padR); };
     g.strokeStyle = rgba(WHITE, 0.25);
     g.lineWidth = 1;
     g.beginPath(); g.moveTo(padL, h - 14); g.lineTo(w - padR, h - 14); g.stroke();
     g.fillStyle = rgba(WHITE, 0.55);
     g.textAlign = "left"; g.fillText("Van <", padL - 2, h - 2);
     g.textAlign = "right"; g.fillText("> Naar", w - padR, h - 2);
-    var rows = [[d.a.name, xa, d.a.th, d.E.ba, d.a.e.target], [d.b.name, xb, d.b.th, d.E.ab, d.b.e.target], ["Duo", xk, d.th, null, d.e.target]];
-    for (var i = 0; i < 3; i++) {
-      var R = rows[i], y = 12 + i * (h - 34) / 2;
+    for (i = 0; i < rows; i++) {
+      var o = all[i], y = 12 + i * (h - 34) / (rows - 1), x = at[i];
+      // where it is read: by its Partner, or, the whole, by each of its Leden
+      var read = two ? (i < 2 ? [echo[1 - i]] : []) : i === rows - 1 ? echo : [];
       g.textAlign = "left";
       g.fillStyle = rgba(WHITE, 0.8);
-      g.fillText(R[0], 2, y + 4);
+      g.fillText(names[i], 2, y + 4);
       // its Drempel
       g.strokeStyle = rgba(WHITE, 0.6);
-      g.beginPath(); g.moveTo(X(R[2]), y - 7); g.lineTo(X(R[2]), y + 7); g.stroke();
+      g.beginPath(); g.moveTo(X(o.th), y - 7); g.lineTo(X(o.th), y + 7); g.stroke();
       // the Binding it reads, where its Eigen is heading
       g.fillStyle = rgba(GOLD, 0.55);
-      g.beginPath(); g.moveTo(X(R[4]), y - 9); g.lineTo(X(R[4]) - 3.5, y - 14); g.lineTo(X(R[4]) + 3.5, y - 14); g.closePath(); g.fill();
-      if (R[3] !== null) {
+      g.beginPath(); g.moveTo(X(o.e.target), y - 9); g.lineTo(X(o.e.target) - 3.5, y - 14); g.lineTo(X(o.e.target) + 3.5, y - 14); g.closePath(); g.fill();
+      if (two && read.length) {
         g.strokeStyle = rgba(WHITE, 0.35);
         g.setLineDash([2, 3]);
-        g.beginPath(); g.moveTo(X(R[1]), y); g.lineTo(X(R[3]), y); g.stroke();
+        g.beginPath(); g.moveTo(X(x), y); g.lineTo(X(read[0]), y); g.stroke();
         g.setLineDash([]);
       }
-      g.fillStyle = rgba(R[1] > R[2] ? GOLD : WHITE, 1);
-      g.beginPath(); g.arc(X(R[1]), y, 4.5, 0, 6.283); g.fill();
-      if (R[3] !== null) {
-        g.strokeStyle = rgba(WHITE, 0.95);
-        g.lineWidth = 1.4;
-        g.beginPath(); g.arc(X(R[3]), y, 4.5, 0, 6.283); g.stroke();
-        g.lineWidth = 1;
-      }
+      g.fillStyle = rgba(x > o.th ? GOLD : WHITE, 1);
+      g.beginPath(); g.arc(X(x), y, 4.5, 0, 6.283); g.fill();
+      g.strokeStyle = rgba(WHITE, two ? 0.95 : 0.6);
+      g.lineWidth = two ? 1.4 : 1;
+      read.forEach(function (v) { g.beginPath(); g.arc(X(v), y, two ? 4.5 : 3, 0, 6.283); g.stroke(); });
+      g.lineWidth = 1;
     }
   }
 
@@ -723,20 +895,29 @@
   // height V̄, everything else held as it stands. Lower runs deeper.
   function landscape(d) {
     function h(n) {
-      var v = n.S + 0.5 * n.yS - n.th;
-      for (var i = 0; i < n.duos.length; i++) {
-        var o = n.duos[i];
-        if (o !== d) v += o.y * field.partner(o, n).e.n;
-      }
-      return v;
+      return n.within.reduce(function (v, o) {
+        return o === d || o.kind !== "duo" ? v : v + o.trouw * field.partner(o, n).e.n;
+      }, n.S + 0.5 * n.trouw - n.th);
     }
     var ha = h(d.a), hb = h(d.b);
-    return { "00": 0, "10": -ha, "01": -hb, "11": -ha - hb - d.y };
+    return { "00": 0, "10": -ha, "01": -hb, "11": -ha - hb - d.trouw };
   }
+  // Its Kamers: a pattern that runs deeper than each one crossing from it is where
+  // its Leden come to rest, and every pattern that falls back to it belongs to it;
+  // and those the pattern they stand in now can fall back to
+  var ONE_AWAY = { "00": ["10", "01"], "10": ["00", "11"], "01": ["00", "11"], "11": ["10", "01"] };
+  function kamers(d, V) {
+    function falls(k) {
+      var lower = ONE_AWAY[k].filter(function (o) { return V[o] < V[k]; });
+      return lower.length ? lower.reduce(function (all, o) { return all.concat(falls(o).filter(function (f) { return all.indexOf(f) < 0; })); }, []) : [k];
+    }
+    return { floors: Object.keys(V).filter(function (k) { return falls(k)[0] === k; }), here: falls(String(d.a.e.n) + String(d.b.e.n)) };
+  }
+  function patternName(d, k) { return k === "00" ? "both Van" : k === "11" ? "both across" : (k === "10" ? d.a : d.b).name + " across"; }
   function drawLandscape(d) {
     var m = miniCanvas("c-land");
     if (!m) return;
-    var g = m.ctx, w = m.w, h = m.h, V = landscape(d), keys = ["00", "10", "01", "11"];
+    var g = m.ctx, w = m.w, h = m.h, V = landscape(d), keys = ["00", "10", "01", "11"], floors = kamers(d, V).floors;
     var vs = keys.map(function (k) { return V[k]; }), lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs);
     if (hi - lo < 0.2) { var c0 = (hi + lo) / 2; lo = c0 - 0.1; hi = c0 + 0.1; }
     // deeper patterns are drawn lower
@@ -749,30 +930,36 @@
       var A = pos(p[0]), B = pos(p[1]);
       g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.stroke();
     });
-    var cur = String(d.a.e.n) + String(d.b.e.n), names = { "00": "both Van", "10": d.a.name + " across", "01": d.b.name + " across", "11": "both across" };
+    var cur = String(d.a.e.n) + String(d.b.e.n);
     g.font = "11px " + SERIF;
     g.textAlign = "center";
     keys.forEach(function (k) {
       var p = pos(k);
       g.strokeStyle = rgba(k === "11" ? GOLD : WHITE, 0.9);
       g.lineWidth = 2;
-      g.beginPath(); g.moveTo(p[0] - 16, p[1]); g.lineTo(p[0] + 16, p[1]); g.stroke();
+      g.beginPath();
+      // the floor of a Kamer, between its walls
+      if (floors.indexOf(k) >= 0) { g.moveTo(p[0] - 16, p[1] - 9); g.lineTo(p[0] - 16, p[1]); g.lineTo(p[0] + 16, p[1]); g.lineTo(p[0] + 16, p[1] - 9); }
+      else { g.moveTo(p[0] - 16, p[1]); g.lineTo(p[0] + 16, p[1]); }
+      g.stroke();
       g.lineWidth = 1;
       g.fillStyle = rgba(WHITE, 0.6);
-      g.fillText(names[k], p[0], Math.min(h - 3, p[1] + 14));
+      g.fillText(patternName(d, k), p[0], Math.min(h - 3, p[1] + 14));
     });
     var pc = pos(cur);
     g.fillStyle = rgba(GOLDB, 1);
     g.beginPath(); g.arc(pc[0], pc[1] - 5, 4.5, 0, 6.283); g.fill();
   }
 
-  // the last 30 seconds: the Duo's Eigen against its Drempel, and the gap
+  // the last 30 seconds: its Eigen against its Drempel, and of a Duo the gap
   // between its two Echoes against parity
   function drawTrace(d) {
+    var two = d.kind === "duo", c = $("c-trace");
+    if (c) c.style.height = (two ? 120 : 64) + "px";
     var m = miniCanvas("c-trace");
     if (!m) return;
     var g = m.ctx, w = m.w, h = m.h, N = 300, cnt = d.xh.length, i;
-    var top = { y0: 16, y1: h / 2 - 4 }, bot = { y0: h / 2 + 16, y1: h - 4 };
+    var top = { y0: 16, y1: two ? h / 2 - 4 : h - 4 }, bot = { y0: h / 2 + 16, y1: h - 4 };
     var hi = d.th * 1.6, lo = 0;
     for (i = 0; i < cnt; i++) { hi = Math.max(hi, d.xh[i], d.uh[i]); lo = Math.min(lo, d.xh[i], d.uh[i]); }
     var gmax = 0.3;
@@ -783,7 +970,7 @@
     g.strokeStyle = rgba(WHITE, 0.35);
     g.setLineDash([3, 4]);
     g.beginPath(); g.moveTo(4, Yx(d.th)); g.lineTo(w - 4, Yx(d.th)); g.stroke();
-    g.beginPath(); g.moveTo(4, Yg(0)); g.lineTo(w - 4, Yg(0)); g.stroke();
+    if (two) { g.beginPath(); g.moveTo(4, Yg(0)); g.lineTo(w - 4, Yg(0)); g.stroke(); }
     g.setLineDash([]);
     function line(arr, Y, color, dash) {
       g.strokeStyle = color;
@@ -797,22 +984,22 @@
     }
     line(d.uh, Yx, rgba(GOLD, 0.5), true);
     line(d.xh, Yx, rgba(GOLD, 1));
-    line(d.gap, Yg, rgba(WHITE, 0.85));
+    if (two) line(d.gap, Yg, rgba(WHITE, 0.85));
     g.font = "11px " + SERIF;
     g.textAlign = "left";
     g.fillStyle = rgba(WHITE, 0.6);
     g.fillText("its Eigen, and the Binding it reads, against θ", 6, 11);
-    g.fillText("ΔE, the gap between its Echoes, against parity", 6, h / 2 + 11);
+    if (two) g.fillText("ΔE, the gap between its Echoes, against parity", 6, h / 2 + 11);
   }
 
   function row(k, v, cls) { return "<tr" + (cls ? ' class="' + cls + '"' : "") + "><th>" + k + "</th><td>" + v + "</td></tr>"; }
 
   var panelT = 0, cache = { nodeRs: null, nodeId: null };
 
-  // one button per Relatie: add new ones, drop ended ones, update text in place
+  // one button per Relatie, Solo or not: add new ones, drop ended ones, update text in place
   function syncChips(box, items, empty) {
     var have = {}, i, el, keep = {}, id;
-    Array.prototype.forEach.call(box.querySelectorAll("[data-duo]"), function (b) { have[b.getAttribute("data-duo")] = b; });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-view]"), function (b) { have[b.getAttribute("data-view")] = b; });
     for (i = 0; i < items.length; i++) {
       id = String(items[i].id);
       keep[id] = 1;
@@ -820,7 +1007,7 @@
       if (!el) {
         el = document.createElement("button");
         el.className = "chip";
-        el.setAttribute("data-duo", id);
+        el.setAttribute("data-view", id);
         box.appendChild(el);
       }
       if (el.textContent !== items[i].text) el.textContent = items[i].text;
@@ -840,8 +1027,8 @@
     // follow the field: when the watched Relatie is gone, pick a living one
     if (state.follow && (!state.sel || (state.sel.state !== "live" && field.t - state.endedAt > 5))) {
       var best = null, bs = -Infinity;
-      for (i = 0; i < field.duos.length; i++) {
-        var dd = field.duos[i], sc = 2 * dd.e.n + dd.y - (field.t - dd.born) / 600;
+      for (i = 0; i < field.wholes.length; i++) {
+        var dd = field.wholes[i], sc = 2 * dd.e.n + dd.trouw - (field.t - dd.born) / 600;
         if (sc > bs) { bs = sc; best = dd; }
       }
       state.sel = best;
@@ -850,50 +1037,52 @@
     if (n && n.state !== "live" && (n.fade >= P.fadeTime || field.nodes.indexOf(n) < 0)) state.selNode = n = null;
     $("node-card").hidden = !n;
     $("duo-card").hidden = !!n;
-    if (n) renderNode(n); else renderDuo(state.sel);
+    if (n) renderNode(n); else renderRelatie(state.sel);
     var ae = document.activeElement;
     if (ae && ae !== document.body && ae.closest && ae.closest("[hidden]")) $(n ? "n-title" : "k-title").focus();
 
     // the Telraam
-    var Lg = field.ledger, inSolo = 0, inDuo = 0;
+    var Lg = field.ledger, inSolo = 0, inRel = 0;
     for (i = 0; i < field.nodes.length; i++) { var s = field.nodes[i]; if (s.state === "live") inSolo += s.energie || 0; }
-    for (i = 0; i < field.duos.length; i++) inDuo += duoEps(field.duos[i]);
+    for (i = 0; i < field.wholes.length; i++) inRel += held(field.wholes[i]);
     var cl = field.closure(), ok = Math.abs(cl) < 1e-9 * Math.max(1, field.base);
     $("telraam").innerHTML =
       row("Held by the Zelfs of Solos", inSolo.toFixed(4)) +
-      row("Held by Duos", inDuo.toFixed(4)) +
+      row("Held by the Relaties between them", inRel.toFixed(4)) +
       row("Warmte, as each stretch and Relatie last booked it", field.warmte.toFixed(4)) +
       row("Given by the God · taken up by the Godin", "+" + field.given().toFixed(3) + " · −" + field.takenUp().toFixed(3)) +
-      row("ε + T◌ · as it opened, with what was given and taken up", (inSolo + inDuo + field.warmte).toFixed(4) + " · " +
+      row("ε + T◌ · as it opened, with what was given and taken up", (inSolo + inRel + field.warmte).toFixed(4) + " · " +
         (field.base + field.given() - field.takenUp()).toFixed(4)) +
       row("Winst (+) · Verlies (−), all told", "+" + Lg.winst.toFixed(3) + " · −" + Lg.verlies.toFixed(3)) +
       row("Account", ok ? "closes at every Vonk" : "off by " + cl.toExponential(2), ok ? "ok" : "bad");
 
     // the field
-    var live = 0, rouw = 0, naar = 0, hungry = 0, bound = 0, worn = 0, counts = {};
+    var live = 0, rouw = 0, naar = 0, hungry = 0, bound = 0, worn = 0, deepest = 0, counts = {};
     for (i = 0; i < field.nodes.length; i++) {
       var q = field.nodes[i];
       if (q.state !== "live") continue;
       live++; rouw += q.rouw.length;
-      if (Math.abs(q.yS) < 0.001) worn++;
+      if (Math.abs(q.trouw) < 0.001) worn++;
       if (q.e.wait === "hunger" || q.zs.wait === "hunger") hungry++;
     }
-    for (i = 0; i < field.duos.length; i++) {
-      if (field.duos[i].e.n) naar++;
-      if (field.duos[i].e.wait === "hunger" || field.duos[i].zs.wait === "hunger") hungry++;
-      if (field.duos[i].bound) bound++;
+    for (i = 0; i < field.wholes.length; i++) {
+      var wh = field.wholes[i], key = countName(wh.leden.length);
+      counts[key] = (counts[key] || 0) + 1;
+      deepest = Math.max(deepest, wh.level);
+      if (wh.e.n) naar++;
+      if (wh.e.wait === "hunger" || wh.zs.wait === "hunger") hungry++;
+      if (wh.bound) bound++;
     }
-    var gs = field.groups();
-    for (i = 0; i < gs.length; i++) { var key = countName(gs[i].members.length); counts[key] = (counts[key] || 0) + 1; }
     var gtxt = Object.keys(counts).map(function (k) { return k + (counts[k] > 1 ? " ×" + counts[k] : ""); }).join(", ") || "none now";
     var st = field.stats;
     $("fieldstats").innerHTML =
       row("Solos", live) +
-      row("The sun: what the God gives", fmt(P.sun) + " Warmte a second") +
+      row("The sun: what the God gives", fmt(field.gift, 3) + " Warmte a second to each stretch, " + fmt(P.sun, 3) + " at its highest") +
       row("Warmte the Medium holds", fmt(field.medium(), 2) + " (" + fmt(field.temperature(), 2) + " where the Solos stand)") +
       row("Their Zelf's Trouw worn below 0.001", worn + " now") +
-      row("Relaties", field.duos.length + " (" + naar + " in Naar)") +
-      row("Bound in Naar, three or more", gtxt) +
+      row("Relaties between them", field.wholes.length + " (" + naar + " in Naar)") +
+      row("By their count of Leden", gtxt) +
+      row("Nested", deepest > 1 ? deepest + " deep" : deepest ? "none within another now" : "none now") +
       row("Rouw kept", rouw) +
       row("Vonken", st.vonken + " (Winst " + st.winsten + ", Verlies " + st.verliezen + ")") +
       row("Waiting on Warmte now", hungry) +
@@ -903,8 +1092,8 @@
       row("Run for", Math.floor(field.t) + " s") +
       (field.carry ? row("Begun with the old Veld's Rouw", fmt(field.carried, 3) + " Trouw") : "") +
       (field.halted ? row("Halted", esc(field.halted), "bad") : "");
-    syncChips($("field-duos"), field.duos.map(function (d) {
-      return { id: d.id, text: d.a.name + "–" + d.b.name + " · " + (d.e.n ? "Naar" : "Van") };
+    syncChips($("field-duos"), field.wholes.map(function (d) {
+      return { id: d.id, text: plain(d) + " · " + (d.e.n ? "Naar" : "Van") };
     }), "none yet");
     renderLog();
   }
@@ -915,7 +1104,10 @@
     if (el.textContent !== text) el.textContent = text;
   }
 
-  function renderDuo(d) {
+  // its name without the count of its return, for a button
+  function plain(o) { return o.name.replace(/·\d+/g, ""); }
+
+  function renderRelatie(d) {
     var card = $("duo-card");
     if (!d) {
       $("k-title").innerHTML = "No Relatie yet";
@@ -924,51 +1116,74 @@
       return;
     }
     card.classList.remove("empty");
-    var t = field.t, ended = d.state !== "live", P = field.P;
-    $("k-title").innerHTML = "Duo " + nm(d.a) + " ↔ " + nm(d.b);
+    // two Solos show the landscape between them; a Relatie among them is
+    // moved by its own Leden, and more than two have no gap to read
+    var t = field.t, ended = d.state !== "live", P = field.P, two = d.kind === "duo";
+    var solos = two && d.a.kind === "solo" && d.b.kind === "solo";
+    card.classList.toggle("larger", !two);
+    card.classList.toggle("nested", !solos);
+    $("k-title").innerHTML = countName(d.leden.length) + " " + nm(d);
+    var across = d.leden.filter(function (lid) { return lid.e.n; }).length;
     var txt = ended ? (d.ended === "scheiding" ? "Ended in a Scheiding. Each keeps the other as Rouw."
-      : d.ended === "partner" ? "Ended with its Partner. The one that stays keeps it as Rouw."
-      : "Ended in an Einde. Each keeps the other as Rouw.")
+      : d.ended === "lid" ? "Ended with a Lid of it. Those that stay keep it as Rouw."
+      : "Ended in an Einde. " + (two ? "Each keeps the other as Rouw." : "Its Leden keep Rouw of it."))
       : "Read as one, " + (d.e.n ? "in Naar" : "at Van") + (d.zs.n ? ", its Zelf holding it" : ", its Zelf not holding it") +
-        (d.a.e.n && d.b.e.n ? "; both Leden across" : "") +
+        (across === d.leden.length ? "; " + (two ? "both" : "all") + " its Leden across" : "; " + across + " of its " + d.leden.length + " Leden across") +
         (d.bound ? "; held bound: what meets it from outside cannot give back what it bore away past its Vol"
-          : d.e.wait === "hunger" ? "; waiting at its Drempel for Warmte" : d.e.wait === "balans" ? "; resting at its Drempel" : "") +
-        " · " + TRAJ_NAMES[d.traj] + " (" + d.traj + ")";
+          : d.e.wait === "hunger" ? "; waiting at its Drempel for Warmte" : d.zs.wait === "hunger" ? "; its Zelf waiting for Warmte"
+          : d.e.wait === "balans" ? "; resting at its Drempel" : "") +
+        (two ? " · " + TRAJ_NAMES[d.traj] + " (" + d.traj + ")" : "");
     $("k-state").textContent = txt;
     drawSpectrum(d);
-    drawLandscape(d);
+    if (solos) drawLandscape(d);
     drawTrace(d);
-    var eK = duoEps(d);
+    var rooms = solos ? kamers(d, landscape(d)) : null, called = function (k) { return patternName(d, k); };
     $("k-numbers").innerHTML =
-      row("Trouw y, one for both", fmtT(d.y, 3)) +
-      row("What it holds ε, and its Vol pole W", fmt(eK, 3) + " · " + fmt(P.W)) +
+      (rooms ? row(rooms.floors.length > 1 ? "Its Kamers" : "Its Kamer", rooms.floors.map(called).join(" · ")) +
+        (rooms.floors.length > 1 ? row("The one its Leden are in", rooms.here.length > 1 ? "between them" : called(rooms.here[0])) : "") : "") +
+      row("Trouw y, one for all it holds", fmtT(d.trouw, 3)) +
+      row("What it holds ε, and its Vol pole W", fmt(held(d), 3) + " · " + fmt(P.W)) +
       (d.bore > 0 ? row("Borne away past its Vol: what a parting lacks", fmt(d.bore, 3)) : "") +
       row("Its Eigen · its Drempel", fmt(valueAt(d.e, t)) + " · " + fmt(d.th)) +
       row("Its Leeg · all that holds it", fmt(d.S) + " · " + fmt(field.holdAll(d))) +
       row("Its Tijd", d.tijd.toFixed(2)) +
       row("Wijk its Zelf last read · its Marge", d.Lhat.toFixed(4) + " · " + fmt(d.eta)) +
-      row("Vertraging " + esc(d.a.name) + "→" + esc(d.b.name) + " · back", field.delta(d.b, d.a).toFixed(2) + " · " + field.delta(d.a, d.b).toFixed(2) + " s") +
+      (solos ? row("Vertraging " + esc(d.a.name) + "→" + esc(d.b.name) + " · back", field.delta(d.b, d.a).toFixed(2) + " · " + field.delta(d.a, d.b).toFixed(2) + " s") : "") +
+      (d.within.length ? row("Itself a Lid of", d.within.length + (d.within.length > 1 ? " Relaties" : " Relatie")) : "") +
       row("Age", Math.floor(t - d.born) + " s");
-    var mem = [d.a, d.b], sides = ["ab", "ba"];
-    var hd = "<tr><th></th><th>" + esc(d.a.name) + "</th><th>" + esc(d.b.name) + "</th></tr>";
-    var rowsDef = [
-      ["Vol/Leeg · Leeg S", function (n) { return fmt(n.vol) + " · " + fmt(n.S); }],
-      ["Eigen x · Drempel θ", function (n) { return fmt(valueAt(n.e, t)) + " · " + fmt(n.th); }],
-      ["Binding read · as it stands", function (n) { return fmt(field.bindingSolo(n)) + " · " + fmt(field.standing(n)); }],
-      ["Its Echo of the other", function (n, i) { return fmt(d.E[sides[i]]); }],
-      ["Gewenning · Diepte of it", function (n, i) { return fmt(d.Z[sides[i]]) + " · " + fmt(d.z[sides[i]]); }],
-      ["Its Zelf holds it", function (n) { return n.zs.n ? "yes" : "no"; }],
-      ["Greep J · Tijd", function (n) { return fmt(field.greep(n)) + " · " + n.tijd.toFixed(2); }],
-      ["Rouw kept", function (n) { return n.rouw.length; }]
-    ];
-    rowsDef.forEach(function (rd) {
-      hd += "<tr><th>" + rd[0] + "</th><td>" + rd[1](mem[0], 0) + "</td><td>" + rd[1](mem[1], 1) + "</td></tr>";
-    });
+    var hd;
+    if (two) {
+      hd = "<tr><th></th>" + d.leden.map(function (lid) { return "<th>" + esc(plain(lid)) + "</th>"; }).join("") + "</tr>";
+      [
+        ["Vol/Leeg · Leeg S", function (n) { return fmt(n.vol) + " · " + fmt(n.S); }],
+        ["Eigen x · Drempel θ", function (n) { return fmt(valueAt(n.e, t)) + " · " + fmt(n.th); }],
+        ["Binding read · as it stands", function (n) { return fmt(field.bindingRead(n)) + " · " + fmt(field.standing(n)); }],
+        ["Its Echo of the other", function (n) { return fmt(d.sides[n.name].echo); }],
+        // a Relatie of Leden keeps these two in its Leden
+        ["Gewenning · Diepte of it", function (n) { return n.kind === "solo" ? fmt(d.sides[n.name].Z) + " · " + fmt(d.sides[n.name].z) : "in its Leden"; }],
+        ["Its Zelf holds it", function (n) { return n.zs.n ? "yes" : "no"; }],
+        ["Greep J · Tijd", function (n) { return fmt(field.greep(n)) + " · " + n.tijd.toFixed(2); }],
+        ["Rouw kept", function (n) { return n.rouw.length; }]
+      ].forEach(function (rd) {
+        hd += "<tr><th>" + rd[0] + "</th>" + d.leden.map(function (lid) { return "<td>" + rd[1](lid) + "</td>"; }).join("") + "</tr>";
+      });
+    } else {
+      // read as one, its Leden weigh by their Greep
+      var whole = d.leden.reduce(function (sum, lid) { return sum + field.greep(lid); }, 0);
+      hd = "<tr><th>Lid</th><th>Eigen · θ</th><th>its share</th><th>its Echo of it</th></tr>" + d.leden.map(function (lid) {
+        return "<tr><th>" + nm(lid) + "</th><td>" + fmt(valueAt(lid.e, t)) + " · " + fmt(lid.th) + "</td><td>" +
+          Math.round(100 * (whole > 0 ? field.greep(lid) / whole : 1 / d.leden.length)) + "%</td><td>" + fmt(d.sides[lid.name].echo) + "</td></tr>";
+      }).join("");
+    }
     $("k-members").innerHTML = hd;
-    setBtn("k-schrift-a", d.a.state === "live", "Schrift on " + d.a.name);
-    setBtn("k-schrift-b", d.b.state === "live", "Schrift on " + d.b.name);
-    setBtn("k-read-a", d.a.state === "live", "Read " + d.a.name);
-    setBtn("k-read-b", d.b.state === "live", "Read " + d.b.name);
+    $("k-schrift-a").hidden = $("k-schrift-b").hidden = !solos;
+    if (solos) {
+      setBtn("k-schrift-a", d.a.state === "live", "Schrift on " + d.a.name);
+      setBtn("k-schrift-b", d.b.state === "live", "Schrift on " + d.b.name);
+    }
+    syncChips($("k-leden"), d.leden.filter(function (lid) { return lid.state === "live"; }).map(function (lid) {
+      return { id: lid.id, text: "Read " + plain(lid) };
+    }), "");
     $("k-follow").hidden = state.follow;
   }
 
@@ -978,13 +1193,13 @@
     var aim = !live ? "none" : n.aim ? "Zin, aimed at " + nm(n.aim) + (field.duoOf(n, n.aim) ? ", a Partner" : ", a Vreemdeling") : "Trek, unaimed";
     var wait = n.e.wait === "hunger" ? "at its Drempel, waiting for Warmte" : n.e.wait === "balans" ? "at its Drempel: its Vonk would carry it back" : "";
     $("n-numbers").innerHTML =
-      row("Vol/Leeg", fmt(n.vol) + " (Leeg S " + fmt(n.S) + ", its Zelf's Trouw " + fmtT(n.yS, 3) + ")") +
+      row("Vol/Leeg", fmt(n.vol) + " (Leeg S " + fmt(n.S) + ", its Zelf's Trouw " + fmtT(n.trouw, 3) + ")") +
       row("Eigen x · Drempel θ", fmt(x) + " · " + fmt(n.th) + (n.e.n ? " (Naar)" : " (Van)")) +
-      row("Binding read · as it stands", fmt(field.bindingSolo(n)) + " · " + fmt(field.standing(n))) +
+      row("Binding read · as it stands", fmt(field.bindingRead(n)) + " · " + fmt(field.standing(n))) +
       row("self-Echo · self-gap", fmt(n.eS) + " · " + fmt(x - n.eS)) +
       row("Its Zelf", (n.zs.n ? "holds it across" : "does not hold it") +
-        (Math.abs(n.yS) < 0.001 ? ", its Trouw worn almost to nothing; " +
-          (n.duos.some(function (d) { return d.y > 0; }) ? "its Leeg and its Relaties hold it" : "its Leeg alone holds it") : "")) +
+        (Math.abs(n.trouw) < 0.001 ? ", its Trouw worn almost to nothing; " +
+          (n.within.some(function (d) { return d.trouw > 0; }) ? "its Leeg and its Relaties hold it" : "its Leeg alone holds it") : "")) +
       row("Marge, read from outside", fmt(field.marge(n))) +
       row("Wijk its Zelf last read", n.Lhat.toFixed(4)) +
       row("Greep J · Tijd", fmt(field.greep(n)) + " · " + n.tijd.toFixed(2)) +
@@ -992,11 +1207,10 @@
       row("Pull", aim) +
       (wait ? row("Now", wait) : "");
     if (cache.nodeId !== n.id) { cache.nodeId = n.id; cache.nodeRs = null; $("n-duos").textContent = ""; }
-    syncChips($("n-duos"), n.duos.map(function (d) {
-      var o = field.partner(d, n);
-      return { id: d.id, text: o.name + " · " + (d.e.n ? "Naar" : "Van") + " · " + TRAJ_NAMES[d.traj] + " (" + d.traj + ")" };
+    syncChips($("n-duos"), n.within.map(function (d) {
+      return { id: d.id, text: countName(d.leden.length) + " " + plain(d) + " · " + (d.e.n ? "Naar" : "Van") + (d.kind === "duo" ? " · " + TRAJ_NAMES[d.traj] + " (" + d.traj + ")" : "") };
     }), "none");
-    var rs = n.rouw.slice(-10).reverse().map(function (r) { return esc(r.name); });
+    var rs = n.rouw.slice(-10).reverse().map(function (r) { return esc(r.name.replace(/·\d+/g, "")); });
     if (n.rouw.length > 10) rs.push('<span class="muted">and ' + (n.rouw.length - 10) + " more</span>");
     var rj = rs.join(", ");
     if (rj !== cache.nodeRs) { cache.nodeRs = rj; $("n-rouw").innerHTML = rj || '<span class="muted">none yet</span>'; }
@@ -1011,11 +1225,35 @@
     var x = valueAt(n.e, field.t), v = n.e.n ? (n.th - x) - 0.3 : (n.th - x) + 0.3;
     field.schrift(n, v);
   }
-  function selectDuo(d, pin) {
-    state.sel = d;
-    state.selNode = null;
-    if (pin) state.follow = false;
+  function select(o) {
+    if (o.kind === "solo") state.selNode = o;
+    else { state.sel = o; state.selNode = null; state.follow = false; }
     updatePanel(true);
+  }
+  // the Relatie whose line, or else whose outline, passes nearest
+  function relatieAt(x, y) {
+    var best = field.duoAt(x, y), near = 8, k, i;
+    if (best) return best;
+    for (k = 0; k < field.many.length; k++) {
+      var h = field.many[k].hull || [];
+      for (i = 0; i < h.length; i++) {
+        var p = h[i], q = h[(i + 1) % h.length], dx = q[0] - p[0], dy = q[1] - p[1];
+        var u = clamp(((x - p[0]) * dx + (y - p[1]) * dy) / (dx * dx + dy * dy || 1), 0, 1);
+        var d = Math.sqrt(Math.pow(p[0] + u * dx - x, 2) + Math.pow(p[1] + u * dy - y, 2));
+        if (d < near) { near = d; best = field.many[k]; }
+      }
+    }
+    if (best) return best;
+    // within outlines, the innermost there; where that one is read, the next round it
+    var round = field.many.filter(function (o) { return o.hull && inside(o.hull, x, y); });
+    return round[(round.indexOf(state.selNode ? null : state.sel) + 1) % round.length] || null;
+  }
+  function inside(h, x, y) {
+    var within = false;
+    for (var i = 0, j = h.length - 1; i < h.length; j = i++) {
+      if ((h[i][1] > y) !== (h[j][1] > y) && x < (h[j][0] - h[i][0]) * (y - h[i][1]) / (h[j][1] - h[i][1]) + h[i][0]) within = !within;
+    }
+    return within;
   }
   function at(ev) {
     var r = canvas.getBoundingClientRect();
@@ -1041,7 +1279,7 @@
     var p = at(ev);
     if (!drag) {
       if (ev.pointerType === "mouse")
-        canvas.style.cursor = !field ? "default" : field.nodeAt(p[0], p[1]) ? "grab" : field.duoAt(p[0], p[1]) ? "pointer" : "default";
+        canvas.style.cursor = !field ? "default" : field.nodeAt(p[0], p[1]) ? "grab" : relatieAt(p[0], p[1]) ? "pointer" : "default";
       return;
     }
     if (ev.pointerId !== drag.id) return;
@@ -1071,9 +1309,8 @@
     // the click that ends a press on a Solo: read or moved above
     if (handled && performance.now() - handled.t < 400 && Math.abs(p[0] - handled.p[0]) + Math.abs(p[1] - handled.p[1]) < 12) return;
     n = field.nodeAt(p[0], p[1]);
-    if (n) { state.selNode = n; updatePanel(true); return; }
-    var d = field.duoAt(p[0], p[1]);
-    if (d) { selectDuo(d, true); return; }
+    n = n || relatieAt(p[0], p[1]);
+    if (n) { select(n); return; }
     state.selNode = null;
     updatePanel(true);
   });
@@ -1088,14 +1325,13 @@
   on("k-follow", function () { state.follow = true; state.sel = null; updatePanel(true); });
   on("n-schrift", function () { schrift(state.selNode); });
   on("n-back", function () { state.selNode = null; updatePanel(true); });
-  on("k-read-a", function () { if (state.sel) { state.selNode = state.sel.a; updatePanel(true); } });
-  on("k-read-b", function () { if (state.sel) { state.selNode = state.sel.b; updatePanel(true); } });
   function chipClick(ev) {
-    var el = ev.target && ev.target.closest ? ev.target.closest("[data-duo]") : null;
+    var el = ev.target && ev.target.closest ? ev.target.closest("[data-view]") : null;
     if (!el) return;
-    var id = el.getAttribute("data-duo");
-    for (var i = 0; i < field.duos.length; i++) if (String(field.duos[i].id) === id) selectDuo(field.duos[i], true);
+    var id = el.getAttribute("data-view");
+    field.nodes.concat(field.wholes).forEach(function (o) { if (String(o.id) === id) select(o); });
   }
+  $("k-leden").addEventListener("click", chipClick);
   $("n-duos").addEventListener("click", chipClick);
   $("field-duos").addEventListener("click", chipClick);
 
@@ -1133,7 +1369,7 @@
     upd();
   }
   // the sliders open at the values this Instantie chose
-  var SLIDERS = { "s-ups": [1, 2], "s-sun": ["sun", 2], "s-init": ["nInit", 0],
+  var SLIDERS = { "s-ups": [1, 2], "s-sun": ["sun", 3], "s-init": ["nInit", 0],
                   "s-rho": ["rho", 2], "s-y0": ["y0", 2], "s-w": ["W", 2], "s-reach": ["reach", 2] };
   var sunChanged = false;
   // the sun set on release, and while the hand moves it at most a few times a second
@@ -1144,7 +1380,7 @@
     if (v === field.P.sun) return;
     var up = v > field.P.sun;
     field.setSun(v);
-    addLog("The sun " + (up ? "shines stronger" : "weakens") + ": the Veld's God gives " + fmt(v) + " Warmte a second.");
+    addLog("The sun " + (up ? "shines stronger" : "weakens") + ": at its highest the Veld's God gives each stretch " + fmt(v, 3) + " Warmte a second.");
   }
   setInterval(shine, 250);
   $("s-sun").addEventListener("change", shine);
@@ -1161,7 +1397,7 @@
   var PRESETS = {
     instantie: { v: {}, note: "The values this page opens with." },
     deep: { v: { "s-rho": 0.9, "s-y0": 0.9 },
-      note: "Each Vonk moves its Trouw far, and every Relatie opens deep: bonds run about twice as deep." },
+      note: "Every Relatie opens deep, and each Vonk moves its Trouw far: bonds are quick to grow and quick to go." },
     crowd: { v: { "s-init": 24, "s-reach": 0.25 },
       note: "Many Solos, each reaching only those near it." }
   };
@@ -1193,28 +1429,47 @@
   /* ------------------------------- loop ------------------------------- */
   // each frame runs every event that falls within it, at its own moment;
   // the length of a frame changes no event of the Veld
-  var last = performance.now(), pace = 1, paceShown = "";
+  var last = performance.now(), pace = 1, paceShown = "", quiet = 0, warming = 0;
   function frame(now) {
     var dt = Math.min(0.1, Math.max(0, (now - last) / 1000)), simDt = 0;
     last = now;
-    if (state.running && dt > 0) {
+    if (warming > 0) {
+      // the seconds it starts in, passed as fast as this device runs them
+      var began = performance.now();
+      while (warming > 0 && field.nodes.length && performance.now() - began < 14) {
+        field.advance(Math.min(0.1, warming));
+        warming = warming > 0.1 ? warming - 0.1 : 0;
+      }
+      field.settle();
+      if (!field.nodes.length) warming = 0;
+      field.events = [];
+    } else if (state.running && dt > 0) {
       // in steps of a tenth of a second, so every Lezing is read as often as at
       // 1x; when a frame's budget is spent, the Veld runs slower than asked
-      var want = dt * state.speed, t0 = performance.now();
+      var fast = quiet > QUIET ? Math.min(PASS_MOST, PASS * Math.pow(2, Math.floor(quiet - QUIET))) : 0;
+      var passing = fast > state.speed, from = field.stirredAt;
+      var want = dt * (passing ? fast : state.speed), t0 = performance.now();
       while (simDt < want - 1e-9) {
         var step = Math.min(0.1, want - simDt);
         field.advance(step);
         simDt += step;
+        // it passes on only to the next thing that happens, and shows that at its own pace
+        if (passing && field.stirredAt !== from) break;
         if (performance.now() - t0 > 12) break;
       }
       field.settle();
-      pace = 0.9 * pace + 0.1 * simDt / dt;
-      var shown = state.speed > 1 && pace < 0.85 * state.speed ? "running at " + Math.round(pace) + "×" : "";
+      quiet = field.stirredAt === from && field.nodes.length ? quiet + dt : 0;
+      if (passing) pace = state.speed;
+      else pace = 0.9 * pace + 0.1 * simDt / dt;
+      // one that stays quiet at the greatest speed of all, and hungers, waits for the sun
+      var shown = passing && quiet ? "a quiet stretch, passed at " + String(fast).replace(/\B(?=(\d{3})+$)/g, ",") + "×" +
+          (fast === PASS_MOST && field.hungeredAt > field.stirredAt ? ". What is left hungers: raise the sun" : "") :
+        state.speed > 1 && pace < 0.85 * state.speed ? "running at " + Math.round(pace) + "×" : "";
       if (shown !== paceShown) { paceShown = shown; $("pace").textContent = shown; }
     }
     // the Veld's turning: once every Solo has ended it rests in Stilte, and
     // after a pause a new Veld begins with the old one's Rouw as its Trouw
-    if (!field.nodes.length) {
+    if (!field.nodes.length && !warming) {
       if (!state.turn) {
         state.turn = { t: 0, shown: 0 };
         addLog("Every Solo has ended. What they learned rests in Stilte, keeping " + fmt(field.turning(), 3) + " Trouw.");
@@ -1225,12 +1480,15 @@
     }
     if (state.genus && state.running && (state.genus.t += dt) >= GENUS) state.genus = null;
     consume();
-    for (var k = 0; k < field.duos.length; k++) drainSparks(field.duos[k], false);
+    for (var k = 0; k < field.wholes.length; k++) drainSparks(field.wholes[k], false);
     for (k = 0; k < field.nodes.length; k++) drainSparks(field.nodes[k], false);
     stepEffects(Math.min(simDt, dt * 4));      // marks fade at a pace the eye can follow
     draw();
     updatePanel(false);
-    if (state.selNode === null && state.sel) { drawSpectrum(state.sel); drawLandscape(state.sel); drawTrace(state.sel); }
+    if (state.selNode === null && state.sel && !embedded) {
+      drawSpectrum(state.sel); drawTrace(state.sel);
+      if (!$("duo-card").classList.contains("nested")) drawLandscape(state.sel);
+    }
     requestAnimationFrame(frame);
   }
 
