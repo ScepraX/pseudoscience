@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" role="img" aria-labelledby="title" aria-describedby="desc" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif">
+  <title id="title">The Parasiet: what holds it beside what holds an Engel, and what its host stands on, promise by promise, up to a Toets</title>
+  <desc id="desc">The Parasiet of §X and Mensen en Parasieten §IV of the Speelgoed, in two panels, the companion of the drawing of the Masker. What is one’s own is solid, what goes with the Masker hollow. Left, what makes a Parasiet: an Engel and a Parasiet wear the same garment, and each is drawn by what its Greep rests on, while the Masker is worn and as it falls. The Engel stands on its own Zelf and on those it protects, and beside them on its bond with its Masker and on whoever came for its cover; as the Masker falls it loses the last two and keeps what holds it. The Parasiet stands on its bond with its Masker and on the Trouw its host shares with it while it reads it through the Masker, over a Zelf frozen in Dood; as the Masker falls, what held it is gone. Right, commitment without weight: the Binding of its host, promise by promise. What is there, u, is the host’s other Relaties and its own Zelf, and it stands short of its Drempel θ. Each promise lifts what the host reads, û, by the Trouw the two share, past its Drempel, so the host crosses: a Leugen, û &gt; θ &gt; u. Each promise fails, the crossing is taken back, and the host’s own Trouw ends weaker by ρ² of what held it: 50, 44, 39, 34, 30, 26, 22 Quanta of its Zelf. At a Toets no Masker answers, the truth reaches the host and its crossing back is forced. Below, the Parasiet’s own crossings: where each was due, none came, and at the Toets none fires; the absence is the evidence.</desc>
+  <defs>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="720">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="vignette" cx="50%" cy="42%" r="75%">
+      <stop offset="0%" stop-color="#16130c"/>
+      <stop offset="100%" stop-color="#0c0b09"/>
+    </radialGradient>
+    <marker id="arrowFaint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8d877c"/></marker>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#f1d27c"/></marker>
+    <marker id="arrowDim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#cfcac0"/></marker>
+    <linearGradient id="mask" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1d27c" stop-opacity="0.75"/><stop offset="100%" stop-color="#d4af37" stop-opacity="0.35"/></linearGradient>
+  </defs>
+  <rect width="1000" height="720" fill="url(#vignette)"/>
+  <text x="500.0" y="56.0" font-size="32" fill="#f1d27c" text-anchor="middle">The Parasiet</text>
+  <text x="500.0" y="86.0" font-size="13.5" fill="#8d877c" text-anchor="middle" letter-spacing="2.2">§X  ·  MENSEN EN PARASIETEN §IV  ·  HELD BY ITS MASKER ALONE</text>
+  <line x1="440.0" y1="102.0" x2="560.0" y2="102.0" stroke="#d4af37" stroke-width="1" opacity="0.45"/>
+  <rect x="70.0" y="118.0" width="385.0" height="396.0" fill="none" stroke="#4a3f22" stroke-width="1"/>
+  <text x="262.5" y="146.0" font-size="19" fill="#efebe2" text-anchor="middle">What makes a Parasiet</text>
+  <text x="262.5" y="166.0" font-size="13.5" fill="#cfcac0" text-anchor="middle" font-style="italic">what the Greep of each rests on</text>
+  <text x="203.0" y="194.0" font-size="15.5" fill="#efebe2" text-anchor="middle">an Engel</text>
+  <text x="353.0" y="194.0" font-size="15.5" fill="#f1d27c" text-anchor="middle">a Parasiet</text>
+  <text x="86.0" y="316.0" font-size="14.5" fill="#d4af37" font-style="italic">while it</text>
+  <text x="86.0" y="334.0" font-size="14.5" fill="#d4af37" font-style="italic">is worn</text>
+  <line x1="140.0" y1="352.5" x2="266.0" y2="352.5" stroke="#8d877c" stroke-width="1.2"/>
+  <line x1="290.0" y1="352.5" x2="416.0" y2="352.5" stroke="#8d877c" stroke-width="1.2"/>
+  <text x="86.0" y="444.0" font-size="14.5" fill="#d4af37" font-style="italic">as it</text>
+  <text x="86.0" y="462.0" font-size="14.5" fill="#d4af37" font-style="italic">falls</text>
+  <line x1="140.0" y1="480.5" x2="266.0" y2="480.5" stroke="#8d877c" stroke-width="1.2"/>
+  <line x1="290.0" y1="480.5" x2="416.0" y2="480.5" stroke="#8d877c" stroke-width="1.2"/>
+  <path d="M265,216 Q309.2,283.0 265,350 Q283.6,283.0 265,216 Z" fill="url(#mask)" stroke="#d4af37" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M264,479 Q279.0,464 294,479 Q279.0,473 264,479 Z" fill="url(#mask)" stroke="#d4af37" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M415,216 Q459.2,283.0 415,350 Q433.6,283.0 415,216 Z" fill="url(#mask)" stroke="#d4af37" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M414,479 Q429.0,464 444,479 Q429.0,473 414,479 Z" fill="url(#mask)" stroke="#d4af37" stroke-width="1.3" stroke-linejoin="round"/>
+  <rect x="146.0" y="317.0" width="114.0" height="34.0" rx="2" fill="#746e5d"/>
+  <text x="203.0" y="338.6" font-size="13.5" fill="#fbf8f0" text-anchor="middle">its own Zelf</text>
+  <rect x="146.0" y="276.0" width="114.0" height="38.0" rx="2" fill="#746e5d"/>
+  <text x="203.0" y="299.6" font-size="13.5" fill="#fbf8f0" text-anchor="middle">those it protects</text>
+  <rect x="146.8" y="247.8" width="112.4" height="24.4" rx="2" fill="#26221b" fill-opacity="0.75" stroke="#f1d27c" stroke-width="1.6"/>
+  <text x="203.0" y="264.6" font-size="13.5" fill="#f1d27c" text-anchor="middle">its Masker</text>
+  <rect x="146.8" y="216.8" width="112.4" height="26.4" rx="2" fill="#26221b" fill-opacity="0.75" stroke="#f1d27c" stroke-width="1.6"/>
+  <text x="203.0" y="234.6" font-size="12.6" fill="#f1d27c" text-anchor="middle">came for its cover</text>
+  <rect x="296.8" y="327.8" width="112.4" height="22.4" rx="2" fill="#26221b" fill-opacity="0.75" stroke="#8d877c" stroke-width="1.6" stroke-dasharray="2 4"/>
+  <text x="353.0" y="343.6" font-size="13" fill="#8d877c" text-anchor="middle" font-style="italic">its Zelf, frozen</text>
+  <rect x="296.8" y="298.8" width="112.4" height="24.4" rx="2" fill="#26221b" fill-opacity="0.75" stroke="#f1d27c" stroke-width="1.6"/>
+  <text x="353.0" y="315.6" font-size="13.5" fill="#f1d27c" text-anchor="middle">its Masker</text>
+  <rect x="296.8" y="224.5" width="112.4" height="69.7" rx="2" fill="#26221b" fill-opacity="0.75" stroke="#f1d27c" stroke-width="1.6"/>
+  <text x="353.0" y="264.0" font-size="13.5" fill="#f1d27c" text-anchor="middle">its host</text>
+  <rect x="146.0" y="445.0" width="114.0" height="34.0" rx="2" fill="#746e5d"/>
+  <text x="203.0" y="466.6" font-size="13.5" fill="#fbf8f0" text-anchor="middle">its own Zelf</text>
+  <rect x="146.0" y="404.0" width="114.0" height="38.0" rx="2" fill="#746e5d"/>
+  <text x="203.0" y="427.6" font-size="13.5" fill="#fbf8f0" text-anchor="middle">those it protects</text>
+  <rect x="296.8" y="455.8" width="112.4" height="22.4" rx="2" fill="#26221b" fill-opacity="0.75" stroke="#8d877c" stroke-width="1.6" stroke-dasharray="2 4"/>
+  <text x="353.0" y="471.6" font-size="13" fill="#8d877c" text-anchor="middle" font-style="italic">its Zelf, frozen</text>
+  <text x="203.0" y="500.0" font-size="14" fill="#efebe2" text-anchor="middle" font-style="italic">keeps what holds it</text>
+  <text x="353.0" y="500.0" font-size="14" fill="#f1d27c" text-anchor="middle" font-style="italic">what held it is gone</text>
+  <rect x="470.0" y="118.0" width="460.0" height="396.0" fill="none" stroke="#4a3f22" stroke-width="1"/>
+  <text x="700.0" y="146.0" font-size="19" fill="#efebe2" text-anchor="middle">Commitment without weight</text>
+  <text x="700.0" y="166.0" font-size="13.5" fill="#cfcac0" text-anchor="middle" font-style="italic">its host’s Binding, promise by promise</text>
+  <path d="M516,363.6 L516.0,282.6 L572.0,282.6 L572.0,292.3 L628.0,292.3 L628.0,300.4 L684.0,300.4 L684.0,308.5 L740.0,308.5 L740.0,315.0 L796.0,315.0 L796.0,321.5 L856.0,321.5 L856.0,328.0 L914.0,328.0 L914,363.6 Z" fill="#746e5d"/>
+  <rect x="516" y="365.1" width="398" height="30.9" fill="#4d4839"/>
+  <path d="M516.0,282.6 L572.0,282.6 L572.0,292.3 L628.0,292.3 L628.0,300.4 L684.0,300.4 L684.0,308.5 L740.0,308.5 L740.0,315.0 L796.0,315.0 L796.0,321.5 L856.0,321.5 L856.0,328.0 L914.0,328.0" fill="none" stroke="#efebe2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="526.0" y="385.0" font-size="13.5" fill="#fbf8f0">its other Relaties</text>
+  <text x="526.0" y="337.6" font-size="13.5" fill="#fbf8f0">its own Zelf</text>
+  <line x1="516.0" y1="396.5" x2="914.0" y2="396.5" stroke="#8d877c" stroke-width="1.2"/>
+  <rect x="534.8" y="212.1" width="36.4" height="68.7" rx="2" fill="#26221b" fill-opacity="0.75" stroke="#f1d27c" stroke-width="1.6"/>
+  <rect x="590.8" y="221.8" width="36.4" height="68.7" rx="2" fill="#26221b" fill-opacity="0.75" stroke="#f1d27c" stroke-width="1.6"/>
+  <rect x="646.8" y="229.9" width="36.4" height="68.7" rx="2" fill="#26221b" fill-opacity="0.75" stroke="#f1d27c" stroke-width="1.6"/>
+  <rect x="702.8" y="238.0" width="36.4" height="68.7" rx="2" fill="#26221b" fill-opacity="0.75" stroke="#f1d27c" stroke-width="1.6"/>
+  <rect x="758.8" y="244.5" width="36.4" height="68.7" rx="2" fill="#26221b" fill-opacity="0.75" stroke="#f1d27c" stroke-width="1.6"/>
+  <rect x="814.8" y="251.0" width="40.4" height="68.7" rx="2" fill="#26221b" fill-opacity="0.75" stroke="#f1d27c" stroke-width="1.6"/>
+  <line x1="510.0" y1="259.9" x2="914.0" y2="259.9" stroke="#d4af37" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <text x="502.0" y="264.9" font-size="16" fill="#d4af37" text-anchor="middle"><tspan font-style="italic">θ</tspan></text>
+  <line x1="856.0" y1="196.0" x2="856.0" y2="470.0" stroke="#d4af37" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.8"/>
+  <text x="856.0" y="188.0" font-size="14.5" fill="#d4af37" text-anchor="middle" font-style="italic">a Toets</text>
+  <circle cx="534.0" cy="259.9" r="4.6" fill="#efebe2" filter="url(#glow)"/>
+  <circle cx="572" cy="259.9" r="4.6" fill="#26221b" stroke="#efebe2" stroke-width="1.8"/>
+  <circle cx="590.0" cy="259.9" r="4.6" fill="#efebe2" filter="url(#glow)"/>
+  <circle cx="628" cy="259.9" r="4.6" fill="#26221b" stroke="#efebe2" stroke-width="1.8"/>
+  <circle cx="646.0" cy="259.9" r="4.6" fill="#efebe2" filter="url(#glow)"/>
+  <circle cx="684" cy="259.9" r="4.6" fill="#26221b" stroke="#efebe2" stroke-width="1.8"/>
+  <circle cx="702.0" cy="259.9" r="4.6" fill="#efebe2" filter="url(#glow)"/>
+  <circle cx="740" cy="259.9" r="4.6" fill="#26221b" stroke="#efebe2" stroke-width="1.8"/>
+  <circle cx="758.0" cy="259.9" r="4.6" fill="#efebe2" filter="url(#glow)"/>
+  <circle cx="796" cy="259.9" r="4.6" fill="#26221b" stroke="#efebe2" stroke-width="1.8"/>
+  <circle cx="814.0" cy="259.9" r="4.6" fill="#efebe2" filter="url(#glow)"/>
+  <circle cx="856" cy="259.9" r="4.6" fill="#26221b" stroke="#efebe2" stroke-width="1.8"/>
+  <text x="502.0" y="287.6" font-size="16" fill="#efebe2" text-anchor="middle"><tspan font-style="italic">u</tspan></text>
+  <text x="525.0" y="222.3" font-size="16" fill="#f1d27c" text-anchor="middle"><tspan font-style="italic">û</tspan></text>
+  <text x="553.0" y="203.3" font-size="13.5" fill="#f1d27c" text-anchor="middle" font-style="italic">a promise</text>
+  <circle cx="628.0" cy="185.0" r="4.6" fill="#efebe2" filter="url(#glow)"/>
+  <text x="638.0" y="190.0" font-size="13.5" fill="#cfcac0" font-style="italic">crosses</text>
+  <circle cx="700" cy="185" r="4.6" fill="#26221b" stroke="#efebe2" stroke-width="1.8"/>
+  <text x="710.0" y="190.0" font-size="13.5" fill="#cfcac0" font-style="italic">taken back</text>
+  <text x="516.0" y="424.0" font-size="14.5" fill="#cfcac0">the Parasiet’s own crossings</text>
+  <line x1="516.0" y1="446.0" x2="914.0" y2="446.0" stroke="#8d877c" stroke-width="1" opacity="0.6"/>
+  <circle cx="572" cy="446" r="6.5" fill="#26221b" stroke="#f1d27c" stroke-width="1.5" stroke-dasharray="2.6 3"/>
+  <circle cx="628" cy="446" r="6.5" fill="#26221b" stroke="#f1d27c" stroke-width="1.5" stroke-dasharray="2.6 3"/>
+  <circle cx="684" cy="446" r="6.5" fill="#26221b" stroke="#f1d27c" stroke-width="1.5" stroke-dasharray="2.6 3"/>
+  <circle cx="740" cy="446" r="6.5" fill="#26221b" stroke="#f1d27c" stroke-width="1.5" stroke-dasharray="2.6 3"/>
+  <circle cx="796" cy="446" r="6.5" fill="#26221b" stroke="#f1d27c" stroke-width="1.5" stroke-dasharray="2.6 3"/>
+  <circle cx="856" cy="446" r="9" fill="#26221b" stroke="#f1d27c" stroke-width="1.5" stroke-dasharray="2.6 3"/>
+  <text x="516.0" y="482.0" font-size="14" fill="#cfcac0" font-style="italic">No Vonk fires on its side, and the absence is the evidence.</text>
+  <text x="500.0" y="551.0" font-size="20" fill="#f1d27c" text-anchor="middle">a Leugen:   <tspan font-style="italic">û</tspan> &gt; <tspan font-style="italic">θ</tspan> &gt; <tspan font-style="italic">u</tspan></text>
+  <text x="500.0" y="583.0" font-size="15.5" fill="#cfcac0" text-anchor="middle">The host crosses on what it reads (<tspan font-style="italic">û</tspan>); what is booked is what is there (<tspan font-style="italic">u</tspan>). A promise never kept joins nothing.</text>
+  <text x="500.0" y="606.0" font-size="15.5" fill="#cfcac0" text-anchor="middle">Every crossing taken back leaves its own Trouw weaker by <tspan font-style="italic">ρ</tspan>² of what held it. At a Toets, no Masker answers.</text>
+  <text x="500.0" y="644.0" font-size="16.5" fill="#d4af37" text-anchor="middle" font-style="italic">Usually the Masker falls. Rarely, it comes true.</text>
+  <text x="500.0" y="680.0" font-size="13.5" fill="#8d877c" text-anchor="middle">Solid is one’s own, hollow goes with the Masker. The steps are computed with <tspan font-style="italic">ρ</tspan> = 0.3, in whole Quanta, from chosen values.</text>
+</svg>

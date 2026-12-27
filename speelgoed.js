@@ -104,6 +104,10 @@
       after: "every trajectory applies to the Zelf as well",
       caption: "Dood (!) · Leven (?) · Zweven (') — the gap of one Relatie over its life",
       alt: "Three panels of the gap between what each side holds of the other: in Dood it stops short of parity, in Leven it runs through parity, in Zweven it keeps moving, never settled and never flipped" },
+    { src: "Diagrams/Masker.svg",
+      after: "A Knipoog lets two meet past it",
+      caption: "What others hold with the masked wearer ends with the Masker",
+      alt: "The Masker in two panels. On a Spectrum it mimics, a reader takes in the Masker's Eigen for its wearer's own, and one it winks at reads the wearer past it; on every other Spectrum both read the wearer Bloot. Beside it, a bar for each Relatie: those with the wearer itself go on when the Masker is dropped, and the one with the masked wearer ends there and leaves its reader a Rouw" },
     { src: "Diagrams/Marge%20Loop.svg",
       after: "A Relatie stands past its Drempel when its pull does",
       caption: "One Drempel, met twice — the crossing back is never where the crossing over was",
@@ -119,7 +123,11 @@
     { src: "Diagrams/Echo%20and%20Rouw.svg",
       after: "So the Rouw drifts as it looks",
       caption: "Relaties end; Echoes do not",
-      alt: "A Partner's Eigen and the Echo that tracks it late, gradually and never exactly; after the Relatie ends at t₀, the Rouw keeps the last signal and drifts at its own looks, permanently" }
+      alt: "A Partner's Eigen and the Echo that tracks it late, gradually and never exactly; after the Relatie ends at t₀, the Rouw keeps the last signal and drifts at its own looks, permanently" },
+    { src: "Diagrams/Parasiet.svg",
+      after: "But a Masker only presents; it cannot commit",
+      caption: "Held by its Masker alone — its host, on credit",
+      alt: "The Parasiet in two panels. An Engel and a Parasiet wear the same garment: as the Masker falls, the Engel keeps its own Zelf and those it protects, and of the Parasiet only a frozen Zelf is left. Beside it, the Binding of its host: each promise lifts what the host reads past its Drempel, fails and is taken back, and what is truly there sinks a step each time, until a Toets; the row of the Parasiet's own crossings stays empty throughout" }
   ];
 
   var $ = function (s, r) { return (r || document).querySelector(s); };

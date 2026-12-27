@@ -39,7 +39,7 @@ The grades of the Octaven, a live question in *Open Problems* and a contested fi
 | `_tools/check.py` | The checks of the single source: `python _tools/check.py` (`-v` lists every unfound quote). |
 | `Scrolls/` | The Octaaf documents (Thermodynamic, Cosmic, Quantum, Neuroscience, Ecological, Cellular, Social, Chemical, Planetary, Taste, Stilte) and the MHD paper (`.txt`). The Taste Octaaf was formerly the essay *The Echo of Origin*. |
 | `PseudoScienceSpeelgoed - Newcomer's Guide.md` | Plain-language introduction. |
-| `Diagrams/` | SVG diagrams of §II.3, §VI.3, §VI.5, §VII.3, §VIII.2, §IX.2, *Formal Structure* §II, §VI, §VII and §XIII, placed in the text by `FIGURES` in `speelgoed.js`. When the text they draw changes, redraw them; a figure whose anchor paragraph is gone is skipped. |
+| `Diagrams/` | SVG diagrams of §II.3, §VI.3, §VI.5, §VII.3, §VIII.2, §IX.2, §X, *Formal Structure* §II, §VI, §VII and §XIII, *Mensen en Parasieten* §IV, placed in the text by `FIGURES` in `speelgoed.js`. When the text they draw changes, redraw them; a figure whose anchor paragraph is gone is skipped. |
 | `feed.xml`, `sitemap.xml` | RSS feed and sitemap. |
 
 ---

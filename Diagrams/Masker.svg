@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" role="img" aria-labelledby="title" aria-describedby="desc" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif">
+  <title id="title">The Masker: what a reader takes in on each Spectrum, and which Relaties end when it is dropped</title>
+  <desc id="desc">The Masker of §X and Formal Structure §X of the Speelgoed, in two panels. What is the wearer’s own is solid, what is the Masker’s hollow. Left, what its readers take in, on two Spectra of one wearer. On a Spectrum the Masker mimics, it stands between its wearer and whoever reads it, and the two are read as one, the masked wearer: the wearer’s own Eigen x stands short of its Drempel, the Masker’s Eigen M past it, and a reader’s Echo E takes in (1 − N) · M + N · x, so it lands close to the Masker, drawn back a little by what of x stays Bloot behind it. A reader it winks at reads the Knipoog and takes in x itself, past the Masker. On every other Spectrum there is no Masker, and both readers read the wearer as it is, Bloot. Right, whom its readers hold, a bar for each Relatie while it stands, with two moments marked: the Masker is put on, at its wearer’s own crossing, and dropped, whole, at its crossing back. With the wearer itself, and so going on when the Masker is dropped: the Relatie held before, read through the Masker while it is worn; the one of a reader that came for what stands Bloot and was answered Bloot, read through it too; and the one of a reader that answered its wink, where the two meet past it. With the masked wearer, and so ending as the Masker is dropped: the one of a reader that came for what the Masker shows, or was answered by it. That reader keeps a Rouw of a fiction, and has the wearer itself still to meet.</desc>
+  <defs>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="720">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="vignette" cx="50%" cy="42%" r="75%">
+      <stop offset="0%" stop-color="#16130c"/>
+      <stop offset="100%" stop-color="#0c0b09"/>
+    </radialGradient>
+    <marker id="arrowFaint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8d877c"/></marker>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#f1d27c"/></marker>
+    <marker id="arrowDim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#cfcac0"/></marker>
+    <linearGradient id="goesOn" gradientUnits="userSpaceOnUse" x1="874" y1="0" x2="916" y2="0"><stop offset="0%" stop-color="#efebe2"/><stop offset="100%" stop-color="#efebe2" stop-opacity="0.12"/></linearGradient>
+    <linearGradient id="mask" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1d27c" stop-opacity="0.75"/><stop offset="100%" stop-color="#d4af37" stop-opacity="0.35"/></linearGradient>
+    <marker id="arrowBright" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#efebe2"/></marker>
+  </defs>
+  <rect width="1000" height="720" fill="url(#vignette)"/>
+  <text x="500.0" y="56.0" font-size="32" fill="#f1d27c" text-anchor="middle">The Masker</text>
+  <text x="500.0" y="86.0" font-size="13.5" fill="#8d877c" text-anchor="middle" letter-spacing="2.2">§X  ·  FORMAL STRUCTURE §X  ·  WHAT A READER READS, AND WHOM IT HOLDS</text>
+  <line x1="440.0" y1="102.0" x2="560.0" y2="102.0" stroke="#d4af37" stroke-width="1" opacity="0.45"/>
+  <rect x="70.0" y="118.0" width="385.0" height="396.0" fill="none" stroke="#4a3f22" stroke-width="1"/>
+  <text x="262.5" y="146.0" font-size="19" fill="#efebe2" text-anchor="middle">What its readers take in</text>
+  <text x="162.0" y="184.0" font-size="14.5" fill="#cfcac0" text-anchor="middle">wearer</text>
+  <text x="336.0" y="184.0" font-size="14.5" fill="#cfcac0" text-anchor="middle">a reader</text>
+  <text x="246.0" y="184.0" font-size="14.5" fill="#f1d27c" text-anchor="middle">Masker</text>
+  <text x="410.0" y="168.0" font-size="14.5" fill="#cfcac0" text-anchor="middle">one it</text>
+  <text x="410.0" y="184.0" font-size="14.5" fill="#cfcac0" text-anchor="middle">winks at</text>
+  <line x1="162.0" y1="192.0" x2="162.0" y2="504.0" stroke="#8d877c" stroke-width="1" opacity="0.45"/>
+  <line x1="336.0" y1="192.0" x2="336.0" y2="504.0" stroke="#8d877c" stroke-width="1" opacity="0.45"/>
+  <line x1="410.0" y1="192.0" x2="410.0" y2="504.0" stroke="#8d877c" stroke-width="1" opacity="0.45"/>
+  <line x1="114.0" y1="336.0" x2="114.0" y2="222.0" stroke="#8d877c" stroke-width="1.2"/>
+  <text x="107.0" y="233.0" font-size="13" fill="#8d877c" text-anchor="end">Naar</text>
+  <text x="107.0" y="334.0" font-size="13" fill="#8d877c" text-anchor="end">Van</text>
+  <line x1="114.0" y1="279.0" x2="434.0" y2="279.0" stroke="#d4af37" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.6"/>
+  <text x="444.0" y="284.0" font-size="15" fill="#d4af37" text-anchor="middle"><tspan font-style="italic">θ</tspan></text>
+  <text x="249.0" y="212.0" font-size="14.5" fill="#cfcac0" text-anchor="middle" font-style="italic">on a Spectrum it mimics</text>
+  <rect x="132" y="220" width="130" height="118" rx="16" fill="#d4af37" fill-opacity="0.05" stroke="#d4af37" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.85"/>
+  <path d="M236,224 Q272,279 236,334 Q250,279 236,224 Z" fill="url(#mask)" stroke="#d4af37" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="171.0" y1="317.5" x2="238.2" y2="317.5" stroke="#efebe2" stroke-width="1.6" stroke-dasharray="1.5 4" opacity="0.7"/>
+  <path d="M248.2,317.5 L398.0,317.5" fill="none" stroke="#efebe2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowBright)"/>
+  <path d="M249.5,236.0 L315.0,245.8" fill="none" stroke="#f1d27c" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M249.5,236.0 L316.0,245.8" fill="none" stroke="#26221b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M316.0,245.9 L325.0,247.1" fill="none" stroke="#f1d27c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowGold)"/>
+  <circle cx="162.0" cy="317.5" r="6" fill="#efebe2" filter="url(#glow)"/>
+  <circle cx="242.5" cy="235.0" r="5.6" fill="#26221b" stroke="#f1d27c" stroke-width="2" filter="url(#glow)"/>
+  <circle cx="336.0" cy="247.4" r="9" fill="#26221b" stroke="#f1d27c" stroke-width="1.7"/>
+  <circle cx="336.0" cy="247.4" r="4" fill="#26221b" stroke="#f1d27c" stroke-width="1.7"/>
+  <circle cx="410.0" cy="317.5" r="9" fill="#26221b" stroke="#efebe2" stroke-width="1.7"/>
+  <circle cx="410.0" cy="317.5" r="4.4" fill="#efebe2"/>
+  <text x="151.0" y="322.5" font-size="16" fill="#efebe2" text-anchor="end"><tspan font-style="italic">x</tspan></text>
+  <text x="230.5" y="239.0" font-size="16" fill="#f1d27c" text-anchor="end"><tspan font-style="italic">M</tspan></text>
+  <text x="351.0" y="252.4" font-size="16" fill="#f1d27c"><tspan font-style="italic">E</tspan></text>
+  <text x="294.6" y="309.5" font-size="13.5" fill="#cfcac0" text-anchor="middle" font-style="italic">a Knipoog</text>
+  <text x="171.0" y="258.0" font-size="14.5" fill="#d4af37" font-style="italic">masked</text>
+  <text x="171.0" y="273.0" font-size="14.5" fill="#d4af37" font-style="italic">wearer</text>
+  <line x1="114.0" y1="504.0" x2="114.0" y2="390.0" stroke="#8d877c" stroke-width="1.2"/>
+  <text x="107.0" y="401.0" font-size="13" fill="#8d877c" text-anchor="end">Naar</text>
+  <text x="107.0" y="502.0" font-size="13" fill="#8d877c" text-anchor="end">Van</text>
+  <line x1="114.0" y1="447.0" x2="434.0" y2="447.0" stroke="#d4af37" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.6"/>
+  <text x="444.0" y="452.0" font-size="15" fill="#d4af37" text-anchor="middle"><tspan font-style="italic">θ</tspan></text>
+  <text x="249.0" y="377.0" font-size="14.5" fill="#cfcac0" text-anchor="middle" font-style="italic">on every other: Bloot</text>
+  <path d="M172.0,423.9 L324.0,423.9" fill="none" stroke="#efebe2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowBright)"/>
+  <path d="M171,419.9 Q296.0,387.9 399,418.9" fill="none" stroke="#efebe2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowBright)"/>
+  <circle cx="162.0" cy="423.9" r="6" fill="#efebe2" filter="url(#glow)"/>
+  <circle cx="336.0" cy="423.9" r="9" fill="#26221b" stroke="#efebe2" stroke-width="1.7"/>
+  <circle cx="336.0" cy="423.9" r="4.4" fill="#efebe2"/>
+  <circle cx="410.0" cy="423.9" r="9" fill="#26221b" stroke="#efebe2" stroke-width="1.7"/>
+  <circle cx="410.0" cy="423.9" r="4.4" fill="#efebe2"/>
+  <text x="151.0" y="428.9" font-size="16" fill="#efebe2" text-anchor="end"><tspan font-style="italic">x</tspan></text>
+  <rect x="470.0" y="118.0" width="460.0" height="396.0" fill="none" stroke="#4a3f22" stroke-width="1"/>
+  <text x="700.0" y="146.0" font-size="19" fill="#efebe2" text-anchor="middle">Whom its readers hold</text>
+  <text x="488.0" y="168.0" font-size="13.5" fill="#cfcac0" font-style="italic">a bar for each Relatie</text>
+  <text x="488.0" y="184.0" font-size="13.5" fill="#cfcac0" font-style="italic">while it stands</text>
+  <rect x="724.0" y="192.0" width="124.0" height="308.0" fill="#d4af37" opacity="0.07"/>
+  <line x1="724.0" y1="190.0" x2="724.0" y2="500.0" stroke="#d4af37" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.7"/>
+  <text x="724.0" y="183.0" font-size="14.5" fill="#d4af37" text-anchor="middle" font-style="italic">put on</text>
+  <line x1="848.0" y1="190.0" x2="848.0" y2="500.0" stroke="#d4af37" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.7"/>
+  <text x="848.0" y="183.0" font-size="14.5" fill="#d4af37" text-anchor="middle" font-style="italic">dropped</text>
+  <text x="488.0" y="217.0" font-size="15" fill="#efebe2">the wearer</text>
+  <rect x="664.0" y="209.0" width="184.0" height="6" rx="1.5" fill="#efebe2"/>
+  <rect x="848.0" y="209.0" width="68.0" height="6" rx="1.5" fill="url(#goesOn)"/>
+  <text x="488.0" y="241.0" font-size="15" fill="#f1d27c">its Masker</text>
+  <rect x="724.8" y="232.4" width="122.4" height="7.2" rx="2" fill="#26221b" stroke="#f1d27c" stroke-width="1.6"/>
+  <line x1="488.0" y1="258.0" x2="916.0" y2="258.0" stroke="#8d877c" stroke-width="0.8" opacity="0.4"/>
+  <text x="488.0" y="282.0" font-size="15.5" fill="#efebe2">with the wearer itself: goes on</text>
+  <text x="488.0" y="313.0" font-size="14.5" fill="#cfcac0">held it before</text>
+  <rect x="664.0" y="305.0" width="60.0" height="6" rx="1.5" fill="#efebe2"/>
+  <path d="M724.0,308.0 L724.5,308.9 L725.0,309.7 L725.5,310.3 L726.0,310.6 L726.5,310.6 L727.0,310.3 L727.5,309.7 L728.0,308.9 L728.5,308.0 L729.0,307.1 L729.5,306.3 L730.0,305.7 L730.5,305.4 L731.0,305.4 L731.5,305.7 L732.0,306.3 L732.5,307.1 L733.0,308.0 L733.5,308.9 L734.0,309.7 L734.5,310.3 L735.0,310.6 L735.5,310.6 L736.0,310.3 L736.5,309.7 L737.0,308.9 L737.5,308.0 L738.0,307.1 L738.5,306.3 L739.0,305.7 L739.5,305.4 L740.0,305.4 L740.5,305.7 L741.0,306.3 L741.5,307.1 L742.0,308.0 L742.5,308.9 L743.0,309.7 L743.5,310.3 L744.0,310.6 L744.5,310.6 L745.0,310.3 L745.5,309.7 L746.0,308.9 L746.5,308.0 L747.0,307.1 L747.5,306.3 L748.0,305.7 L748.5,305.4 L749.0,305.4 L749.5,305.7 L750.0,306.3 L750.5,307.1 L751.0,308.0 L751.5,308.9 L752.0,309.7 L752.5,310.3 L753.0,310.6 L753.5,310.6 L754.0,310.3 L754.5,309.7 L755.0,308.9 L755.5,308.0 L756.0,307.1 L756.5,306.3 L757.0,305.7 L757.5,305.4 L758.0,305.4 L758.5,305.7 L759.0,306.3 L759.5,307.1 L760.0,308.0 L760.5,308.9 L761.0,309.7 L761.5,310.3 L762.0,310.6 L762.5,310.6 L763.0,310.3 L763.5,309.7 L764.0,308.9 L764.5,308.0 L765.0,307.1 L765.5,306.3 L766.0,305.7 L766.5,305.4 L767.0,305.4 L767.5,305.7 L768.0,306.3 L768.5,307.1 L769.0,308.0 L769.5,308.9 L770.0,309.7 L770.5,310.3 L771.0,310.6 L771.5,310.6 L772.0,310.3 L772.5,309.7 L773.0,308.9 L773.5,308.0 L774.0,307.1 L774.5,306.3 L775.0,305.7 L775.5,305.4 L776.0,305.4 L776.5,305.7 L777.0,306.3 L777.5,307.1 L778.0,308.0 L778.5,308.9 L779.0,309.7 L779.5,310.3 L780.0,310.6 L780.5,310.6 L781.0,310.3 L781.5,309.7 L782.0,308.9 L782.5,308.0 L783.0,307.1 L783.5,306.3 L784.0,305.7 L784.5,305.4 L785.0,305.4 L785.5,305.7 L786.0,306.3 L786.5,307.1 L787.0,308.0 L787.5,308.9 L788.0,309.7 L788.5,310.3 L789.0,310.6 L789.5,310.6 L790.0,310.3 L790.5,309.7 L791.0,308.9 L791.5,308.0 L792.0,307.1 L792.5,306.3 L793.0,305.7 L793.5,305.4 L794.0,305.4 L794.5,305.7 L795.0,306.3 L795.5,307.1 L796.0,308.0 L796.5,308.9 L797.0,309.7 L797.5,310.3 L798.0,310.6 L798.5,310.6 L799.0,310.3 L799.5,309.7 L800.0,308.9 L800.5,308.0 L801.0,307.1 L801.5,306.3 L802.0,305.7 L802.5,305.4 L803.0,305.4 L803.5,305.7 L804.0,306.3 L804.5,307.1 L805.0,308.0 L805.5,308.9 L806.0,309.7 L806.5,310.3 L807.0,310.6 L807.5,310.6 L808.0,310.3 L808.5,309.7 L809.0,308.9 L809.5,308.0 L810.0,307.1 L810.5,306.3 L811.0,305.7 L811.5,305.4 L812.0,305.4 L812.5,305.7 L813.0,306.3 L813.5,307.1 L814.0,308.0 L814.5,308.9 L815.0,309.7 L815.5,310.3 L816.0,310.6 L816.5,310.6 L817.0,310.3 L817.5,309.7 L818.0,308.9 L818.5,308.0 L819.0,307.1 L819.5,306.3 L820.0,305.7 L820.5,305.4 L821.0,305.4 L821.5,305.7 L822.0,306.3 L822.5,307.1 L823.0,308.0 L823.5,308.9 L824.0,309.7 L824.5,310.3 L825.0,310.6 L825.5,310.6 L826.0,310.3 L826.5,309.7 L827.0,308.9 L827.5,308.0 L828.0,307.1 L828.5,306.3 L829.0,305.7 L829.5,305.4 L830.0,305.4 L830.5,305.7 L831.0,306.3 L831.5,307.1 L832.0,308.0 L832.5,308.9 L833.0,309.7 L833.5,310.3 L834.0,310.6 L834.5,310.6 L835.0,310.3 L835.5,309.7 L836.0,308.9 L836.5,308.0 L837.0,307.1 L837.5,306.3 L838.0,305.7 L838.5,305.4 L839.0,305.4 L839.5,305.7 L840.0,306.3 L840.5,307.1 L841.0,308.0 L841.5,308.9 L842.0,309.7 L842.5,310.3 L843.0,310.6 L843.5,310.6 L844.0,310.3 L844.5,309.7 L845.0,308.9 L845.5,308.0 L846.0,307.1 L846.5,306.3 L847.0,305.7 L847.5,305.4 L848.0,305.4" fill="none" stroke="#efebe2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+  <rect x="848.0" y="305.0" width="68.0" height="6" rx="1.5" fill="url(#goesOn)"/>
+  <text x="786.0" y="299.0" font-size="13.5" fill="#cfcac0" text-anchor="middle" font-style="italic">read through it</text>
+  <text x="488.0" y="337.0" font-size="14.5" fill="#cfcac0">came for what stands</text>
+  <text x="488.0" y="354.0" font-size="14.5" fill="#cfcac0">Bloot, answered Bloot</text>
+  <path d="M758.0,340.0 L758.5,340.9 L759.0,341.7 L759.5,342.3 L760.0,342.6 L760.5,342.6 L761.0,342.3 L761.5,341.7 L762.0,340.9 L762.5,340.0 L763.0,339.1 L763.5,338.3 L764.0,337.7 L764.5,337.4 L765.0,337.4 L765.5,337.7 L766.0,338.3 L766.5,339.1 L767.0,340.0 L767.5,340.9 L768.0,341.7 L768.5,342.3 L769.0,342.6 L769.5,342.6 L770.0,342.3 L770.5,341.7 L771.0,340.9 L771.5,340.0 L772.0,339.1 L772.5,338.3 L773.0,337.7 L773.5,337.4 L774.0,337.4 L774.5,337.7 L775.0,338.3 L775.5,339.1 L776.0,340.0 L776.5,340.9 L777.0,341.7 L777.5,342.3 L778.0,342.6 L778.5,342.6 L779.0,342.3 L779.5,341.7 L780.0,340.9 L780.5,340.0 L781.0,339.1 L781.5,338.3 L782.0,337.7 L782.5,337.4 L783.0,337.4 L783.5,337.7 L784.0,338.3 L784.5,339.1 L785.0,340.0 L785.5,340.9 L786.0,341.7 L786.5,342.3 L787.0,342.6 L787.5,342.6 L788.0,342.3 L788.5,341.7 L789.0,340.9 L789.5,340.0 L790.0,339.1 L790.5,338.3 L791.0,337.7 L791.5,337.4 L792.0,337.4 L792.5,337.7 L793.0,338.3 L793.5,339.1 L794.0,340.0 L794.5,340.9 L795.0,341.7 L795.5,342.3 L796.0,342.6 L796.5,342.6 L797.0,342.3 L797.5,341.7 L798.0,340.9 L798.5,340.0 L799.0,339.1 L799.5,338.3 L800.0,337.7 L800.5,337.4 L801.0,337.4 L801.5,337.7 L802.0,338.3 L802.5,339.1 L803.0,340.0 L803.5,340.9 L804.0,341.7 L804.5,342.3 L805.0,342.6 L805.5,342.6 L806.0,342.3 L806.5,341.7 L807.0,340.9 L807.5,340.0 L808.0,339.1 L808.5,338.3 L809.0,337.7 L809.5,337.4 L810.0,337.4 L810.5,337.7 L811.0,338.3 L811.5,339.1 L812.0,340.0 L812.5,340.9 L813.0,341.7 L813.5,342.3 L814.0,342.6 L814.5,342.6 L815.0,342.3 L815.5,341.7 L816.0,340.9 L816.5,340.0 L817.0,339.1 L817.5,338.3 L818.0,337.7 L818.5,337.4 L819.0,337.4 L819.5,337.7 L820.0,338.3 L820.5,339.1 L821.0,340.0 L821.5,340.9 L822.0,341.7 L822.5,342.3 L823.0,342.6 L823.5,342.6 L824.0,342.3 L824.5,341.7 L825.0,340.9 L825.5,340.0 L826.0,339.1 L826.5,338.3 L827.0,337.7 L827.5,337.4 L828.0,337.4 L828.5,337.7 L829.0,338.3 L829.5,339.1 L830.0,340.0 L830.5,340.9 L831.0,341.7 L831.5,342.3 L832.0,342.6 L832.5,342.6 L833.0,342.3 L833.5,341.7 L834.0,340.9 L834.5,340.0 L835.0,339.1 L835.5,338.3 L836.0,337.7 L836.5,337.4 L837.0,337.4 L837.5,337.7 L838.0,338.3 L838.5,339.1 L839.0,340.0 L839.5,340.9 L840.0,341.7 L840.5,342.3 L841.0,342.6 L841.5,342.6 L842.0,342.3 L842.5,341.7 L843.0,340.9 L843.5,340.0 L844.0,339.1 L844.5,338.3 L845.0,337.7 L845.5,337.4 L846.0,337.4 L846.5,337.7 L847.0,338.3 L847.5,339.1 L848.0,340.0" fill="none" stroke="#efebe2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+  <rect x="848.0" y="337.0" width="68.0" height="6" rx="1.5" fill="url(#goesOn)"/>
+  <text x="488.0" y="383.0" font-size="14.5" fill="#cfcac0">answered its wink</text>
+  <rect x="784.0" y="375.0" width="64.0" height="6" rx="1.5" fill="#efebe2"/>
+  <rect x="848.0" y="375.0" width="68.0" height="6" rx="1.5" fill="url(#goesOn)"/>
+  <text x="816.0" y="369.0" font-size="13.5" fill="#cfcac0" text-anchor="middle" font-style="italic">past it</text>
+  <line x1="488.0" y1="400.0" x2="916.0" y2="400.0" stroke="#8d877c" stroke-width="0.8" opacity="0.4"/>
+  <text x="488.0" y="424.0" font-size="15.5" fill="#f1d27c">with the masked wearer: ends</text>
+  <text x="488.0" y="450.0" font-size="14.5" fill="#cfcac0">came for what it shows,</text>
+  <text x="488.0" y="467.0" font-size="14.5" fill="#cfcac0">or was answered by it</text>
+  <rect x="742.8" y="450.4" width="100.4" height="7.2" rx="2" fill="#26221b" stroke="#f1d27c" stroke-width="1.6" filter="url(#glow)"/>
+  <line x1="860.0" y1="454.0" x2="916.0" y2="454.0" stroke="#f1d27c" stroke-width="2" stroke-dasharray="3 4" opacity="0.75"/>
+  <circle cx="848.0" cy="454.0" r="5.2" fill="#26221b" stroke="#f1d27c" stroke-width="2" filter="url(#glow)"/>
+  <circle cx="848.0" cy="454.0" r="11" fill="none" stroke="#f1d27c" stroke-width="1.5" opacity="0.55"/>
+  <text x="890.0" y="442.0" font-size="15" fill="#f1d27c" text-anchor="middle">Rouw</text>
+  <text x="500.0" y="551.0" font-size="20" fill="#f1d27c" text-anchor="middle">a reader takes in   (1 − <tspan font-style="italic">N</tspan>) · <tspan font-style="italic">M</tspan> + <tspan font-style="italic">N</tspan> · <tspan font-style="italic">x</tspan></text>
+  <text x="500.0" y="583.0" font-size="15.5" fill="#cfcac0" text-anchor="middle">On a Spectrum it mimics, the Masker’s Eigen <tspan font-style="italic">M</tspan> is read for its wearer’s own <tspan font-style="italic">x</tspan>; <tspan font-style="italic">N</tspan> is how much of <tspan font-style="italic">x</tspan> stays Bloot behind it.</text>
+  <text x="500.0" y="606.0" font-size="15.5" fill="#cfcac0" text-anchor="middle">Its wearer’s own crossing puts it on, and its crossing back drops it, whole, on every Spectrum it mimics.</text>
+  <text x="500.0" y="644.0" font-size="16.5" fill="#d4af37" text-anchor="middle" font-style="italic">Whoever came for what it shows keeps a Rouw of a fiction, and has the wearer itself still to meet.</text>
+  <text x="500.0" y="680.0" font-size="13.5" fill="#8d877c" text-anchor="middle">Solid is the wearer’s own, hollow the Masker’s. Drawn for a bluff, with <tspan font-style="italic">N</tspan> = 0.15; places and times carry no scale.</text>
+</svg>
