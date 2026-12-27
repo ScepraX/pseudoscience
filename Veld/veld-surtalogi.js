@@ -30,14 +30,17 @@ const whole = (trouw) => Math.max(1, Math.round(trouw / YQ)) * YQ;
 // No Octaaf document gives these numbers; they are characters of the page.
 // Its Warmte stands in a few wide stretches, and its sun crosses them by day.
 // What the sun gives bounds how many Solos the Veld holds: where many draw on
-// it their Winsten wait, and where few are left it warms again. Its Godin
-// takes up little, so it warms until even one deep in its own Trouw can be
-// paid, and a Zelf misreads itself often enough that a last Solo, which
-// nothing else reads, crosses again and bears. So the Veld can die out and
-// turn, and it never stands still for good.
+// it their Winsten wait, and where few are left it warms again. A Solo that its
+// Relaties carry across while its own Zelf stands apart gains Trouw at each
+// crossing and bears none of it away, so a last one can stand deep, and its Zelf
+// joins only once the Medium pays 1 + rho times that Trouw. An emptied stretch
+// warms towards sun / (pi * capacity * takeUp), 26 here, and so pays for one 17
+// deep; the deepest of thirteen hours of Veld time stood at 4.6. So the Veld can
+// die out and turn, and a last Solo, which nothing else reads, crosses again
+// at a misread of its own Zelf, and bears. A weaker sun lowers that ceiling.
 export const DEFAULTS = {
-  rho: 0.5, y0: 0.48, W: 0.5, reach: 0.5, sun: 0.05, ups: [0.3, 0.38],
-  nInit: 12, thetaNew: 0.42, kMed: 0.2, stretch: 0.5, even: 3, capacity: 1.8, g: 0.6, takeUp: 0.0018,
+  rho: 0.5, y0: 0.48, W: 0.5, reach: 0.5, sun: 0.025, ups: [0.3, 0.38],
+  nInit: 12, thetaNew: 0.42, kMed: 0.2, stretch: 0.5, even: 3, capacity: 1, g: 0.6, takeUp: 0.0003,
   theta: [0.44, 0.56], vol: [0.15, 0.45], volNew: 0.32, D: [1.2, 1.8], t0: [0.8, 1.0],
   lam0: [3.0, 4.0], upsR: [0.02, 0.04], lean: [0.2, 0.6], gR: [0.3, 0.7],
   thetaA: [0.15, 0.22], etaA: [0.06, 0.1], thetaPi: [0.08, 0.12],

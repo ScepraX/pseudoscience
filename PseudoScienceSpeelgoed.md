@@ -7535,7 +7535,7 @@ Casimir, H. B. G. (1948). On the attraction between two perfectly conducting pla
 
 Caspar, D. L. D., & Klug, A. (1962). Physical principles in the construction of regular viruses. *Cold Spring Harbor Symposia on Quantitative Biology, 27*, 1–24. [https://doi.org/10.1101/sqb.1962.027.001.005](https://doi.org/10.1101/sqb.1962.027.001.005)
 
-Cassius Dio. (1914). *Dio’s Roman history* (E. Cary, Trans.; Vol. 3), Book 37. Harvard University Press. [https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/37*.html](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/37*.html)
+Cassius Dio. (1914). *Dio’s Roman history* (E. Cary, Trans.; Vol. 3), Book 37. Harvard University Press. [https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/37%2A.html](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/37%2A.html)
 
 Castellucci, V., Pinsker, H., Kupfermann, I., & Kandel, E. R. (1970). Neuronal mechanisms of habituation and dishabituation of the gill-withdrawal reflex in *Aplysia*. *Science, 167*(3926), 1745–1748. [https://doi.org/10.1126/science.167.3926.1745](https://doi.org/10.1126/science.167.3926.1745)
 
@@ -8481,7 +8481,7 @@ Kandel, E. R., Frazier, W. T., & Coggeshall, R. E. (1967). Opposite synaptic act
 
 Kanno, K., Hida, T., Uchida, A., & Bunsen, M. (2017). Spontaneous exchange of leader-laggard relationship in mutually coupled synchronized semiconductor lasers. *Physical Review E, 95*(5), Article 052212. [https://doi.org/10.1103/PhysRevE.95.052212](https://doi.org/10.1103/PhysRevE.95.052212)
 
-Kansspelautoriteit. (2018). *Onderzoek naar loot boxes: Een buit of een last?* [https://web.archive.org/web/2019/https://kansspelautoriteit.nl/publish/library/17/onderzoek_naar_loot_boxes_-_een_buit_of_een_last_-_nl.pdf](https://web.archive.org/web/2019/https://kansspelautoriteit.nl/publish/library/17/onderzoek_naar_loot_boxes_-_een_buit_of_een_last_-_nl.pdf)
+Kansspelautoriteit. (2018). *Onderzoek naar loot boxes: Een buit of een last?* [https://web.archive.org/web/2019/https://kansspelautoriteit.nl/publish/library/17/onderzoek_naar_loot_boxes%5F-_een_buit_of_een_last%5F-_nl.pdf](https://web.archive.org/web/2019/https://kansspelautoriteit.nl/publish/library/17/onderzoek_naar_loot_boxes%5F-_een_buit_of_een_last%5F-_nl.pdf)
 
 Kapitonov, V. V., & Jurka, J. (2005). RAG1 core and V(D)J recombination signal sequences were derived from Transib transposons. *PLoS Biology, 3*(6), e181. [https://doi.org/10.1371/journal.pbio.0030181](https://doi.org/10.1371/journal.pbio.0030181)
 
@@ -9335,9 +9335,9 @@ Plaxco, K. W., & Baker, D. (1998). Limited internal friction in the rate-limitin
 
 Ploner, M., Gross, J., Timmermann, L., & Schnitzler, A. (2002). Cortical representation of first and second pain sensation in humans. *Proceedings of the National Academy of Sciences, 99*(19), 12444–12448. [https://doi.org/10.1073/pnas.182272899](https://doi.org/10.1073/pnas.182272899)
 
-Plutarch. (1917). Pompey. In *Plutarch’s lives* (B. Perrin, Trans., Vol. 5). Harvard University Press. [https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Pompey*.html](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Pompey*.html)
+Plutarch. (1917). Pompey. In *Plutarch’s lives* (B. Perrin, Trans., Vol. 5). Harvard University Press. [https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Pompey%2A.html](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Pompey%2A.html)
 
-Plutarch. (1920). Antony. In *Plutarch’s lives* (B. Perrin, Trans., Vol. 9). Harvard University Press. [https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Antony*.html](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Antony*.html)
+Plutarch. (1920). Antony. In *Plutarch’s lives* (B. Perrin, Trans., Vol. 9). Harvard University Press. [https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Antony%2A.html](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Antony%2A.html)
 
 Poh, H. S., Joshi, S. K., Cerè, A., Cabello, A., & Kurtsiefer, C. (2015). Approaching Tsirelson’s bound in a photon pair experiment. *Physical Review Letters, 115*(18), Article 180408. [https://doi.org/10.1103/PhysRevLett.115.180408](https://doi.org/10.1103/PhysRevLett.115.180408)
 
