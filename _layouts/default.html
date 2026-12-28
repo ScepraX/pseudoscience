@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- The page of every Markdown document on the site: the Scrolls, the Newcomer's Guide,
+     the full text, Surtalogi's README. The homepage has a page of its own (index.html).
+     speelgoed.js shapes the document and writes its headings into the menu. -->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% assign name = page.title | default: "PseudoScience Speelgoed" %}
+  <title>{{ name | escape }}{% unless name contains "PseudoScience" %} · PseudoScience Speelgoed{% endunless %}</title>
+  {% seo title=false %}
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/image.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Pseudoscience Speelgoed" href="/feed.xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body data-page="Scroll">
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-zero">0</span> The Oracle</a>
+    <button class="hamburger" id="hamburger" aria-label="Open navigation" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+  <div class="scrim" id="scrim"></div>
+  <nav class="menu" id="menu" aria-hidden="true" aria-label="Contents">
+    <div class="menu-inner">
+      <ul class="menu-pages">
+        <li><a href="/">&#8592; The Oracle</a></li>
+        <li><a href="/#m-scrolls">&#8595; The Scrolls</a></li>
+      </ul>
+      <div id="menu-chapters"></div>
+    </div>
+  </nav>
+
+  <main class="page Speelgoed">
+    <p class="scroll-links"><a href="/#m-scrolls">&#8592; The Scrolls</a> <a href="/{{ page.path | uri_escape }}" download>&#8595; .md</a></p>
+    <article class="prose" id="document" data-source="/{{ page.path | uri_escape }}">
+{{ content }}
+    </article>
+    <p class="scroll-links"><a href="/#m-scrolls">&#8592; The Scrolls</a> <a href="/">The Oracle &#8594;</a></p>
+  </main>
+  <button class="to-top" id="to-top" aria-label="Return to the top">0</button>
+
+  <footer class="seal">
+    <svg class="svg-divider" viewBox="0 0 400 40" aria-hidden="true" focusable="false">
+      <g stroke="#d4af37" stroke-width="1" fill="none">
+        <line x1="0" y1="20" x2="160" y2="20" opacity=".5" />
+        <line x1="240" y1="20" x2="400" y2="20" opacity=".5" />
+        <circle cx="200" cy="20" r="11" />
+        <circle cx="200" cy="20" r="4" fill="#d4af37" />
+        <path d="M168 20 L182 14 M168 20 L182 26" opacity=".7" />
+        <path d="M232 20 L218 14 M232 20 L218 26" opacity=".7" />
+        <path d="M200 2 L200 9 M200 31 L200 38" opacity=".7" />
+      </g>
+    </svg>
+    <p class="license-line"><a class="license-link" href="/LICENSE">CC0 1.0 Universal — the gift given freely</a></p>
+  </footer>
+
+  <script src="/speelgoed.js"></script>
+  <script src="/scripts.js"></script>
+</body>
+
+</html>

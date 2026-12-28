@@ -758,19 +758,46 @@ Nothing outside the Veld sets the exponent. It is the Binding weighed against th
 
 ### VII. Coupling
 
-**Coupling, summarised.** Five structural states, increasing in coupling; the last three can run at the same time for the same Duo.
+**Coupling, summarised.** Four structural states, increasing in coupling; the first and the last two can run at the same time for the same Duo.
 
-1. **No Partner.** An Eigen, its Echo of itself, and its Trek.
+1. **Self‑observation, for the Relatie’s whole life.** An Eigen and its Echo of itself. One Zelf, silently kept by every Relatie, with δ = 0 and its Vervorming fed by Rouw: the foundational Relatie, without which nothing can exist in the Veld, and when it ends with its holder, it leaves its Zelf‑Rouw. A Relatie with no Partner has this and its Trek.
 2. **Aimed, unreciprocated.** Its Trek is aimed, as Zin: directed, by a reading of the other and no Echo of it yet, because the target’s own pull is not yet known to answer back.
 3. **Mutual Relatie.** Two Eigens, each with an active Echo tracking the other. It persists whether or not the Drempel between the two has ever been crossed, for as long as it holds a Trouw and what holds it could still carry it across.
 4. **An active crossing, right now.** A second Relatie, Signaal and Reactie, each with its Echo of the other, layered on stage 3 if a Relatie already exists between the two. Momentary: it resolves and disappears once decided. This is also the structure of every observation.
-5. **Self-observation, for the Relatie’s whole life.** One Zelf, silently kept by every Relatie, with δ = 0 and its Vervorming fed by Rouw: the foundational Relatie, without which nothing can exist in the Veld, and when it ends with its holder, it leaves its Zelf‑Rouw.
 
-At most, stages 3, 4 and 5 run at once for a Duo: four Relaties and six Echoes, two in the Relatie, two in the Vermenigvuldiging, and one self-Echo on each Partner’s Zelf. Stage 4 does not need stage 3 first; Vreemdelingen who wait at one barrier for the train to pass have only the Vermenigvuldiging between them. Stage 5 is always present for any Relatie that exists, because existence itself requires a Relatie with oneself.
+At most, stages 1, 3 and 4 run at once for a Duo: four Relaties and six Echoes, two in the Relatie, two in the Vermenigvuldiging, and one self‑Echo on each Partner’s Zelf. Stage 4 does not need stage 3 first; Vreemdelingen who wait at one barrier for the train to pass have only the Vermenigvuldiging between them. Stage 1 is always present for any Relatie that exists, because existence itself requires a Relatie with oneself.
+
+*Check: friendly relations with one’s neighbours, Aristotle (1925) wrote, “seem to have proceeded from a man’s relations to himself”. Hillel asks about oneself first, then about others, then about now: “If I am not for myself who is for me? and being for my own self what am I? If not now when?” (Avot, 1897).*
 
 ---
 
-#### VII.1. Trek and Zin
+#### VII.1. The Zelf
+
+**The Zelf.** Every Relatie keeps one Relatie with itself, whether it has a Partner or not: its **Zelf (j)**. In it, observer and observed are one.
+
+Its two sides are the Relatie and itself: its own Eigen, tracked by an Echo that is its self-perception, and the Zelf read as one, whose Eigen follows that self-perception through its one Trouw, in that Trouw’s measure, and holds the Relatie where it reads it, so what moves that Trouw carries the Zelf across no Drempel: only its own travel does. That Echo obeys the same Wet of Vervorming and Drempel as any other: a Relatie’s own past is as imperfectly perceived as any Partner’s. The gap between the Eigen and the self-Echo is the **self-gap**: its own Stilte as it reads in Tijd, its reflection always a moment behind, and the measure of how accurately it knows itself. A small self-gap is clarity; a large one is self-deception. A Schrift written into its Eigen leaves its self-Echo where it stood, so the self-gap opens by what was written and closes at its Zelf’s next looks.
+
+*I think, and I am; therefore I doubt which of the two is me.*
+
+A Relatie with another takes a Partner to answer. A Zelf answers itself. It is the precondition for Diepte to mean anything. Every Relatie enters the Veld with a Zelf, and its Diepte begins with the first Echo it keeps, at that same moment. The two co-originate: without a Zelf there is no hearer to keep what is heard, and without what it keeps the Zelf has nothing to read. So every Relatie keeps exactly one Zelf, silently, through every other Relatie it holds, and with it the Diepte its Gevoel, where it holds one, needs to read.
+
+The Zelf is the seat of **Greep (J)** at its most fundamental: the Zelf’s Trouw is the core contribution to the Relatie’s total hold, and it is what resists Stilte’s Trek. With a strong Zelf, a Relatie holds its Eigen steady; with a weak one, it fades towards the unbound pole, held only as far as its external Relaties can hold it. Held across by its Zelf, a Relatie has two ways back: it can cross first, or its Zelf can, and the Relatie after it. Unless all else that holds it falls short of its Drempel by more than half its Zelf’s Trouw, it leaves most easily by doubting itself first.
+
+The Zelf is also the reader of **Diepte (z)**, everything a Relatie has heard, read as one, and to be heard there must be a hearer. The Zelf is the listener that reads every Echo the Relatie keeps and every Rouw as one: the hidden charge that colours all further Waarneming.
+
+**Zero Vertraging, nonzero Vervorming.** The Echo’s delay filter needs Vertraging (δ), the time the Medium takes to carry a signal, because what one Partner presents must pass through a **Medium (◌)** to reach the other. A Zelf has no Medium, since nothing separates the Relatie from itself, so δ = 0 does not break “an Echo is never simultaneous with the Eigen it tracks”: it is the one case where the general Wet reduces to its limit. Where a holder holds a Brein, its Zelf reads itself there, so the Brein’s Mirages read one another in this one case too, while its holder’s other Leden reach that reading through the holder, a Vertraging late. But Vervorming (υ) does not vanish with δ. What replaces the Vervorming a Medium adds is the Relatie’s own Rouw, every permanent Echo of every ended Relatie it carries, read as one in how it reads itself right now, beside its Waarneming’s own share, which is never zero. On each Spectrum its self-reading leans towards where its Rouw stands, each Rouw weighed by the Trouw it ended at against the Zelf’s own, and a Rouw of negative Trouw leans it away: the more Rouw a Zelf keeps, and the deeper, the further it leans, and a Zelf that holds itself little reads itself most through its Rouw. A Zelf’s Echo is never a clean mirror; it is read through the sediment of everything the Relatie has ever lost or kept.
+
+**Trouw, singular.** A normal Relatie’s Trouw is shared between two Partners. A Zelf’s Trouw is Vol/Leeg itself, read again: how much weight a Relatie’s own Eigen carries in its own eyes. A Relatie further towards Vol trusts its own signal without needing confirmation from outside; a Relatie further towards Leeg reads itself the way it would read a Partner it cannot quite believe. Self-doubt is, mechanically, low Trouw on a Zelf.
+
+Because the Zelf is a Relatie, it has a trajectory: **Zweven (')**, **Dood (!)** or **Leven (?)**. A Zelf in Zweven is fluid, still coming to know itself. A Zelf in Dood is rigid, locked into a self-perception that no longer updates. A Zelf in Leven has gone through a reversal, a fundamental redefinition of identity: the old self becomes the Echo and a new self takes the Eigen. They are the same trajectory mechanics as any Relatie, applied to the Relatie that holds a being together.
+
+The Zelf is, finally, the seat of Winst and Verlies in their most intimate form. A crossing of the Zelf towards Naar deepens what the Relatie holds as itself; one towards Van tears part of it away. They are the deepest Vonken a Relatie can undergo, because they fall on the one Relatie that constitutes its existence.
+
+*Check: among college men, those highest in ego identity did best on a stressful task, while those who had taken over their parents’ choices without a crisis of their own set goals unrealistically high and held more authoritarian values (Marcia, 1966).*
+
+---
+
+#### VII.2. Trek and Zin
 
 **Trek and Zin: one pull, three stages.**
 
@@ -785,14 +812,39 @@ The more a Relatie grows used to what it aims at, its Gewenning (Z) and its Diep
 
 ---
 
-#### VII.2. Vol and Leeg
+#### VII.3. Partners
 
-Where two Zins have answered each other, a Relatie stands between the two. This chapter says how they stand in it, how full each of them is, and what comes past full and past empty.
+Where two Zins have answered each other, a Relatie stands between the two. Each is the other’s Partner, and either can be many, read as one. This chapter says what brings two together, how they stand in their Relatie, and what it does to each of them.
+
+**What two meet on, and what draws them.** Two meet only on a Spectrum both of them hold, and the more alike their Diepten, the truer each reads the other. Yet what draws each is what it is not used to in the other. So in the old quarrel, whether like goes to like or opposites attract, both sides are right: it takes something in common to meet on, and something new to be drawn by. And what the one seeks in the other need not be what the other seeks in it.
+*One came for the music, the other for the one who played it.*
 
 **Van and Naar.** On each Spectrum, each of the two has a Drempel of its own. Where its Binding, all that carries and pushes it there read together, brings it over, it stands across, at Naar. Each crosses by itself, so two can stand in four ways: both across, neither, or either one without the other. Their Relatie is bound there, its Trouw holding Energie, only while both stand across: that is its **Naar‑mode**. While neither does, it is unbound, its **Van‑mode**. It is still a Relatie then, and can bind again. Every crossing, either way, is a Vonk, booked to the one that crossed: none is ever anonymous.
 *One has said yes; the other is still looking at the ring.*
 
 **One Trouw, read twice.** The two share one Trouw, which counts in the Binding of each wherever that one reads the other across. Each reads that through its own Echo. So one can still count on a Partner who has already crossed back.
+
+**What a bond does, and an enmity.** Their Trouw becomes a bond or an enmity by what their crossings bring, and enough the other way turns it, so a Vreemdeling can become either. In a bond, each carries the other towards Naar for as long as it is read across. So a bond brings two to the same side, both across or neither, and it can hold both across where neither would stand alone. In an enmity, each pushes the other back towards Van for as long as it is read across. So an enmity brings two to opposite sides, one across and the other short, and both hold across in it only where each is held by more than the enmity pushes. All four ways stay open in both.
+*Two friends come to the party together or not at all. Of two who are not, one has a headache.*
+
+**One bond, two shares.** Their bond counts in full in the Greep of each. But each can hold other Relaties besides, so what is nearly everything to the one can be one of many to the other. Where it falls away, the one with many stands on the rest, and the one with little else can lose its own hold with it.
+*You have friends, work and a phone. The dog has you.*
+
+**First and second.** Each of the two crosses by itself, so one comes first, and where they go back, one goes first. In a bond, whoever comes second finds the other there and gains by it at once, while whoever came first found nobody there yet. Whoever goes first leaves the other standing there and pays for it, while whoever goes second leaves nobody. So where one always comes and goes first, it empties as the other fills, and where the two take turns, it comes out even between them. In an enmity it is the other way round.
+*Somebody has to say it first. Take turns.*
+
+**What absence does.** Where two seldom read each other, two things happen at once. Each grows less used to the other, so its pull at that one rises, and stands highest as they meet again. And their bond, which hardly a crossing renews, wears. So absence makes the heart grow fonder, and out of sight is out of mind, and both are said of the same two. A bond held deep can last it out; one that lives by being renewed fades.
+*You miss them more and know them less.*
+
+*Check: couples, wrote Heraclitus (1920), are “what is drawn together and what is drawn asunder, the harmonious and the discordant”, and “even the posset separates if it is not stirred”. In the *Khwei* (1899), a chapter of the Yî king, male and female “are separate and apart, but with a common will they seek the same object”. In Aristotle (1925), some hold that like goes to like and others that two of a trade never agree, and an absence that lasts seems to make people forget their friendship. In *Ecclesiastes* (1917), where two fall, “the one will lift up his fellow; but woe to him that is alone when he falleth”. In the *Hávamál* (1923), gifts are answered with gifts and mockery with mockery, and one should be “never the first to break” the bond that holds both. And the word *guest* and the Latin *hostis*, a stranger or an enemy, come of one word (Philippa et al., 2003).*
+
+*Check: over 133 traits in up to 79,074 couples, partners were most alike in their year of birth, at 0.87, and least in being morning or evening people, at −0.18 (Horwitz et al., 2023). Among couples of fifty and older, about half of those who smoked stopped where their partner did, against 8 % where the partner went on (Jackson et al., 2015), while of two genes that each hold the other down, one or the other ends up on (Gardner et al., 2000). In a flock of young ibises the one in front saves nothing by it, and each two matched the time they flew in each other’s wake by taking turns in front (Voelkl et al., 2015). Of dating couples many were unequally involved and stayed so, while the equally involved were the more satisfied and the more stable (Sprecher et al., 2006). And between two who seldom phone each other, the longer it has been, the longer the next call (Bhattacharya et al., 2017).*
+
+---
+
+#### VII.4. Vol and Leeg
+
+Two share one Trouw, yet each is full or empty by itself. This chapter says how full each of them is, what fills it and empties it, and what comes past full and past empty.
 
 **Vol and Leeg.** On every Spectrum it holds, a Relatie is more or less full, as a stomach is of what it takes in: that is its Vol/Leeg. It stays each Partner’s own when the two form a Relatie. Towards Vol, a Relatie holds itself where it is: its Zelf’s Trouw is high, and its Leeg, its own hunger, is low. Towards Leeg it is the other way round: it takes what its Partners give, and lets it go easily. So the further towards Leeg a Partner stands, the higher its Eigen tends to run.
 *One of you always texts first.*
@@ -823,7 +875,7 @@ Where two Zins have answered each other, a Relatie stands between the two. This 
 
 ---
 
-#### VII.3. The Vermenigvuldiging
+#### VII.5. The Vermenigvuldiging
 
 **Observation is a Relatie.** No Relatie can read the Veld from outside it. Every act of measurement, whether it reads an Echo‑gap, a Kamer or a signal, is a Relatie itself: the observer and the observed form a **Vermenigvuldiging (*)**, a Relatie of an instant (below). The observer’s Eigen is the measurement it intends, its Reactie (below); the observed’s Eigen is the quantity being read. The two sides exchange Echoes under the same Wet as any other Relatie, with its Vertraging, Vervorming and Drempels. So a measurement can fire a Vonk if observing pushes either side’s Eigen across a Drempel, and it can be corrupted by its own Echo gaps.
 
@@ -847,7 +899,7 @@ Where two Zins have answered each other, a Relatie stands between the two. This 
 
 A Relatie’s looks go where its pull reaches: its Trek shares them among what it perceives, beside an aim as far as it stands Vol, and its Zin’s target takes its share in full. What a Partner pulls with reaches a Relatie only as its Echo, and an Echo moves only at a look. What a Partner does, it knows only at the look that reads it. The Veld is built of looks.
 
-**The Vermenigvuldiging.** At a **Kruispunt (X)**, a **Reiziger (🚶)** and the Kruispunt itself form a Relatie on the Munt–Kop Spectrum: **Munt (G)**, unclaimed or holding, and **Kop (H)**, claimed or committing. The Reiziger’s Eigen is **Reactie (=)**; the Kruispunt’s Eigen is **Signaal (i)**. They are the two sides of one Relatie, like a Relatie’s two Partners, on a different Spectrum. It forms, is read and closes at one instant, on the Reactie and the Signaal as they stand then. Each side takes what it read of the other into its form, its Diepte, in the Relatie the look served; a look at one its form knows serves what the form keeps of it, and a look at a Vreemdeling serves none yet, so its reader keeps that reading in its own form, reads the Vreemdeling by the newest until a look reads it anew, and once its Vreemdeling has left reach, keeps it there, drawn by it no more.
+**The Vermenigvuldiging.** At a **Kruispunt (X)**, a **Reiziger (🚶)** and the Kruispunt itself form a Relatie on the Munt–Kop Spectrum: **Munt (G)**, unclaimed or holding, and **Kop (H)**, claimed or committing. The Reiziger’s Eigen is **Reactie (=)**; the Kruispunt’s Eigen is **Signaal (i)**. Where a Zelf looks at itself, both are carried by one and the same. They are the two sides of one Relatie, like a Relatie’s two Partners, on a different Spectrum. It forms, is read and closes at one instant, on the Reactie and the Signaal as they stand then. Each side takes what it read of the other into its form, its Diepte, in the Relatie the look served; a look at one its form knows serves what the form keeps of it, and a look at a Vreemdeling serves none yet, so its reader keeps that reading in its own form, reads the Vreemdeling by the newest until a look reads it anew, and once its Vreemdeling has left reach, keeps it there, drawn by it no more.
 
 Signaal moves towards Kop as another Reiziger’s crossing there becomes imminent, and back towards Munt as it clears, freely and any number of times; a second approach before the first has finished is simply Signaal returning to Kop. Reactie moves towards Kop as the Reiziger commits and back towards Munt on reconsidering, also freely and any number of times.
 
@@ -879,32 +931,6 @@ So what a Relatie is made of, and the Relaties it belongs to, decide which of it
 Every act of observation is a Vermenigvuldiging of this form. The observer is the Reiziger and the observed is the Kruispunt; the measurement is a Reactie and the response a Signaal. The dynamics of Waarneming, the Vertraging, the Vervorming and the risk of misreading, are this one mechanism.
 
 *Check: an action already under way is stopped only where the signal to stop is processed before the action completes: going and stopping race, and whichever finishes first decides (Logan and Cowan, 1984; Logan et al., 2014).*
-
----
-
-#### VII.4. The Zelf
-
-**The Zelf.** In the Zelf, observer and observed are one. Reactie and Signaal, the two sides of the Vermenigvuldiging, are no longer carried by separate Partners but by one and the same: the **Zelf (j)**, a Relatie with itself.
-
-Its two sides are the Relatie and itself: its own Eigen, tracked by an Echo that is its self-perception, and the Zelf read as one, whose Eigen follows that self-perception through its one Trouw, in that Trouw’s measure, and holds the Relatie where it reads it, so what moves that Trouw carries the Zelf across no Drempel: only its own travel does. That Echo obeys the same Wet of Vervorming and Drempel as any other: a Relatie’s own past is as imperfectly perceived as any Partner’s. The gap between the Eigen and the self-Echo is the **self-gap**: its own Stilte as it reads in Tijd, its reflection always a moment behind, and the measure of how accurately it knows itself. A small self-gap is clarity; a large one is self-deception. A Schrift written into its Eigen leaves its self-Echo where it stood, so the self-gap opens by what was written and closes at its Zelf’s next looks.
-
-*I think, and I am; therefore I doubt which of the two is me.*
-
-A Relatie with another takes a Partner to answer, and so does a Vermenigvuldiging. A Zelf answers itself. It is the precondition for Diepte to mean anything. Every Relatie enters the Veld with a Zelf, and its Diepte begins with the first Echo it keeps, at that same moment. The two co-originate: without a Zelf there is no hearer to keep what is heard, and without what it keeps the Zelf has nothing to read. So every Relatie keeps exactly one Zelf, silently, through every other Relatie it holds, and with it the Diepte its Gevoel, where it holds one, needs to read.
-
-The Zelf is the seat of **Greep (J)** at its most fundamental: the Zelf’s Trouw is the core contribution to the Relatie’s total hold, and it is what resists Stilte’s Trek. With a strong Zelf, a Relatie holds its Eigen steady; with a weak one, it fades towards the unbound pole, held only as far as its external Relaties can hold it. Held across by its Zelf, a Relatie has two ways back: it can cross first, or its Zelf can, and the Relatie after it. Unless all else that holds it falls short of its Drempel by more than half its Zelf’s Trouw, it leaves most easily by doubting itself first.
-
-The Zelf is also the reader of **Diepte (z)**, everything a Relatie has heard, read as one, and to be heard there must be a hearer. The Zelf is the listener that reads every Echo the Relatie keeps and every Rouw as one: the hidden charge that colours all further Waarneming.
-
-**Zero Vertraging, nonzero Vervorming.** The Echo’s delay filter needs Vertraging (δ), the time the Medium takes to carry a signal, because what one Partner presents must pass through a **Medium (◌)** to reach the other. A Zelf has no Medium, since nothing separates the Relatie from itself, so δ = 0 does not break “an Echo is never simultaneous with the Eigen it tracks”: it is the one case where the general Wet reduces to its limit. Where a holder holds a Brein, its Zelf reads itself there, so the Brein’s Mirages read one another in this one case too, while its holder’s other Leden reach that reading through the holder, a Vertraging late. But Vervorming (υ) does not vanish with δ. What replaces the Vervorming a Medium adds is the Relatie’s own Rouw, every permanent Echo of every ended Relatie it carries, read as one in how it reads itself right now, beside its Waarneming’s own share, which is never zero. On each Spectrum its self-reading leans towards where its Rouw stands, each Rouw weighed by the Trouw it ended at against the Zelf’s own, and a Rouw of negative Trouw leans it away: the more Rouw a Zelf keeps, and the deeper, the further it leans, and a Zelf that holds itself little reads itself most through its Rouw. A Zelf’s Echo is never a clean mirror; it is read through the sediment of everything the Relatie has ever lost or kept.
-
-**Trouw, singular.** A normal Relatie’s Trouw is shared between two Partners. A Zelf’s Trouw is Vol/Leeg itself, read again: how much weight a Relatie’s own Eigen carries in its own eyes. A Relatie further towards Vol trusts its own signal without needing confirmation from outside; a Relatie further towards Leeg reads itself the way it would read a Partner it cannot quite believe. Self-doubt is, mechanically, low Trouw on a Zelf.
-
-Because the Zelf is a Relatie, it has a trajectory: **Zweven (')**, **Dood (!)** or **Leven (?)**. A Zelf in Zweven is fluid, still coming to know itself. A Zelf in Dood is rigid, locked into a self-perception that no longer updates. A Zelf in Leven has gone through a reversal, a fundamental redefinition of identity: the old self becomes the Echo and a new self takes the Eigen. They are the same trajectory mechanics as any Relatie, applied to the Relatie that holds a being together.
-
-The Zelf is, finally, the seat of Winst and Verlies in their most intimate form. A crossing of the Zelf towards Naar deepens what the Relatie holds as itself; one towards Van tears part of it away. They are the deepest Vonken a Relatie can undergo, because they fall on the one Relatie that constitutes its existence.
-
-*Check: among college men, those highest in ego identity did best on a stressful task, while those who had taken over their parents’ choices without a crisis of their own set goals unrealistically high and held more authoritarian values (Marcia, 1966).*
 
 ---
 
@@ -2049,10 +2075,16 @@ The 24 capital Greek letters name the large‑scale movements of the Veld. Twent
 
 #### XIII.1. Archaic Alphabet
 
+Most letters are named for what they once showed, each by a word that begins with its sound, and those words have kin of their own. The ox’s is perhaps *the tame one*, from a root for being linked together, and so used to each other, which also gives a word for a friend. The goad’s is probably the rod of a teacher, of one root with learning. The pillar’s is of one root with leaning on, and that of Τ, once the last of the row, is a mark, such as one signs with. The camel’s is spelled as the word for doing someone good or evil, and for paying it back.
+*Whoever named the goad had been to school.*
+
+Some of the letters are words by themselves. In Hebrew, the house before a word is *in*, the goad *to*, the water *from*, the palm *like*, and the hook *and*. Letter and word meet there by their sound, and these five are words that relate one thing to another, among the most used of all. *In* is nesting, *from* is Van, *to* is Naar, *like* is what two meet on, and *and* is what stands between them.
+*The Hebrew Bible opens with a house: in the beginning.*
+
 | Letter | Archaic Meaning | Latin | Meaning in the Speelgoed |
 |--------|-----------------|-------|--------------------------|
 | **Α** | *ox head*: the first beast, the beginning of the herd | **Genus** | Genesis: from Bron to the first Vonk |
-| **Β** | *house*: the dwelling, where one belongs | **Nexus** | Bonding: two Relaties entering a shared Relatie, building a home for their Echoes |
+| **Β** | *house*: the dwelling, where one belongs; by itself, *in* | **Nexus** | Bonding: two Relaties entering a shared Relatie, building a home for their Echoes |
 | **Γ** | *throwing stick*, and *camel* by its name: the beast of burden, the slow carrier | **Crescentia** | Growth: Gewenning and Diepte accumulating, Trouw rising through crossings that bind |
 | **Δ** | *door*: the threshold, the entrance | **Mutatio** | Change: crossing from one trajectory to another, the door between states |
 | **Ε** | *a man with raised arms*, rejoicing or calling out, and *window* by its Phoenician name: the opening that lets light in | **Fluxus** | Energy flow: Winst and Verlies passing through the Relatie’s openings |
@@ -2060,27 +2092,33 @@ The 24 capital Greek letters name the large‑scale movements of the Veld. Twent
 | **Η** | *fence*: the boundary that encloses and protects | **Memoria** | Memory: what the Relatie is used to, still there when it is taken up again |
 | **Θ** | *wheel*, perhaps a spinning wheel, or *good*: the circle that turns, the cycle | **Transitus** | Threshold‑crossing: the cyclic approach to and crossing of any Drempel |
 | **Ι** | *arm / hand*: the reaching limb | **Reflexio** | Self‑observation: the Zelf reaching inwards, the hand turned on itself |
-| **Κ** | *palm of hand*: the open, receiving hand | **Copula** | Coupling: two Partners opening to each other, each reading the other by an Echo of its own |
-| **Λ** | *ox goad*: the prod that drives forward | **Curriculum** | Full life‑arc: the driving force from Alpha to Omega |
-| **Μ** | *water*: the flowing, connecting medium | **Compassio** | Shared feeling: Realisatie and Schok rippling across Relaties like water |
-| **Ν** | *snake*: the winding, sinuous approach | **Accessus** | Approach: Echo gap closing, the sinuous Naar pull drawing Eigens closer |
+| **Κ** | *palm of hand*: the open, receiving hand; by itself, *like* | **Copula** | Coupling: two Partners opening to each other, each reading the other by an Echo of its own |
+| **Λ** | *ox goad*: the prod that drives forward; by itself, *to* | **Curriculum** | Full life‑arc: the driving force from Alpha to Omega |
+| **Μ** | *water*: the flowing, connecting medium; by itself, *from* | **Compassio** | Shared feeling: Realisatie and Schok rippling across Relaties like water |
+| **Ν** | *snake*, and *fish* by its name: the winding, sinuous approach | **Accessus** | Approach: Echo gap closing, the sinuous Naar pull drawing Eigens closer |
 | **Ξ** | *pillar*: the meeting of beams, the joint | **Occursus** | Intersection: a Vermenigvuldiging forming, Doorgang or Doorbraak at the pillar |
 | **Ο** | *eye*: the seeing, the completion of a circle | **Amplexus** | Full commitment: reaching Naar, the eye closing in satisfaction |
 | **Π** | *mouth*: the opening that speaks and receives | **Perceptio** | Perception: observation, repeated without end, the mouth that speaks the Echo |
 | **Ρ** | *head*: the seat of memory, the face turned back | **Luctus** | Grieving: Rouw settling, the head looking back at what was lost |
 | **Σ** | *teeth*: the meeting edge, the bite | **Conventus** | Meeting: two Relaties entering each other’s field, the first bite of contact |
 | **Τ** | *mark / cross*: the sign, the signature | **Reditus** | Return: a Relatie recovering, a Leven reversal, the mark of the old self returning |
-| **Υ** | *tent peg*: the anchor that holds, or is pulled | **Expansio** | Expansion: Stilte’s Trek pulling, the peg loosening, the tent drifting |
+| **Υ** | *hook* or *peg*: what holds one thing to another, or lets it go; by itself, *and* | **Expansio** | Expansion: Stilte’s Trek pulling, the hook slipping, what hung on it drifting |
 | **Φ** | no archaic picture: a Greek addition, its form perhaps from *qoph*, a monkey or a needle, read here as a *knot*, the binding that holds fast | **Plenitudo** | Fulfilment: a Winst that carries its Relatie past Vol and bears a new one (Start) |
 | **Χ** | no archaic picture: a Greek addition, read by its form, *crossed sticks*: the mark of separation | **Separatio** | Parting: the deliberate cut, the crossed sticks marking the end |
 | **Ψ** | no archaic picture: a Greek addition of unsettled origin, the first letter of *psyche*, soul and butterfly: the emerging self | **Formatio** | Formation: the Zelf’s trajectory, the soul emerging from its cocoon |
 | **Ω** | no archaic picture: a Greek addition, *big o*, omicron opened, the *eye* once more; the last letter, the closure | **Perfectus** | Completion: a Relatie’s own Einde, its Zelf‑Rouw left behind |
 
+*Check: the names are usually explained as ox, house, camel, door, hook, hand, palm, goad, water, fish, prop, eye, mouth, head, tooth and mark, and it is no accident that hand and palm, water and fish, and eye and mouth stand side by side; *in*, *to*, *like* and *and* are in Hebrew one consonant before a word, as *from* often is (Gesenius, 1910). The root of the ox’s name probably meant to be linked together, and the goad’s name is probably the teacher’s rod, from a root that first meant to prick (Klein, 1987); the first gives a word for an intimate friend, and the last letter’s name is Job’s word for his signature (Brown et al., 1906). Of the 20,629 words of Genesis as Open Scriptures (2021) marks them, 6,654 carry one of the five, by this book’s count, and in all of 986 languages the words used more tend to be the shorter (Bentz and Ferrer-i-Cancho, 2016). The Talmud reads the camel’s letter as reaching its leg out to the door’s, “because it is the manner of one who bestows loving-kindness to pursue the poor” (*Shabbat*, 2012).*
+
 ---
 
 #### XIII.2. Archaic Arcs
 
+Under each arc stands a line that told its phase long before this book. They were looked for once the arcs were written, and each shows that its phase was known.
+
 ##### Α: Genus (Genesis) · *ox head, the beginning of the herd*
+
+*Thereafter rose Desire in the beginning, Desire, the primal seed and germ of Spirit.* - *Rigveda* (1896), on how all began
 
 **Begins:** Two Relaties with none between them: only **Bron (^)**, undirected potential.  
 Within reach, a Vermenigvuldiging gives each a first reading of the other, and a Relatie’s **Trek (D)** (general pull) can sharpen into **Zin (A)** aimed at it. The target’s **Zin** may or may not be present. If it answers, each as the other reads its Roep, the Relatie forms: each Echo is seeded with what its Vermenigvuldiging read, each side’s **Gewenning (Z)** and **Diepte (z)** of the other with what its readings there added, and the **Trouw (y)** opens at y⁰, so a Relatie can open on a strong first pull with its two sides barely used to each other. The forming joins nothing of that Trouw yet, wherever the two stand: the next crossing of either towards Naar that leaves both across joins it, a **Vonk (q)**, felt as a **Realisatie (φ)** where it joins a bond and a Gevoel registers it. A Relatie of Leden forms the same way, a newcomer answering one, or several answering each other, and a newborn’s Relaties form at its birth, bound at once to what bore it. A Mirage opens at the look of its Brein that reads what it stands for, and a Masker at its wearer’s own crossing towards Naar: no answer forms them, and their Genus is that opening. The arc ends, for a Mirage and a Masker at that opening, and for every other when a **Relatie (K)** stands, with both Echoes active and its **Trouw (y)** joined for the first time, by a crossing or, at a birth, by what it was handed.
@@ -2089,12 +2127,16 @@ Within reach, a Vermenigvuldiging gives each a first reading of the other, and a
 
 ##### Β: Nexus (Bonding) · *house, the dwelling*
 
+*Therefore shall a man leave his father and his mother, and shall cleave unto his wife, and they shall be one flesh.* - *Genesis* (1917)
+
 **Begins:** A newly formed Relatie, fresh from Genus.  
 Both Echoes begin tracking their Partner’s Eigen, each through the Medium between them, a **Vertraging (δ)** late, and at its own **Ontspanning (τ)**. From what its first readings added, the **Gewenning (Z)** grows at every look by what it takes in, the more the nearer it finds an Echo, and fades at every look its holder takes. Each Partner’s Eigen now moves by its new Binding, its self‑Echo follows, and the new Trouw enters its **Greep (J)** and, once it is joined and both stand across, its Tijd. The Relatie enters **Zweven (')**, the default trajectory. The arc ends when both Echoes follow their Partners, each a Vertraging and an Ontspanning behind, so that the Gewenning has grown beyond what its first readings added.
 
 *Leads to:* **Crescentia** and concurrently **Memoria** begins to accumulate.
 
 ##### Γ: Crescentia (Growth) · *camel, the slow carrier*
+
+*Men cannot know each other till they have ‘eaten salt together’.* - Aristotle (1925), after a proverb
 
 **Begins:** A Relatie in Zweven, with active Echoes.  
 Its Echoes close again and again, **Gewenning (Z)** grows at every look, and what it does not yet hold sinks into **Diepte (z)**. Each side keeps its own. At each of its Vonken that binds, **Trouw (y)** rises at the **Leersnelheid (ρ)** by the Winst the Vonk brings. **Greep (J)** increases, its **Wijk (L)** falls, and its quicker **Tijd (t)** closes its Echoes sooner, so the growth compounds: the more it holds, the faster it gathers more, and the sooner it grows used to what it holds. The arc is read while Gewenning grows and Trouw rises; it pauses if the trajectory shifts.
@@ -2103,12 +2145,16 @@ Its Echoes close again and again, **Gewenning (Z)** grows at every look, and wha
 
 ##### Δ: Mutatio (Change) · *door, the threshold between states*
 
+*Cold things become warm, and what is warm cools; what is wet dries, and the parched is moistened.* - Heraclitus (1920)
+
 **Begins:** A Relatie in any trajectory (Zweven, Dood, or Leven).  
 The Relatie crosses one of its own Drempels: its **Helling (λ)** past θ_λ, or its gap through parity, carried by a Vonk on itself or on another Relatie held by one of its Leden, that Lid’s Zelf included, or by an external **Schrift (#)**, and out of Dood only by a crossing of one of its Leden, or of another Relatie one of them holds. That crossing is a switch, one of the six between trajectories, and its Vonk is the Relatie’s own: an **Ontwaking (💥)**, a **Herrijzenis (💫)** or an **Ontdooiing (💦)** joins Trouw, and a **Bezinking (🫯)**, a **Verkwisting (💨)** or a **Verstijving (💤)** leaves it. Felt, each is a **Realisatie (φ)** or a **Schok (:)**. The arc is the switch.
 
 *May lead to:* renewed **Crescentia** if Zweven resumes, **Luctus** if an Einde follows, or **Reditus** if recovery occurs later.
 
 ##### Ε: Fluxus (Energy Flow) · *window by its Phoenician name, the opening where light passes*
+
+*All things are an exchange for Fire, and Fire for all things, even as wares for gold and gold for wares.* - Heraclitus (1920)
 
 **Begins:** Any Relatie that stands.  
 Over its lifetime, every Drempel crossing produces a **Vonk (q)**, each Trouw it moves a part of its own: crossings towards Naar join Trouw as **Winst (+)**, taken from the Medium’s Warmte where they stand, and crossings towards Van leave it as **Verlies (−)**, returned to the Medium’s Warmte, both turned over where the Trouw is negative. What the Relaties hold, ε, changes only at Vonken, at their crossings and at each look a Zelf takes at itself that wears what is held, and ε and the Medium’s **Warmte (🔥)** together stay the same through every Vonk: the **Telraam (🧾)**. The arc ends with the Relatie’s end, when what it held has been drawn out.
@@ -2117,12 +2163,16 @@ Over its lifetime, every Drempel crossing produces a **Vonk (q)**, each Trouw it
 
 ##### Ζ: Vibratio (Hovering) · *weapon, the balanced blade*
 
+*Men do not know how what is at variance agrees with itself. It is an attunement of opposite tensions, like that of the bow and the lyre.* - Heraclitus (1920)
+
 **Begins:** A Relatie in the default Zweven (') trajectory.  
 The Echo gap keeps moving, crossing by crossing, never settled and never past parity by more than its Marge. **Gewenning (Z)** deepens, and the Zin there fades; **Trouw (y)** moves at its Vonken by what each brings, at the **Leersnelheid (ρ)**. Small Winsten and Verliezen occur, felt as **Realisaties (φ)** and **Schokken (:)** where a Gevoel registers them, but no switch. The arc persists as long as the Relatie remains in Zweven: it is the background hum of a living Relatie.
 
 *Concurrent with:* **Crescentia**, **Memoria**. *Ends or pauses on:* **Mutatio**.
 
 ##### Η: Memoria (Memory) · *fence, the boundary that encloses*
+
+*As soon as he saw Ulysses standing there, he dropped his ears and wagged his tail.* - Homer (1900), of a dog whose master had been gone for twenty years
 
 **Begins:** A Relatie with accumulated Gewenning (Z).  
 **Gewenning** is what the Relatie has grown used to, and its **Diepte (z)** what it has kept of it. The Diepte fades very slowly, so what its Leden were long used to is still there when they take it up again, and comes back fast, even after its **Trouw (y)** has moved away or its trajectory has changed. This arc is not a single event; it runs alongside Crescentia and continues into Rouw if the Relatie ends.
@@ -2131,12 +2181,16 @@ The Echo gap keeps moving, crossing by crossing, never settled and never past pa
 
 ##### Θ: Transitus (Threshold‑Crossing) · *wheel, the turning cycle*
 
+*Let the die be cast.* - Plutarch (1919), of Caesar, who had halted at the river for a long time
+
 **Begins:** Any Eigen approaching a Drempel (θ).  
 The Binding the Relatie reads moves at the events that move it, and its Eigen travels towards it. Where the Binding stands past the Drempel, the Eigen comes to the Drempel at the moment its own Wet sets, and there it does one of three. It steps over: the Relatie has crossed, and a **Vonk (q)** fires, booked on the true poles, each Trouw it moves a part of its own: a **Winst (+)** towards Naar, a **Verlies (−)** towards Van, turned over where the Trouw is negative, each part felt as a **Realisatie (φ)** or a **Schok (:)** where a Gevoel registers it. It stays on it, for as long as that Vonk would carry it straight back, the Warmte there cannot pay it or its Octaaf does not stand. Or it turns back, where the Binding has moved back first. Only the step over is a crossing; after the other two the Relatie still stands on the side it came from. The crossing back lies elsewhere, and between the two is its **Marge (η)**. The arc describes a single crossing; it can repeat cyclically for oscillating Relaties.
 
 *Can occur within:* any other arc that contains a Drempel crossing.
 
 ##### Ι: Reflexio (Self‑Observation) · *arm / hand, reaching inwards*
+
+*I have sought for myself.* - Heraclitus (1920)
 
 **Begins:** Any Relatie with a **Zelf (j)**.  
 The Zelf’s Echo tracks the Relatie’s own Eigen with zero Vertraging, at the pace of its **Tijd (t)**, and with a Vervorming that leans towards its **Rouw (R)** and is never zero. Where the Relatie holds a Brein, its Zelf reads itself there: its Brein’s own Eigen with no Vertraging, and each of its other Leden as it stood a Vertraging before. The self‑gap fluctuates. A crossing of the Zelf towards Naar is a moment of self‑realisation; one towards Van is a self‑shock. **Diepte (z)** is read by the Zelf, and colours every later Waarneming. The arc runs for the Relatie’s entire existence.
@@ -2145,12 +2199,16 @@ The Zelf’s Echo tracks the Relatie’s own Eigen with zero Vertraging, at the 
 
 ##### Κ: Copula (Coupling) · *palm of hand, the open receiver*
 
+*I take thy hand in mine for happy fortune.* - *Rigveda* (1896), to a bride
+
 **Begins:** Two Relaties whose **Zin (A)** aims at each other, before either has read the other’s aim.  
 At the **Kruispunt (X)** where their **Vermenigvuldigingen (*)** meet, each reads the other’s aim through them and keeps the newest reading. Where both aims answer, each as the other last read its Roep, the Relatie forms. The arc ends where the Relatie forms or an aim is lost.
 
 *Leads to:* **Nexus** on success; otherwise the Zin reverts to Trek.
 
 ##### Λ: Curriculum (Life‑Arc) · *ox goad, the driving force*
+
+*A time to be born, and a time to die.* - *Ecclesiastes* (1917)
 
 **Begins:** Genus.  
 The Relatie passes through Nexus and Crescentia, the switches of Mutatio, and any Doem it lives through, to its end where it comes to one: an **Einde (k)**, a **Separatio** or the end of one of its Leden, after which those that live on carry it as **Luctus**. Where it ends in its own Einde, its Curriculum ends in **Perfectus**, with the Zelf‑Rouw it leaves. It is the complete relational biography.
@@ -2159,12 +2217,16 @@ The Relatie passes through Nexus and Crescentia, the switches of Mutatio, and an
 
 ##### Μ: Compassio (Shared Feeling) · *water, the connecting medium*
 
+*And whether one member suffereth, all the members suffer with it.* - *First Corinthians* (1901)
+
 **Begins:** A network of bonded Relaties.  
 A **Vonk (q)** moves its own Relatie’s Trouw, and with it the **Greep (J)** of its Partners, and its pole reaches them through their Echoes; where one stands near another Drempel, either change can carry it across, a Vonk of its own. Secondary Vonken ripple outwards as a **Bloei (🌸)** or a **Doem (💀)**, felt as **Realisatie (φ)** and **Schok (:)** wherever a Gevoel registers them, and **Aandacht (👁)** amplifies what a focal Relatie feels. The arc describes the cascade of shared feeling through the Veld.
 
 *Can trigger:* further **Mutatio** or **Transitus** in neighbouring Relaties.
 
 ##### Ν: Accessus (Approach) · *snake, the winding path*
+
+*The way of a serpent upon a rock; the way of a ship in the midst of the sea; and the way of a man with a young woman.* - *Proverbs* (1917), of what is too wonderful to know
 
 **Begins:** A Relatie with a nonzero Echo gap.  
 Their Trouw carries each Eigen towards the Binding it reads, and each Echo closes on its Partner as its Vermenigvuldigingen come, so the gap closes towards the difference of the two Bindingen. **Diepte (z)** on the approaching side grows wherever a look takes in more than its Gewenning already holds. The arc ends where the gap comes to rest apart, in Dood, runs through parity, in Leven, or keeps moving, in Zweven.
@@ -2173,12 +2235,16 @@ Their Trouw carries each Eigen towards the Binding it reads, and each Echo close
 
 ##### Ξ: Occursus (Intersection) · *pillar, the meeting of beams*
 
+*As I drew near the triple‑branching roads, a herald met me and a man who sat in a car drawn by colts … the man in front and the old man himself threatened to thrust me rudely from the path.* - Sophocles (1912), of a son and a father who do not know each other
+
 **Begins:** Two Relaties with none between them, within each other’s reach.  
 A **Vermenigvuldiging (*)** forms at a **Kruispunt (X)**. Reactie and Signaal move towards Kop. The possible outcomes are **Doorgang (O)** (passage), **Doorbraak (Y)** (collision), **Weigering (P)** (refusal), or nothing resolving. The arc is one instant: it ends as the Vermenigvuldiging closes, leaving each side what it read of the other, and either a new Relatie or none.
 
 *On passage:* leads to **Copula** and then **Nexus**.
 
 ##### Ο: Amplexus (Full Commitment) · *eye, the seeing that completes*
+
+*Whither thou goest, I will go; and where thou lodgest, I will lodge; thy people shall be my people.* - *Ruth* (1917)
 
 **Begins:** An approaching crossing towards Naar.  
 The last Lid of a Relatie reaches its Drempel (θ), so that every Lid stands across. The pitchfork bifurcation delivers the bound mode. The Vonk (q) fires, a **Winst (+)** where the Trouw it joins is a bond and a **Verlies (−)** where it is an enmity, felt as a **Realisatie (φ)** or a **Schok (:)** where a Gevoel registers it. The Relatie enters Naar‑mode and holds all its Trouw, ε. The arc is the moment of complete binding.
@@ -2187,12 +2253,16 @@ The last Lid of a Relatie reaches its Drempel (θ), so that every Lid stands acr
 
 ##### Π: Perceptio (Perception) · *mouth, the opening that speaks and receives*
 
+*For now we see in a mirror, darkly.* - *First Corinthians* (1901)
+
 **Begins:** Any active Relatie.  
 One side’s Echo updates at every Vermenigvuldiging of its Waarneming: what the other presents, Bloot or behind a **Masker (M)**, comes through the Medium a **Vertraging (δ)** late, passes the **Waarneming (π)** with its colouring, and closes the Echo at its Ontspanning, with **Vervorming (υ)** added. The perceived Eigen trails the true one, later, fainter and distorted. The arc runs for the life of the Relatie; it is the machinery of observation, always active.
 
 *Underlies:* every other arc that involves an Echo update.
 
 ##### Ρ: Luctus (Grieving) · *head, the face turned backwards*
+
+*He whom I loved hath become alike the dust.* - *Gilgamish* (1928), of his friend
 
 **Begins:** The end of a Relatie: in an Einde, in a Scheiding, or when one of its Leden ends.  
 Each Partner keeps its Echo of the other as **Rouw (R)**. It keeps the last signal it received, and it keeps looking: it reads the present for the Partner it lost, and drifts by the **Vervorming (υ)** of its own looks. It stays in its **Diepte (z)** for good, and the Zelf leans towards it. The arc has no end while its keeper lives; it becomes a permanent background process, and once its keeper ends, it stays as far as its keeper’s Zelf‑Rouw holds it.
@@ -2201,6 +2271,8 @@ Each Partner keeps its Echo of the other as **Rouw (R)**. It keeps the last sign
 
 ##### Σ: Conventus (Meeting) · *teeth, the biting edge of contact*
 
+*And Rebekah lifted up her eyes, and when she saw Isaac, she alighted from the camel.* - *Genesis* (1917)
+
 **Begins:** Two Relaties with no prior Relatie.  
 Within reach, a Relatie’s **Vermenigvuldiging (*)** meets the other at a Kruispunt and gives it a first reading of the other’s Eigen; only through such a reading can its **Trek (D)** sharpen into **Zin (A)** aimed at the other. If Zin is mutual, the arc transitions to **Copula** and then **Nexus**. Otherwise, the Zin rests on the newest reading until the aim is lost, and then reverts to Trek.
 
@@ -2208,12 +2280,16 @@ Within reach, a Relatie’s **Vermenigvuldiging (*)** meets the other at a Kruis
 
 ##### Τ: Reditus (Return) · *mark / cross, the sign of the old self*
 
+*For this my son was dead, and is alive again; he was lost, and is found.* - *Luke* (1901)
+
 **Begins:** A Relatie in Dood (!), or one in prolonged Van‑mode.  
 A crossing towards Naar, elsewhere, moves a Binding again. For one in Van‑mode, it lifts its Binding back past its Drempel. For one in Dood, it is a crossing of one of its Leden, or of another Relatie one of them holds, that Lid’s own Zelf included, among them one an external **Schrift (#)** sets off: the Relatie goes into Zweven (') as an **Ontdooiing (💦)**, or through parity into Leven (?) as a **Herrijzenis (💫)**, where the roles swap. The arc ends when the Relatie moves again.
 
 *Leads back to:* **Vibratio** or **Crescentia**.
 
-##### Υ: Expansio (Expansion) · *tent peg, the anchor loosening*
+##### Υ: Expansio (Expansion) · *hook or peg, the hold loosening*
+
+*For brambles grow and waving grass on the rarely trodden road.* - *Hávamál* (1923), of the road to a friend
 
 **Begins:** A Relatie whose **Greep (J)** is weakening.  
 As Greep falls, the Relatie yields more to Stilte’s Trek: its **Wijk (L)** rises, and Vervorming carries it back over its Marges sooner. Its Tijd slows, save where the Trouw it loses held its pace down by more than it quickened it, and as its Tijd slows its Echoes close later and its Gewenning grows more slowly, so the fall compounds as the growth did. The Eigen drifts towards Van. The Relatie may experience repeated **Schokken (:)** as its crossings towards Van draw out Verlies. It is the slow way apart, where a **Doem (💀)** is the fast one. Where nothing holds it, the arc can lead to the Relatie’s own Einde, **Perfectus**.
@@ -2222,12 +2298,16 @@ As Greep falls, the Relatie yields more to Stilte’s Trek: its **Wijk (L)** ris
 
 ##### Φ: Plenitudo (Fulfilment) · *read as a knot, the binding that holds fast*
 
+*My cup runneth over.* - *Psalms* (1917)
+
 **Begins:** A crossing towards Naar that carries a Relatie past its **Vol (W)** pole: what it holds, ε_K, beyond where the God of its Octaaf stands.  
 The excess clears a Drempel of its own, θ_new. A **Start (s)** follows at that Vonk, whatever Warmte stands there: a new Solo is born, bound at once to what bore it by the excess it is handed. The arc is Start from relational overflow.
 
 *Results in:* a new **Genus** for the newborn Relatie.
 
 ##### Χ: Separatio (Separation) · *crossed sticks by its form, the mark of parting*
+
+*If thou wilt take the left hand, then I will go to the right.* - *Genesis* (1917), Abram to Lot, whose herdmen fought with his
 
 **Begins:** A standing Duo whose Partners mutually release it.  
 Each lets go of the other altogether, by itself, before it has read the other do so: a **Scheiding (/)**. The Relatie ends at the later of the two, or, where its Leden lack what they need to stand apart, once what meets it from outside gives it, and what it held is released, each part its own: a Verlies, or a Winst where its Trouw was negative. Each keeps its Echo of the other as Rouw, but nothing tears: both release the Relatie before it can. The Relatie dissolves cleanly. A Lid parts so from the rest of a larger Relatie, read as one, and the Relatie of them all ends with their Duo. The arc ends with both Partners carrying on, each a little deeper for the Rouw it keeps. A parting begun can also come to nothing, and their Relatie goes on: the arc lasts while that letting go stands, until that side aims at the other again, or until the other has read it and holds on.
@@ -2236,12 +2316,16 @@ Each lets go of the other altogether, by itself, before it has read the other do
 
 ##### Ψ: Formatio (Formation) · *the first letter of psyche, the emerging self*
 
+*Now I do not know whether I was then a man dreaming I was a butterfly, or whether I am now a butterfly dreaming I am a man.* - Zhuangzi (1889)
+
 **Begins:** A Relatie’s **Zelf (j)**.  
 The self‑Echo and Eigen co‑evolve. Major identity shifts, a Leven (?) on the Zelf, occur when the self‑gap runs through zero, past it by more than its Marge, and the roles of “who I was” and “who I am” invert, in a Relatie whose two sides are inside it, a Solo or one of three or more read as one; a Duo reads its gap between its two Leden, its Zelf being their bond. A self‑image comes true where the Kamer it reads exists within the Zelf’s Marge, and stays a Leugen told to oneself where it does not. The arc spans the entire life of the Relatie, encompassing all **Reflexio** events and the accumulation of Rouw into the self‑sediment.
 
 *Builds from:* **Reflexio** moments. *Ends only with:* **Perfectus**, which leaves what it formed as a Zelf‑Rouw.
 
 ##### Ω: Perfectus (Completion) · *the last letter, the final closure*
+
+*And the dust returneth to the earth as it was, and the spirit returneth unto God who gave it.* - *Ecclesiastes* (1917)
 
 **Begins:** A Relatie that nothing holds together any more: on every Spectrum it holds, its Greep could no longer carry it back across its Drempel, even with its Zelf and every Relatie that holds it standing across, or its own Trouw has come to nothing, so its Leden share nothing there.  
 That is the Relatie’s own Einde. What it still held is drawn out at once: a final **Verlies (−)**, and a **Winst (+)** for every part whose Trouw was negative. Its Partners keep their Echoes of it as Rouw, each in its own Zelf. Its Eigen returns to the unbound pole, and in the same breath its Zelf, ending with every other Relatie it had, leaves its **Zelf‑Rouw**: one Rouw of everything it knew, unmanifest in Stilte. The arc ends the Relatie; what it knew stays.
@@ -5857,7 +5941,7 @@ This is the behavioural truth of the Parasiet: a Relatie that has stopped carryi
 
 ---
 
-### V. Roep (The Call)
+### V. De Roep (The Call)
 
 **Roep (📯)** adds no mechanism. It is a Zin shown Bloot, so that the one it aims at can read it and answer, and at its widest it is how a Relatie meets those it holds no Relatie with: it sends something of itself through the Medium, a scent, a call, a light, a word, a messenger, past their Waarneming’s Drempel, so that their **Trek (D)** at it can come to aim. Aimed at a kind and at no one of it yet, it is read by every reader within reach. Dutch holds all of it in one word: an animal’s call, a cry to be heard, the call of many for a thing, the banns that call a marriage out, and a *roeping*. A flower sends one, and a bacterium, a frog, a herald, a prophet, a firm and a state. What it presents forks as every presentation does, **Bloot (N)** or a **Masker (M)**, and what it builds is built by those who answer it. Where it sells, it is *reclame*, the face this chapter reads longest, since it is the door that Verslaving and Parasietspellen open onto. Everything in this chapter follows from the chapters before it, at every Octaaf that holds a reader. What the Speelgoed adds is the reason.
 
@@ -6121,9 +6205,14 @@ And its **Rouw (R)** stays what it is. A Boei given up is a Relatie ended, and i
 
 ---
 
-### VII. Parasietspellen (Parasite Games)
+### VII. Parasietspellen (Pyramid Games)
 
-Parasietspellen add no mechanism. A rigged game is a **Spel (⛲)** worn as a Masker: it presents a game’s bounds, its open outcome and its play, while its stake is held inside it and its sum is closed. Its house is a Parasiet. It is found wherever one Relatie can set the rounds of another’s game and take its share of each: a flower and its bees, a cleaner fish and the fish it cleans, a casino and its players, a market and its traders, a feed and those who scroll it. Roep read its door, the commercial, and Verslaving its hold; this chapter reads the house that lives on both, and the largest tables it keeps: De Beurs, the piramidespel and the feed. What the Speelgoed adds is the reason.
+Parasietspellen add no mechanism. A rigged game is a **Spel (⛲)** worn as a Masker: it presents a game’s bounds, its open outcome and its play, while its stake is held inside it and its sum is closed. Its house is a Parasiet. It is found wherever one Relatie can set the rounds of another’s game and take its share of each: a flower and its bees, a cleaner fish and the fish it cleans, a casino and its players, a market and its traders, a feed and those who scroll it. Roep read its door, the commercial, and Verslaving its hold; this chapter reads the house that lives on both, and the largest tables it keeps: De Beurs, the piramidespel and the feed, and what it makes of an economy. What the Speelgoed adds is the reason.
+
+Every one of them is a pyramid. A pyramid rests on its widest layer, and so does a rigged game. All that goes round in it was brought by its players, so whoever wins in it stands on those who lose, and its house, with a share of every round, stands on them all. As that share leaves, its players hold less and less together, and the game stands only while new stakes come in at its base. Where it pays those who came first with what the later ones bring, as het piramidespel does, each layer has to be wider than the last. That one has the name, and they all have the shape.
+*The Greeks had a wheat cake called a pyramis, and a guest who only came to eat called a parasitos. The rest is economics.*
+
+*Check: the Greek *parasitos* sat along at another’s meal, from *para*, beside, and *sitos*, wheat, bread or food (van Veen and van der Sijs, 1997). *Pyramis*, the pyramid, named a cake of roasted wheat and honey as well, and whether the one had its name from the other is unproven (Philippa et al., 2003).*
 
 ---
 
@@ -6276,7 +6365,33 @@ A rigged game needs only a game whose rounds one side sets. Where those who play
 
 ---
 
-#### VII.11. One machine
+#### VII.11. Why economies must grow
+
+An economy is a people’s housekeeping: in Greek the word is the rule of a house. One hears that it has to grow. So it has, for one reason that every household knows, and for another that comes in only with a Parasiet, and the two are easily taken for one.
+*Once it was the rule of a house. Then the house made the rules.*
+
+- *What lives has to grow.* A living Relatie lasts by being renewed, for Stilte’s Trek wears it, and what it is used to draws it less, so it keeps needing something new. Past its Vol, it bears others. So a household, a trade or a people grows while it is young. But this growth has a Vol. What is grown stays as large as it is and goes on making itself new, as a body does, with some 330 billion new cells a day.
+- *A pyramid has to grow too.* Where one side sets the rounds of a people’s trade, its share leaves in every one. What it spends again among those it came from goes round, and they can live on as large as they are. What it keeps is missing, so they have to bring in as much more, only to stand still. And what it lends out again on the same terms brings in a share of its own, as if Geld could bear young: the Greek for interest, *tokos*, is offspring. So the more it keeps, the faster they have to grow. This growth has no Vol. Dutch has one word for what a weed does and what a usurer does: *woekeren*.
+
+*You stopped growing at eighteen, and nobody called it a recession.*
+
+Geld does not tell the two apart. It is an Echo of crossings, and reads only those it is passed or promised at. Whoever raises a child, sits with the dying or keeps a friend builds a Relatie, and a country’s accounts leave it out. A night at the casino does show, and what shows of it is the house’s share. So a people can grow in Geld while it comes apart, and shrink in it while it holds together well. Whoever reads a people by its Geld alone takes the Echo for its Eigen.
+*Marry your cook, and your country is one cook poorer.*
+
+The Toets tells them apart: to stay as large as one is, for a while. What is grown can, and lives on. A pyramid is never grown, and comes down as soon as its next layer stays away. So an old law let the rounds end before that: by the law of Moses, what a neighbour owed was to be let go every seventh year. And the Toets tells who is who. Whoever loses where the others lose is their Partner. Whoever is paid in every round, whoever wins, is the house.
+*When a forest stops growing, it is a forest. When a piramidespel stops growing, it is evidence.*
+
+*Check: whether interest alone makes an economy have to grow is disputed. In one model an economy without growth cannot last in the long run (Binswanger, 2009). In others, debt at interest and an economy that stands still go together (Jackson and Victor, 2015; Cahen-Fourot and Lavoie, 2016), where those who hold wealth spend enough of it, the more the higher the interest (Richters and Siemoneit, 2017). As long as rents can be extracted, it has been argued, governments will have to pursue growth to keep inequality and unemployment from spiralling (Stratford, 2020).*
+
+*Check: by the world’s rules for national accounts, what is staked in a bet is a charge for the house’s service and, for the rest, a transfer to the winners, and what a household cooks, washes and cares for itself is left out, while the same work by paid staff is counted (European Commission et al., 2009). Once parents were fined for coming late at a group of day nurseries, more of them came late, and no fewer did when the fine was gone (Gneezy and Rustichini, 2000). Over some thirty years Americans’ reported happiness fell on average, and what their thinner social connections and others’ growing incomes foretold of that was more than their own growing incomes made good (Bartolini et al., 2013).*
+
+*Check: in Aristotle (1885), the household’s art of getting wealth has a limit, while those after coin increase their hoard without one, “the source of the confusion is the near connection between the two”, and interest is “the birth of money from money”. In Mesopotamia, Greece and Rome it was named after a birth, a calf or a kid, while its first rates followed what was easiest to reckon with, not what anything yielded (Hudson, 2000). The Dutch *woeker*, usury, comes from a root for growing, and its Old English kin was fruit, a living being or offspring (de Vries, 1971). In *The Romans* (1930), a chapter of the Qur’an, what is given in usury “hath no increase with Allah”, and what is given in charity “hath increase manifold”. And in *Deuteronomy* (1917), at the end of every seven years, “every creditor shall release that which he hath lent unto his neighbour”.*
+
+*Check: a human body makes about 0.33 trillion new cells a day, close to 90 % of them blood cells, some 80 grams in all (Sender and Milo, 2021). In Greek, *oikonomia* was the running of a household, from *oikos*, a dwelling, and *nomos*, a rule, and housekeeping is the oldest meaning of *economie* in Dutch as well (Philippa et al., 2003).*
+
+---
+
+#### VII.12. One machine
 
 Read together, the three chapters are one machine. The commercial brings a reader within reach and lays the order that opens Liefde at the game: a door kept for what it sells and not for its own sake, so no Spel. The game holds its player by what is hardly got used to, by wins spaced between losses, by near‑misses and by lights on its losses, until its Greep is the game’s. And the house lives on both, its share in every round. It holds its players by the grip a Boei holds, and needs them more than they need it. A trading app is all three at once: its commercials are its door, its play is its hold, and its share of every order is its house. A feed is all three at once, and sells every other house its door: its play is its hold, its ranking sets its rounds, and the looks it sells are its share. A flower with caffeine in its nectar is all three too: its scent its door, its drug its hold, its pollen its share.
 
@@ -6915,7 +7030,7 @@ Everything physics measures is then read, never given. The Checks of each chapte
 
 ---
 
-### XII. War
+### XII. Oorlog (War)
 
 War adds no mechanism. It is the Speelgoed at its most expensive: the same Relaties, Drempels and Vonken, run between two Relaties that push each other away. Every principle in this chapter is old. The manuals of war have known them for centuries, and every one follows from the chapters before this one without anything added. What the Speelgoed adds is the reason.
 
@@ -7232,7 +7347,9 @@ Aprile, E., Abe, K., Agostini, F., Ahmed Maouloud, S., Althueser, L., Andrieu, B
 
 Ariely, D. (2001). Seeing sets: Representation by statistical properties. *Psychological Science, 12*(2), 157–162. [https://doi.org/10.1111/1467-9280.00327](https://doi.org/10.1111/1467-9280.00327)
 
-Aristotle. (1925). *Ethica Nicomachea* (W. D. Ross, Trans.). In *The works of Aristotle* (Vol. 9). Clarendon Press. [https://classics.mit.edu/Aristotle/nicomachaen.2.ii.html](https://classics.mit.edu/Aristotle/nicomachaen.2.ii.html)
+Aristotle. (1885). *Politics* (B. Jowett, Trans.). Clarendon Press. [https://classics.mit.edu/Aristotle/politics.1.one.html](https://classics.mit.edu/Aristotle/politics.1.one.html)
+
+Aristotle. (1925). *Ethica Nicomachea* (W. D. Ross, Trans.). In *The works of Aristotle* (Vol. 9). Clarendon Press. [https://classics.mit.edu/Aristotle/nicomachaen.html](https://classics.mit.edu/Aristotle/nicomachaen.html)
 
 Arkin, A., Ross, J., & McAdams, H. H. (1998). Stochastic kinetic analysis of developmental pathway bifurcation in phage λ-infected *Escherichia coli* cells. *Genetics, 149*(4), 1633–1648. [https://doi.org/10.1093/genetics/149.4.1633](https://doi.org/10.1093/genetics/149.4.1633)
 
@@ -7271,6 +7388,8 @@ Avila, K., Moxey, D., de Lozar, A., Avila, M., Barkley, D., & Hof, B. (2011). Th
 Avilés, L., & Tufiño, P. (1998). Colony size and individual fitness in the social spider *Anelosimus eximius*. *The American Naturalist, 152*(3), 403–418. [https://doi.org/10.1086/286178](https://doi.org/10.1086/286178)
 
 Avni-Babad, D., & Ritov, I. (2003). Routine and the perception of time. *Journal of Experimental Psychology: General, 132*(4), 543–550. [https://doi.org/10.1037/0096-3445.132.4.543](https://doi.org/10.1037/0096-3445.132.4.543)
+
+Avot. (1897). In *Sayings of the Jewish Fathers* (C. Taylor, Ed. & Trans.; 2nd ed.). Cambridge University Press. [https://www.sacred-texts.com/jud/sjf/sjf03.htm](https://www.sacred-texts.com/jud/sjf/sjf03.htm)
 
 Ayasse, M., Schiestl, F. P., Paulus, H. F., Löfstedt, C., Hansson, B., Ibarra, F., & Francke, W. (2000). Evolution of reproductive strategies in the sexually deceptive orchid *Ophrys sphegodes*: How does flower-specific variation of odor signals influence reproductive success? *Evolution, 54*(6), 1995–2006. [https://doi.org/10.1111/j.0014-3820.2000.tb01243.x](https://doi.org/10.1111/j.0014-3820.2000.tb01243.x)
 
@@ -7336,6 +7455,8 @@ Barron, A. B., Maleszka, R., Helliwell, P. G., & Robinson, G. E. (2009). Effects
 
 Bartlett, D. F., & Van Buren, D. (1986). Equivalence of active and passive gravitational mass using the moon. *Physical Review Letters, 57*(1), 21–24. [https://doi.org/10.1103/PhysRevLett.57.21](https://doi.org/10.1103/PhysRevLett.57.21)
 
+Bartolini, S., Bilancini, E., & Pugno, M. (2013). Did the decline in social connections depress Americans’ happiness? *Social Indicators Research, 110*(3), 1033–1059. [https://doi.org/10.1007/s11205-011-9971-x](https://doi.org/10.1007/s11205-011-9971-x)
+
 Bartolomei, H., Kumar, M., Bisognin, R., Marguerite, A., Berroir, J.-M., Bocquillon, E., Plaçais, B., Cavanna, A., Dong, Q., Gennser, U., Jin, Y., & Fève, G. (2020). Fractional statistics in anyon collisions. *Science, 368*(6487), 173–177. [https://doi.org/10.1126/science.aaz5601](https://doi.org/10.1126/science.aaz5601)
 
 Bartz, J. A., Tchalova, K., & Fenerci, C. (2016). Reminders of social connection can attenuate anthropomorphism. *Psychological Science, 27*(12), 1644–1650. [https://doi.org/10.1177/0956797616668510](https://doi.org/10.1177/0956797616668510)
@@ -7398,6 +7519,8 @@ Bennett, M., Schatz, M. F., Rockwood, H., & Wiesenfeld, K. (2002). Huygens’s c
 
 Benson, H., Dusek, J. A., Sherwood, J. B., Lam, P., Bethea, C. F., Carpenter, W., Levitsky, S., Hill, P. C., Clem, D. W., Jr., Jain, M. K., Drumel, D., Kopecky, S. L., Mueller, P. S., Marek, D., Rollins, S., & Hibberd, P. L. (2006). Study of the Therapeutic Effects of Intercessory Prayer (STEP) in cardiac bypass patients: A multicenter randomized trial of uncertainty and certainty of receiving intercessory prayer. *American Heart Journal, 151*(4), 934–942. [https://doi.org/10.1016/j.ahj.2005.05.028](https://doi.org/10.1016/j.ahj.2005.05.028)
 
+Bentz, C., & Ferrer-i-Cancho, R. (2016). *Zipf’s law of abbreviation as a language universal*. Universitätsbibliothek Tübingen. [https://doi.org/10.15496/publikation-10057](https://doi.org/10.15496/publikation-10057)
+
 Berdahl, A., Torney, C. J., Ioannou, C. C., Faria, J. J., & Couzin, I. D. (2013). Emergent sensing of complex environments by mobile animal groups. *Science, 339*(6119), 574–576. [https://doi.org/10.1126/science.1225883](https://doi.org/10.1126/science.1225883)
 
 Berengut, J. C., & Flambaum, V. V. (2012). Comment on “Global Positioning System test of the local position invariance of Planck’s constant”. *Physical Review Letters, 109*(6), Article 068901. [https://doi.org/10.1103/PhysRevLett.109.068901](https://doi.org/10.1103/PhysRevLett.109.068901)
@@ -7438,6 +7561,8 @@ Beyens, I., Pouwels, J. L., van Driel, I. I., Keijsers, L., & Valkenburg, P. M. 
 
 Bezemer, D. J. (2001). Post-socialist financial fragility: The case of Albania. *Cambridge Journal of Economics, 25*(1), 1–23. [https://doi.org/10.1093/cje/25.1.1](https://doi.org/10.1093/cje/25.1.1)
 
+Bhattacharya, K., Ghosh, A., Monsivais, D., Dunbar, R., & Kaski, K. (2017). Absence makes the heart grow fonder: Social compensation when failure to interact risks weakening a relationship. *EPJ Data Science, 6*, Article 1. [https://doi.org/10.1140/epjds/s13688-016-0097-x](https://doi.org/10.1140/epjds/s13688-016-0097-x)
+
 Biais, B., Bisière, C., Bouvard, M., Casamatta, C., & Menkveld, A. J. (2023). Equilibrium Bitcoin pricing. *The Journal of Finance, 78*(2), 967–1014. [https://doi.org/10.1111/jofi.13206](https://doi.org/10.1111/jofi.13206)
 
 Bialek, W., Cavagna, A., Giardina, I., Mora, T., Silvestri, E., Viale, M., & Walczak, A. M. (2012). Statistical mechanics for natural flocks of birds. *Proceedings of the National Academy of Sciences, 109*(13), 4786–4791. [https://doi.org/10.1073/pnas.1118633109](https://doi.org/10.1073/pnas.1118633109)
@@ -7447,6 +7572,8 @@ Bialy, S., Sternberg, A., & Loeb, A. (2015). Water formation during the epoch of
 Bianchi, D. W., Zickwolf, G. K., Weil, G. J., Sylvester, S., & DeMaria, M. A. (1996). Male fetal progenitor cells persist in maternal blood for as long as 27 years postpartum. *Proceedings of the National Academy of Sciences, 93*(2), 705–708. [https://doi.org/10.1073/pnas.93.2.705](https://doi.org/10.1073/pnas.93.2.705)
 
 Bilalić, M., McLeod, P., & Gobet, F. (2008). Why good thoughts block better ones: The mechanism of the pernicious Einstellung (set) effect. *Cognition, 108*(3), 652–661. [https://doi.org/10.1016/j.cognition.2008.05.005](https://doi.org/10.1016/j.cognition.2008.05.005)
+
+Binswanger, M. (2009). Is there a growth imperative in capitalist economies? A circular flow perspective. *Journal of Post Keynesian Economics, 31*(4), 707–727. [https://doi.org/10.2753/PKE0160-3477310410](https://doi.org/10.2753/PKE0160-3477310410)
 
 Biro, D., Humle, T., Koops, K., Sousa, C., Hayashi, M., & Matsuzawa, T. (2010). Chimpanzee mothers at Bossou, Guinea carry the mummified remains of their dead infants. *Current Biology, 20*(8), R351–R352. [https://doi.org/10.1016/j.cub.2010.02.031](https://doi.org/10.1016/j.cub.2010.02.031)
 
@@ -7566,6 +7693,8 @@ Brown, A. M., & Ransom, B. R. (2007). Astrocyte glycogen and brain energy metabo
 
 Brown, C., Garwood, M. P., & Williamson, J. E. (2012). It pays to cheat: Tactical deception in a cephalopod social signalling system. *Biology Letters, 8*(5), 729–732. [https://doi.org/10.1098/rsbl.2012.0435](https://doi.org/10.1098/rsbl.2012.0435)
 
+Brown, F., Driver, S. R., & Briggs, C. A. (1906). *A Hebrew and English lexicon of the Old Testament*. Clarendon Press. [https://www.sefaria.org/BDB](https://www.sefaria.org/BDB)
+
 Brown, K. S., Marean, C. W., Herries, A. I. R., Jacobs, Z., Tribolo, C., Braun, D., Roberts, D. L., Meyer, M. C., & Bernatchez, J. (2009). Fire as an engineering tool of early modern humans. *Science, 325*(5942), 859–862. [https://doi.org/10.1126/science.1175028](https://doi.org/10.1126/science.1175028)
 
 Brown, M. F., Gratton, T. P., & Stuart, J. A. (2007). Metabolic rate does not scale with body mass in cultured mammalian cells. *American Journal of Physiology-Regulatory, Integrative and Comparative Physiology, 292*(6), R2115–R2121. [https://doi.org/10.1152/ajpregu.00568.2006](https://doi.org/10.1152/ajpregu.00568.2006)
@@ -7619,6 +7748,8 @@ Cacioppo, J. T., & Hawkley, L. C. (2009). Perceived social isolation and cogniti
 Caesar, L., Rahmstorf, S., Robinson, A., Feulner, G., & Saba, V. (2018). Observed fingerprint of a weakening Atlantic Ocean overturning circulation. *Nature, 556*(7700), 191–196. [https://doi.org/10.1038/s41586-018-0006-5](https://doi.org/10.1038/s41586-018-0006-5)
 
 Caforio, A., Siliakus, M. F., Exterkate, M., Jain, S., Jumde, V. R., Andringa, R. L. H., Kengen, S. W. M., Minnaard, A. J., Driessen, A. J. M., & van der Oost, J. (2018). Converting *Escherichia coli* into an archaebacterium with a hybrid heterochiral membrane. *Proceedings of the National Academy of Sciences, 115*(14), 3704–3709. [https://doi.org/10.1073/pnas.1721604115](https://doi.org/10.1073/pnas.1721604115)
+
+Cahen-Fourot, L., & Lavoie, M. (2016). Ecological monetary economics: A post-Keynesian critique. *Ecological Economics, 126*, 163–168. [https://doi.org/10.1016/j.ecolecon.2016.03.007](https://doi.org/10.1016/j.ecolecon.2016.03.007)
 
 Callen, H. B., & Welton, T. A. (1951). Irreversibility and generalized noise. *Physical Review, 83*(1), 34–40. [https://doi.org/10.1103/PhysRev.83.34](https://doi.org/10.1103/PhysRev.83.34)
 
@@ -7864,6 +7995,8 @@ De Neys, W. (2006). Dual processing in reasoning: Two systems but one reasoner. 
 
 de Vivo, L., Bellesi, M., Marshall, W., Bushong, E. A., Ellisman, M. H., Tononi, G., & Cirelli, C. (2017). Ultrastructural evidence for synaptic scaling across the wake/sleep cycle. *Science, 355*(6324), 507–510. [https://doi.org/10.1126/science.aah5982](https://doi.org/10.1126/science.aah5982)
 
+de Vries, J. (1971). Woeker. In *Nederlands etymologisch woordenboek*. Brill. [https://www.etymologiebank.nl/trefwoord/woeker](https://www.etymologiebank.nl/trefwoord/woeker)
+
 Deb, A. B., & Kjærgaard, N. (2021). Observation of Pauli blocking in light scattering from quantum degenerate fermions. *Science, 374*(6570), 972–975. [https://doi.org/10.1126/science.abh3470](https://doi.org/10.1126/science.abh3470)
 
 Debye, P., & Hückel, E. (1923). Zur Theorie der Elektrolyte. I. Gefrierpunktserniedrigung und verwandte Erscheinungen. *Physikalische Zeitschrift, 24*(9), 185–206.
@@ -7885,6 +8018,8 @@ Derex, M., Beugin, M.-P., Godelle, B., & Raymond, M. (2013). Experimental eviden
 Derex, M., Bonnefon, J.-F., Boyd, R., & Mesoudi, A. (2019). Causal understanding is not necessary for the improvement of culturally evolving technology. *Nature Human Behaviour, 3*(5), 446–452. [https://doi.org/10.1038/s41562-019-0567-9](https://doi.org/10.1038/s41562-019-0567-9)
 
 Deroche-Gamonet, V., Belin, D., & Piazza, P. V. (2004). Evidence for addiction-like behavior in the rat. *Science, 305*(5686), 1014–1017. [https://doi.org/10.1126/science.1099020](https://doi.org/10.1126/science.1099020)
+
+Deuteronomy. (1917). In *The Holy Scriptures: A new translation*. Jewish Publication Society of America. [https://mechon-mamre.org/e/et/et0515.htm](https://mechon-mamre.org/e/et/et0515.htm)
 
 DeWall, C. N., Maner, J. K., & Rouby, D. A. (2009). Social exclusion and early-stage interpersonal perception: Selective attention to signs of acceptance. *Journal of Personality and Social Psychology, 96*(4), 729–741. [https://doi.org/10.1037/a0014634](https://doi.org/10.1037/a0014634)
 
@@ -7970,6 +8105,8 @@ Earnshaw, S. (1842). On the nature of the molecular forces which regulate the co
 
 Eberhardt, O., Herbert, G., Lacker, H., Lenz, A., Menzel, A., Nierste, U., & Wiebusch, M. (2012). Impact of a Higgs boson at a mass of 126 GeV on the standard model with three and four fermion generations. *Physical Review Letters, 109*(24), Article 241802. [https://doi.org/10.1103/PhysRevLett.109.241802](https://doi.org/10.1103/PhysRevLett.109.241802)
 
+Ecclesiastes. (1917). In *The Holy Scriptures: A new translation*. Jewish Publication Society of America. [https://mechon-mamre.org/e/et/et31.htm](https://mechon-mamre.org/e/et/et31.htm)
+
 Eckard, E. W. (1991). Competition and the cigarette TV advertising ban. *Economic Inquiry, 29*(1), 119–133. [https://doi.org/10.1111/j.1465-7295.1991.tb01258.x](https://doi.org/10.1111/j.1465-7295.1991.tb01258.x)
 
 Eckhardt, D. H. (1990). Gravitational shielding. *Physical Review D, 42*(6), 2144–2145. [https://doi.org/10.1103/physrevd.42.2144](https://doi.org/10.1103/physrevd.42.2144)
@@ -8030,6 +8167,8 @@ Ertel, K. A., Glymour, M. M., & Berkman, L. F. (2008). Effects of social integra
 
 Esposito, A., Pilloni, A., & Polosa, A. D. (2017). Multiquark resonances. *Physics Reports, 668*, 1–97. [https://doi.org/10.1016/j.physrep.2016.11.002](https://doi.org/10.1016/j.physrep.2016.11.002)
 
+European Commission, International Monetary Fund, Organisation for Economic Co-operation and Development, United Nations, & World Bank. (2009). *System of national accounts 2008*. United Nations. [https://unstats.un.org/unsd/nationalaccount/docs/SNA2008.pdf](https://unstats.un.org/unsd/nationalaccount/docs/SNA2008.pdf)
+
 Evans, M. G., & Polanyi, M. (1936). Further considerations on the thermodynamics of chemical equilibria and reaction rates. *Transactions of the Faraday Society, 32*, 1333–1360. [https://doi.org/10.1039/tf9363201333](https://doi.org/10.1039/tf9363201333)
 
 Evans, M. G., & Polanyi, M. (1938). Inertia and driving force of chemical reactions. *Transactions of the Faraday Society, 34*, 11–24. [https://doi.org/10.1039/tf9383400011](https://doi.org/10.1039/tf9383400011)
@@ -8083,6 +8222,8 @@ Fingerman, K. L., Hay, E. L., & Birditt, K. S. (2004). The best of ties, the wor
 Fiorillo, C. D., Newsome, W. T., & Schultz, W. (2008). The temporal precision of reward prediction in dopamine neurons. *Nature Neuroscience, 11*(8), 966–973. [https://doi.org/10.1038/nn.2159](https://doi.org/10.1038/nn.2159)
 
 Fiorillo, C. D., Tobler, P. N., & Schultz, W. (2003). Discrete coding of reward probability and uncertainty by dopamine neurons. *Science, 299*(5614), 1898–1902. [https://doi.org/10.1126/science.1077349](https://doi.org/10.1126/science.1077349)
+
+First Corinthians. (1901). In *The Holy Bible* (American Standard Version). Thomas Nelson & Sons. [https://en.wikisource.org/wiki/Bible%5F%28American_Standard%29/1_Corinthians](https://en.wikisource.org/wiki/Bible%5F%28American_Standard%29/1_Corinthians)
 
 Fischer, J., & Whitney, D. (2014). Serial dependence in visual perception. *Nature Neuroscience, 17*(5), 738–743. [https://doi.org/10.1038/nn.3689](https://doi.org/10.1038/nn.3689)
 
@@ -8204,6 +8345,8 @@ Gavrilov, L. A., & Gavrilova, N. S. (2001). The reliability theory of aging and 
 
 Geiger, H., & Nuttall, J. M. (1911). The ranges of the α particles from various radioactive substances and a relation between range and period of transformation. *The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science, 22*(130), 613–621. [https://doi.org/10.1080/14786441008637156](https://doi.org/10.1080/14786441008637156)
 
+Genesis. (1917). In *The Holy Scriptures: A new translation*. Jewish Publication Society of America. [https://mechon-mamre.org/e/et/et01.htm](https://mechon-mamre.org/e/et/et01.htm)
+
 Geng, C. Q., & Marshak, R. E. (1989). Uniqueness of quark and lepton representations in the standard model from the anomalies viewpoint. *Physical Review D, 39*(2), 693–696. [https://doi.org/10.1103/PhysRevD.39.693](https://doi.org/10.1103/PhysRevD.39.693)
 
 Georgopoulos, A. P., Schwartz, A. B., & Kettner, R. E. (1986). Neuronal population coding of movement direction. *Science, 233*(4771), 1416–1419. [https://doi.org/10.1126/science.3749885](https://doi.org/10.1126/science.3749885)
@@ -8217,6 +8360,8 @@ Gershman, S. J., Jones, C. E., Norman, K. A., Monfils, M.-H., & Niv, Y. (2013). 
 Gershman, S. J., Radulescu, A., Norman, K. A., & Niv, Y. (2014). Statistical computations underlying the dynamics of memory updating. *PLoS Computational Biology, 10*(11), Article e1003939. [https://doi.org/10.1371/journal.pcbi.1003939](https://doi.org/10.1371/journal.pcbi.1003939)
 
 Gerstenberg, T., & Lagnado, D. A. (2012). When contributions make a difference: Explaining order effects in responsibility attribution. *Psychonomic Bulletin & Review, 19*(4), 729–736. [https://doi.org/10.3758/s13423-012-0256-4](https://doi.org/10.3758/s13423-012-0256-4)
+
+Gesenius, W. (1910). *Gesenius’ Hebrew grammar* (E. Kautzsch, Ed.; A. E. Cowley, Trans.; 2nd ed.). Clarendon Press. [https://en.wikisource.org/wiki/Gesenius%27_Hebrew_Grammar/5](https://en.wikisource.org/wiki/Gesenius%27_Hebrew_Grammar/5)
 
 Geva, N., Deitch, D., Rubin, A., & Ziv, Y. (2023). Time and experience differentially affect distinct aspects of hippocampal representational drift. *Neuron, 111*(15), 2357–2366.e5. [https://doi.org/10.1016/j.neuron.2023.05.005](https://doi.org/10.1016/j.neuron.2023.05.005)
 
@@ -8238,6 +8383,8 @@ Gilbert, C., Robertson, G., Le Maho, Y., Naito, Y., & Ancel, A. (2006). Huddling
 
 Giles, R. E., Blanc, H., Cann, H. M., & Wallace, D. C. (1980). Maternal inheritance of human mitochondrial DNA. *Proceedings of the National Academy of Sciences, 77*(11), 6715–6719. [https://doi.org/10.1073/pnas.77.11.6715](https://doi.org/10.1073/pnas.77.11.6715)
 
+Gilgamish. (1928). *The epic of Gilgamish* (R. Campbell Thompson, Trans.). Luzac. [https://www.sacred-texts.com/ane/eog/eog12.htm](https://www.sacred-texts.com/ane/eog/eog12.htm)
+
 Girodo, M. (1991). Drug corruption in undercover agents: Measuring the risk. *Behavioral Sciences & the Law, 9*(3), 361–370. [https://doi.org/10.1002/bsl.2370090310](https://doi.org/10.1002/bsl.2370090310)
 
 Glasheen, J. S., & Hand, S. C. (1989). Metabolic heat dissipation and internal solute levels of *Artemia* embryos during changes in cell‑associated water. *Journal of Experimental Biology, 145*(1), 263–282. [https://doi.org/10.1242/jeb.145.1.263](https://doi.org/10.1242/jeb.145.1.263)
@@ -8245,6 +8392,8 @@ Glasheen, J. S., & Hand, S. C. (1989). Metabolic heat dissipation and internal s
 Glauber, R. J. (1963). Time-dependent statistics of the Ising model. *Journal of Mathematical Physics, 4*(2), 294–307. [https://doi.org/10.1063/1.1703954](https://doi.org/10.1063/1.1703954)
 
 Gleyzes, S., Kuhr, S., Guerlin, C., Bernu, J., Deléglise, S., Busk Hoff, U., Brune, M., Raimond, J.-M., & Haroche, S. (2007). Quantum jumps of light recording the birth and death of a photon in a cavity. *Nature, 446*(7133), 297–300. [https://doi.org/10.1038/nature05589](https://doi.org/10.1038/nature05589)
+
+Gneezy, U., & Rustichini, A. (2000). A fine is a price. *The Journal of Legal Studies, 29*(1), 1–17. [https://doi.org/10.1086/468061](https://doi.org/10.1086/468061)
 
 Goentoro, L., & Kirschner, M. W. (2009). Evidence that fold-change, and not absolute level, of β-catenin dictates Wnt signaling. *Molecular Cell, 36*(5), 872–884. [https://doi.org/10.1016/j.molcel.2009.11.017](https://doi.org/10.1016/j.molcel.2009.11.017)
 
@@ -8400,6 +8549,8 @@ Hatcher, A. (2002). *Algebraic topology*. Cambridge University Press. [https://p
 
 Haussmann, U. G., & Pardoux, E. (1986). Time reversal of diffusions. *The Annals of Probability, 14*(4), 1188–1205. [https://doi.org/10.1214/aop/1176992362](https://doi.org/10.1214/aop/1176992362)
 
+Hávamál. (1923). In *The Poetic Edda* (H. A. Bellows, Trans.). American-Scandinavian Foundation. [https://sacred-texts.com/neu/poe/poe04.htm](https://sacred-texts.com/neu/poe/poe04.htm)
+
 Havranek, T., Horvath, R., & Zeynalov, A. (2016). Natural resources and economic growth: A meta-analysis. *World Development, 88*, 134–151. [https://doi.org/10.1016/j.worlddev.2016.07.016](https://doi.org/10.1016/j.worlddev.2016.07.016)
 
 Hayden, B. Y., Pearson, J. M., & Platt, M. L. (2011). Neuronal basis of sequential foraging decisions in a patchy environment. *Nature Neuroscience, 14*(7), 933–939. [https://doi.org/10.1038/nn.2856](https://doi.org/10.1038/nn.2856)
@@ -8439,6 +8590,8 @@ Henny, M., Oberholzer, S., Strunk, C., Heinzel, T., Ensslin, K., Holland, M., & 
 Henrich, J. (2004). Demography and cultural evolution: How adaptive cultural processes can produce maladaptive losses—The Tasmanian case. *American Antiquity, 69*(2), 197–214. [https://doi.org/10.2307/4128416](https://doi.org/10.2307/4128416)
 
 Hensen, B., Bernien, H., Dréau, A. E., Reiserer, A., Kalb, N., Blok, M. S., Ruitenberg, J., Vermeulen, R. F. L., Schouten, R. N., Abellán, C., Amaya, W., Pruneri, V., Mitchell, M. W., Markham, M., Twitchen, D. J., Elkouss, D., Wehner, S., Taminiau, T. H., & Hanson, R. (2015). Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres. *Nature, 526*(7575), 682–686. [https://doi.org/10.1038/nature15759](https://doi.org/10.1038/nature15759)
+
+Heraclitus. (1920). Fragments (J. Burnet, Trans.). In J. Burnet, *Early Greek philosophy* (3rd ed.). A. & C. Black. [https://en.wikisource.org/wiki/Fragments_of_Heraclitus](https://en.wikisource.org/wiki/Fragments_of_Heraclitus)
 
 Herrmann, E., Call, J., Hernàndez-Lloreda, M. V., Hare, B., & Tomasello, M. (2007). Humans have evolved specialized skills of social cognition: The cultural intelligence hypothesis. *Science, 317*(5843), 1360–1366. [https://doi.org/10.1126/science.1146282](https://doi.org/10.1126/science.1146282)
 
@@ -8486,6 +8639,8 @@ Holt-Lunstad, J., Smith, T. B., & Layton, J. B. (2010). Social relationships and
 
 Holt-Lunstad, J., Uchino, B. N., Smith, T. W., Olson-Cerny, C., & Nealey-Moore, J. B. (2003). Social relationships and ambulatory blood pressure: Structural and qualitative predictors of cardiovascular function during everyday social interactions. *Health Psychology, 22*(4), 388–397. [https://doi.org/10.1037/0278-6133.22.4.388](https://doi.org/10.1037/0278-6133.22.4.388)
 
+Homer. (1900). *The Odyssey* (S. Butler, Trans.). Longmans, Green. [https://classics.mit.edu/Homer/odyssey.17.xvii.html](https://classics.mit.edu/Homer/odyssey.17.xvii.html)
+
 Hong, C. K., Ou, Z. Y., & Mandel, L. (1987). Measurement of subpicosecond time intervals between two photons by interference. *Physical Review Letters, 59*(18), 2044–2046. [https://doi.org/10.1103/PhysRevLett.59.2044](https://doi.org/10.1103/PhysRevLett.59.2044)
 
 Hood, D. W., Makepeace, K., Deadman, M. E., Rest, R. F., Thibault, P., Martin, A., Richards, J. C., & Moxon, E. R. (1999). Sialic acid in the lipopolysaccharide of *Haemophilus influenzae*: Strain distribution, influence on serum resistance and structural characterization. *Molecular Microbiology, 33*(4), 679–692. [https://doi.org/10.1046/j.1365-2958.1999.01509.x](https://doi.org/10.1046/j.1365-2958.1999.01509.x)
@@ -8497,6 +8652,8 @@ Horner, A. J., Bisby, J. A., Bush, D., Lin, W.-J., & Burgess, N. (2015). Evidenc
 Horovitz, S. G., Braun, A. R., Carr, W. S., Picchioni, D., Balkin, T. J., Fukunaga, M., & Duyn, J. H. (2009). Decoupling of the brain’s default mode network during deep sleep. *Proceedings of the National Academy of Sciences, 106*(27), 11376–11381. [https://doi.org/10.1073/pnas.0901435106](https://doi.org/10.1073/pnas.0901435106)
 
 Horton, D., & Wohl, R. R. (1956). Mass communication and para‑social interaction: Observations on intimacy at a distance. *Psychiatry, 19*(3), 215–229. [https://doi.org/10.1080/00332747.1956.11023049](https://doi.org/10.1080/00332747.1956.11023049)
+
+Horwitz, T. B., Balbona, J. V., Paulich, K. N., & Keller, M. C. (2023). Evidence of correlations between human partners based on systematic reviews and meta-analyses of 22 traits and UK Biobank analysis of 133 traits. *Nature Human Behaviour, 7*(9), 1568–1583. [https://doi.org/10.1038/s41562-023-01672-z](https://doi.org/10.1038/s41562-023-01672-z)
 
 HotQCD Collaboration (Bazavov, A., Ding, H.-T., Hegde, P., Kaczmarek, O., Karsch, F., Karthik, N., Laermann, E., Lahiri, A., Larsen, R., Li, S.-T., Mukherjee, S., Ohno, H., Petreczky, P., Sandmeyer, H., Schmidt, C., Sharma, S., & Steinbrecher, P.). (2019). Chiral crossover in QCD at zero and non-zero chemical potentials. *Physics Letters B, 795*, 15–21. [https://doi.org/10.1016/j.physletb.2019.05.013](https://doi.org/10.1016/j.physletb.2019.05.013)
 
@@ -8517,6 +8674,8 @@ Huang, C.-B., Zhou, J., Zhou, Y., & Lu, Z.-L. (2010). Contrast and phase combina
 Hublin, J.-J., Ben-Ncer, A., Bailey, S. E., Freidline, S. E., Neubauer, S., Skinner, M. M., Bergmann, I., Le Cabec, A., Benazzi, S., Harvati, K., & Gunz, P. (2017). New fossils from Jebel Irhoud, Morocco and the pan-African origin of *Homo sapiens*. *Nature, 546*(7657), 289–292. [https://doi.org/10.1038/nature22336](https://doi.org/10.1038/nature22336)
 
 Hückel, E. (1931). Quantentheoretische Beiträge zum Benzolproblem: I. Die Elektronenkonfiguration des Benzols und verwandter Verbindungen. *Zeitschrift für Physik, 70*(3–4), 204–286. [https://doi.org/10.1007/BF01339530](https://doi.org/10.1007/BF01339530)
+
+Hudson, M. (2000). How interest rates were set, 2500 BC–1000 AD: *Máš*, *tokos* and *foenus* as metaphors for interest accruals. *Journal of the Economic and Social History of the Orient, 43*(2), 132–161. [https://doi.org/10.1163/156852000511259](https://doi.org/10.1163/156852000511259)
 
 Hugenberg, K., Young, S. G., Bernstein, M. J., & Sacco, D. F. (2010). The categorization-individuation model: An integrative account of the other-race recognition deficit. *Psychological Review, 117*(4), 1168–1187. [https://doi.org/10.1037/a0020463](https://doi.org/10.1037/a0020463)
 
@@ -8563,6 +8722,10 @@ Itti, L., & Baldi, P. (2009). Bayesian surprise attracts human attention. *Visio
 Iwasaki, A., & Medzhitov, R. (2004). Toll-like receptor control of the adaptive immune responses. *Nature Immunology, 5*(10), 987–995. [https://doi.org/10.1038/ni1112](https://doi.org/10.1038/ni1112)
 
 Izhikevich, E. M. (2006). Polychronization: Computation with spikes. *Neural Computation, 18*(2), 245–282. [https://doi.org/10.1162/089976606775093882](https://doi.org/10.1162/089976606775093882)
+
+Jackson, S. E., Steptoe, A., & Wardle, J. (2015). The influence of partner’s behavior on health behavior change: The English Longitudinal Study of Ageing. *JAMA Internal Medicine, 175*(3), 385–392. [https://doi.org/10.1001/jamainternmed.2014.7554](https://doi.org/10.1001/jamainternmed.2014.7554)
+
+Jackson, T., & Victor, P. A. (2015). Does credit create a “growth imperative”? A quasi-stationary economy with interest-bearing debt. *Ecological Economics, 120*, 32–48. [https://doi.org/10.1016/j.ecolecon.2015.09.009](https://doi.org/10.1016/j.ecolecon.2015.09.009)
 
 Jacoby, N., Undurraga, E. A., McPherson, M. J., Valdés, J., Ossandón, T., & McDermott, J. H. (2019). Universal and non-universal features of musical pitch perception revealed by singing. *Current Biology, 29*(19), 3229–3243.e12. [https://doi.org/10.1016/j.cub.2019.08.020](https://doi.org/10.1016/j.cub.2019.08.020)
 
@@ -8712,6 +8875,8 @@ Khatib, D., Ratzon, A., Sellevoll, M., Barak, O., Morris, G., & Derdikman, D. (2
 
 Khatri, R., & Sunyaev, R. A. (2011). Time of primordial ⁷Be conversion into ⁷Li, energy release and doublet of narrow cosmological neutrino lines. *Astronomy Letters, 37*(6), 367–373. [https://doi.org/10.1134/S1063773711060041](https://doi.org/10.1134/S1063773711060041)
 
+Khwei. (1899). In *The Yî king* (J. Legge, Trans.; 2nd ed., The Sacred Books of the East, Vol. 16), Appendix I. Clarendon Press. [https://www.sacred-texts.com/ich/icap1-2.htm](https://www.sacred-texts.com/ich/icap1-2.htm)
+
 Kidd, C., Piantadosi, S. T., & Aslin, R. N. (2012). The Goldilocks effect: Human infants allocate attention to visual sequences that are neither too simple nor too complex. *PLoS ONE, 7*(5), Article e36399. [https://doi.org/10.1371/journal.pone.0036399](https://doi.org/10.1371/journal.pone.0036399)
 
 Kiers, E. T., Duhamel, M., Beesetty, Y., Mensah, J. A., Franken, O., Verbruggen, E., Fellbaum, C. R., Kowalchuk, G. A., Hart, M. M., Bago, A., Palmer, T. M., West, S. A., Vandenkoornhuyse, P., Jansa, J., & Bücking, H. (2011). Reciprocal rewards stabilize cooperation in the mycorrhizal symbiosis. *Science, 333*(6044), 880–882. [https://doi.org/10.1126/science.1208473](https://doi.org/10.1126/science.1208473)
@@ -8757,6 +8922,8 @@ Klass, D., Silverman, P. R., & Nickman, S. L. (Eds.). (1996). *Continuing bonds:
 Klay, N., Käppeler, F., Beer, H., & Schatz, G. (1991). Nuclear structure of ¹⁷⁶Lu and its astrophysical consequences. II. ¹⁷⁶Lu, a thermometer for stellar helium burning. *Physical Review C, 44*(6), 2839–2849. [https://doi.org/10.1103/PhysRevC.44.2839](https://doi.org/10.1103/PhysRevC.44.2839)
 
 Klein, A. G., & Opat, G. I. (1976). Observation of 2π rotations by Fresnel diffraction of neutrons. *Physical Review Letters, 37*(5), 238–240. [https://doi.org/10.1103/PhysRevLett.37.238](https://doi.org/10.1103/PhysRevLett.37.238)
+
+Klein, E. (1987). *A comprehensive etymological dictionary of the Hebrew language for readers of English*. Macmillan. [https://www.sefaria.org/Klein_Dictionary](https://www.sefaria.org/Klein_Dictionary)
 
 Klein, R. M. (2000). Inhibition of return. *Trends in Cognitive Sciences, 4*(4), 138–147. [https://doi.org/10.1016/S1364-6613(00)01452-2](https://doi.org/10.1016/S1364-6613(00)01452-2)
 
@@ -9013,6 +9180,8 @@ Lubow, R. E., & Gewirtz, J. C. (1995). Latent inhibition in humans: Data, theory
 Lucas, R. E., Clark, A. E., Georgellis, Y., & Diener, E. (2003). Reexamining adaptation and the set point model of happiness: Reactions to changes in marital status. *Journal of Personality and Social Psychology, 84*(3), 527–539. [https://doi.org/10.1037/0022-3514.84.3.527](https://doi.org/10.1037/0022-3514.84.3.527)
 
 Lukas, D., & Clutton-Brock, T. H. (2013). The evolution of social monogamy in mammals. *Science, 341*(6145), 526–530. [https://doi.org/10.1126/science.1238677](https://doi.org/10.1126/science.1238677)
+
+Luke. (1901). In *The Holy Bible* (American Standard Version). Thomas Nelson & Sons. [https://en.wikisource.org/wiki/Bible%5F%28American_Standard%29/Luke](https://en.wikisource.org/wiki/Bible%5F%28American_Standard%29/Luke)
 
 Lundorff, M., Holmgren, H., Zachariae, R., Farver-Vestergaard, I., & O’Connor, M. (2017). Prevalence of prolonged grief disorder in adult bereavement: A systematic review and meta-analysis. *Journal of Affective Disorders, 212*, 138–149. [https://doi.org/10.1016/j.jad.2017.01.030](https://doi.org/10.1016/j.jad.2017.01.030)
 
@@ -9384,6 +9553,8 @@ Olshausen, B. A., & Field, D. J. (1996). Emergence of simple-cell receptive fiel
 
 Opelz, G., & Döhler, B. (2007). Effect of human leukocyte antigen compatibility on kidney graft survival: Comparative analysis of two decades. *Transplantation, 84*(2), 137–143. [https://doi.org/10.1097/01.tp.0000269725.74189.b9](https://doi.org/10.1097/01.tp.0000269725.74189.b9)
 
+Open Scriptures. (2021). *Open Scriptures Hebrew Bible* (Version 2.2) [Data set]. GitHub. [https://github.com/openscriptures/morphhb](https://github.com/openscriptures/morphhb)
+
 Opree, S. J., Buijzen, M., van Reijmersdal, E. A., & Valkenburg, P. M. (2014). Children’s advertising exposure, advertised product desire, and materialism. *Communication Research, 41*(5), 717–735. [https://doi.org/10.1177/0093650213479129](https://doi.org/10.1177/0093650213479129)
 
 Orben, A., & Przybylski, A. K. (2019). The association between adolescent well-being and digital technology use. *Nature Human Behaviour, 3*(2), 173–182. [https://doi.org/10.1038/s41562-018-0506-1](https://doi.org/10.1038/s41562-018-0506-1)
@@ -9486,6 +9657,8 @@ Pettigrew, T. F., & Tropp, L. R. (2006). A meta-analytic test of intergroup cont
 
 Pham, T. H. M., Okada, T., Matloubian, M., Lo, C. G., & Cyster, J. G. (2008). S1P1 receptor signaling overrides retention mediated by Gαi-coupled receptors to promote T cell egress. *Immunity, 28*(1), 122–133. [https://doi.org/10.1016/j.immuni.2007.11.017](https://doi.org/10.1016/j.immuni.2007.11.017)
 
+Philippa, M., Debrabandere, F., Quak, A., Schoonheim, T., & van der Sijs, N. (2003). *Etymologisch woordenboek van het Nederlands* (Vols. 1–4, completed 2009). Amsterdam University Press. [https://www.etymologiebank.nl/trefwoord/gast1](https://www.etymologiebank.nl/trefwoord/gast1)
+
 Philo. (1854). On the creation of the world. In *The works of Philo Judaeus* (C. D. Yonge, Trans.; Vol. 1). Henry G. Bohn. [https://www.earlychristianwritings.com/yonge/book1.html](https://www.earlychristianwritings.com/yonge/book1.html)
 
 Piantadosi, S. T., Kidd, C., & Aslin, R. (2014). Rich analysis and rational models: Inferring individual behavior from infant looking data. *Developmental Science, 17*(3), 321–337. [https://doi.org/10.1111/desc.12083](https://doi.org/10.1111/desc.12083)
@@ -9524,6 +9697,8 @@ Plutarch. (1917). Pompey. In *Plutarch’s lives* (B. Perrin, Trans., Vol. 5). H
 
 Plutarch. (1918). On the “E” at Delphi. In *Selected essays of Plutarch* (A. O. Prickard, Trans.; Vol. 2). Clarendon Press. [https://www.gutenberg.org/ebooks/62858](https://www.gutenberg.org/ebooks/62858)
 
+Plutarch. (1919). Caesar. In *Plutarch’s lives* (B. Perrin, Trans., Vol. 7). Harvard University Press. [https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Caesar%2A.html](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Caesar%2A.html)
+
 Plutarch. (1920). Antony. In *Plutarch’s lives* (B. Perrin, Trans., Vol. 9). Harvard University Press. [https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Antony%2A.html](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Antony%2A.html)
 
 Poh, H. S., Joshi, S. K., Cerè, A., Cabello, A., & Kurtsiefer, C. (2015). Approaching Tsirelson’s bound in a photon pair experiment. *Physical Review Letters, 115*(18), Article 180408. [https://doi.org/10.1103/PhysRevLett.115.180408](https://doi.org/10.1103/PhysRevLett.115.180408)
@@ -9548,9 +9723,13 @@ Prigogine, I. (1978). Time, structure, and fluctuations. *Science, 201*(4358), 7
 
 Pritchett, D. B., Sontheimer, H., Shivers, B. D., Ymer, S., Kettenmann, H., Schofield, P. R., & Seeburg, P. H. (1989). Importance of a novel GABAA receptor subunit for benzodiazepine pharmacology. *Nature, 338*(6216), 582–585. [https://doi.org/10.1038/338582a0](https://doi.org/10.1038/338582a0)
 
+Proverbs. (1917). In *The Holy Scriptures: A new translation*. Jewish Publication Society of America. [https://mechon-mamre.org/e/et/et28.htm](https://mechon-mamre.org/e/et/et28.htm)
+
 Prusiner, S. B. (1998). Prions. *Proceedings of the National Academy of Sciences, 95*(23), 13363–13383. [https://doi.org/10.1073/pnas.95.23.13363](https://doi.org/10.1073/pnas.95.23.13363)
 
 Pryce, M. H. L. (1948). The mass-centre in the restricted theory of relativity and its connexion with the quantum theory of elementary particles. *Proceedings of the Royal Society of London. Series A. Mathematical and Physical Sciences, 195*(1040), 62–81. [https://doi.org/10.1098/rspa.1948.0103](https://doi.org/10.1098/rspa.1948.0103)
+
+Psalms. (1917). In *The Holy Scriptures: A new translation*. Jewish Publication Society of America. [https://mechon-mamre.org/e/et/et26.htm](https://mechon-mamre.org/e/et/et26.htm)
 
 Purcell, E. M. (1977). Life at low Reynolds number. *American Journal of Physics, 45*(1), 3–11. [https://doi.org/10.1119/1.10903](https://doi.org/10.1119/1.10903)
 
@@ -9654,6 +9833,8 @@ Richman, L. P., Vonderheide, R. H., & Rech, A. J. (2019). Neoantigen dissimilari
 
 Richter, M., Friedrich, A., & Gendolla, G. H. E. (2008). Task difficulty effects on cardiac activity. *Psychophysiology, 45*(5), 869–875. [https://doi.org/10.1111/j.1469-8986.2008.00688.x](https://doi.org/10.1111/j.1469-8986.2008.00688.x)
 
+Richters, O., & Siemoneit, A. (2017). Consistency and stability analysis of models of a monetary growth imperative. *Ecological Economics, 136*, 114–125. [https://doi.org/10.1016/j.ecolecon.2017.01.017](https://doi.org/10.1016/j.ecolecon.2017.01.017)
+
 Ricker, T. J., & Cowan, N. (2010). Loss of visual working memory within seconds: The combined use of refreshable and non-refreshable features. *Journal of Experimental Psychology: Learning, Memory, and Cognition, 36*(6), 1355–1368. [https://doi.org/10.1037/a0020356](https://doi.org/10.1037/a0020356)
 
 Ricker, T. J., Vergauwe, E., & Cowan, N. (2016). Decay theory of immediate memory: From Brown (1958) to today (2014). *Quarterly Journal of Experimental Psychology, 69*(10), 1969–1995. [https://doi.org/10.1080/17470218.2014.914546](https://doi.org/10.1080/17470218.2014.914546)
@@ -9663,6 +9844,8 @@ Riechers, D. A., Weiss, A., Walter, F., Carilli, C. L., Cox, P., Decarli, R., & 
 Riess, A. G., Filippenko, A. V., Challis, P., Clocchiatti, A., Diercks, A., Garnavich, P. M., Gilliland, R. L., Hogan, C. J., Jha, S., Kirshner, R. P., Leibundgut, B., Phillips, M. M., Reiss, D., Schmidt, B. P., Schommer, R. A., Smith, R. C., Spyromilio, J., Stubbs, C., Suntzeff, N. B., & Tonry, J. (1998). Observational evidence from supernovae for an accelerating universe and a cosmological constant. *The Astronomical Journal, 116*(3), 1009–1038. [https://doi.org/10.1086/300499](https://doi.org/10.1086/300499)
 
 Riggs, L. A., Ratliff, F., Cornsweet, J. C., & Cornsweet, T. N. (1953). The disappearance of steadily fixated visual test objects. *Journal of the Optical Society of America, 43*(6), 495–501. [https://doi.org/10.1364/JOSA.43.000495](https://doi.org/10.1364/JOSA.43.000495)
+
+Rigveda. (1896). *The hymns of the Rigveda* (R. T. H. Griffith, Trans.; 2nd ed.). E. J. Lazarus. [https://www.sacred-texts.com/hin/rigveda/rv10129.htm](https://www.sacred-texts.com/hin/rigveda/rv10129.htm)
 
 Ritsema van Eck, H. J., Kors, J. A., & van Herpen, G. (2006). Dispersion of repolarization, myocardial iso-source maps, and the electrocardiographic T and U waves. *Journal of Electrocardiology, 39*(4), S96–S100. [https://doi.org/10.1016/j.jelectrocard.2006.06.005](https://doi.org/10.1016/j.jelectrocard.2006.06.005)
 
@@ -9723,6 +9906,8 @@ Rudski, J. M. (2000). Effect of delay of reinforcement on superstitious inferenc
 Russell, J. A. (2003). Core affect and the psychological construction of emotion. *Psychological Review, 110*(1), 145–172. [https://doi.org/10.1037/0033-295X.110.1.145](https://doi.org/10.1037/0033-295X.110.1.145)
 
 Russell, J. A., & Carroll, J. M. (1999). On the bipolarity of positive and negative affect. *Psychological Bulletin, 125*(1), 3–30. [https://doi.org/10.1037/0033-2909.125.1.3](https://doi.org/10.1037/0033-2909.125.1.3)
+
+Ruth. (1917). In *The Holy Scriptures: A new translation*. Jewish Publication Society of America. [https://mechon-mamre.org/e/et/et29.htm](https://mechon-mamre.org/e/et/et29.htm)
 
 Rutherford, E., & Soddy, F. (1902). The cause and nature of radioactivity. Part I. *The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science, 4*(21), 370–396. [https://doi.org/10.1080/14786440209462856](https://doi.org/10.1080/14786440209462856)
 
@@ -9816,11 +10001,15 @@ Seeley, T. D., Visscher, P. K., Schlegel, T., Hogan, P. M., Franks, N. R., & Mar
 
 Segall, J. E., Block, S. M., & Berg, H. C. (1986). Temporal comparisons in bacterial chemotaxis. *Proceedings of the National Academy of Sciences, 83*(23), 8987–8991. [https://doi.org/10.1073/pnas.83.23.8987](https://doi.org/10.1073/pnas.83.23.8987)
 
+Sender, R., & Milo, R. (2021). The distribution of cellular turnover in the human body. *Nature Medicine, 27*(1), 45–48. [https://doi.org/10.1038/s41591-020-01182-9](https://doi.org/10.1038/s41591-020-01182-9)
+
 Sender, R., Fuchs, S., & Milo, R. (2016). Revised estimates for the number of human and bacteria cells in the body. *PLOS Biology, 14*(8), e1002533. [https://doi.org/10.1371/journal.pbio.1002533](https://doi.org/10.1371/journal.pbio.1002533)
 
 Senju, A., & Johnson, M. H. (2009). The eye contact effect: Mechanisms and development. *Trends in Cognitive Sciences, 13*(3), 127–134. [https://doi.org/10.1016/j.tics.2008.11.009](https://doi.org/10.1016/j.tics.2008.11.009)
 
 Senju, A., Southgate, V., White, S., & Frith, U. (2009). Mindblind eyes: An absence of spontaneous theory of mind in Asperger syndrome. *Science, 325*(5942), 883–885. [https://doi.org/10.1126/science.1176170](https://doi.org/10.1126/science.1176170)
+
+Shabbat. (2012). In *Koren Talmud Bavli* (A. Even-Israel Steinsaltz, Ed.; Vol. 3), 104a. Koren. [https://www.sefaria.org/Shabbat.104a](https://www.sefaria.org/Shabbat.104a)
 
 Shah, P., Harris, A. J. L., Bird, G., Catmur, C., & Hahn, U. (2016). A pessimistic view of optimistic belief updating. *Cognitive Psychology, 90*, 71–127. [https://doi.org/10.1016/j.cogpsych.2016.05.004](https://doi.org/10.1016/j.cogpsych.2016.05.004)
 
@@ -9954,6 +10143,8 @@ Sommerfeld, A. (1914). Über die Fortpflanzung des Lichtes in dispergierenden Me
 
 *Sona Sutta: About Sona* (Thanissaro Bhikkhu, Trans.). (1997). AN 6.55. Access to Insight. [https://www.accesstoinsight.org/tipitaka/an/an06/an06.055.than.html](https://www.accesstoinsight.org/tipitaka/an/an06/an06.055.than.html)
 
+Sophocles. (1912). Oedipus the king. In *Sophocles* (F. Storr, Trans., Vol. 1). Heinemann. [https://classics.mit.edu/Sophocles/oedipus.html](https://classics.mit.edu/Sophocles/oedipus.html)
+
 Spalding, K. L., Bhardwaj, R. D., Buchholz, B. A., Druid, H., & Frisén, J. (2005). Retrospective birth dating of cells in humans. *Cell, 122*(1), 133–143. [https://doi.org/10.1016/j.cell.2005.04.028](https://doi.org/10.1016/j.cell.2005.04.028)
 
 Speijer, D. (2026). Eukaryogenesis: Did an oxidative crucible result in misleading bioinformatic analyses? *BioEssays, 48*(2), Article e70115. [https://doi.org/10.1002/bies.70115](https://doi.org/10.1002/bies.70115)
@@ -9971,6 +10162,8 @@ Spracklen, D. V., Arnold, S. R., & Taylor, C. M. (2012). Observations of increas
 Sprecher, S. (1994). Two sides to the breakup of dating relationships. *Personal Relationships, 1*(3), 199–222. [https://doi.org/10.1111/j.1475-6811.1994.tb00062.x](https://doi.org/10.1111/j.1475-6811.1994.tb00062.x)
 
 Sprecher, S., Felmlee, D., Metts, S., Fehr, B., & Vanni, D. (1998). Factors associated with distress following the breakup of a close relationship. *Journal of Social and Personal Relationships, 15*(6), 791–809. [https://doi.org/10.1177/0265407598156005](https://doi.org/10.1177/0265407598156005)
+
+Sprecher, S., Schmeeckle, M., & Felmlee, D. (2006). The principle of least interest: Inequality in emotional involvement in romantic relationships. *Journal of Family Issues, 27*(9), 1255–1280. [https://doi.org/10.1177/0192513X06289215](https://doi.org/10.1177/0192513X06289215)
 
 Spribille, T., Tuovinen, V., Resl, P., Vanderpool, D., Wolinski, H., Aime, M. C., Schneider, K., Stabentheiner, E., Toome-Heller, M., Thor, G., Mayrhofer, H., Johannesson, H., & McCutcheon, J. P. (2016). Basidiomycete yeasts in the cortex of ascomycete macrolichens. *Science, 353*(6298), 488–492. [https://doi.org/10.1126/science.aaf8287](https://doi.org/10.1126/science.aaf8287)
 
@@ -10030,6 +10223,8 @@ Stouffer, R. J. (2004). Time scales of climate response. *Journal of Climate, 17
 
 Strandburg-Peshkin, A., Farine, D. R., Couzin, I. D., & Crofoot, M. C. (2015). Shared decision-making drives collective movement in wild baboons. *Science, 348*(6241), 1358–1361. [https://doi.org/10.1126/science.aaa5099](https://doi.org/10.1126/science.aaa5099)
 
+Stratford, B. (2020). The threat of rent extraction in a resource-constrained future. *Ecological Economics, 169*, Article 106524. [https://doi.org/10.1016/j.ecolecon.2019.106524](https://doi.org/10.1016/j.ecolecon.2019.106524)
+
 Streby, H. M., Kramer, G. R., Peterson, S. M., Lehman, J. A., Buehler, D. A., & Andersen, D. E. (2015). Tornadic storm avoidance behavior in breeding songbirds. *Current Biology, 25*(1), 98–102. [https://doi.org/10.1016/j.cub.2014.10.079](https://doi.org/10.1016/j.cub.2014.10.079)
 
 Strelkowa, N., & Barahona, M. (2010). Switchable genetic oscillator operating in quasi-stable mode. *Journal of the Royal Society Interface, 7*(48), 1071–1082. [https://doi.org/10.1098/rsif.2009.0487](https://doi.org/10.1098/rsif.2009.0487)
@@ -10081,6 +10276,8 @@ Teff, K. L., Devine, J., & Engelman, K. (1995). Sweet taste: Effect on cephalic 
 Teich, M. C., & Wolga, G. J. (1968). Two-quantum volume photoelectric effect in sodium. *Physical Review, 171*(3), 809–814. [https://doi.org/10.1103/PhysRev.171.809](https://doi.org/10.1103/PhysRev.171.809)
 
 Thauer, R. K., Kaster, A.-K., Seedorf, H., Buckel, W., & Hedderich, R. (2008). Methanogenic archaea: Ecologically relevant differences in energy conservation. *Nature Reviews Microbiology, 6*(8), 579–591. [https://doi.org/10.1038/nrmicro1931](https://doi.org/10.1038/nrmicro1931)
+
+The Romans. (1930). In *The meaning of the glorious Koran* (M. M. Pickthall, Trans.). A. A. Knopf. [https://www.sacred-texts.com/isl/pick/030.htm](https://www.sacred-texts.com/isl/pick/030.htm)
 
 Theraulaz, G., & Bonabeau, E. (1999). A brief history of stigmergy. *Artificial Life, 5*(2), 97–116. [https://doi.org/10.1162/106454699568700](https://doi.org/10.1162/106454699568700)
 
@@ -10218,6 +10415,8 @@ van Leeuwenhoek, A. (1677). Observations, communicated to the publisher by Mr. A
 
 van Lommel, P., van Wees, R., Meyers, V., & Elfferich, I. (2001). Near-death experience in survivors of cardiac arrest: A prospective study in the Netherlands. *The Lancet, 358*(9298), 2039–2045. [https://doi.org/10.1016/s0140-6736(01)07100-8](https://doi.org/10.1016/s0140-6736(01)07100-8)
 
+van Veen, P. A. F., & van der Sijs, N. (1997). *Etymologisch woordenboek: De herkomst van onze woorden* (2nd ed.). Van Dale Lexicografie. [https://www.etymologiebank.nl/trefwoord/parasiet](https://www.etymologiebank.nl/trefwoord/parasiet)
+
 Van Waerbeke, L., Mellier, Y., Erben, T., Cuillandre, J. C., Bernardeau, F., Maoli, R., Bertin, E., McCracken, H. J., Le Fèvre, O., Fort, B., Dantel-Fort, M., Jain, B., & Schneider, P. (2000). Detection of correlated galaxy ellipticities from CFHT data: First evidence for gravitational lensing by large-scale structures. *Astronomy and Astrophysics, 358*, 30–44. [https://arxiv.org/abs/astro-ph/0002500](https://arxiv.org/abs/astro-ph/0002500)
 
 van Westen, R. M., Kliphuis, M., & Dijkstra, H. A. (2024). Physics-based early warning signal shows that AMOC is on tipping course. *Science Advances, 10*(6), Article eadk1189. [https://doi.org/10.1126/sciadv.adk1189](https://doi.org/10.1126/sciadv.adk1189)
@@ -10243,6 +10442,8 @@ Vessot, R. F. C., Levine, M. W., Mattison, E. M., Blomberg, E. L., Hoffman, T. E
 *The Vishńu Puráńa: A system of Hindu mythology and tradition* (H. H. Wilson, Trans.). (1840). John Murray. [https://archive.sacred-texts.com/hin/vp/vp159.htm](https://archive.sacred-texts.com/hin/vp/vp159.htm)
 
 Visscher, P. K. (2007). Group decision making in nest-site selection among social insects. *Annual Review of Entomology, 52*, 255–275. [https://doi.org/10.1146/annurev.ento.51.110104.151025](https://doi.org/10.1146/annurev.ento.51.110104.151025)
+
+Voelkl, B., Portugal, S. J., Unsöld, M., Usherwood, J. R., Wilson, A. M., & Fritz, J. (2015). Matching times of leading and following suggest cooperation through direct reciprocity during V-formation flight in ibis. *Proceedings of the National Academy of Sciences, 112*(7), 2115–2120. [https://doi.org/10.1073/pnas.1413589112](https://doi.org/10.1073/pnas.1413589112)
 
 Volkow, N. D., Wang, G.-J., Fowler, J. S., Logan, J., Gatley, S. J., Hitzemann, R., Chen, A. D., Dewey, S. L., & Pappas, N. (1997). Decreased striatal dopaminergic responsiveness in detoxified cocaine-dependent subjects. *Nature, 386*(6627), 830–833. [https://doi.org/10.1038/386830a0](https://doi.org/10.1038/386830a0)
 
@@ -10495,6 +10696,8 @@ Zhou, Y., Morais-Cabral, J. H., Kaufman, A., & MacKinnon, R. (2001). Chemistry o
 Zhu, S., Noviello, C. M., Teng, J., Walsh, R. M., Jr., Kim, J. J., & Hibbs, R. E. (2018). Structure of a human synaptic GABAA receptor. *Nature, 559*(7712), 67–72. [https://doi.org/10.1038/s41586-018-0255-3](https://doi.org/10.1038/s41586-018-0255-3)
 
 Zhu, T. F., & Szostak, J. W. (2009). Coupled growth and division of model protocell membranes. *Journal of the American Chemical Society, 131*(15), 5705–5713. [https://doi.org/10.1021/ja900919c](https://doi.org/10.1021/ja900919c)
+
+Zhuangzi. (1889). *Chuang Tzŭ: Mystic, moralist, and social reformer* (H. A. Giles, Trans.). Bernard Quaritch. [https://www.gutenberg.org/ebooks/59709](https://www.gutenberg.org/ebooks/59709)
 
 Zhukov, M. V., Danilin, B. V., Fedorov, D. V., Bang, J. M., Thompson, I. J., & Vaagen, J. S. (1993). Bound state properties of Borromean halo nuclei: ⁶He and ¹¹Li. *Physics Reports, 231*(4), 151–199. [https://doi.org/10.1016/0370-1573(93)90141-y](https://doi.org/10.1016/0370-1573(93)90141-y)
 

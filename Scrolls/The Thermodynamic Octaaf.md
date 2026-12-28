@@ -75,7 +75,7 @@ The open quantities of *Formal Structure* §XIV, and the primitives that carry t
 | Doem 💀 (§VI.3, *Formal Structure* §XII) | Thermal runaway | Correspondence (derived) | §3.5 |
 | Rouw R (§IX.10, *Formal Structure* §XIII) | An effectively irreversible record; Landauer's bound only for physical logical erasure/reset, not coarse-graining alone | Correspondence + conditional Constraint | §3.6 |
 | Diepte z and Gewenning Z (§II.3, *Formal Structure* §II) | A material's memory: the set it keeps, and the strain that springs back | Correspondence | §3.7 |
-| Zelf j (§VII.4, *Formal Structure* §II) | Self-correlation, which fixes response (fluctuation–dissipation) | Correspondence | §3.8 |
+| Zelf j (§VII.1, *Formal Structure* §II) | Self-correlation, which fixes response (fluctuation–dissipation) | Correspondence | §3.8 |
 | Stilte (§II.1) | Separation of timescales | Correspondence | §3.9 |
 | Perfectus Ω (§VI.4, §XIII.2) | Equilibrium with the Medium | Correspondence | §3.10 |
 | Triniteit (§III, §V.3) | Hot source, cold sink, working medium | Correspondence | §3.11 |
@@ -336,7 +336,7 @@ A form can hold energy without being it. What a body holds above its Medium is i
 
 ### 3.8 Zelf as self-correlation
 
-§VII.4 describes the Zelf as a Relatie with itself, with no transport lag (δ = 0). It is "the seat of Greep at its most fundamental", and "With a strong Zelf, a Relatie holds its Eigen steady".
+§VII.1 describes the Zelf as a Relatie with itself, with no transport lag (δ = 0). It is "the seat of Greep at its most fundamental", and "With a strong Zelf, a Relatie holds its Eigen steady".
 
 At this Octaaf, a system's relation with itself is its *autocorrelation*: how well its fluctuations at one moment predict those at a later moment. In linear response about thermal equilibrium, the fluctuation–dissipation theorem ties response to equilibrium correlation functions. **For that regime, how a system answers a partner is fixed by how it relates to itself.** A harmonic system with stiffness s fluctuates with ⟨δx²⟩ = k_B·T/s and has static susceptibility 1/s (Kubo, 1966). Onsager's regression hypothesis adds that small spontaneous fluctuations relax with the same linear law as small imposed disturbances (Onsager, 1931a). Far from equilibrium, active forcing and non-equilibrium history can add terms, so the pair is no longer complete. **Grade: Correspondence**, close to Identity in linear equilibrium response. The Zelf's own Drempel and its loop under Vervorming are the thermally activated hysteresis of §2.3.
 

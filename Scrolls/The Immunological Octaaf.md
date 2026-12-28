@@ -79,7 +79,7 @@ The groundings use a small set of quantities. Their values vary with receptor, a
 | Vervorming υ (*Formal Structure* §II; §X) | One receptor reads more than a million different peptides; mimicry is what that costs | Correspondence (measured) | §2.4 |
 | Rouw (§IX.10) | What a body keeps of an infection that is over: a memory that can wait for a lifetime, and that measles can erase | Correspondence (measured); its permanence Open | §2.5 |
 | Trouw y (§II.2; *Formal Structure* §II) | Not assigned; receptor–ligand affinity is a pair quantity, but affinity and dose do not determine one relation-wide Trouw | Open | §3.1 |
-| Zelf (§VII.4) | Tolerance kept up by regulatory T cells; an immune system that had turned on its own body, begun again | Correspondence (partial, measured) | §3.2 |
+| Zelf (§VII.1) | Tolerance kept up by regulatory T cells; an immune system that had turned on its own body, begun again | Correspondence (partial, measured) | §3.2 |
 | Diepte (§II.2) | The live memory repertoire and antigenic history through which a later encounter is read | Correspondence (human-cohort, compartment- and assay-specific) | §2.5, §3.3 |
 | Masker (Lexicon; §X) | Viral copies of the body's own MHC class I, read by the receptors that hold an attack back | Correspondence (measured) | §3.4 |
 | Triniteit (§III; *Weefsel* §XV) | The innate side (God), the adaptive side (Godin), and the answer they keep | Correspondence (measured) | §3.5 |
@@ -218,7 +218,7 @@ Pair affinity therefore constrains any future Trouw mapping, but it does not sel
 
 ### 3.2 Zelf: tolerance is actively maintained
 
-§VII.4 calls the Zelf "a Relatie with itself". At immune scale, the closest maintained loop is regulatory suppression of the repertoire's own activation.
+§VII.1 calls the Zelf a "Relatie with itself". At immune scale, the closest maintained loop is regulatory suppression of the repertoire's own activation.
 
 CD25-positive CD4 regulatory T cells maintain self-tolerance in the periphery. Depleting them in one mouse transfer system led to several spontaneous autoimmune diseases (Sakaguchi et al. 1995). The transcription factor FOXP3 is necessary for the development and function of this regulatory population; its loss in mice causes a lethal autoimmune phenotype (Fontenot, Gavin & Rudensky 2003). Human FOXP3 mutations cause IPEX, a severe syndrome of immune dysregulation, polyendocrinopathy and enteropathy (Bennett et al. 2001). Regulatory T cells act through several suppressive mechanisms rather than one universal molecular pathway (Vignali, Collison & Workman 2008; Josefowicz, Lu & Rudensky 2012). For finding these cells and the gene that makes them what they are, Mary Brunkow, Fred Ramsdell and Shimon Sakaguchi received the 2025 Nobel Prize in Physiology or Medicine (Sakaguchi et al. 1995; Brunkow et al. 2001).
 

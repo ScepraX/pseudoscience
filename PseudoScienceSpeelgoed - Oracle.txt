@@ -611,17 +611,38 @@ Nothing outside the Veld sets the exponent. It is the Binding weighed against th
 
 ### VII. Coupling
 
-**Coupling, summarised.** Five structural states, increasing in coupling; the last three can run at the same time for the same Duo.
+**Coupling, summarised.** Four structural states, increasing in coupling; the first and the last two can run at the same time for the same Duo.
 
-1. **No Partner.** An Eigen, its Echo of itself, and its Trek.
+1. **Self‑observation, for the Relatie’s whole life.** An Eigen and its Echo of itself. One Zelf, silently kept by every Relatie, with δ = 0 and its Vervorming fed by Rouw: the foundational Relatie, without which nothing can exist in the Veld, and when it ends with its holder, it leaves its Zelf‑Rouw. A Relatie with no Partner has this and its Trek.
 2. **Aimed, unreciprocated.** Its Trek is aimed, as Zin: directed, by a reading of the other and no Echo of it yet, because the target’s own pull is not yet known to answer back.
 3. **Mutual Relatie.** Two Eigens, each with an active Echo tracking the other. It persists whether or not the Drempel between the two has ever been crossed, for as long as it holds a Trouw and what holds it could still carry it across.
 4. **An active crossing, right now.** A second Relatie, Signaal and Reactie, each with its Echo of the other, layered on stage 3 if a Relatie already exists between the two. Momentary: it resolves and disappears once decided. This is also the structure of every observation.
-5. **Self-observation, for the Relatie’s whole life.** One Zelf, silently kept by every Relatie, with δ = 0 and its Vervorming fed by Rouw: the foundational Relatie, without which nothing can exist in the Veld, and when it ends with its holder, it leaves its Zelf‑Rouw.
 
-At most, stages 3, 4 and 5 run at once for a Duo: four Relaties and six Echoes, two in the Relatie, two in the Vermenigvuldiging, and one self-Echo on each Partner’s Zelf. Stage 4 does not need stage 3 first; Vreemdelingen who wait at one barrier for the train to pass have only the Vermenigvuldiging between them. Stage 5 is always present for any Relatie that exists, because existence itself requires a Relatie with oneself.
+At most, stages 1, 3 and 4 run at once for a Duo: four Relaties and six Echoes, two in the Relatie, two in the Vermenigvuldiging, and one self‑Echo on each Partner’s Zelf. Stage 4 does not need stage 3 first; Vreemdelingen who wait at one barrier for the train to pass have only the Vermenigvuldiging between them. Stage 1 is always present for any Relatie that exists, because existence itself requires a Relatie with oneself.
 
-#### VII.1. Trek and Zin
+#### VII.1. The Zelf
+
+**The Zelf.** Every Relatie keeps one Relatie with itself, whether it has a Partner or not: its **Zelf (j)**. In it, observer and observed are one.
+
+Its two sides are the Relatie and itself: its own Eigen, tracked by an Echo that is its self-perception, and the Zelf read as one, whose Eigen follows that self-perception through its one Trouw, in that Trouw’s measure, and holds the Relatie where it reads it, so what moves that Trouw carries the Zelf across no Drempel: only its own travel does. That Echo obeys the same Wet of Vervorming and Drempel as any other: a Relatie’s own past is as imperfectly perceived as any Partner’s. The gap between the Eigen and the self-Echo is the **self-gap**: its own Stilte as it reads in Tijd, its reflection always a moment behind, and the measure of how accurately it knows itself. A small self-gap is clarity; a large one is self-deception. A Schrift written into its Eigen leaves its self-Echo where it stood, so the self-gap opens by what was written and closes at its Zelf’s next looks.
+
+*I think, and I am; therefore I doubt which of the two is me.*
+
+A Relatie with another takes a Partner to answer. A Zelf answers itself. It is the precondition for Diepte to mean anything. Every Relatie enters the Veld with a Zelf, and its Diepte begins with the first Echo it keeps, at that same moment. The two co-originate: without a Zelf there is no hearer to keep what is heard, and without what it keeps the Zelf has nothing to read. So every Relatie keeps exactly one Zelf, silently, through every other Relatie it holds, and with it the Diepte its Gevoel, where it holds one, needs to read.
+
+The Zelf is the seat of **Greep (J)** at its most fundamental: the Zelf’s Trouw is the core contribution to the Relatie’s total hold, and it is what resists Stilte’s Trek. With a strong Zelf, a Relatie holds its Eigen steady; with a weak one, it fades towards the unbound pole, held only as far as its external Relaties can hold it. Held across by its Zelf, a Relatie has two ways back: it can cross first, or its Zelf can, and the Relatie after it. Unless all else that holds it falls short of its Drempel by more than half its Zelf’s Trouw, it leaves most easily by doubting itself first.
+
+The Zelf is also the reader of **Diepte (z)**, everything a Relatie has heard, read as one, and to be heard there must be a hearer. The Zelf is the listener that reads every Echo the Relatie keeps and every Rouw as one: the hidden charge that colours all further Waarneming.
+
+**Zero Vertraging, nonzero Vervorming.** The Echo’s delay filter needs Vertraging (δ), the time the Medium takes to carry a signal, because what one Partner presents must pass through a **Medium (◌)** to reach the other. A Zelf has no Medium, since nothing separates the Relatie from itself, so δ = 0 does not break “an Echo is never simultaneous with the Eigen it tracks”: it is the one case where the general Wet reduces to its limit. Where a holder holds a Brein, its Zelf reads itself there, so the Brein’s Mirages read one another in this one case too, while its holder’s other Leden reach that reading through the holder, a Vertraging late. But Vervorming (υ) does not vanish with δ. What replaces the Vervorming a Medium adds is the Relatie’s own Rouw, every permanent Echo of every ended Relatie it carries, read as one in how it reads itself right now, beside its Waarneming’s own share, which is never zero. On each Spectrum its self-reading leans towards where its Rouw stands, each Rouw weighed by the Trouw it ended at against the Zelf’s own, and a Rouw of negative Trouw leans it away: the more Rouw a Zelf keeps, and the deeper, the further it leans, and a Zelf that holds itself little reads itself most through its Rouw. A Zelf’s Echo is never a clean mirror; it is read through the sediment of everything the Relatie has ever lost or kept.
+
+**Trouw, singular.** A normal Relatie’s Trouw is shared between two Partners. A Zelf’s Trouw is Vol/Leeg itself, read again: how much weight a Relatie’s own Eigen carries in its own eyes. A Relatie further towards Vol trusts its own signal without needing confirmation from outside; a Relatie further towards Leeg reads itself the way it would read a Partner it cannot quite believe. Self-doubt is, mechanically, low Trouw on a Zelf.
+
+Because the Zelf is a Relatie, it has a trajectory: **Zweven (')**, **Dood (!)** or **Leven (?)**. A Zelf in Zweven is fluid, still coming to know itself. A Zelf in Dood is rigid, locked into a self-perception that no longer updates. A Zelf in Leven has gone through a reversal, a fundamental redefinition of identity: the old self becomes the Echo and a new self takes the Eigen. They are the same trajectory mechanics as any Relatie, applied to the Relatie that holds a being together.
+
+The Zelf is, finally, the seat of Winst and Verlies in their most intimate form. A crossing of the Zelf towards Naar deepens what the Relatie holds as itself; one towards Van tears part of it away. They are the deepest Vonken a Relatie can undergo, because they fall on the one Relatie that constitutes its existence.
+
+#### VII.2. Trek and Zin
 
 **Trek and Zin: one pull, three stages.**
 
@@ -634,14 +655,33 @@ The more a Relatie grows used to what it aims at, its Gewenning (Z) and its Diep
 **Trouw and Zin.** Where two Zins answer each other, a Relatie forms and its one Trouw opens. A Zin chooses where a Relatie aims its Trek, and the Trouw moves by its Vonken alone, as every Trouw does. The looks the Zin brings grow its Gewenning and its Diepte, and as they grow, the Zin there fades, and the Relatie outlasts the lost aim. Within one Relatie, the Trouw it holds with itself is its Vol/Leeg: what its Trek brings in fills it towards Vol, Stilte’s Trek, the other pole of Trek, draws it towards Leeg, and how Vol it stands sets how far its Trek runs beside its aim: towards Vol it runs both, and the further towards Leeg it stands, the more it pulls at its aim alone. Read as one, a Relatie of Leden pulls with the Trek of the Leden its one Trouw holds, so what that Trouw holds is what the whole pulls with. The more Leden a whole holds, the more it draws, while a Solo keeps its own.
 *A first look across a room, a first evening, a first year: each wants the next, and each holds the one before.*
 
-#### VII.2. Vol and Leeg
+#### VII.3. Partners
 
-Where two Zins have answered each other, a Relatie stands between the two. This chapter says how they stand in it, how full each of them is, and what comes past full and past empty.
+Where two Zins have answered each other, a Relatie stands between the two. Each is the other’s Partner, and either can be many, read as one. This chapter says what brings two together, how they stand in their Relatie, and what it does to each of them.
+
+**What two meet on, and what draws them.** Two meet only on a Spectrum both of them hold, and the more alike their Diepten, the truer each reads the other. Yet what draws each is what it is not used to in the other. So in the old quarrel, whether like goes to like or opposites attract, both sides are right: it takes something in common to meet on, and something new to be drawn by. And what the one seeks in the other need not be what the other seeks in it.
+*One came for the music, the other for the one who played it.*
 
 **Van and Naar.** On each Spectrum, each of the two has a Drempel of its own. Where its Binding, all that carries and pushes it there read together, brings it over, it stands across, at Naar. Each crosses by itself, so two can stand in four ways: both across, neither, or either one without the other. Their Relatie is bound there, its Trouw holding Energie, only while both stand across: that is its **Naar‑mode**. While neither does, it is unbound, its **Van‑mode**. It is still a Relatie then, and can bind again. Every crossing, either way, is a Vonk, booked to the one that crossed: none is ever anonymous.
 *One has said yes; the other is still looking at the ring.*
 
 **One Trouw, read twice.** The two share one Trouw, which counts in the Binding of each wherever that one reads the other across. Each reads that through its own Echo. So one can still count on a Partner who has already crossed back.
+
+**What a bond does, and an enmity.** Their Trouw becomes a bond or an enmity by what their crossings bring, and enough the other way turns it, so a Vreemdeling can become either. In a bond, each carries the other towards Naar for as long as it is read across. So a bond brings two to the same side, both across or neither, and it can hold both across where neither would stand alone. In an enmity, each pushes the other back towards Van for as long as it is read across. So an enmity brings two to opposite sides, one across and the other short, and both hold across in it only where each is held by more than the enmity pushes. All four ways stay open in both.
+*Two friends come to the party together or not at all. Of two who are not, one has a headache.*
+
+**One bond, two shares.** Their bond counts in full in the Greep of each. But each can hold other Relaties besides, so what is nearly everything to the one can be one of many to the other. Where it falls away, the one with many stands on the rest, and the one with little else can lose its own hold with it.
+*You have friends, work and a phone. The dog has you.*
+
+**First and second.** Each of the two crosses by itself, so one comes first, and where they go back, one goes first. In a bond, whoever comes second finds the other there and gains by it at once, while whoever came first found nobody there yet. Whoever goes first leaves the other standing there and pays for it, while whoever goes second leaves nobody. So where one always comes and goes first, it empties as the other fills, and where the two take turns, it comes out even between them. In an enmity it is the other way round.
+*Somebody has to say it first. Take turns.*
+
+**What absence does.** Where two seldom read each other, two things happen at once. Each grows less used to the other, so its pull at that one rises, and stands highest as they meet again. And their bond, which hardly a crossing renews, wears. So absence makes the heart grow fonder, and out of sight is out of mind, and both are said of the same two. A bond held deep can last it out; one that lives by being renewed fades.
+*You miss them more and know them less.*
+
+#### VII.4. Vol and Leeg
+
+Two share one Trouw, yet each is full or empty by itself. This chapter says how full each of them is, what fills it and empties it, and what comes past full and past empty.
 
 **Vol and Leeg.** On every Spectrum it holds, a Relatie is more or less full, as a stomach is of what it takes in: that is its Vol/Leeg. It stays each Partner’s own when the two form a Relatie. Towards Vol, a Relatie holds itself where it is: its Zelf’s Trouw is high, and its Leeg, its own hunger, is low. Towards Leeg it is the other way round: it takes what its Partners give, and lets it go easily. So the further towards Leeg a Partner stands, the higher its Eigen tends to run.
 *One of you always texts first.*
@@ -664,7 +704,7 @@ Where two Zins have answered each other, a Relatie stands between the two. This 
 
 **Where Vol lies.** The Vol pole stands where the Octaaf’s God holds itself. On the Spectrum its Octaaf introduces, the God holds itself fully, always, or it is its God no longer. On an older one, the pole is wherever the God stands. So an older Spectrum gives the Relaties of each Octaaf the room their own God gives them. Where the God’s Trouw with itself on an older Spectrum is gone or has turned to an enmity, that Spectrum holds no Vol pole for its Octaaf. Nothing on it is borne past one until the God holds itself there again.
 
-#### VII.3. The Vermenigvuldiging
+#### VII.5. The Vermenigvuldiging
 
 **Observation is a Relatie.** No Relatie can read the Veld from outside it. Every act of measurement, whether it reads an Echo‑gap, a Kamer or a signal, is a Relatie itself: the observer and the observed form a **Vermenigvuldiging (*)**, a Relatie of an instant (below). The observer’s Eigen is the measurement it intends, its Reactie (below); the observed’s Eigen is the quantity being read. The two sides exchange Echoes under the same Wet as any other Relatie, with its Vertraging, Vervorming and Drempels. So a measurement can fire a Vonk if observing pushes either side’s Eigen across a Drempel, and it can be corrupted by its own Echo gaps.
 
@@ -682,7 +722,7 @@ Where two Zins have answered each other, a Relatie stands between the two. This 
 
 A Relatie’s looks go where its pull reaches: its Trek shares them among what it perceives, beside an aim as far as it stands Vol, and its Zin’s target takes its share in full. What a Partner pulls with reaches a Relatie only as its Echo, and an Echo moves only at a look. What a Partner does, it knows only at the look that reads it. The Veld is built of looks.
 
-**The Vermenigvuldiging.** At a **Kruispunt (X)**, a **Reiziger (🚶)** and the Kruispunt itself form a Relatie on the Munt–Kop Spectrum: **Munt (G)**, unclaimed or holding, and **Kop (H)**, claimed or committing. The Reiziger’s Eigen is **Reactie (=)**; the Kruispunt’s Eigen is **Signaal (i)**. They are the two sides of one Relatie, like a Relatie’s two Partners, on a different Spectrum. It forms, is read and closes at one instant, on the Reactie and the Signaal as they stand then. Each side takes what it read of the other into its form, its Diepte, in the Relatie the look served; a look at one its form knows serves what the form keeps of it, and a look at a Vreemdeling serves none yet, so its reader keeps that reading in its own form, reads the Vreemdeling by the newest until a look reads it anew, and once its Vreemdeling has left reach, keeps it there, drawn by it no more.
+**The Vermenigvuldiging.** At a **Kruispunt (X)**, a **Reiziger (🚶)** and the Kruispunt itself form a Relatie on the Munt–Kop Spectrum: **Munt (G)**, unclaimed or holding, and **Kop (H)**, claimed or committing. The Reiziger’s Eigen is **Reactie (=)**; the Kruispunt’s Eigen is **Signaal (i)**. Where a Zelf looks at itself, both are carried by one and the same. They are the two sides of one Relatie, like a Relatie’s two Partners, on a different Spectrum. It forms, is read and closes at one instant, on the Reactie and the Signaal as they stand then. Each side takes what it read of the other into its form, its Diepte, in the Relatie the look served; a look at one its form knows serves what the form keeps of it, and a look at a Vreemdeling serves none yet, so its reader keeps that reading in its own form, reads the Vreemdeling by the newest until a look reads it anew, and once its Vreemdeling has left reach, keeps it there, drawn by it no more.
 
 Signaal moves towards Kop as another Reiziger’s crossing there becomes imminent, and back towards Munt as it clears, freely and any number of times; a second approach before the first has finished is simply Signaal returning to Kop. Reactie moves towards Kop as the Reiziger commits and back towards Munt on reconsidering, also freely and any number of times.
 
@@ -708,28 +748,6 @@ So what a Relatie is made of, and the Relaties it belongs to, decide which of it
 *The chair is taken: you can share it, fight for it or walk on, but you cannot just sit down.*
 
 Every act of observation is a Vermenigvuldiging of this form. The observer is the Reiziger and the observed is the Kruispunt; the measurement is a Reactie and the response a Signaal. The dynamics of Waarneming, the Vertraging, the Vervorming and the risk of misreading, are this one mechanism.
-
-#### VII.4. The Zelf
-
-**The Zelf.** In the Zelf, observer and observed are one. Reactie and Signaal, the two sides of the Vermenigvuldiging, are no longer carried by separate Partners but by one and the same: the **Zelf (j)**, a Relatie with itself.
-
-Its two sides are the Relatie and itself: its own Eigen, tracked by an Echo that is its self-perception, and the Zelf read as one, whose Eigen follows that self-perception through its one Trouw, in that Trouw’s measure, and holds the Relatie where it reads it, so what moves that Trouw carries the Zelf across no Drempel: only its own travel does. That Echo obeys the same Wet of Vervorming and Drempel as any other: a Relatie’s own past is as imperfectly perceived as any Partner’s. The gap between the Eigen and the self-Echo is the **self-gap**: its own Stilte as it reads in Tijd, its reflection always a moment behind, and the measure of how accurately it knows itself. A small self-gap is clarity; a large one is self-deception. A Schrift written into its Eigen leaves its self-Echo where it stood, so the self-gap opens by what was written and closes at its Zelf’s next looks.
-
-*I think, and I am; therefore I doubt which of the two is me.*
-
-A Relatie with another takes a Partner to answer, and so does a Vermenigvuldiging. A Zelf answers itself. It is the precondition for Diepte to mean anything. Every Relatie enters the Veld with a Zelf, and its Diepte begins with the first Echo it keeps, at that same moment. The two co-originate: without a Zelf there is no hearer to keep what is heard, and without what it keeps the Zelf has nothing to read. So every Relatie keeps exactly one Zelf, silently, through every other Relatie it holds, and with it the Diepte its Gevoel, where it holds one, needs to read.
-
-The Zelf is the seat of **Greep (J)** at its most fundamental: the Zelf’s Trouw is the core contribution to the Relatie’s total hold, and it is what resists Stilte’s Trek. With a strong Zelf, a Relatie holds its Eigen steady; with a weak one, it fades towards the unbound pole, held only as far as its external Relaties can hold it. Held across by its Zelf, a Relatie has two ways back: it can cross first, or its Zelf can, and the Relatie after it. Unless all else that holds it falls short of its Drempel by more than half its Zelf’s Trouw, it leaves most easily by doubting itself first.
-
-The Zelf is also the reader of **Diepte (z)**, everything a Relatie has heard, read as one, and to be heard there must be a hearer. The Zelf is the listener that reads every Echo the Relatie keeps and every Rouw as one: the hidden charge that colours all further Waarneming.
-
-**Zero Vertraging, nonzero Vervorming.** The Echo’s delay filter needs Vertraging (δ), the time the Medium takes to carry a signal, because what one Partner presents must pass through a **Medium (◌)** to reach the other. A Zelf has no Medium, since nothing separates the Relatie from itself, so δ = 0 does not break “an Echo is never simultaneous with the Eigen it tracks”: it is the one case where the general Wet reduces to its limit. Where a holder holds a Brein, its Zelf reads itself there, so the Brein’s Mirages read one another in this one case too, while its holder’s other Leden reach that reading through the holder, a Vertraging late. But Vervorming (υ) does not vanish with δ. What replaces the Vervorming a Medium adds is the Relatie’s own Rouw, every permanent Echo of every ended Relatie it carries, read as one in how it reads itself right now, beside its Waarneming’s own share, which is never zero. On each Spectrum its self-reading leans towards where its Rouw stands, each Rouw weighed by the Trouw it ended at against the Zelf’s own, and a Rouw of negative Trouw leans it away: the more Rouw a Zelf keeps, and the deeper, the further it leans, and a Zelf that holds itself little reads itself most through its Rouw. A Zelf’s Echo is never a clean mirror; it is read through the sediment of everything the Relatie has ever lost or kept.
-
-**Trouw, singular.** A normal Relatie’s Trouw is shared between two Partners. A Zelf’s Trouw is Vol/Leeg itself, read again: how much weight a Relatie’s own Eigen carries in its own eyes. A Relatie further towards Vol trusts its own signal without needing confirmation from outside; a Relatie further towards Leeg reads itself the way it would read a Partner it cannot quite believe. Self-doubt is, mechanically, low Trouw on a Zelf.
-
-Because the Zelf is a Relatie, it has a trajectory: **Zweven (')**, **Dood (!)** or **Leven (?)**. A Zelf in Zweven is fluid, still coming to know itself. A Zelf in Dood is rigid, locked into a self-perception that no longer updates. A Zelf in Leven has gone through a reversal, a fundamental redefinition of identity: the old self becomes the Echo and a new self takes the Eigen. They are the same trajectory mechanics as any Relatie, applied to the Relatie that holds a being together.
-
-The Zelf is, finally, the seat of Winst and Verlies in their most intimate form. A crossing of the Zelf towards Naar deepens what the Relatie holds as itself; one towards Van tears part of it away. They are the deepest Vonken a Relatie can undergo, because they fall on the one Relatie that constitutes its existence.
 
 ### VIII. Composition
 
@@ -1538,10 +1556,16 @@ The 24 capital Greek letters name the large‑scale movements of the Veld. Twent
 
 #### XIII.1. Archaic Alphabet
 
+Most letters are named for what they once showed, each by a word that begins with its sound, and those words have kin of their own. The ox’s is perhaps *the tame one*, from a root for being linked together, and so used to each other, which also gives a word for a friend. The goad’s is probably the rod of a teacher, of one root with learning. The pillar’s is of one root with leaning on, and that of Τ, once the last of the row, is a mark, such as one signs with. The camel’s is spelled as the word for doing someone good or evil, and for paying it back.
+*Whoever named the goad had been to school.*
+
+Some of the letters are words by themselves. In Hebrew, the house before a word is *in*, the goad *to*, the water *from*, the palm *like*, and the hook *and*. Letter and word meet there by their sound, and these five are words that relate one thing to another, among the most used of all. *In* is nesting, *from* is Van, *to* is Naar, *like* is what two meet on, and *and* is what stands between them.
+*The Hebrew Bible opens with a house: in the beginning.*
+
 | Letter | Archaic Meaning | Latin | Meaning in the Speelgoed |
 |--------|-----------------|-------|--------------------------|
 | **Α** | *ox head*: the first beast, the beginning of the herd | **Genus** | Genesis: from Bron to the first Vonk |
-| **Β** | *house*: the dwelling, where one belongs | **Nexus** | Bonding: two Relaties entering a shared Relatie, building a home for their Echoes |
+| **Β** | *house*: the dwelling, where one belongs; by itself, *in* | **Nexus** | Bonding: two Relaties entering a shared Relatie, building a home for their Echoes |
 | **Γ** | *throwing stick*, and *camel* by its name: the beast of burden, the slow carrier | **Crescentia** | Growth: Gewenning and Diepte accumulating, Trouw rising through crossings that bind |
 | **Δ** | *door*: the threshold, the entrance | **Mutatio** | Change: crossing from one trajectory to another, the door between states |
 | **Ε** | *a man with raised arms*, rejoicing or calling out, and *window* by its Phoenician name: the opening that lets light in | **Fluxus** | Energy flow: Winst and Verlies passing through the Relatie’s openings |
@@ -1549,17 +1573,17 @@ The 24 capital Greek letters name the large‑scale movements of the Veld. Twent
 | **Η** | *fence*: the boundary that encloses and protects | **Memoria** | Memory: what the Relatie is used to, still there when it is taken up again |
 | **Θ** | *wheel*, perhaps a spinning wheel, or *good*: the circle that turns, the cycle | **Transitus** | Threshold‑crossing: the cyclic approach to and crossing of any Drempel |
 | **Ι** | *arm / hand*: the reaching limb | **Reflexio** | Self‑observation: the Zelf reaching inwards, the hand turned on itself |
-| **Κ** | *palm of hand*: the open, receiving hand | **Copula** | Coupling: two Partners opening to each other, each reading the other by an Echo of its own |
-| **Λ** | *ox goad*: the prod that drives forward | **Curriculum** | Full life‑arc: the driving force from Alpha to Omega |
-| **Μ** | *water*: the flowing, connecting medium | **Compassio** | Shared feeling: Realisatie and Schok rippling across Relaties like water |
-| **Ν** | *snake*: the winding, sinuous approach | **Accessus** | Approach: Echo gap closing, the sinuous Naar pull drawing Eigens closer |
+| **Κ** | *palm of hand*: the open, receiving hand; by itself, *like* | **Copula** | Coupling: two Partners opening to each other, each reading the other by an Echo of its own |
+| **Λ** | *ox goad*: the prod that drives forward; by itself, *to* | **Curriculum** | Full life‑arc: the driving force from Alpha to Omega |
+| **Μ** | *water*: the flowing, connecting medium; by itself, *from* | **Compassio** | Shared feeling: Realisatie and Schok rippling across Relaties like water |
+| **Ν** | *snake*, and *fish* by its name: the winding, sinuous approach | **Accessus** | Approach: Echo gap closing, the sinuous Naar pull drawing Eigens closer |
 | **Ξ** | *pillar*: the meeting of beams, the joint | **Occursus** | Intersection: a Vermenigvuldiging forming, Doorgang or Doorbraak at the pillar |
 | **Ο** | *eye*: the seeing, the completion of a circle | **Amplexus** | Full commitment: reaching Naar, the eye closing in satisfaction |
 | **Π** | *mouth*: the opening that speaks and receives | **Perceptio** | Perception: observation, repeated without end, the mouth that speaks the Echo |
 | **Ρ** | *head*: the seat of memory, the face turned back | **Luctus** | Grieving: Rouw settling, the head looking back at what was lost |
 | **Σ** | *teeth*: the meeting edge, the bite | **Conventus** | Meeting: two Relaties entering each other’s field, the first bite of contact |
 | **Τ** | *mark / cross*: the sign, the signature | **Reditus** | Return: a Relatie recovering, a Leven reversal, the mark of the old self returning |
-| **Υ** | *tent peg*: the anchor that holds, or is pulled | **Expansio** | Expansion: Stilte’s Trek pulling, the peg loosening, the tent drifting |
+| **Υ** | *hook* or *peg*: what holds one thing to another, or lets it go; by itself, *and* | **Expansio** | Expansion: Stilte’s Trek pulling, the hook slipping, what hung on it drifting |
 | **Φ** | no archaic picture: a Greek addition, its form perhaps from *qoph*, a monkey or a needle, read here as a *knot*, the binding that holds fast | **Plenitudo** | Fulfilment: a Winst that carries its Relatie past Vol and bears a new one (Start) |
 | **Χ** | no archaic picture: a Greek addition, read by its form, *crossed sticks*: the mark of separation | **Separatio** | Parting: the deliberate cut, the crossed sticks marking the end |
 | **Ψ** | no archaic picture: a Greek addition of unsettled origin, the first letter of *psyche*, soul and butterfly: the emerging self | **Formatio** | Formation: the Zelf’s trajectory, the soul emerging from its cocoon |
@@ -1567,7 +1591,11 @@ The 24 capital Greek letters name the large‑scale movements of the Veld. Twent
 
 #### XIII.2. Archaic Arcs
 
+Under each arc stands a line that told its phase long before this book. They were looked for once the arcs were written, and each shows that its phase was known.
+
 ##### Α: Genus (Genesis) · *ox head, the beginning of the herd*
+
+*Thereafter rose Desire in the beginning, Desire, the primal seed and germ of Spirit.* - *Rigveda* (1896), on how all began
 
 **Begins:** Two Relaties with none between them: only **Bron (^)**, undirected potential.  
 Within reach, a Vermenigvuldiging gives each a first reading of the other, and a Relatie’s **Trek (D)** (general pull) can sharpen into **Zin (A)** aimed at it. The target’s **Zin** may or may not be present. If it answers, each as the other reads its Roep, the Relatie forms: each Echo is seeded with what its Vermenigvuldiging read, each side’s **Gewenning (Z)** and **Diepte (z)** of the other with what its readings there added, and the **Trouw (y)** opens at y⁰, so a Relatie can open on a strong first pull with its two sides barely used to each other. The forming joins nothing of that Trouw yet, wherever the two stand: the next crossing of either towards Naar that leaves both across joins it, a **Vonk (q)**, felt as a **Realisatie (φ)** where it joins a bond and a Gevoel registers it. A Relatie of Leden forms the same way, a newcomer answering one, or several answering each other, and a newborn’s Relaties form at its birth, bound at once to what bore it. A Mirage opens at the look of its Brein that reads what it stands for, and a Masker at its wearer’s own crossing towards Naar: no answer forms them, and their Genus is that opening. The arc ends, for a Mirage and a Masker at that opening, and for every other when a **Relatie (K)** stands, with both Echoes active and its **Trouw (y)** joined for the first time, by a crossing or, at a birth, by what it was handed.
@@ -1576,12 +1604,16 @@ Within reach, a Vermenigvuldiging gives each a first reading of the other, and a
 
 ##### Β: Nexus (Bonding) · *house, the dwelling*
 
+*Therefore shall a man leave his father and his mother, and shall cleave unto his wife, and they shall be one flesh.* - *Genesis* (1917)
+
 **Begins:** A newly formed Relatie, fresh from Genus.  
 Both Echoes begin tracking their Partner’s Eigen, each through the Medium between them, a **Vertraging (δ)** late, and at its own **Ontspanning (τ)**. From what its first readings added, the **Gewenning (Z)** grows at every look by what it takes in, the more the nearer it finds an Echo, and fades at every look its holder takes. Each Partner’s Eigen now moves by its new Binding, its self‑Echo follows, and the new Trouw enters its **Greep (J)** and, once it is joined and both stand across, its Tijd. The Relatie enters **Zweven (')**, the default trajectory. The arc ends when both Echoes follow their Partners, each a Vertraging and an Ontspanning behind, so that the Gewenning has grown beyond what its first readings added.
 
 *Leads to:* **Crescentia** and concurrently **Memoria** begins to accumulate.
 
 ##### Γ: Crescentia (Growth) · *camel, the slow carrier*
+
+*Men cannot know each other till they have ‘eaten salt together’.* - Aristotle (1925), after a proverb
 
 **Begins:** A Relatie in Zweven, with active Echoes.  
 Its Echoes close again and again, **Gewenning (Z)** grows at every look, and what it does not yet hold sinks into **Diepte (z)**. Each side keeps its own. At each of its Vonken that binds, **Trouw (y)** rises at the **Leersnelheid (ρ)** by the Winst the Vonk brings. **Greep (J)** increases, its **Wijk (L)** falls, and its quicker **Tijd (t)** closes its Echoes sooner, so the growth compounds: the more it holds, the faster it gathers more, and the sooner it grows used to what it holds. The arc is read while Gewenning grows and Trouw rises; it pauses if the trajectory shifts.
@@ -1590,12 +1622,16 @@ Its Echoes close again and again, **Gewenning (Z)** grows at every look, and wha
 
 ##### Δ: Mutatio (Change) · *door, the threshold between states*
 
+*Cold things become warm, and what is warm cools; what is wet dries, and the parched is moistened.* - Heraclitus (1920)
+
 **Begins:** A Relatie in any trajectory (Zweven, Dood, or Leven).  
 The Relatie crosses one of its own Drempels: its **Helling (λ)** past θ_λ, or its gap through parity, carried by a Vonk on itself or on another Relatie held by one of its Leden, that Lid’s Zelf included, or by an external **Schrift (#)**, and out of Dood only by a crossing of one of its Leden, or of another Relatie one of them holds. That crossing is a switch, one of the six between trajectories, and its Vonk is the Relatie’s own: an **Ontwaking (💥)**, a **Herrijzenis (💫)** or an **Ontdooiing (💦)** joins Trouw, and a **Bezinking (🫯)**, a **Verkwisting (💨)** or a **Verstijving (💤)** leaves it. Felt, each is a **Realisatie (φ)** or a **Schok (:)**. The arc is the switch.
 
 *May lead to:* renewed **Crescentia** if Zweven resumes, **Luctus** if an Einde follows, or **Reditus** if recovery occurs later.
 
 ##### Ε: Fluxus (Energy Flow) · *window by its Phoenician name, the opening where light passes*
+
+*All things are an exchange for Fire, and Fire for all things, even as wares for gold and gold for wares.* - Heraclitus (1920)
 
 **Begins:** Any Relatie that stands.  
 Over its lifetime, every Drempel crossing produces a **Vonk (q)**, each Trouw it moves a part of its own: crossings towards Naar join Trouw as **Winst (+)**, taken from the Medium’s Warmte where they stand, and crossings towards Van leave it as **Verlies (−)**, returned to the Medium’s Warmte, both turned over where the Trouw is negative. What the Relaties hold, ε, changes only at Vonken, at their crossings and at each look a Zelf takes at itself that wears what is held, and ε and the Medium’s **Warmte (🔥)** together stay the same through every Vonk: the **Telraam (🧾)**. The arc ends with the Relatie’s end, when what it held has been drawn out.
@@ -1604,12 +1640,16 @@ Over its lifetime, every Drempel crossing produces a **Vonk (q)**, each Trouw it
 
 ##### Ζ: Vibratio (Hovering) · *weapon, the balanced blade*
 
+*Men do not know how what is at variance agrees with itself. It is an attunement of opposite tensions, like that of the bow and the lyre.* - Heraclitus (1920)
+
 **Begins:** A Relatie in the default Zweven (') trajectory.  
 The Echo gap keeps moving, crossing by crossing, never settled and never past parity by more than its Marge. **Gewenning (Z)** deepens, and the Zin there fades; **Trouw (y)** moves at its Vonken by what each brings, at the **Leersnelheid (ρ)**. Small Winsten and Verliezen occur, felt as **Realisaties (φ)** and **Schokken (:)** where a Gevoel registers them, but no switch. The arc persists as long as the Relatie remains in Zweven: it is the background hum of a living Relatie.
 
 *Concurrent with:* **Crescentia**, **Memoria**. *Ends or pauses on:* **Mutatio**.
 
 ##### Η: Memoria (Memory) · *fence, the boundary that encloses*
+
+*As soon as he saw Ulysses standing there, he dropped his ears and wagged his tail.* - Homer (1900), of a dog whose master had been gone for twenty years
 
 **Begins:** A Relatie with accumulated Gewenning (Z).  
 **Gewenning** is what the Relatie has grown used to, and its **Diepte (z)** what it has kept of it. The Diepte fades very slowly, so what its Leden were long used to is still there when they take it up again, and comes back fast, even after its **Trouw (y)** has moved away or its trajectory has changed. This arc is not a single event; it runs alongside Crescentia and continues into Rouw if the Relatie ends.
@@ -1618,12 +1658,16 @@ The Echo gap keeps moving, crossing by crossing, never settled and never past pa
 
 ##### Θ: Transitus (Threshold‑Crossing) · *wheel, the turning cycle*
 
+*Let the die be cast.* - Plutarch (1919), of Caesar, who had halted at the river for a long time
+
 **Begins:** Any Eigen approaching a Drempel (θ).  
 The Binding the Relatie reads moves at the events that move it, and its Eigen travels towards it. Where the Binding stands past the Drempel, the Eigen comes to the Drempel at the moment its own Wet sets, and there it does one of three. It steps over: the Relatie has crossed, and a **Vonk (q)** fires, booked on the true poles, each Trouw it moves a part of its own: a **Winst (+)** towards Naar, a **Verlies (−)** towards Van, turned over where the Trouw is negative, each part felt as a **Realisatie (φ)** or a **Schok (:)** where a Gevoel registers it. It stays on it, for as long as that Vonk would carry it straight back, the Warmte there cannot pay it or its Octaaf does not stand. Or it turns back, where the Binding has moved back first. Only the step over is a crossing; after the other two the Relatie still stands on the side it came from. The crossing back lies elsewhere, and between the two is its **Marge (η)**. The arc describes a single crossing; it can repeat cyclically for oscillating Relaties.
 
 *Can occur within:* any other arc that contains a Drempel crossing.
 
 ##### Ι: Reflexio (Self‑Observation) · *arm / hand, reaching inwards*
+
+*I have sought for myself.* - Heraclitus (1920)
 
 **Begins:** Any Relatie with a **Zelf (j)**.  
 The Zelf’s Echo tracks the Relatie’s own Eigen with zero Vertraging, at the pace of its **Tijd (t)**, and with a Vervorming that leans towards its **Rouw (R)** and is never zero. Where the Relatie holds a Brein, its Zelf reads itself there: its Brein’s own Eigen with no Vertraging, and each of its other Leden as it stood a Vertraging before. The self‑gap fluctuates. A crossing of the Zelf towards Naar is a moment of self‑realisation; one towards Van is a self‑shock. **Diepte (z)** is read by the Zelf, and colours every later Waarneming. The arc runs for the Relatie’s entire existence.
@@ -1632,12 +1676,16 @@ The Zelf’s Echo tracks the Relatie’s own Eigen with zero Vertraging, at the 
 
 ##### Κ: Copula (Coupling) · *palm of hand, the open receiver*
 
+*I take thy hand in mine for happy fortune.* - *Rigveda* (1896), to a bride
+
 **Begins:** Two Relaties whose **Zin (A)** aims at each other, before either has read the other’s aim.  
 At the **Kruispunt (X)** where their **Vermenigvuldigingen (*)** meet, each reads the other’s aim through them and keeps the newest reading. Where both aims answer, each as the other last read its Roep, the Relatie forms. The arc ends where the Relatie forms or an aim is lost.
 
 *Leads to:* **Nexus** on success; otherwise the Zin reverts to Trek.
 
 ##### Λ: Curriculum (Life‑Arc) · *ox goad, the driving force*
+
+*A time to be born, and a time to die.* - *Ecclesiastes* (1917)
 
 **Begins:** Genus.  
 The Relatie passes through Nexus and Crescentia, the switches of Mutatio, and any Doem it lives through, to its end where it comes to one: an **Einde (k)**, a **Separatio** or the end of one of its Leden, after which those that live on carry it as **Luctus**. Where it ends in its own Einde, its Curriculum ends in **Perfectus**, with the Zelf‑Rouw it leaves. It is the complete relational biography.
@@ -1646,12 +1694,16 @@ The Relatie passes through Nexus and Crescentia, the switches of Mutatio, and an
 
 ##### Μ: Compassio (Shared Feeling) · *water, the connecting medium*
 
+*And whether one member suffereth, all the members suffer with it.* - *First Corinthians* (1901)
+
 **Begins:** A network of bonded Relaties.  
 A **Vonk (q)** moves its own Relatie’s Trouw, and with it the **Greep (J)** of its Partners, and its pole reaches them through their Echoes; where one stands near another Drempel, either change can carry it across, a Vonk of its own. Secondary Vonken ripple outwards as a **Bloei (🌸)** or a **Doem (💀)**, felt as **Realisatie (φ)** and **Schok (:)** wherever a Gevoel registers them, and **Aandacht (👁)** amplifies what a focal Relatie feels. The arc describes the cascade of shared feeling through the Veld.
 
 *Can trigger:* further **Mutatio** or **Transitus** in neighbouring Relaties.
 
 ##### Ν: Accessus (Approach) · *snake, the winding path*
+
+*The way of a serpent upon a rock; the way of a ship in the midst of the sea; and the way of a man with a young woman.* - *Proverbs* (1917), of what is too wonderful to know
 
 **Begins:** A Relatie with a nonzero Echo gap.  
 Their Trouw carries each Eigen towards the Binding it reads, and each Echo closes on its Partner as its Vermenigvuldigingen come, so the gap closes towards the difference of the two Bindingen. **Diepte (z)** on the approaching side grows wherever a look takes in more than its Gewenning already holds. The arc ends where the gap comes to rest apart, in Dood, runs through parity, in Leven, or keeps moving, in Zweven.
@@ -1660,12 +1712,16 @@ Their Trouw carries each Eigen towards the Binding it reads, and each Echo close
 
 ##### Ξ: Occursus (Intersection) · *pillar, the meeting of beams*
 
+*As I drew near the triple‑branching roads, a herald met me and a man who sat in a car drawn by colts … the man in front and the old man himself threatened to thrust me rudely from the path.* - Sophocles (1912), of a son and a father who do not know each other
+
 **Begins:** Two Relaties with none between them, within each other’s reach.  
 A **Vermenigvuldiging (*)** forms at a **Kruispunt (X)**. Reactie and Signaal move towards Kop. The possible outcomes are **Doorgang (O)** (passage), **Doorbraak (Y)** (collision), **Weigering (P)** (refusal), or nothing resolving. The arc is one instant: it ends as the Vermenigvuldiging closes, leaving each side what it read of the other, and either a new Relatie or none.
 
 *On passage:* leads to **Copula** and then **Nexus**.
 
 ##### Ο: Amplexus (Full Commitment) · *eye, the seeing that completes*
+
+*Whither thou goest, I will go; and where thou lodgest, I will lodge; thy people shall be my people.* - *Ruth* (1917)
 
 **Begins:** An approaching crossing towards Naar.  
 The last Lid of a Relatie reaches its Drempel (θ), so that every Lid stands across. The pitchfork bifurcation delivers the bound mode. The Vonk (q) fires, a **Winst (+)** where the Trouw it joins is a bond and a **Verlies (−)** where it is an enmity, felt as a **Realisatie (φ)** or a **Schok (:)** where a Gevoel registers it. The Relatie enters Naar‑mode and holds all its Trouw, ε. The arc is the moment of complete binding.
@@ -1674,12 +1730,16 @@ The last Lid of a Relatie reaches its Drempel (θ), so that every Lid stands acr
 
 ##### Π: Perceptio (Perception) · *mouth, the opening that speaks and receives*
 
+*For now we see in a mirror, darkly.* - *First Corinthians* (1901)
+
 **Begins:** Any active Relatie.  
 One side’s Echo updates at every Vermenigvuldiging of its Waarneming: what the other presents, Bloot or behind a **Masker (M)**, comes through the Medium a **Vertraging (δ)** late, passes the **Waarneming (π)** with its colouring, and closes the Echo at its Ontspanning, with **Vervorming (υ)** added. The perceived Eigen trails the true one, later, fainter and distorted. The arc runs for the life of the Relatie; it is the machinery of observation, always active.
 
 *Underlies:* every other arc that involves an Echo update.
 
 ##### Ρ: Luctus (Grieving) · *head, the face turned backwards*
+
+*He whom I loved hath become alike the dust.* - *Gilgamish* (1928), of his friend
 
 **Begins:** The end of a Relatie: in an Einde, in a Scheiding, or when one of its Leden ends.  
 Each Partner keeps its Echo of the other as **Rouw (R)**. It keeps the last signal it received, and it keeps looking: it reads the present for the Partner it lost, and drifts by the **Vervorming (υ)** of its own looks. It stays in its **Diepte (z)** for good, and the Zelf leans towards it. The arc has no end while its keeper lives; it becomes a permanent background process, and once its keeper ends, it stays as far as its keeper’s Zelf‑Rouw holds it.
@@ -1688,6 +1748,8 @@ Each Partner keeps its Echo of the other as **Rouw (R)**. It keeps the last sign
 
 ##### Σ: Conventus (Meeting) · *teeth, the biting edge of contact*
 
+*And Rebekah lifted up her eyes, and when she saw Isaac, she alighted from the camel.* - *Genesis* (1917)
+
 **Begins:** Two Relaties with no prior Relatie.  
 Within reach, a Relatie’s **Vermenigvuldiging (*)** meets the other at a Kruispunt and gives it a first reading of the other’s Eigen; only through such a reading can its **Trek (D)** sharpen into **Zin (A)** aimed at the other. If Zin is mutual, the arc transitions to **Copula** and then **Nexus**. Otherwise, the Zin rests on the newest reading until the aim is lost, and then reverts to Trek.
 
@@ -1695,12 +1757,16 @@ Within reach, a Relatie’s **Vermenigvuldiging (*)** meets the other at a Kruis
 
 ##### Τ: Reditus (Return) · *mark / cross, the sign of the old self*
 
+*For this my son was dead, and is alive again; he was lost, and is found.* - *Luke* (1901)
+
 **Begins:** A Relatie in Dood (!), or one in prolonged Van‑mode.  
 A crossing towards Naar, elsewhere, moves a Binding again. For one in Van‑mode, it lifts its Binding back past its Drempel. For one in Dood, it is a crossing of one of its Leden, or of another Relatie one of them holds, that Lid’s own Zelf included, among them one an external **Schrift (#)** sets off: the Relatie goes into Zweven (') as an **Ontdooiing (💦)**, or through parity into Leven (?) as a **Herrijzenis (💫)**, where the roles swap. The arc ends when the Relatie moves again.
 
 *Leads back to:* **Vibratio** or **Crescentia**.
 
-##### Υ: Expansio (Expansion) · *tent peg, the anchor loosening*
+##### Υ: Expansio (Expansion) · *hook or peg, the hold loosening*
+
+*For brambles grow and waving grass on the rarely trodden road.* - *Hávamál* (1923), of the road to a friend
 
 **Begins:** A Relatie whose **Greep (J)** is weakening.  
 As Greep falls, the Relatie yields more to Stilte’s Trek: its **Wijk (L)** rises, and Vervorming carries it back over its Marges sooner. Its Tijd slows, save where the Trouw it loses held its pace down by more than it quickened it, and as its Tijd slows its Echoes close later and its Gewenning grows more slowly, so the fall compounds as the growth did. The Eigen drifts towards Van. The Relatie may experience repeated **Schokken (:)** as its crossings towards Van draw out Verlies. It is the slow way apart, where a **Doem (💀)** is the fast one. Where nothing holds it, the arc can lead to the Relatie’s own Einde, **Perfectus**.
@@ -1709,12 +1775,16 @@ As Greep falls, the Relatie yields more to Stilte’s Trek: its **Wijk (L)** ris
 
 ##### Φ: Plenitudo (Fulfilment) · *read as a knot, the binding that holds fast*
 
+*My cup runneth over.* - *Psalms* (1917)
+
 **Begins:** A crossing towards Naar that carries a Relatie past its **Vol (W)** pole: what it holds, ε_K, beyond where the God of its Octaaf stands.  
 The excess clears a Drempel of its own, θ_new. A **Start (s)** follows at that Vonk, whatever Warmte stands there: a new Solo is born, bound at once to what bore it by the excess it is handed. The arc is Start from relational overflow.
 
 *Results in:* a new **Genus** for the newborn Relatie.
 
 ##### Χ: Separatio (Separation) · *crossed sticks by its form, the mark of parting*
+
+*If thou wilt take the left hand, then I will go to the right.* - *Genesis* (1917), Abram to Lot, whose herdmen fought with his
 
 **Begins:** A standing Duo whose Partners mutually release it.  
 Each lets go of the other altogether, by itself, before it has read the other do so: a **Scheiding (/)**. The Relatie ends at the later of the two, or, where its Leden lack what they need to stand apart, once what meets it from outside gives it, and what it held is released, each part its own: a Verlies, or a Winst where its Trouw was negative. Each keeps its Echo of the other as Rouw, but nothing tears: both release the Relatie before it can. The Relatie dissolves cleanly. A Lid parts so from the rest of a larger Relatie, read as one, and the Relatie of them all ends with their Duo. The arc ends with both Partners carrying on, each a little deeper for the Rouw it keeps. A parting begun can also come to nothing, and their Relatie goes on: the arc lasts while that letting go stands, until that side aims at the other again, or until the other has read it and holds on.
@@ -1723,12 +1793,16 @@ Each lets go of the other altogether, by itself, before it has read the other do
 
 ##### Ψ: Formatio (Formation) · *the first letter of psyche, the emerging self*
 
+*Now I do not know whether I was then a man dreaming I was a butterfly, or whether I am now a butterfly dreaming I am a man.* - Zhuangzi (1889)
+
 **Begins:** A Relatie’s **Zelf (j)**.  
 The self‑Echo and Eigen co‑evolve. Major identity shifts, a Leven (?) on the Zelf, occur when the self‑gap runs through zero, past it by more than its Marge, and the roles of “who I was” and “who I am” invert, in a Relatie whose two sides are inside it, a Solo or one of three or more read as one; a Duo reads its gap between its two Leden, its Zelf being their bond. A self‑image comes true where the Kamer it reads exists within the Zelf’s Marge, and stays a Leugen told to oneself where it does not. The arc spans the entire life of the Relatie, encompassing all **Reflexio** events and the accumulation of Rouw into the self‑sediment.
 
 *Builds from:* **Reflexio** moments. *Ends only with:* **Perfectus**, which leaves what it formed as a Zelf‑Rouw.
 
 ##### Ω: Perfectus (Completion) · *the last letter, the final closure*
+
+*And the dust returneth to the earth as it was, and the spirit returneth unto God who gave it.* - *Ecclesiastes* (1917)
 
 **Begins:** A Relatie that nothing holds together any more: on every Spectrum it holds, its Greep could no longer carry it back across its Drempel, even with its Zelf and every Relatie that holds it standing across, or its own Trouw has come to nothing, so its Leden share nothing there.  
 That is the Relatie’s own Einde. What it still held is drawn out at once: a final **Verlies (−)**, and a **Winst (+)** for every part whose Trouw was negative. Its Partners keep their Echoes of it as Rouw, each in its own Zelf. Its Eigen returns to the unbound pole, and in the same breath its Zelf, ending with every other Relatie it had, leaves its **Zelf‑Rouw**: one Rouw of everything it knew, unmanifest in Stilte. The arc ends the Relatie; what it knew stays.

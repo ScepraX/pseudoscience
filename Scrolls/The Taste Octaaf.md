@@ -67,15 +67,15 @@ An **Identity** shows that the Speelgoed uses the same mathematics as the scienc
 | The Echo's step (*Formal Structure* §I) | Taste drawn towards what was expected: 0.43 of the gap left after one tasting | Constraint | §2.3 |
 | Gewenning (§II.2; *Formal Structure* §II) | The stock of what has lately been had, property by property | Identity (the stock) | §2.4 |
 | The wear of a Trouw (*Formal Structure* §II) | The hold of brands from an earlier home: 2.5% a year, half in 27 years | Constraint | §2.4 |
-| A turn that none of them has (§VII.2) | An average arch made of opposite tastes, in pictures and in music | Correspondence (measured) | §2.5 |
+| A turn that none of them has (§VII.4) | An average arch made of opposite tastes, in pictures and in music | Correspondence (measured) | §2.5 |
 | Binding, summed over Partners with a sign (§II.2; *Formal Structure* §VI) | Hits made by other people's choices; a wristband dropped for who wore it | Correspondence (measured) | §2.6 |
 | Kleur (§II.2) | Hume's key; wine judges; cheese at home; jelly beans by name | Correspondence (measured) | §3.1 |
 | One reading, each part weighed by what reaches it (*Formal Structure* §II) | The liking of a colour, from the liking of the things that have it | Correspondence (measured) | §3.2 |
-| Zin beside Trouw (§VII.1) | Choice moved with the liking unmoved; wanting up while liking falls | Correspondence (measured; the effect of music contested) | §3.3 |
+| Zin beside Trouw (§VII.2) | Choice moved with the liking unmoved; wanting up while liking falls | Correspondence (measured; the effect of music contested) | §3.3 |
 | What is new and touches what is kept (§IX.8) | Typical and new at once; songs that differ a little | Correspondence (measured) | §3.4 |
 | Gewenning of a whole (*Formal Structure* §II) | The turnover of first names | Correspondence (measured) | §3.5 |
 | Masker and Bloot (§X; *Mensen en Parasieten* §V.6) | False and true prices; violins played unseen; a forged Vermeer | Correspondence (measured) | §3.6 |
-| Zelf and its self-Echo (§VII.4) | Shoppers who defend the jam they turned down | Correspondence (measured) | §3.7 |
+| Zelf and its self-Echo (§VII.1) | Shoppers who defend the jam they turned down | Correspondence (measured) | §3.7 |
 | Schoonheid (Lexicon) | The liking that follows an insight | Correspondence (measured) | §3.8 |
 | Medium (§V.3; Lexicon) | The place by itself; the air of a cabin | Correspondence (measured) | §3.9 |
 | Read against what stands around it (§II.2; §II.4) | A good thing marked down beside a better one, less so across a category | Correspondence (measured) | §3.10 |
@@ -180,9 +180,9 @@ Thirty people judged pictures that ran from simple to complex. On average they l
 
 Age gives a second case. The average listener likes the songs best that came out when they were about 24 (Holbrook & Schindler 1989). When this was repeated the peak lay at 17 and did not stand out from other ages, and single listeners had no peak at all: each leaned towards older music or towards newer (Hemming 2013).
 
-§VII.2 describes such a reading: "read over many, it can show a turn that none of them has, where each crosses at a Drempel of its own." It takes very little. Let twenty readers like whatever lies below a Drempel of theirs, and ten whatever lies above another, lower Drempel. None of them likes the middle best. Yet the share that likes a thing runs from 0.67 at the simple end through 1 in the middle to 0.33 at the complex end (computed for this entry). Readers whose liking runs in a straight line cannot do this, because the average of straight lines is a straight line. The arch needs readers whose liking bends somewhere, as it does at a Drempel.
+§VII.4 describes such a reading: "read over many, it can show a turn that none of them has, where each crosses at a Drempel of its own." It takes very little. Let twenty readers like whatever lies below a Drempel of theirs, and ten whatever lies above another, lower Drempel. None of them likes the middle best. Yet the share that likes a thing runs from 0.67 at the simple end through 1 in the middle to 0.33 at the complex end (computed for this entry). Readers whose liking runs in a straight line cannot do this, because the average of straight lines is a straight line. The arch needs readers whose liking bends somewhere, as it does at a Drempel.
 
-So the best taste of the average can be the taste of nobody, and "The Wet lays down no best point" (§VII.2). **Grade: Correspondence** (measured in pictures and in music).
+So the best taste of the average can be the taste of nobody, and "The Wet lays down no best point" (§VII.4). **Grade: Correspondence** (measured in pictures and in music).
 
 ### 2.6 Others in the Binding
 
@@ -222,7 +222,7 @@ The Speelgoed reads a band in the same way. What a reader reads alike, it takes 
 
 ### 3.3 Wanting and liking
 
-*Taste* is one word for two questions. What do I reach for next? And how good is it when I have it? The Speelgoed keeps them apart: "A Zin chooses where a Relatie aims its Trek, and the Trouw moves by its Vonken alone, as every Trouw does" (§VII.1). So an aim can turn while the bond stays where it stood.
+*Taste* is one word for two questions. What do I reach for next? And how good is it when I have it? The Speelgoed keeps them apart: "A Zin chooses where a Relatie aims its Trek, and the Trouw moves by its Vonken alone, as every Trouw does" (§VII.2). So an aim can turn while the bond stays where it stood.
 
 That happened in a university dining hall. On a night with Spanish music, 34% of those who took one of the two main dishes took the paella. On a night with Italian music it was 17%. The music made no difference to how much anyone liked the food (Zellner et al. 2017).
 
@@ -242,7 +242,7 @@ A first name costs nothing, no company advertises it, and it is written down for
 
 In the United States, France, Norway and the Netherlands the same thing happens. The commonest names lose 2 to 6% of their share each year, and names given to one child in ten thousand gain 1 to 3%. A name stands still at a share between 8 and 32 in ten thousand, in all four countries. In the American register the growth falls from the one end to the other in a straight line with the logarithm of the share (Newberry & Plotkin 2022).
 
-A people is a Relatie of Leden, and being used to something is held there "across its Leden" (*Formal Structure* §II). A name heard in every street is one the whole has grown used to, and "a Zin leaves a Partner it has grown used to for a fresh one within reach" (§VII.1). The logarithm fits as well: a Waarneming "answers each change in proportion to the level it starts from" (§II.2), so each doubling takes the same step off a name's growth.
+A people is a Relatie of Leden, and being used to something is held there "across its Leden" (*Formal Structure* §II). A name heard in every street is one the whole has grown used to, and "a Zin leaves a Partner it has grown used to for a fresh one within reach" (§VII.2). The logarithm fits as well: a Waarneming "answers each change in proportion to the level it starts from" (§II.2), so each doubling takes the same step off a name's growth.
 
 Names that rise fast also fall fast, over more than a century of births in France and the United States. Parents avoid a name whose rise is steep, because they take it for a fad (Berger & Le Mens 2009). So they read more than the name. They read the other parents (§2.6). **Grade: Correspondence** (measured).
 
@@ -260,9 +260,9 @@ The Speelgoed divides these cases by what is truly held. A wearer that shows "it
 
 In a supermarket 180 customers compared two jams or two teas, pointed at the one they liked best, and were given another taste of it to explain why. The jars had a trick in them, and what they got was the other one. A third of the swaps were noticed. Even between cinnamon-apple and bitter grapefruit it was no more than half (Hall et al. 2010). The rest explained their choice, with the wrong jam in their mouth.
 
-"A Relatie's own past is as imperfectly perceived as any Partner's" (§VII.4). What someone chose a moment ago reaches them through an Echo of themselves, and an Echo can be led.
+"A Relatie's own past is as imperfectly perceived as any Partner's" (§VII.1). What someone chose a moment ago reaches them through an Echo of themselves, and an Echo can be led.
 
-It does not stop there. In the same trick with photographs, people who had been handed the face they had turned down chose that face more often the next time (Johansson et al. 2014). In the Speelgoed the Zelf's Eigen "follows that self-perception" (§VII.4), so what someone takes for their taste becomes a little more their taste. **Grade: Correspondence** (measured).
+It does not stop there. In the same trick with photographs, people who had been handed the face they had turned down chose that face more often the next time (Johansson et al. 2014). In the Speelgoed the Zelf's Eigen "follows that self-perception" (§VII.1), so what someone takes for their taste becomes a little more their taste. **Grade: Correspondence** (measured).
 
 ### 3.8 Schoonheid: the click
 
@@ -289,7 +289,7 @@ Now the first question can be put exactly. A Dutch eater has Gouda in France, an
 | The cheeses beside it | what it is read against | down, beside ones that are liked better | see below |
 | The place itself | the Medium | neither way | none found in the study that isolates it (§3.9) |
 
-For someone who has been away for a month, the table leans one way. The Gewenning has faded: "Deprived of one, it grows less used to it, and its pull at that one rises, at that one alone" (§VII.1). The Trouw has hardly begun to wear. The expectation still draws the taste towards home. All three say that the first Gouda in France is a good one. If it is flat all the same, two suspects remain: the cheese is another cheese, or it is eaten in other company.
+For someone who has been away for a month, the table leans one way. The Gewenning has faded: "Deprived of one, it grows less used to it, and its pull at that one rises, at that one alone" (§VII.2). The Trouw has hardly begun to wear. The expectation still draws the taste towards home. All three say that the first Gouda in France is a good one. If it is flat all the same, two suspects remain: the cheese is another cheese, or it is eaten in other company.
 
 The company has been measured. A thing is marked down when it comes after better ones. It happened with drinks and with birds, and it was far smaller when people had been told that the better ones were of another kind (Zellner et al. 2003). §II.4 has the rule: "What a reader is used to is what keeps reaching it, so it measures each thing against what stands around it." And what a reader reads apart from all of that, it reads "as new" (§II.2). So a month among cheeses that are liked better takes something from the Gouda for whoever files it under *cheese*, and less for whoever files it under *Gouda*. **Grade: Correspondence** (measured for the company; the cheese itself is Open, §5, item 1).
 
@@ -305,7 +305,7 @@ The company has been measured. A thing is marked down when it comes after better
 
 The repair at this Octaaf rests on the same section, which has a reader read each thing "against what keeps reaching it, what stands around it". What a reader calls up stands around a thing as well: with the other musicians called up, the song is one among many again. The finding stands on one paper, and no replication was found.
 
-**4.2 Favourites that do not wear out (§VII.1).** *Open.* The Speelgoed has a Zin fade as its Gewenning and its Diepte grow, and says that "the Relatie outlasts the lost aim". People play their favourite song hundreds of times, and report that they do not tire of it, as they do of a hit that is played at them (Conrad et al. 2019). Part of this follows from the Speelgoed. A chosen play waits until the Zin has come back over its Drempel, and an imposed one does not wait, so choosing spaces the plays by itself. But the Diepte fades hardly at all, so in the Speelgoed every aim ends. The survey asked people about the song they were playing most at the time. It did not ask about the songs they had stopped playing.
+**4.2 Favourites that do not wear out (§VII.2).** *Open.* The Speelgoed has a Zin fade as its Gewenning and its Diepte grow, and says that "the Relatie outlasts the lost aim". People play their favourite song hundreds of times, and report that they do not tire of it, as they do of a hit that is played at them (Conrad et al. 2019). Part of this follows from the Speelgoed. A chosen play waits until the Zin has come back over its Drempel, and an imposed one does not wait, so choosing spaces the plays by itself. But the Diepte fades hardly at all, so in the Speelgoed every aim ends. The survey asked people about the song they were playing most at the time. It did not ask about the songs they had stopped playing.
 
 **4.3 Friends hand on little taste (§II.2).** *Constraint.* A positive Trouw carries, so friends carry each other's tastes along. In a class of students followed on a social network for four years, a shared taste in music or films made a friendship more likely, and there was little sign that a friendship then changed anyone's taste, except in classical music and jazz (Lewis, Gonzalez & Kaufman 2012). A Relatie holds its Trouw Spectrum by Spectrum: it ends only "where its Trouw has come to nothing on every Spectrum it holds" (§II.2). A friendship held through football carries the taste in football. So the finding tells on which Spectra these friendships were held. It also fits beside §2.6: strangers moved people a good deal where the songs were unknown and nobody had a bond with them yet.
 

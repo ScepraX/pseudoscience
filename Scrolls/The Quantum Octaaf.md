@@ -21,7 +21,7 @@ Four properties set this Octaaf apart, and each one sharpens or strains a Speelg
 3. **A bond can be definite while its members are not.** Two entangled particles can share a definite joint state while neither has a definite state of its own (§3.2).
 4. **Vervorming has a floor.** Even at absolute zero, quantum fluctuations remain (§2.4).
 
-**On interpretation.** Interpretations that leave the standard operational predictions unchanged—including the Born rule—are treated as alternatives to one another, and this entry does not choose among them. Objective-collapse proposals are theories with extra dynamics rather than interpretive labels in that sense. The Speelgoed's language resembles one family of readings, in which states are relative to observers and definite pointer states emerge through interaction with the environment (Rovelli, 1996; Zurek, 2003). §VII.3's "Observation is a Relatie. No Relatie can read the Veld from outside it." is close to that family's founding idea. This is noted as a resemblance, not as a result; decoherence alone does not by itself select one outcome.
+**On interpretation.** Interpretations that leave the standard operational predictions unchanged—including the Born rule—are treated as alternatives to one another, and this entry does not choose among them. Objective-collapse proposals are theories with extra dynamics rather than interpretive labels in that sense. The Speelgoed's language resembles one family of readings, in which states are relative to observers and definite pointer states emerge through interaction with the environment (Rovelli, 1996; Zurek, 2003). §VII.5's "Observation is a Relatie. No Relatie can read the Veld from outside it." is close to that family's founding idea. This is noted as a resemblance, not as a result; decoherence alone does not by itself select one outcome.
 
 ### 0.2 Grades
 
@@ -62,11 +62,11 @@ An **Identity** shows that the Speelgoed uses the same mathematics as the scienc
 | The look's own Vervorming (*Weefsel* §IV) | The Born rule for one half spin, (1 + cos θ)/2 | Identity (one half spin); Open beyond two outcomes | §3.4 |
 | Gewenning Z, Diepte z (*Formal Structure* §II) | A candidate for pairwise entanglement and, for a pure bipartition, subsystem entanglement entropy; monogamy; a ceiling the Speelgoed does not set | Correspondence + Constraint | §3.3 |
 | Drempel θ, Vonk, Marge η (§II.2, *Formal Structure* §VI) | Measurement: the apparatus's Drempel, with a Marge | Correspondence | §3.4 |
-| Vermenigvuldiging (§VII.3, *Formal Structure* §IV) | Scattering; complete closed-channel unitarity as the Telraam | Correspondence | §3.5 |
+| Vermenigvuldiging (§VII.5, *Formal Structure* §IV) | Scattering; complete closed-channel unitarity as the Telraam | Correspondence | §3.5 |
 | Rouw R (§IX.10, *Formal Structure* §XIII) | Decoherence: a record copied beyond practical recall | Correspondence | §3.6 |
 | Start s (§IX.3, *Formal Structure* §XI) | Pair production above the kinematic threshold, with 2mc² as the heavy-recoil rest-mass floor and charge created in pairs | Correspondence + Constraint | §3.7 |
 | Greep J (§II.2, §VI.4) | One logical state held by many members: quantum error correction below its threshold | Correspondence (measured) | §3.10 |
-| Zelf j (§VII.4) | Survival amplitude; the quantum Zeno effect needs a watcher | Correspondence (partial) | §3.8 |
+| Zelf j (§VII.1) | Survival amplitude; the quantum Zeno effect needs a watcher | Correspondence (partial) | §3.8 |
 | Triniteit (§III) | Up quark (Vol), down quark (Leeg), and the proton they make, almost all of it the energy of its binding | Correspondence | §3.9 |
 | Tijd t (Lexicon) | No mapping attempted | Open | §5 |
 
@@ -123,7 +123,7 @@ A **true ground state** is different. When no lower state exists to escape into,
 
 Two further rules follow:
 
-- **A look that learns disturbs what it looks at.** §VII.3 says that "A look always has two sides, and changes each as far as the other reaches it", and "To be seen is to be in a Relatie." At this Octaaf every look that learns has reached it: any measurement that gains information about states that are not perfectly distinguishable must disturb them. The more it learns, the more it disturbs (Fuchs & Peres, 1996). **Grade: Constraint.**
+- **A look that learns disturbs what it looks at.** §VII.5 says that "A look always has two sides, and changes each as far as the other reaches it", and "To be seen is to be in a Relatie." At this Octaaf every look that learns has reached it: any measurement that gains information about states that are not perfectly distinguishable must disturb them. The more it learns, the more it disturbs (Fuchs & Peres, 1996). **Grade: Constraint.**
 - **Channel tampering can be bounded; the source can still lie.** §X separates two adversarial distortions: corrupting the channel in transit, and a **Masker**, which "works at the source instead". At this Octaaf the two separate sharply in prepare-and-measure protocols that use non-orthogonal states. An eavesdropper cannot copy the unknown states, and gaining information normally introduces a measurable disturbance. Testing a sample bounds the interference rather than proving that any conceivable attack left an obvious mark in every individual pulse. This is the basis of quantum key distribution (Bennett & Brassard, 1984). A source that simply sends a false state, however, is not detectable by physics alone. The Masker survives this Octaaf; unconstrained channel corruption does not. **Grade: Constraint**, with the protocol assumptions stated.
 
 ### 2.4 Vervorming has a floor
@@ -227,7 +227,7 @@ for the three-qubit case (Coffman, Kundu & Wootters, 2000) and its multiqubit ge
 
 **The armed apparatus is in Balans.** The Lexicon's **Balans (⚖️)** is "A loaded pause at an armed Drempel", where "Two futures are held open". The superheated liquid waiting for a particle is Balans, made of matter.
 
-**The record-amplification Energie comes from the observer's apparatus.** The measured particle can deposit or exchange trigger energy, and destructive detectors may absorb it. The much larger energy that makes a bubble, click, current pulse or magnetic flip readable is supplied by the detector, its bias supply and its metastable store; this is why a small event can create a macroscopic record. This fits §VII.3, where "a measurement can fire a Vonk if observing pushes either side’s Eigen across a Drempel", and §II.2's Vonk, which fires "with no interpretation needed". The store must then be reset. If resetting erases one unbiased classical bit, Landauer's `k_B·T·ln 2` is an ideal lower bound on heat, not an assertion that every detector spends exactly that amount (*Thermodynamic Octaaf* §2.1).
+**The record-amplification Energie comes from the observer's apparatus.** The measured particle can deposit or exchange trigger energy, and destructive detectors may absorb it. The much larger energy that makes a bubble, click, current pulse or magnetic flip readable is supplied by the detector, its bias supply and its metastable store; this is why a small event can create a macroscopic record. This fits §VII.5, where "a measurement can fire a Vonk if observing pushes either side’s Eigen across a Drempel", and §II.2's Vonk, which fires "with no interpretation needed". The store must then be reset. If resetting erases one unbiased classical bit, Landauer's `k_B·T·ln 2` is an ideal lower bound on heat, not an assertion that every detector spends exactly that amount (*Thermodynamic Octaaf* §2.1).
 
 **Superposition is not Stilte.** Stilte is the gap between an Eigen and its Echo (§II.1), while superposition is a property of the Eigen itself (§3.1). What does correspond to "what has not yet arrived" is the apparatus in Balans.
 
@@ -271,7 +271,7 @@ which approaches **2m_e c² = 1.021 997 9 MeV** for a very heavy nucleus. For a 
 
 ### 3.8 The Zelf: survival and the watcher
 
-§VII.4 describes the Zelf as a Relatie with itself, with no transport lag (δ = 0): "With a strong Zelf, a Relatie holds its Eigen steady". At this Octaaf, a useful candidate is a state's survival amplitude and its probability:
+§VII.1 describes the Zelf as a Relatie with itself, with no transport lag (δ = 0): "With a strong Zelf, a Relatie holds its Eigen steady". At this Octaaf, a useful candidate is a state's survival amplitude and its probability:
 
 ```
 A(t) = ⟨ψ(0) | ψ(t)⟩          P(t) = |A(t)|²

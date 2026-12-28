@@ -81,6 +81,18 @@
     if (ham) ham.setAttribute("aria-expanded", open ? "true" : "false");
     var menu = $("#menu");
     if (menu) menu.setAttribute("aria-hidden", open ? "false" : "true");
+    if (!open || !menu) return;
+    // it opens at the chapter the reader stands in: the last one whose head
+    // has passed the upper third of the window
+    var here = null;
+    $$("#menu-chapters a").forEach(function (a) {
+      var head = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+      a.classList.remove("on");
+      if (head && head.getClientRects().length && head.getBoundingClientRect().top < window.innerHeight / 3) here = a;
+    });
+    if (!here) return;
+    here.classList.add("on");
+    menu.scrollTop = here.offsetTop - menu.clientHeight / 2;
   }
   if (ham) ham.addEventListener("click", function () { setMenu(!body.classList.contains("menu-open")); });
   if (scrim) scrim.addEventListener("click", function () { setMenu(false); });
@@ -98,7 +110,8 @@
   }
   // The chapters and their menu entries are written by speelgoed.js.
   var textReady = (window.Speelgoed && window.Speelgoed.ready) || Promise.resolve();
-  textReady.then(triUnity);
+  // The other documents are read plain, as they are written.
+  if (page !== "Scroll") textReady.then(triUnity);
   textReady.then(wireMenu);
   function wireMenu() {
     $$("#menu a").forEach(function (a) {
@@ -120,15 +133,6 @@
         }
       });
     });
-    if ("IntersectionObserver" in window) {
-      var secObs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          var lnk = document.querySelector('#menu a[href="#' + en.target.id + '"]');
-          if (lnk) lnk.classList.toggle("on", en.isIntersecting);
-        });
-      }, { rootMargin: "-20% 0px -65% 0px", threshold: 0 });
-      $$(".m-section[id]").forEach(function (s) { secObs.observe(s); });
-    }
   }
 
   /* ---------------------------------------------------------------
@@ -237,18 +241,18 @@
     }
     textReady.then(openHash);
     window.addEventListener("hashchange", openHash);
+  }
 
-    // back-to-top on the Speelgoed page too
-    var mTop = $("#to-top");
-    if (mTop) {
-      window.addEventListener("scroll", function () {
-        mTop.classList.toggle("show", window.pageYOffset > 600);
-      }, { passive: true });
-      mTop.addEventListener("click", function () {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        mTop.classList.remove("pulse"); void mTop.offsetWidth; mTop.classList.add("pulse");
-      });
-    }
+  // back to the top, on every page that has the button
+  var mTop = $("#to-top");
+  if (mTop) {
+    window.addEventListener("scroll", function () {
+      mTop.classList.toggle("show", window.pageYOffset > 600);
+    }, { passive: true });
+    mTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      mTop.classList.remove("pulse"); void mTop.offsetWidth; mTop.classList.add("pulse");
+    });
   }
 
   /* ---------------------------------------------------------------
@@ -306,7 +310,7 @@
       "with from into onto upon over under beneath below above between among amid amidst " +
       "through throughout during within without against toward towards about around across " +
       "along alongside beside besides beyond near off out up down inside outside past behind " +
-      "per via despite except plus minus versus amongst unto th st nd rd not no et al");
+      "per via despite except plus minus versus amongst unto th st nd rd not no et al het");
     var PRON = set("i you he she it we they me him her us them my mine your yours his " +
       "hers its our ours their theirs who whom whose myself yourself himself herself " +
       "itself oneself ourselves yourselves themselves whoever whomever " +
@@ -318,7 +322,7 @@
       "suddenly together apart forever everywhere somewhere anywhere nowhere onwards " +
       "henceforth aloud ahead alone alike anew aside elsewhere else ago altogether enough " +
       "moreover nonetheless nevertheless inwards outwards upwards downwards backwards " +
-      "forwards onward inward outward today tomorrow yesterday tonight likewise somehow");
+      "forwards onward inward outward today tomorrow yesterday tonight likewise somehow beforehand");
     var ADJ = set("good bad big small great little old new young long short high low deep " +
       "shallow warm cold hot cool dark bright dim soft hard true false real whole " +
       "full empty single double triple first last next same different own sure free open " +
@@ -335,7 +339,8 @@
       "overfull uneven imperfect perfect exact intact correct direct opposite parallel upper " +
       "bare ripe rough sudden wicked naked due ample brave pale vain vague fierce scarce " +
       "sparse coarse separate complete equal better best worse worst further furthest " +
-      "innermost outermost topmost utmost overall extra infrared middling fleeting neighbouring unfit uncertain unequal undue");
+      "innermost outermost topmost utmost overall extra infrared middling fleeting neighbouring unfit uncertain unequal undue " +
+      "worth rigid healthy unwell hostile accurate stale grand fond likely");
     var ADJ_SUF = ["ous", "ful", "ive", "able", "ible", "ical", "ic", "ish", "less",
       "ant", "ent", "ary", "ory", "al", "ar", "ian"];
     // nouns that end as an adjective does; those in -ment are read by their ending
@@ -351,7 +356,7 @@
       "survival proposal approval betrayal denial burial renewal trial ritual rival mammal " +
       "mineral material crystal metal petal medal canal deal meal goal interval individual " +
       "journal hospital festival capital scandal cathedral spiral potential total glory " +
-      "docent fetish mouthful handful guardian physician musician butterfly");
+      "docent fetish mouthful handful guardian physician musician butterfly commercial");
     var NOTLY = set("family reply apply supply comply rely ally holy ugly jelly belly " +
       "anomaly assembly monopoly italy july lily rally tally folly bully fully " +
       "multiply imply butterfly early");
@@ -411,7 +416,8 @@
       "welcome whirl whisper whistle widen win wipe withdraw wither withhold withstand wobble " +
       "worsen worship wrap write acknowledge acquire anchor constitute crush culminate deflect degrade disturb " +
       "ensure erase extract fake fare fetter foretell grasp hoard illuminate justify locate misjudge misplace " +
-      "override fluctuate redirect resonate revert rupture simulate steady summon");
+      "override fluctuate redirect resonate revert rupture simulate steady summon " +
+      "betray flatten giggle implement intend intersect misread originate");
     // As often a thing as a deed: a noun, unless it stands in a verb's place.
     var EITHER = set("spin aim answer attack balance bond book cause change charge check claim " +
       "contract copy cost count crowd cue cure curve damage deal delay demand design desire " +
@@ -430,7 +436,8 @@
       "tilt time tip touch trace track trade trail train transport trap trick trigger trip " +
       "trouble trust tune turn twist type update urge use value venture view visit voice vote " +
       "walk waste watch water wave wind wink wish witness wonder work worry wound yield " +
-      "bank block branch bridge counter couple echo flag lace meter speed study");
+      "bank block branch bridge counter couple echo flag lace meter speed study " +
+      "age blame care compound contest defect hollow like line loop net reason scroll shield span");
     var PAST = set("ate became been began begun bent bitten bled blew blown bore born borne " +
       "bought bound bred broke broken brought built burnt burst came cast caught chose chosen " +
       "clung come cost crept cut dealt done drank drawn drew driven drove dug eaten fallen fed " +
@@ -443,9 +450,9 @@
       "spoken spread sprang sprung spun stole stolen stood struck stuck stung swam swept " +
       "swollen swore sworn swum swung taken taught thought threw thrown thrust told took tore " +
       "torn undergone understood underwent undone upheld went wept withdrawn withdrew withheld " +
-      "withstood woke woken won wore worn wound wove woven written wrote");
+      "withstood woke woken won wore worn wound wove woven written wrote drunk heard ran sown sped");
     var NOTED = set("hundred speelgoed hoogmoed nothing something everything anything spring string evening morning " +
-      "ceiling offspring sibling seedling scheiding beloved bookkeeping reasoning rounding misreading longing marketing tunnelling banding");
+      "ceiling offspring sibling seedling scheiding beloved bookkeeping housekeeping reasoning rounding misreading longing marketing tunnelling banding");
     // Where a word stands decides between its roles. After these it is a thing …
     var DET = set("a an the its his her their our your my whose no every one's");
     var ONE = set("each another this one any some first second third last next same");
@@ -503,6 +510,7 @@
       if (lw.length > 4 && lw.slice(-2) === "ly" && !NOTLY[lw]) return { k: "a" };
       if (ADV[lw]) return { k: "a" };
       v = verb(lw);
+      if (v && v.form === "g" && NOTED[lw]) return { k: "n" };
       if (v && v.form === "b" && ADJ[lw]) return { k: "a", v: v, both: true };
       if (v) return { k: "v", v: v };
       v = /ings$/.test(lw) && verb(lw.slice(0, -1));
@@ -522,16 +530,22 @@
     function prev(ws, i) { return i > 0 && !ws[i].gap ? ws[i - 1] : null; }
     function owns(x) { return DET[x.lw] || x.own; }
     function thing(x) { return x && (x.k === "t" || x.k === "n" && !PRON[x.lw] || x.v && x.v.form === "b" && !BE[x.lw]); }
-    function object(x) { return x && (DET[x.lw] || PRON[x.lw] || ONE[x.lw] || MANY[x.lw] || WH[x.lw] || /thing$/.test(x.lw)); }
+    function object(x) { return x && (DET[x.lw] || PRON[x.lw] || ONE[x.lw] || MANY[x.lw] || WH[x.lw] || /(?:thing|[yeo]body)$/.test(x.lw)); }
     function plural(x) {
       return MANY[x.lw] || /^(they|people|leden)$/.test(x.lw) || !x.own && (x.k === "t" || x.k === "n" || x.k === "g") &&
-        (/[^s]s$/.test(x.lw) && !/ics$/.test(x.lw) || x.k === "t" && /en$/.test(x.lw));
+        (/[^s]s$/.test(x.lw) && !/(?:ic|i)s$/.test(x.lw) || x.k === "t" && /en$/.test(x.lw) && !/^(eigen|leven|zweven)$/.test(x.lw));
     }
     function role(ws, i) {
       var x = ws[i], p = prev(ws, i), n = next(ws, i), f, d, j, c, det, opens;
       if (/^(well|back)$/.test(x.lw) && p && (owns(p) || /est$/.test(p.lw) || p.lw === "that" && !n)) return "n";
-      if (x.lw === "round" && p && /^ways?$/.test(p.lw)) return n && (n.k === "t" || DET[n.lw]) ? "p" : "a";
-      if (x.lw === "present" && p && p.lw === "as" && !n) return "a";
+      if (x.lw === "round" && !(p && p.lw === "by" || n && n.lw === "by" && (c = next(ws, i + 1)) && c.lw === "round") && !(p && (owns(p) || ONE[p.lw] || MANY[p.lw] && p.lw !== "all" || p.k === "a" && !ADV[p.lw])))
+        return n && (/[nt]/.test(n.k) || DET[n.lw] || MANY[n.lw]) ? "p" : "a";
+      if (/^(present|sound|fluid|hollow)$/.test(x.lw) && p && (BE[p.lw] || x.lw === "present" &&
+        (/^(already|always|something)$/.test(p.lw) || p.lw === "as" && !n))) return "a";
+      if (x.lw === "light" && p && owns(p) && !(n && (/[nt]/.test(n.k) || n.v && n.v.form === "b"))) return "n";
+      // past reach, has left reach
+      if (x.lw === "reach" && p && /^(past|left|leaves|or)$/.test(p.lw)) return "n";
+      if (/^(four|fif|six|seven|eigh|nin|ten)th$/.test(x.lw)) return n && (thing(n) && !n.v || p && p.lw === "the" && n.v && /[bg]/.test(n.v.form)) ? "a" : "n";
       if (x.both) return p && (p.lw === "to" || AUX[p.lw] || p.lw !== "it" && WHO[p.lw] && object(n) || plural(p) && object(n)) ? "v" : "a";
       if (x.k === "n" && !x.own) {
         if (/-/.test(x.lw) && /^[^A-Z]+$/.test(x.w) && thing(n) && !object(n)) return "a";
@@ -557,6 +571,11 @@
       if (f === "s" && p && MANY[p.lw] && n && (PREP[n.lw] || n.lw === "beside") && n.lw !== "of" && (c = prev(ws, j = i - 1)) &&
         (c.lw !== "other" || (c = prev(ws, --j))) && c.lw === "the" && (c = prev(ws, j - 1)) && c.lw === "of") return "v";
       if (f === "b") {
+        if (x.lw === "need" && n && n.lw === "not") return "v";
+        // more of the Leden of its Waarneming answer that one
+        if (EITHER[x.lw] && p && /[nt]/.test(p.k) && n && n.lw === "that" && (c = next(ws, i + 1)) && c.lw === "one" && (c = prev(ws, i - 1)) && DET[c.lw] && (c = prev(ws, i - 2)) && c.lw === "of") return "v";
+        // two that reach for the same light compound and share it
+        if (EITHER[x.lw] && p && !owns(p) && n && n.lw === "and" && (c = next(ws, i + 1)) && c.v && c.v.form === "b" && (c = next(ws, i + 2)) && /^(it|them)$/.test(c.lw)) return "v";
         // lets one go; those that live on carry it
         if (p && ONE[p.lw] && (c = prev(ws, i - 1)) && /^lets?$/.test(c.lw)) return "v";
         if (!EITHER[x.lw] && p && PREP[p.lw] && n && (n.k === "a" && !DET[n.lw] && !ONE[n.lw] && !ADV[n.lw] || /^(it|them|him|us|me)$/.test(n.lw))) return "v";
@@ -570,10 +589,21 @@
         if (p && p.lw === "all" && !n && !prev(ws, i - 1)) return "n";
         if (det || d && PREP[d.lw] || p && ONE[p.lw] && !(PAST[x.lw] && n && (PRON[n.lw] || PREP[n.lw] && n.lw !== "of"))) return "n";
         if (EITHER[x.lw] && p && p.k === "v" && !LETS[p.lw] && !(PAST[x.lw] && (BE[p.lw] || AUX[p.lw]))) return "n";
-        if (p && p.lw === "that" && (n && n.v && /[sx]/.test(n.v.form) || (c = prev(ws, i - 1)) && (PREP[c.lw] && !object(n) || c.k === "v" && n && n.lw === "to"))) return "n";
-        if (x.lw === "need" && n && n.lw === "not") return "v";
+        if (p && p.lw === "that" && (n && n.v && /[sx]/.test(n.v.form) || (c = prev(ws, i - 1)) &&
+          ((PREP[c.lw] || /^(along|after|before|past|around|about)$/.test(c.lw)) && !object(n) || c.k === "v" && n && /^(to|between)$/.test(n.lw)))) return "n";
       } else if (f === "s") {
         c = p && prev(ws, i - 1);
+        // at which likes come; fungal lines; between animal lines
+        if (EITHER[x.v.stem] && p && (p.lw === "which" && c && PREP[c.lw] && n && n.v || p.k === "a" && !ADV[p.lw] && !ONE[p.lw] && !MANY[p.lw] &&
+          !/(?:ly|^other|^each|^every|^much)$/.test(p.lw) && !(d && owns(d)) && !(n && object(n) && n.lw !== "each" && !(c && PREP[c.lw])) &&
+          !(c && c.v && (c.v.form === "d" || c.v.stem === "stay")) && !(p.lw === "whole" && n && n.lw === "at") ||
+          p.lw === "half" || p.k === "n" && c && /^(between|among)$/.test(c.lw) && !n)) return "n";
+        // has looks of its own
+        if (EITHER[x.v.stem] && p && /^(has|have|had)$/.test(p.lw) && n && n.lw === "of") return "n";
+        // takes turns; both across joins it; the one with many stands on the rest; four structural states
+        if (EITHER[x.v.stem] && p && /^t(?:akes?|ook|aking)$/.test(p.lw) && !(c && owns(c)) && (!n || n.k === "p")) return "n";
+        if (c && object(n) && p.lw === "across" || c && p.lw === "many" && c.lw === "with" && n && n.lw === "on") return "v";
+        if (d && d !== p && MANY[d.lw] && !/^(all|both)$/.test(d.lw)) return "n";
         if (c && (p.lw === "other" && (c.lw === "each" || c.lw === "no" && object(n)) || c.lw === "of" && /^[a-z]'s$/.test(p.lw) && n && PREP[n.lw])) return "v";
         if (p && p.lw === "by" && n) {
           if (c && PRON[c.lw] && !DET[c.lw]) return "v";
@@ -588,6 +618,8 @@
         if (det && !(p !== d && d.lw === "the" && /^(first|second|third|last|next|other|same)$/.test(p.lw))) return "n";
         if (p && (MANY[p.lw] || OF[p.lw] || p.lw === "other" && !(d && d.lw === "the"))) return "n";
       } else if (f === "g") {
+        // leaves the other standing there
+        if (p && p.lw === "other" && (c = prev(ws, i - 1)) && c.lw === "the" && (c = prev(ws, i - 2)) && c.v && /^(leave|find|keep)$/.test(c.v.stem)) return "v";
         if (p && MANY[p.lw] && (c = prev(ws, i - 1)) && DET[c.lw] && (c = prev(ws, i - 2)) && c.lw === "of") return "v";
         if (det || p && (ONE[p.lw] || MANY[p.lw] || p.lw === "that")) {
           if (!det && object(n)) return "v";
@@ -599,6 +631,8 @@
       } else {
         if ((det || p && (ONE[p.lw] || MANY[p.lw] || PREP[p.lw])) && thing(n) && !object(n)) return "q";
         if (det && x.lw === "thought") return "n";
+        // observer and observed are one
+        if (n && BE[n.lw] && (!p || p.lw === "and" && (c = prev(ws, i - 1)) && c.k === "n")) return "g";
         if (p && !n && /^an?$/.test(p.lw)) return "q";
         return "v";
       }
@@ -609,16 +643,17 @@
         f === "b" && x.w === x.lw && n && n.lw === "from" && (c = next(ws, i + 1)) && /^(it|them)$/.test(c.lw) ? "v" : "n";
       if (WHO[p.lw] || AUX[p.lw] || LETS[p.lw]) return "v";
       // levels come: the first of two deeds in a row is a thing
-      if (f === "s" && n && n.v && n.v.form === "b" && !EITHER[n.lw] && !PAST[n.lw] && (!n.both || (c = next(ws, i + 1)) && c.lw === "to")) return "n";
+      if (f === "s" && n && n.v && n.v.form === "b" && !EITHER[n.lw] && (!PAST[n.lw] || n.lw === "come") && (!n.both || (c = next(ws, i + 1)) && c.lw === "to")) return "n";
       if (ADV[p.lw] || /ly$/.test(p.lw)) return "v";
       if (f === "b") return plural(p) || opens && object(n) && !WH[n.lw] ? "v" : "n";
-      if (PREP[p.lw]) return !n || n.k === "p" ? "n" : "v";
+      if (PREP[p.lw]) return !n || n.k === "p" || n.v && n.v.form === "x" ? "n" : "v";
       if (n && n.v && /[sx]/.test(n.v.form)) {
         c = prev(ws, i - 1); d = c && prev(ws, i - 2);
         return f === "s" && d && (/^(a|an)$/.test(c.lw) && d.lw === "what" || c.lw === "that" && thing(d)) ? "v" : "n";
       }
       if (p.k === "v") {
-        for (j = i - 1, c = p; c; j--) { d = prev(ws, j); if (WH[c.lw] && !(c.lw === "that" && d && PREP[d.lw])) return "v"; c = d; }
+        if (p.lw === "are" || n && n.lw === "of" && (c = next(ws, i + 1)) && DET[c.lw]) return "n";
+        for (j = i - 1, c = p; c; j--) { d = prev(ws, j); if ((WH[c.lw] || c.lw === "whose") && !(c.lw === "that" && d && PREP[d.lw])) return "v"; c = d; }
         return "n";
       }
       return plural(p) && p.lw !== "leden" && !ONE[p.lw] ? "n" : "v";
@@ -672,8 +707,8 @@
         between = text.slice(last, m.index);
         x.gap = !ws.length || !/^['’]?\s+$/.test(between);
         if (!x.gap && /^['’]/.test(between)) ws[ws.length - 1].own = true;
-        // a number stands before it: 12 looks
-        if (x.gap && /(^|\s)\d+\s+$/.test(between)) { ws.push({ w: "two", lw: "two", at: -1, k: "n", gap: true }); x.gap = false; }
+        // a number stands before it: 12 looks, takes Λ looks
+        if (x.gap && (/(^|\s)\d+\s+$/.test(between) || /^\s+[\u0391-\u03A9]\S*\s+$/.test(between) && ws.length && ws[ws.length - 1].lw === "takes")) { ws.push({ w: "two", lw: "two", at: -1, k: "n", gap: true }); x.gap = false; }
         ws.push(x);
         last = m.index + m[0].length;
       }
@@ -719,13 +754,16 @@
     }
     var SKIP = { SCRIPT: 1, STYLE: 1, CODE: 1 };
 
-    /* The Page (see presentation-of-language.md):
+    /* The Page:
        II.1 the Spark — the first character is light, the first witness
-       II.2 binding depth — line-height by sentence count (unary 2.0,
-            binary 1.6, trinary 1.3)
-       II.3 the Threshold Gap — a uniform 2.5 blank between paragraphs */
+       II.2 binding depth — the more sentences a paragraph binds, the closer
+            its lines stand (.unary, .binary, .trinary in styles.css)
+       II.3 the Threshold Gap — one uniform blank between paragraphs */
     function sentenceCount(el) {
-      var m = (el.textContent || "").match(/[.!?…]+(?=[\s'")\]»”’]|$)/g);
+      // a short line under a paragraph stands by itself and is not counted
+      var line = $(".aside", el), t = el.textContent || "";
+      if (line) t = t.slice(0, -line.textContent.length);
+      var m = t.match(/[.!?…]+(?=[\s'")\]»”’]|$)/g);
       return m && m.length ? m.length : 1;
     }
     function spark(el) {
@@ -752,8 +790,7 @@
     }
     function applyPage(el) {
       var c = sentenceCount(el);
-      el.style.lineHeight = c === 1 ? "2.0" : c === 2 ? "1.6" : "1.3";
-      el.classList.add("page-p");
+      el.classList.add("page-p", c === 1 ? "unary" : c === 2 ? "binary" : "trinary");
       spark(el);
     }
 
@@ -782,9 +819,12 @@
 
     var main = $("main");
     if (!main) return;
+    // The Checks, the short lines, the lines quoted, the heads of tables and
+    // the captions keep their words as they are written.
     function eligible() {
-      return $$("p,li,blockquote,td,th,figcaption,dd", main).filter(function (el) {
-        return !el.closest(".copy-panel,.menu,.topbar,.seal,.orb-choices,.scrolls,.vision-name,.overture,#m-sources");
+      return $$("p,li,blockquote,td,dd", main).filter(function (el) {
+        return !el.closest(".copy-panel,.menu,.topbar,.seal,.orb-choices,.scrolls,.vision-name,.overture,#m-sources," +
+          ".check,.quoted,.verse") && !el.classList.contains("aside");
       });
     }
     var blocks = eligible();

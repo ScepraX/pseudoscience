@@ -7,7 +7,7 @@
   --gold-faint: rgba(212, 175, 55, .13);
   --white: #ffffff;
   --white-dim: rgba(255, 255, 255, .84);
-  --white-faint: rgba(255, 255, 255, .55);
+  --white-faint: rgba(255, 255, 255, .7);
   --glass: rgba(0, 0, 0, .62);
   --line: rgba(255, 255, 255, .10);
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
@@ -71,7 +71,7 @@ a:hover { color: var(--gold-bright); }
 .brand {
   color: var(--gold);
   letter-spacing: .08em;
-  font-size: 13px;
+  font-size: 14px;
   white-space: nowrap;
 }
 
@@ -85,7 +85,7 @@ a:hover { color: var(--gold-bright); }
 
 button, .picker button, input[type="date"] {
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--white-dim);
   background: var(--glass);
   border: 1px solid var(--line);
@@ -99,8 +99,8 @@ button:hover { border-color: var(--gold-mid); color: var(--white); }
   border-color: var(--gold-soft);
   color: var(--gold-bright);
 }
-.picker.moons button { font-size: 12px; padding: 2px 9px; }
-.body-count { color: var(--white-faint); font-size: 11px; white-space: nowrap; }
+.picker.moons button { font-size: 13px; padding: 2px 9px; }
+.body-count { color: var(--white-faint); font-size: 12.5px; white-space: nowrap; }
 .picker button.absent { color: var(--white-faint); border-style: dashed; }
 .picker button.absent:hover { color: var(--gold-bright); border-color: var(--gold-mid); }
 .body-actions { display: flex; gap: 6px; margin: 2px 0 6px; }
@@ -108,7 +108,7 @@ button.icon {
   width: 30px;
   height: 28px;
   padding: 0;
-  font-size: 13px;
+  font-size: 14px;
 }
 input[type="date"] { border-radius: 8px; padding: 3px 8px; }
 
@@ -120,11 +120,11 @@ input[type="date"] { border-radius: 8px; padding: 3px 8px; }
 .speed {
   min-width: 82px;
   text-align: center;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--white-dim);
 }
 .toggles label {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--white-faint);
   cursor: pointer;
   user-select: none;
@@ -132,7 +132,7 @@ input[type="date"] { border-radius: 8px; padding: 3px 8px; }
 .toggles input { accent-color: var(--gold); vertical-align: -1px; }
 .scale {
   margin-left: auto;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--white-faint);
   border-bottom: 1px solid var(--white-faint);
   padding: 0 2px 1px;
@@ -158,7 +158,7 @@ input[type="date"] { border-radius: 8px; padding: 3px 8px; }
   position: absolute;
   top: 8px;
   right: 10px;
-  font-size: 11px;
+  font-size: 12.5px;
   padding: 1px 8px;
 }
 .panel.collapsed { width: auto; padding: 6px 10px; }
@@ -175,19 +175,19 @@ input[type="date"] { border-radius: 8px; padding: 3px 8px; }
 .panel h3 {
   margin: 12px 0 2px;
   font-weight: 400;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--gold);
 }
-.kind { margin: 0 0 6px; font-size: 13px; color: var(--white-faint); }
-#focus-body, #remove-body { padding: 2px 9px; font-size: 12px; }
+.kind { margin: 0 0 6px; font-size: 14px; color: var(--white-faint); }
+#focus-body, #remove-body { padding: 2px 9px; font-size: 13px; }
 .facts {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 1px 12px;
   margin: 4px 0;
-  font-size: 13px;
+  font-size: 14px;
 }
 .facts dt { color: var(--white-faint); }
 .facts dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
@@ -200,17 +200,17 @@ input[type="date"] { border-radius: 8px; padding: 3px 8px; }
   gap: 4px;
   margin: 4px 0;
 }
-.push-row button { font-size: 12px; padding: 2px 9px; }
+.push-row button { font-size: 13px; padding: 2px 9px; }
 .push-row button[aria-pressed="true"] { border-color: var(--gold-soft); color: var(--gold-bright); }
-.push-label { font-size: 12px; color: var(--white-faint); }
+.push-label { font-size: 13px; color: var(--white-faint); }
 .date {
   min-width: 128px;
   text-align: center;
-  font-size: 13px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 .speed.lagging { color: var(--gold); }
-.reached { font-size: 12px; font-style: italic; color: var(--gold); white-space: nowrap; }
+.reached { font-size: 13px; font-style: italic; color: var(--gold); white-space: nowrap; }
 .reached[hidden] { display: none; }
 button:disabled { opacity: .35; cursor: default; border-color: var(--line); color: var(--white-faint); }
 
@@ -223,14 +223,14 @@ button:disabled { opacity: .35; cursor: default; border-color: var(--line); colo
   border-radius: 999px;
   padding: 3px 30px 3px 11px;
   font: inherit;
-  font-size: 12px;
+  font-size: 13px;
   backdrop-filter: blur(6px);
 }
 .moon-select option, .moon-select optgroup { color: var(--white); background: #111; }
 
 .note {
   margin: 12px 0 0;
-  font-size: 11.5px;
+  font-size: 13px;
   line-height: 1.45;
   color: var(--white-faint);
 }
@@ -246,7 +246,7 @@ button:disabled { opacity: .35; cursor: default; border-color: var(--line); colo
   border: 1px solid var(--gold-mid);
   border-radius: 12px;
   padding: 8px 14px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--white-dim);
   backdrop-filter: blur(8px);
 }
@@ -267,7 +267,7 @@ button:disabled { opacity: .35; cursor: default; border-color: var(--line); colo
   .toast { bottom: 140px; }
 }
 
-.bar.top .anim-switch { font-size: 13px; margin-right: 6px; }
+.bar.top .anim-switch { font-size: 14px; margin-right: 6px; }
 
 /* ?embed=1: the sky alone */
 body.embed .bar,

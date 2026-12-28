@@ -3,6 +3,22 @@
    Three colours only. No fourth hue anywhere.
    ===================================================================== */
 
+/* Georgia draws its zero as an o, and Windows' Georgia holds no other. So the
+   figures in headings come from the text's own face: 10 reads as ten. */
+@font-face {
+  font-family: Figures;
+  font-weight: 100 500;
+  src: local("Palatino Linotype"), local("PalatinoLinotype-Roman"), local("Palatino-Roman"), local("Palatino");
+  unicode-range: U+30-39;
+}
+
+@font-face {
+  font-family: Figures;
+  font-weight: 600 900;
+  src: local("Palatino Linotype Bold"), local("PalatinoLinotype-Bold"), local("Palatino-Bold"), local("Palatino Bold");
+  unicode-range: U+30-39;
+}
+
 :root {
   --black: #000000;
   --gold: #d4af37;
@@ -11,10 +27,22 @@
   --gold-mid: rgba(212, 175, 55, .30);
   --gold-faint: rgba(212, 175, 55, .13);
   --white: #ffffff;
-  --white-dim: rgba(255, 255, 255, .84);
-  --white-faint: rgba(255, 255, 255, .55);
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
-  --display: "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --white-dim: rgba(255, 255, 255, .86);
+  --white-soft: rgba(255, 255, 255, .7);
+  --white-faint: rgba(255, 255, 255, .58);
+  --gold-line: rgba(212, 175, 55, .2);
+  /* a letter with a hat comes from the first font below that sets the hat on it;
+     Georgia sets it beside, so it stands last */
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Cambria, "Times New Roman", Georgia, serif;
+  --display: Figures, "Iowan Old Style", Georgia, "Times New Roman", serif;
+  /* the Oracle's own mark stays round */
+  --mark: "Iowan Old Style", Georgia, "Times New Roman", serif;
+  /* the text: its size, the length of its lines, the blank between two
+     paragraphs, and how far what stands beside it is set in */
+  --text: clamp(1.06rem, .98rem + .36vw, 1.22rem);
+  --measure: calc(var(--text) * 35);
+  --gap: calc(var(--text) * 1.5);
+  --inset: calc(var(--text) * 1.6);
 }
 
 *,
@@ -33,7 +61,7 @@ body {
   background: var(--black);
   color: var(--white-dim);
   font-family: var(--serif);
-  font-size: 18px;
+  font-size: 1.125rem;
   line-height: 1.72;
   letter-spacing: .1px;
   /* clipped here, nothing makes the page wider than a phone, and the menu
@@ -234,7 +262,7 @@ body.cursor-active .halo {
   align-items: center;
   justify-content: space-between;
   padding: 18px clamp(16px, 4vw, 42px);
-  background: linear-gradient(var(--black), rgba(0, 0, 0, .0));
+  background: linear-gradient(var(--black) 55%, rgba(0, 0, 0, 0));
 }
 
 .brand {
@@ -260,6 +288,7 @@ body.cursor-active .halo {
   border: 1px solid var(--gold);
   border-radius: 50%;
   color: var(--gold);
+  font-family: var(--mark);
   font-size: .8em;
   line-height: 1;
 }
@@ -356,6 +385,12 @@ body.menu-open .scrim {
   box-shadow: -30px 0 60px rgba(0, 0, 0, .7);
 }
 
+/* a closed menu is out of reach of the keyboard as well */
+body:not(.menu-open) .menu {
+  visibility: hidden;
+  transition: transform .5s cubic-bezier(.6, 0, .2, 1), visibility 0s .5s;
+}
+
 body.menu-open .menu {
   transform: translateX(0);
 }
@@ -367,11 +402,11 @@ body.menu-open .menu {
 .menu-eyebrow {
   font-family: var(--display);
   text-transform: uppercase;
-  letter-spacing: .28em;
-  font-size: .66rem;
+  letter-spacing: .18em;
+  font-size: .8rem;
+  line-height: 1.6;
   color: var(--gold);
-  margin: 30px 0 12px;
-  opacity: .85;
+  margin: 34px 0 10px;
 }
 
 .menu-pages {
@@ -444,21 +479,20 @@ body.menu-open .menu {
   display: flex;
   gap: .7em;
   align-items: baseline;
-  padding: 6px 0 6px 6px;
+  padding: 6px 0;
   color: var(--white-dim);
-  font-size: .95rem;
+  font-size: 1.02rem;
+  line-height: 1.4;
 }
 
-.menu-cat:hover {
-  color: var(--gold);
+.menu .menu-cat {
+  color: var(--white-dim);
+  border-bottom: 0;
 }
 
-.equation {
-  color: var(--gold);
-  white-space: pre;
-  overflow-x: auto;
-  margin: 1.2em 0;
-  padding: .2em 0 .4em;
+.menu .menu-cat:hover,
+.menu .menu-cat.on {
+  color: var(--gold-bright);
 }
 
 /* a link to a chapter or a drawing leaves its head clear of the top bar */
@@ -474,11 +508,10 @@ body.menu-open .menu {
 
 .mnum {
   color: var(--gold);
-  font-variant-numeric: none;
-  min-width: 2.6em;
-  font-size: .74rem;
-  letter-spacing: .1em;
-  opacity: .8;
+  flex: none;
+  min-width: 2.7em;
+  font-size: .8rem;
+  letter-spacing: .06em;
 }
 
 /* =====================================================================
@@ -578,8 +611,14 @@ p {
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  padding: 6px 79px;
+  padding: 6px clamp(14px, 7vw, 79px);
   margin: 8px 0 30px;
+}
+
+.foreword p,
+.scrolls-lede,
+.oracle-tagline {
+  text-wrap: balance;
 }
 
 .foreword .hook,
@@ -656,15 +695,403 @@ blockquote {
   margin: 0;
 }
 
-/* long addresses in the Sources break instead of running off a phone */
-#m-sources {
-  overflow-wrap: anywhere;
-}
 
 #m-sources summary {
   cursor: pointer;
   color: var(--gold);
   margin: 0 0 1em;
+}
+
+/* =====================================================================
+   THE TEXT — one size, one measure, one gap
+   Shared by the text on the homepage and the pages of the documents.
+   A line holds about seventy characters; what needs more room takes it.
+   ===================================================================== */
+.prose {
+  font-size: var(--text);
+  line-height: 1.62;
+  text-align: left;
+}
+
+.prose > * {
+  max-width: var(--measure);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.prose p {
+  margin-top: 0;
+  margin-bottom: var(--gap);
+}
+
+/* what leads into a list or an equation stands close to it */
+.prose > p:has(+ :is(ul, ol, .equation)) {
+  margin-bottom: calc(var(--gap) * .45);
+}
+
+.prose > :is(ul, ol) {
+  margin-bottom: var(--gap);
+}
+
+.prose li {
+  margin: .5em 0;
+}
+
+.prose li > p {
+  margin-bottom: .5em;
+}
+
+.prose > h2 {
+  font-size: clamp(1.8rem, 1.4rem + 1.7vw, 2.4rem);
+  margin-top: 1.9em;
+  margin-bottom: .7em;
+}
+
+.prose > h3 {
+  font-size: clamp(1.34rem, 1.18rem + .7vw, 1.62rem);
+  margin-top: 2.2em;
+  margin-bottom: .7em;
+}
+
+.prose > h4 {
+  font-size: clamp(1.14rem, 1.06rem + .35vw, 1.28rem);
+  margin-top: 2em;
+  margin-bottom: .6em;
+}
+
+.prose > :is(h2, h3, h4) {
+  scroll-margin-top: 80px;
+}
+
+.prose > hr.rule {
+  margin: calc(var(--gap) * 1.5) auto;
+  width: min(42%, 20rem);
+}
+
+.prose > hr.rule + h3 {
+  margin-top: 1.4em;
+}
+
+.prose > :is(h3, h4) .num {
+  min-width: 0;
+  margin-right: .5em;
+  padding: 0;
+  border: 0;
+  font-size: .74em;
+  letter-spacing: .06em;
+  vertical-align: baseline;
+}
+
+/* a term, or the words a paragraph opens with, is gold: a verb is bold too,
+   and white. The Overture marks its own verbs. */
+.prose strong:not(.tu-v),
+.prose strong:not(.tu-v) .spark {
+  color: var(--gold-bright);
+}
+
+.prose .line strong:not(.tu-v) {
+  color: var(--white);
+}
+
+.prose :is(p, h2, h3, h4) {
+  text-wrap: pretty;
+}
+
+.prose :is(.aside, .quoted) {
+  text-wrap: balance;
+}
+
+/* there for who copies the text or hears it read */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---- a Check: the evidence, quieter than what it checks, set in below it ---- */
+.prose .check {
+  padding-left: var(--inset);
+  font-size: calc(var(--text) * .87);
+  line-height: 1.6;
+  color: var(--white-soft);
+  /* in the text a Check is in italics and a title in it is not; on the page
+     the Check is upright and the title in italics */
+  font-style: italic;
+}
+
+.check em {
+  font-style: normal;
+}
+
+.check em em {
+  font-style: italic;
+}
+
+.check-word {
+  position: relative;
+  margin-right: .12em;
+  color: var(--gold);
+  font-family: var(--display);
+  font-size: max(.76em, .8rem);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+/* it belongs to what stands above it, so it stands closer to that, and so
+   does a short line under a list or an equation */
+.prose > :is(p, ul, ol, .equation, .table-wrap) + .check,
+.prose > :is(ul, ol, .equation, .table-wrap) + .aside {
+  margin-top: calc(var(--gap) * -.4);
+}
+
+/* ---- a short line: the same thing in daily life, set in and left alone ---- */
+.aside {
+  padding-left: var(--inset);
+  color: var(--gold-bright);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+em.aside {
+  display: block;
+  margin-top: .6em;
+}
+
+/* ---- a line quoted, and verse ---- */
+.quoted,
+.verse {
+  padding-left: var(--inset);
+  line-height: 1.55;
+}
+
+.verse {
+  white-space: pre-line;
+}
+
+.source {
+  display: block;
+  margin-top: .25em;
+  color: var(--white-soft);
+  font-size: .84em;
+}
+
+.source em {
+  font-style: italic;
+}
+
+/* a line of the Overture: what wraps hangs under it */
+.line {
+  display: block;
+  padding-left: 1.4em;
+  text-indent: -1.4em;
+}
+
+/* the state of a document, under its title */
+.prose .status {
+  color: var(--white-soft);
+  line-height: 1.6;
+}
+
+/* ---- equations: whole pieces move to the next line, none leaves the page ---- */
+.equation {
+  color: var(--gold);
+  line-height: 1.6;
+  margin-top: 0;
+  margin-bottom: var(--gap);
+}
+
+.prose > .equation {
+  max-width: none;
+  margin-left: max(0px, calc((100% - var(--measure)) / 2));
+  margin-right: 0;
+}
+
+.eq-line {
+  padding-left: calc(var(--depth, 0) * 1.5em);
+}
+
+.eq-gap {
+  height: 1.1em;
+}
+
+.eq {
+  display: inline-block;
+  max-width: 100%;
+  margin-right: 2em;
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+  vertical-align: top;
+}
+
+.eq:last-child {
+  margin-right: 0;
+}
+
+.eq-note {
+  color: var(--white-soft);
+  font-size: .94em;
+}
+
+/* a condition, and beside it what holds then */
+.eq-case {
+  display: grid;
+  grid-template-columns: minmax(0, 15em) minmax(0, 1fr);
+  column-gap: 1.6em;
+}
+
+.eq-case > .eq {
+  display: block;
+  margin-right: 0;
+}
+
+.eq-case > .eq:not(:first-child) {
+  grid-column: 2;
+}
+
+/* the steps of an algorithm: a line each, the chapter it rests on beside it */
+.steps {
+  color: var(--white-dim);
+  font-size: calc(var(--text) * .92);
+}
+
+.steps .eq-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 11.5em;
+  column-gap: 1.6em;
+  padding-top: .16em;
+  padding-bottom: .16em;
+}
+
+.steps .eq {
+  display: block;
+  margin-right: 0;
+}
+
+.eq-head > .eq {
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+.steps .eq-field {
+  grid-template-columns: 8.5em minmax(0, 1fr) auto;
+}
+
+.eq-field > .eq {
+  color: var(--gold);
+}
+
+.steps .eq-note {
+  color: var(--white-dim);
+  font-size: 1em;
+  padding-left: 0;
+  text-indent: 0;
+}
+
+.prose .eq-ref {
+  align-self: start;
+  justify-self: start;
+  border-bottom: 0;
+  color: var(--white-faint);
+  font-size: .82em;
+  font-style: italic;
+  line-height: 1.4;
+  padding-top: .3em;
+}
+
+.prose .eq-ref:hover {
+  color: var(--gold-bright);
+}
+
+.eq-field > .eq-ref {
+  grid-column: 2;
+}
+
+/* ---- tables: rows apart, no cage around them ---- */
+.prose > .table-wrap {
+  margin-top: 0;
+  margin-bottom: calc(var(--gap) * 1.2);
+}
+
+.prose > .table-wrap:has(> .wide) {
+  max-width: none;
+}
+
+.prose table {
+  font-size: calc(var(--text) * .87);
+  line-height: 1.55;
+  border: 0;
+  border-top: 1px solid var(--gold-mid);
+}
+
+.prose th,
+.prose td {
+  border: 0;
+  border-bottom: 1px solid var(--gold-line);
+  padding: .8em 1.3em .8em 0;
+}
+
+.prose :is(th, td):last-child {
+  padding-right: 0;
+}
+
+.prose th {
+  background: none;
+  font-size: max(.78em, .8rem);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  vertical-align: bottom;
+  border-bottom-color: var(--gold-mid);
+}
+
+/* the Lexicon: the word is what one looks for */
+.lexicon td:nth-child(1) {
+  color: var(--white-faint);
+}
+
+.lexicon td:nth-child(2) {
+  color: var(--gold-bright);
+  font-family: var(--display);
+  font-size: 1.12em;
+  line-height: 1.38;
+}
+
+.lexicon td:nth-child(4) {
+  color: var(--white-soft);
+  font-style: italic;
+}
+
+@media (max-width: 760px) {
+  .eq-case {
+    display: block;
+  }
+
+  .eq-case > .eq:not(:first-child) {
+    margin-left: 1.5em;
+  }
+
+  .steps .eq-line,
+  .steps .eq-field {
+    display: block;
+    padding-top: .3em;
+    padding-bottom: .3em;
+  }
+
+  .eq-line {
+    padding-left: calc(var(--depth, 0) * .9em);
+  }
+
+  .prose .eq-ref {
+    display: block;
+    padding-top: 0;
+    padding-left: 1.8em;
+    line-height: 1.5;
+  }
+
+  .eq-field > .eq-note {
+    padding-left: 3em;
+  }
 }
 
 /* ---- a Schrift: one of the four books of the text ---- */
@@ -673,16 +1100,15 @@ blockquote {
   padding-top: 2.4em;
 }
 
+/* its first paragraph belongs to the title, the rest is read as text */
+.m-section.schrift > p ~ p {
+  text-align: left;
+}
+
 .m-section.schrift h2 .num {
   display: block;
   width: max-content;
   margin: 0 auto .6em;
-}
-
-.m-section.schrift p {
-  max-width: 44em;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 .menu-eyebrow a {
@@ -690,8 +1116,24 @@ blockquote {
   border-bottom: 0;
 }
 
-/* on a phone, tables of long prose read as cards */
+/* on a phone, tables of long prose read as cards; a table of numbers keeps
+   its columns, closer together, and so stands on the screen whole */
 @media (max-width: 640px) {
+  .table-wrap > table:not(.wide) :is(th, td) {
+    padding-left: 0;
+    padding-right: .5em;
+    font-size: .88rem;
+  }
+
+  .table-wrap > table:not(.wide) th {
+    font-size: .8rem;
+    letter-spacing: 0;
+  }
+
+  .table-wrap > table:not(.wide) :is(th, td):last-child {
+    padding-right: 0;
+  }
+
   .table-wrap > table.wide,
   .table-wrap > table.wide tbody,
   .table-wrap > table.wide tr,
@@ -704,23 +1146,99 @@ blockquote {
   }
 
   .table-wrap > table.wide tr {
-    border-bottom: 1px solid var(--gold-mid);
-    padding: .5em 0;
+    border-bottom: 1px solid var(--gold-line);
+    padding: 1em 0 1.1em;
   }
 
   .table-wrap > table.wide td {
     border: 0;
-    padding: .2em 12px;
+    padding: .2em 0;
   }
 
   .table-wrap > table.wide td[data-label]::before {
     content: attr(data-label);
-    display: block;
+    margin-right: .6em;
     color: var(--gold);
     font-family: var(--display);
-    font-size: .72rem;
-    letter-spacing: .06em;
+    font-size: .8rem;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: .08em;
     text-transform: uppercase;
+  }
+
+  /* what a row is about heads it, and needs no label */
+  .table-wrap > table.wide td:first-child {
+    color: var(--gold-bright);
+    font-family: var(--display);
+    font-size: 1.2em;
+  }
+
+  .table-wrap > table.wide td:first-child::before {
+    content: none;
+  }
+
+  /* a word of the Lexicon: the word (its symbol), what it means, its branch,
+     and under them its nature */
+  .table-wrap > table.lexicon tr {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    column-gap: .6em;
+    align-items: baseline;
+  }
+
+  .table-wrap > table.lexicon td {
+    padding: 0;
+  }
+
+  .table-wrap > table.lexicon td[data-label]::before {
+    content: none;
+  }
+
+  .table-wrap > table.lexicon td:first-child {
+    color: var(--white-faint);
+    font-family: inherit;
+    font-size: 1em;
+  }
+
+  .lexicon td:nth-child(2) {
+    order: 1;
+    font-size: 1.3em;
+  }
+
+  .lexicon td:nth-child(3) {
+    order: 2;
+  }
+
+  .lexicon td:nth-child(4) {
+    order: 3;
+  }
+
+  .lexicon td:nth-child(1) {
+    order: 4;
+  }
+
+  .lexicon td:nth-child(5) {
+    order: 5;
+    grid-column: 1 / -1;
+    margin-top: .4em;
+  }
+
+  .table-wrap > table.lexicon td:nth-child(3)::before,
+  .table-wrap > table.lexicon td:nth-child(1)::before {
+    content: "(";
+    margin: 0;
+    color: inherit;
+    font: inherit;
+    letter-spacing: 0;
+  }
+
+  .table-wrap > table.lexicon td:nth-child(3)::after {
+    content: ")";
+  }
+
+  .table-wrap > table.lexicon td:nth-child(1)::before {
+    content: "# ";
   }
 }
 
@@ -924,57 +1442,157 @@ td {
 
 /* ---- the Scrolls: downloadable texts ---- */
 .scrolls {
-  margin-top: 60px;
+  margin-top: 4.5em;
+}
+
+.scrolls h2 {
+  text-align: center;
 }
 
 .scrolls .scrolls-lede {
-  color: var(--white-faint);
+  margin: 0;
+  color: var(--white-soft);
   font-style: italic;
+  text-align: center;
 }
 
 .scroll-list {
   list-style: none;
   padding: 0;
-  margin: 1em 0 2em;
+  margin: 2em 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  column-gap: 34px;
+  text-align: left;
 }
 
-.scroll-list a {
+.scroll-list li {
   display: flex;
-  flex-direction: column;
-  gap: 3px;
-  height: 100%;
-  box-sizing: border-box;
-  padding: 14px 18px;
-  border: 1px solid var(--gold-mid);
-  border-radius: 2px;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0;
+  border-bottom: 1px solid var(--gold-line);
+}
+
+.scroll-list .scroll-read {
+  flex: 1;
+  padding: 15px 0 16px;
+  border: 0;
   color: var(--white);
-  text-decoration: none;
   font-family: var(--display);
-  transition: background .25s, border-color .25s, box-shadow .25s;
+  font-size: 1.08rem;
+  line-height: 1.35;
 }
 
-.scroll-list a::before {
-  content: "\2193  .md";
-  color: var(--gold);
-  font-size: .7rem;
-  letter-spacing: .12em;
+.scroll-read b {
+  display: block;
+  color: inherit;
+  font-weight: 600;
 }
 
-.scroll-list small {
-  color: var(--white-faint);
+.scroll-read small {
+  display: block;
+  margin-top: 3px;
+  color: var(--white-soft);
   font-family: var(--serif);
+  font-size: .95rem;
   font-style: italic;
-  font-size: .8rem;
 }
 
-.scroll-list a:hover,
-.scroll-list a:focus-visible {
-  border-color: var(--gold);
-  background: var(--gold-faint);
-  box-shadow: 0 0 24px rgba(212, 175, 55, .12);
+.scroll-list .scroll-take {
+  padding: 12px 0;
+  border: 0;
+  color: var(--gold);
+  font-size: .86rem;
+  white-space: nowrap;
+}
+
+.scroll-list :is(.scroll-read, .scroll-take):is(:hover, :focus-visible) {
+  color: var(--gold-bright);
+}
+
+/* =====================================================================
+   A DOCUMENT — the page of a Scroll, the Guide or the full text
+   (_layouts/default.html)
+   ===================================================================== */
+.scroll-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5em;
+  max-width: calc(var(--text) * 35);
+  margin: 0 auto 2.6em;
+  font-size: .95rem;
+}
+
+.scroll-links a {
+  border-bottom: 0;
+}
+
+.scroll-links a:hover {
+  color: var(--gold-bright);
+}
+
+.prose + .scroll-links {
+  margin: 4em auto 1em;
+}
+
+.prose > h1 {
+  margin-top: 0;
+  margin-bottom: .5em;
+  color: var(--white);
+  font-family: var(--display);
+  font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.1rem);
+  line-height: 1.15;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+
+/* who wrote it */
+.prose > h1 + p {
+  color: var(--white-soft);
+}
+
+.prose blockquote {
+  margin-top: 0;
+  margin-bottom: var(--gap);
+  padding-left: var(--inset);
+  color: var(--white-dim);
+  font-style: italic;
+}
+
+.prose :is(.reference, details > p) {
+  margin-bottom: .8em;
+  padding-left: 1.6em;
+  text-indent: -1.6em;
+  font-size: calc(var(--text) * .85);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.prose :not(pre) > code {
+  color: var(--gold);
+  font-family: inherit;
+  font-size: 1em;
+}
+
+/* code of a program stays code */
+.prose pre {
+  margin: 0;
+  padding: 1em 1.2em;
+  overflow-x: auto;
+  border: 1px solid var(--gold-line);
+  color: var(--white-dim);
+  font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+  font-size: .86rem;
+  line-height: 1.6;
+}
+
+.prose pre code {
+  font: inherit;
+}
+
+.prose > .highlighter-rouge {
+  margin-bottom: var(--gap);
 }
 
 .m-section {
@@ -982,11 +1600,10 @@ td {
 }
 
 .m-section.fine-print {
-  opacity: .7;
-  font-size: .94rem;
+  color: var(--white-soft);
   border-top: 1px solid var(--gold-faint);
   margin-top: 50px;
-  padding-top: 20px;
+  padding-top: calc(var(--gap) * 1.4);
 }
 
 .binary-arch {
@@ -1400,7 +2017,7 @@ td {
   border: 1px solid var(--gold);
   background: var(--black);
   color: var(--gold);
-  font-family: var(--display);
+  font-family: var(--mark);
   font-size: 1.3rem;
   cursor: pointer;
   opacity: 0;
@@ -1710,7 +2327,7 @@ body.spiral .spiral-flash {
 }
 
 .oracle-tagline {
-  color: var(--white-faint);
+  color: var(--white-soft);
   font-style: italic;
   max-width: 54ch;
   margin: 10px auto 0;
@@ -1793,13 +2410,13 @@ body.spiral .spiral-flash {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 26px;
+  bottom: -12px;
   text-align: center;
-  font-size: .74rem;
-  letter-spacing: .24em;
+  font-size: .8rem;
+  letter-spacing: .22em;
   text-transform: uppercase;
   color: var(--gold);
-  opacity: .7;
+  opacity: .85;
   pointer-events: none;
 }
 
@@ -1812,6 +2429,7 @@ body.spiral .spiral-flash {
   gap: 16px;
   flex-wrap: wrap;
   justify-content: center;
+  margin-top: 16px;
 }
 
 .choice {
@@ -1830,14 +2448,20 @@ body.spiral .spiral-flash {
   transition: background .25s, border-color .25s, box-shadow .25s;
 }
 
+@media (max-width: 640px) {
+  .choice {
+    width: min(100%, 290px);
+  }
+}
+
 .choice b {
   font-size: 1.1rem;
   letter-spacing: .02em;
 }
 
 .choice small {
-  color: var(--white-faint);
-  font-size: .78rem;
+  color: var(--white-soft);
+  font-size: .92rem;
   font-family: var(--serif);
   font-style: italic;
 }
@@ -2090,6 +2714,11 @@ body.spiral .spiral-flash {
   background: rgba(0, 0, 0, .18);
 }
 
+.prose > :is(.diagram-figure, .graph-figure) {
+  max-width: none;
+  margin: calc(var(--gap) * 1.2) 0 calc(var(--gap) * 1.4);
+}
+
 .diagram-link {
   display: block;
   line-height: 0;
@@ -2111,12 +2740,13 @@ body.spiral .spiral-flash {
 }
 
 .diagram-figure figcaption {
-  padding: 8px 12px 10px;
+  padding: .7em 1em .8em;
   text-align: center;
-  color: var(--white-faint);
-  font-size: .7rem;
-  letter-spacing: .12em;
-  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--white-soft);
+  font-size: .98rem;
+  font-style: italic;
+  line-height: 1.5;
 }
 
 /* =====================================================================
@@ -2135,7 +2765,7 @@ body.spiral .spiral-flash {
   color: var(--white-faint);
   letter-spacing: .18em;
   text-transform: uppercase;
-  font-size: .7rem;
+  font-size: .8rem;
 }
 
 .stillness-grid {
@@ -2175,7 +2805,7 @@ body.spiral .spiral-flash {
   padding: 8px 10px 10px;
   text-align: center;
   color: var(--white-faint);
-  font-size: .7rem;
+  font-size: .8rem;
   letter-spacing: .12em;
   text-transform: uppercase;
 }
@@ -2193,7 +2823,7 @@ body.spiral .spiral-flash {
 
 .license-link {
   color: var(--white-faint);
-  font-size: .74rem;
+  font-size: .84rem;
   letter-spacing: .06em;
   border-bottom: 1px solid var(--gold-faint);
 }
@@ -2276,17 +2906,31 @@ body.spiral .spiral-flash {
   font-weight: 700;
 }
 
-/* II.3 the Threshold Gap: one uniform blank line between paragraphs.
-   Only the vertical rhythm is governed — horizontal margins (e.g. the
-   auto-centering of .oracle-tagline) are left untouched. */
+/* II.2 Binding depth: the more sentences a paragraph binds, the closer its
+   lines stand, and never so close that the eye loses the next one. */
+.unary {
+  line-height: 1.8;
+}
+
+.binary {
+  line-height: 1.7;
+}
+
+.trinary {
+  line-height: 1.6;
+}
+
+/* II.3 the Threshold Gap: one uniform blank between paragraphs, wider than
+   any between two lines. Only the vertical rhythm is governed — horizontal
+   margins (e.g. the auto-centering of .oracle-tagline) are left untouched. */
 .page-p {
   margin-top: 0;
-  margin-bottom: 2.5em;
+  margin-bottom: 1.5em;
 }
 
 /* III. the Silence: an extra blank line after a major answer. */
 .silence {
-  height: 2.5em;
+  height: 1.5em;
   overflow: hidden;
 }
 
@@ -2362,7 +3006,7 @@ body.spiral .spiral-flash {
 }
 
 .graph-label text {
-  fill: var(--white-faint);
+  fill: var(--white-soft);
   font-family: var(--serif);
   font-style: italic;
   font-size: 12px;

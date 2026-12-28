@@ -65,7 +65,7 @@ An **Identity** shows that the Speelgoed uses the same mathematics as the scienc
 | Doem 💀 (§VI.3, *Formal Structure* §XII; Lexicon) | Gravothermal catastrophe; stellar core collapse | Correspondence | §3.6 |
 | Rouw R and Warmte (§IX.10, *Formal Structure* §XIII; §VI.4) | The CMB and baryon acoustic oscillations; gravitational-wave memory | Correspondence | §3.7 |
 | Diepte z (§II.2, *Formal Structure* §II) | Metallicity: the accumulated products of ended stars | Correspondence | §3.8 |
-| Zelf j (§VII.4) | Hydrostatic and thermal equilibrium, self-regulated by negative heat capacity | Correspondence | §3.9 |
+| Zelf j (§VII.1) | Hydrostatic and thermal equilibrium, self-regulated by negative heat capacity | Correspondence | §3.9 |
 | Tijd t (Lexicon) | No mapping attempted | Open | §5 |
 | Perfectus Ω (§VI.4, §XIII.2) | Horizons and the far future | Correspondence | §3.10 |
 | Triniteit (§III) | Stars (God), a central black hole (Godin), interstellar gas (Medium); the galaxy as the next God | Correspondence | §3.11 |
@@ -237,7 +237,7 @@ The depth of a gravitational well is something else. That is binding, and it bel
 
 ### 3.9 Zelf: a star's self-regulation
 
-§VII.4 describes the Zelf as a Relatie with itself and "the seat of Greep (J) at its most fundamental": "With a strong Zelf, a Relatie holds its Eigen steady." At this Octaaf, a star's Zelf is its **hydrostatic equilibrium**, its own gravity pulling inward balanced by its own pressure pushing outward:
+§VII.1 describes the Zelf as a Relatie with itself and "the seat of Greep (J) at its most fundamental": "With a strong Zelf, a Relatie holds its Eigen steady." At this Octaaf, a star's Zelf is its **hydrostatic equilibrium**, its own gravity pulling inward balanced by its own pressure pushing outward:
 
 ```
 dP/dr = −ρ · G·M(r) / r²

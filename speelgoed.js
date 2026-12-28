@@ -8,6 +8,7 @@
    is there, and reads everything else from the same source:
 
      - Schriften, chapters, the menu, equations, tables  (from the page)
+     - the Checks, the short lines, the lines quoted     (from the page)
      - graphs, drawn from the text's ```mermaid blocks   (from the page)
      - the Maxim for the footer drift                    (from the page)
      - the Lexicon words for the Tri-Unity               (from the page)
@@ -17,13 +18,17 @@
 
    Without Jekyll (a local preview) the page has no text in it; then the
    .md is fetched and rendered here with marked, kept in lib/.
+
+   The pages of the other documents (_layouts/default.html) use it too: it
+   gives their equations, tables and headings the same shape, and writes
+   their list of contents.
    ===================================================================== */
 (function () {
   "use strict";
 
   var SOURCE = "PseudoScienceSpeelgoed.md";
   var ORACLE = "PseudoScienceSpeelgoed - Oracle.txt";
-  var MARKED = "lib/marked.min.js";
+  var MARKED = "/lib/marked.min.js";
 
   // The text comes in Schriften (## headings), each holding its chapters
   // (### headings). Both are matched by title, so renumbering never breaks
@@ -68,13 +73,14 @@
     { match: /^De Berg/i, id: "m-berg", label: "De Berg" },
     { match: /Techniques/i, id: "m-techniques", label: "The 7 Techniques" },
     { match: /^The Parasiet\b/i, id: "m-parasiet", label: "The Parasiet" },
-    { match: /^War$/i, id: "m-war" }
+    { match: /^De Roep\b/i, id: "m-roep" },
+    { match: /^Oorlog\b/i, id: "m-war" }
   ];
   // Parts of the page that are not chapters of the text.
   var EXTRA = [
     { href: "#m-sources", num: "", label: "Sources", group: "epilogue", needs: "m-sources" },
-    { href: "#m-scrolls", num: "↓", label: "The Scrolls", group: "epilogue" },
-    { href: "#m-foreword", num: "◦", label: "Foreword", group: "epilogue" }
+    { href: "#m-foreword", num: "", label: "Foreword", group: "epilogue" },
+    { href: "#m-scrolls", num: "", label: "The Scrolls", group: "epilogue" }
   ];
   // Figures placed after the paragraph containing `after`. A figure whose
   // paragraph is gone is skipped with a console warning, so after a rewrite
@@ -146,15 +152,18 @@
   /* ---------------------------------------------------------------
      The source file, fetched once and only when needed
      --------------------------------------------------------------- */
+  function fetchText(url) {
+    return fetch(url, { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error(url + ": " + r.status);
+      return r.text();
+    }).then(function (t) {
+      return t.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+    });
+  }
   var sourcePromise = null;
   function loadSource() {
     if (!sourcePromise) {
-      sourcePromise = fetch(SOURCE, { cache: "no-cache" }).then(function (r) {
-        if (!r.ok) throw new Error(SOURCE + ": " + r.status);
-        return r.text();
-      }).then(function (t) {
-        return t.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
-      });
+      sourcePromise = fetchText(SOURCE);
       sourcePromise.catch(function () { sourcePromise = null; });
     }
     return sourcePromise;
@@ -167,12 +176,7 @@
   var oraclePromise = null;
   function loadOracle() {
     if (!oraclePromise) {
-      oraclePromise = fetch(encodeURI(ORACLE), { cache: "no-cache" }).then(function (r) {
-        if (!r.ok) throw new Error(ORACLE + ": " + r.status);
-        return r.text();
-      }).then(function (t) {
-        return t.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").trim();
-      });
+      oraclePromise = fetchText(encodeURI(ORACLE)).then(function (t) { return t.trim(); });
       oraclePromise.catch(function () { oraclePromise = null; });
     }
     return oraclePromise;
@@ -195,10 +199,10 @@
       document.head.appendChild(s);
     });
   }
-  function ensureText(mount) {
+  function ensureText(mount, source) {
     if ($("h2", mount)) return Promise.resolve();
-    console.info("Speelgoed: no text in the page (no Jekyll); rendering " + SOURCE + " here.");
-    return Promise.all([loadScript(MARKED), loadSource()]).then(function (r) {
+    console.info("Speelgoed: no text in the page (no Jekyll); rendering " + (source || SOURCE) + " here.");
+    return Promise.all([loadScript(MARKED), source ? fetchText(source) : loadSource()]).then(function (r) {
       mount.innerHTML = window.marked.parse(r[1], { gfm: true });
     });
   }
@@ -224,22 +228,131 @@
     return el("h2", "", (num ? '<span class="num">' + esc(num) + "</span>" : "") + esc(title));
   }
   function section(id, cls, nodes) {
-    var s = el("section", "m-section" + (cls ? " " + cls : ""));
+    var s = el("section", "m-section prose" + (cls ? " " + cls : ""));
     s.id = id;
     nodes.forEach(function (n) { s.appendChild(n); });
     return s;
   }
 
+  // An equation of the text sets its parts apart with three spaces or more.
+  // Each part becomes a piece of its own: on a narrow screen whole pieces move
+  // to the next line, and nothing runs off the edge. A piece in words, beside a
+  // formula, is a note. A ```text block holds the steps of an algorithm or the
+  // fields of a record, and may close a line with the chapter it rests on.
+  function equation(text, steps) {
+    var eq = el("div", "equation" + (steps ? " steps" : ""));
+    text.replace(/\s+$/, "").split("\n").forEach(function (line) {
+      var row = el("div", "eq-line"), depth = /^ */.exec(line)[0].length;
+      var parts = line.trim().split(/ {3,}/), ref = steps && parts.length > 1 && chapterNamed(parts[parts.length - 1]);
+      eq.appendChild(row);
+      if (!line.trim()) { row.className = "eq-gap"; return; }
+      if (ref) parts.pop();
+      if (depth) row.style.setProperty("--depth", depth / 4);
+      if (steps && !depth) row.classList.add("eq-head");
+      if (steps && depth && parts.length > 1) row.classList.add("eq-field");
+      // a condition, and beside it what holds then
+      if (!steps && parts.length > 1 && /:$/.test(parts[0])) row.classList.add("eq-case");
+      parts.forEach(function (part, i) {
+        var note = steps ? i === 1 : /^(?:[a-z][a-z’'-]+\b|\([A-Z][^()]+, \d{4})/.test(part) && !/[=×←]/.test(part);
+        // a bracket keeps to what it holds when a formula has to break
+        var s = el("span", "eq" + (note ? " eq-note" : ""), esc(part.replace(/([([{⌊]) /g, "$1\u00a0").replace(/ ([)\]}⌋])/g, "\u00a0$1")));
+        if (i) row.appendChild(document.createTextNode(" "));
+        row.appendChild(s);
+      });
+      if (ref) {
+        var a = el("a", "eq-ref", esc(ref.text));
+        a.href = "#" + ref.id;
+        row.appendChild(document.createTextNode(" "));
+        row.appendChild(a);
+      }
+    });
+    return eq;
+  }
+  // "Gevoel and Aandacht, Who feels it": the chapter a line of an algorithm names
+  function chapterNamed(s) {
+    for (var i = 0; i < api.chapters.length; i++) {
+      var c = api.chapters[i];
+      if (s === c.title || s.indexOf(c.title + ", ") === 0) return { id: c.id, text: s };
+    }
+    return null;
+  }
+
+  // What is written beside the running text, told apart by how it is written.
+  //   a Check       a paragraph in italics that opens with "Check:"
+  //   a short line  one line in italics, alone or as the last of its paragraph
+  //   a line quoted italics, then its source behind a dash
+  //   verse         italics, line under line
+  function voices(scope) {
+    $$("p", scope).forEach(function (p) {
+      var a = p.firstChild, z = p.lastChild, b = a && a.nextSibling, m, t;
+      if (!a) return;
+      if (a.nodeName !== "EM") {
+        t = z.previousSibling;
+        if (z.nodeName === "EM" && t && t.nodeType === 3 && /\n\s*$/.test(t.data)) {
+          z.className = "aside";
+          t.data = t.data.replace(/\s+$/, " ");
+        }
+        return;
+      }
+      m = /^Checks?:/.exec(a.textContent);
+      if (m && a.firstChild.nodeType === 3) {
+        p.className = "check";
+        a.firstChild.data = a.firstChild.data.slice(m[0].length);
+        // the colon is there for who copies it or hears it read
+        a.insertBefore(el("span", "check-word", esc(m[0].slice(0, -1)) + '<span class="unseen">:</span>'), a.firstChild);
+        return;
+      }
+      if (a === z) { p.className = a.textContent.length > 240 ? "status" : "aside"; return; }
+      if (b.nodeType === 3 && b.nextSibling && b.nextSibling.nodeName === "EM" && /^\s*\n\s*$/.test(b.data)) p.className = "verse";
+      // the source stands on a line of its own
+      while (b && !(b.nodeType === 3 && /^\s+[-–—]\s/.test(b.data))) b = b.nextSibling;
+      if (!b) return;
+      if (!p.className) p.className = "quoted";
+      b.data = b.data.replace(/^\s+[-–—]\s/, "— ");
+      var src = el("span", "source");
+      p.insertBefore(src, b);
+      while (b) { t = b.nextSibling; src.appendChild(b); b = t; }
+    });
+  }
+
+  // Every line of the Overture is an element of its own, so that what has to
+  // wrap on a narrow screen hangs under the line it belongs to.
+  function lines(paragraphs) {
+    paragraphs.forEach(function (p) {
+      var line = null;
+      Array.prototype.slice.call(p.childNodes).forEach(function (n) {
+        p.removeChild(n);
+        (n.nodeType === 3 ? n.data.split("\n") : [n]).forEach(function (part, i) {
+          if (i || !line) line = p.appendChild(el("span", "line"));
+          line.appendChild(n.nodeType === 3 ? document.createTextNode(part) : part);
+        });
+      });
+    });
+  }
+
+  // The number of a heading stands apart from its title: VII.3. Partners, 2.1 The gap
+  function number(scope) {
+    $$("h2,h3,h4", scope).forEach(function (h) {
+      var t = h.firstChild, m = t && t.nodeType === 3 && /^((?:[IVXLCDM]+|\d+)(?:\.\d+)*\.?)\s+(?=\S)/.exec(t.data);
+      if (!m || !/[.\d]/.test(m[1])) return;
+      t.data = t.data.slice(m[0].length);
+      h.insertBefore(el("span", "num", esc(m[1])), t);
+      h.insertBefore(document.createTextNode(" "), t);
+    });
+  }
+
   // Equations: kramdown wraps code blocks in div.highlighter-rouge > ... > pre;
-  // marked writes a bare pre. Both become div.equation.
+  // marked writes a bare pre. Both become div.equation. Code stays code.
   function tidy(scope) {
     $$("pre", scope).forEach(function (pre) {
       var outer = pre.closest(".highlighter-rouge") || pre;
       if (!scope.contains(outer)) outer = pre;
-      var eq = el("div", "equation");
-      eq.textContent = pre.textContent.replace(/\n+$/, "");
+      var lang = /\blanguage-([\w-]+)/.exec(outer.className + " " + (($("code", pre) || {}).className || ""));
+      lang = lang ? lang[1] : "plaintext";
+      if (!/^(plaintext|text|mermaid)$/.test(lang)) return;
+      var eq = lang === "mermaid" ? el("div", "equation") : equation(pre.textContent, lang === "text");
       // a ```mermaid block is a graph, drawn once the text is on the page
-      if (/\blanguage-mermaid\b/.test(outer.className) || $("code.language-mermaid", pre)) eq.classList.add("graph-source");
+      if (lang === "mermaid") { eq.textContent = pre.textContent.replace(/\n+$/, ""); eq.classList.add("graph-source"); }
       outer.parentNode.replaceChild(eq, outer);
     });
     $$("hr", scope).forEach(function (hr) { hr.className = "rule"; });
@@ -255,6 +368,7 @@
       if (!head || head.cells.length < 3 || longest <= 80) return;
       t.classList.add("wide");
       var names = Array.prototype.map.call(head.cells, function (c) { return c.textContent.trim(); });
+      if (names[1] === "Woord") t.classList.add("lexicon");
       $$("tbody tr", t).forEach(function (tr) {
         Array.prototype.forEach.call(tr.cells, function (td, i) {
           if (names[i]) td.setAttribute("data-label", names[i]);
@@ -327,10 +441,13 @@
       }
     });
     // the Sources, a closed list at the end of the text, get a section of their own
-    if (sources.length) out.push(section(uniqueId("m-sources", "sources"), "sources", [heading("", "Sources")].concat(sources)));
+    if (sources.length) {
+      sources.forEach(function (d) { $("summary", d).textContent = "All " + $$("p", d).length + " sources"; });
+      out.push(section(uniqueId("m-sources", "sources"), "sources", [heading("", "Sources")].concat(sources)));
+    }
 
     var frag = document.createDocumentFragment();
-    out.forEach(function (s) { tidy(s); frag.appendChild(s); });
+    out.forEach(function (s) { tidy(s); voices(s); number(s); frag.appendChild(s); });
     mount.parentNode.replaceChild(frag, mount);
 
     $$(".graph-source").forEach(drawGraph);
@@ -375,6 +492,7 @@
     });
   }
   function overture(nodes, out) {
+    lines(nodes);
     out.push(section("m-overture", "overture", [heading("", "Overture")].concat(nodes)));
     api.chapters.push({ id: "m-overture", num: "", label: "Overture", group: "opening", title: "Overture" });
   }
@@ -698,7 +816,7 @@
   }
 
   function placeFigure(f) {
-    var target = $$("#Speelgoed-reveal p").filter(function (p) {
+    var target = $$("#Speelgoed-reveal p, #document p").filter(function (p) {
       return p.textContent.indexOf(f.after) !== -1;
     })[0];
     if (!target) { console.warn("Speelgoed: no paragraph for figure " + f.src); return; }
@@ -748,10 +866,13 @@
     var groups = [{ key: "opening", eyebrow: "Opening" }].concat(api.parts.map(function (p) {
       return { key: p.id, eyebrow: (p.num ? p.num + " · " : "") + p.name, href: "#" + p.id };
     })).concat([{ key: "epilogue", eyebrow: "Epilogue" }]);
+    box.innerHTML = menuOf(groups, items);
+  }
+  function menuOf(groups, items) {
     var html = "";
     groups.forEach(function (g) {
       var mine = items.filter(function (it) { return it.group === g.key; });
-      if (!mine.length) return;
+      if (!mine.length && !g.alone) return;
       var eyebrow = g.href ? '<a href="' + esc(g.href) + '">' + esc(g.eyebrow) + "</a>" : esc(g.eyebrow);
       html += '<p class="menu-eyebrow">' + eyebrow + '</p><ul class="menu-chaps">';
       mine.forEach(function (it) {
@@ -760,7 +881,39 @@
       });
       html += "</ul>";
     });
-    box.innerHTML = html;
+    return html;
+  }
+
+  /* ---------------------------------------------------------------
+     The page of another document (_layouts/default.html)
+     --------------------------------------------------------------- */
+  function documentPage(doc) {
+    var box = document.getElementById("menu-chapters"), groups = [], items = [];
+    // its headings are its menu: every ## a group, every ### a line in it
+    $$("h2,h3", doc).forEach(function (h) {
+      var text = h.textContent.trim(), m = /^((?:[IVXLCDM]+|\d+)(?:\.\d+)*\.?)\s+(.+)$/.exec(text);
+      if (!h.id) h.id = slug(text);
+      if (h.tagName === "H2" || !groups.length) {
+        groups.push({ key: h.id, eyebrow: text, href: "#" + h.id, alone: true });
+        return;
+      }
+      items.push({ href: "#" + h.id, num: m ? m[1] : "", label: m ? m[2] : text, group: groups[groups.length - 1].key });
+      api.chapters.push({ id: h.id, title: m ? m[2] : text });
+    });
+    if (box) box.innerHTML = menuOf(groups, items);
+    tidy(doc);
+    voices(doc);
+    number(doc);
+    $$("h2,h3", doc).forEach(function (h) {
+      var name = h.textContent.trim(), kin = [], n = h.nextElementSibling;
+      if (!/^(Overture|References)$/i.test(name)) return;
+      for (; n && !/^(H[1-6]|SECTION)$/.test(n.tagName); n = n.nextElementSibling) if (n.tagName === "P") kin.push(n);
+      if (/^O/i.test(name)) lines(kin);
+      else kin.forEach(function (p) { p.className = "reference"; });
+    });
+    // the full text holds the drawings too
+    if (/PseudoScienceSpeelgoed\.md$/.test(doc.getAttribute("data-source"))) FIGURES.forEach(placeFigure);
+    $$(".graph-source").forEach(drawGraph);
   }
 
   /* ---------------------------------------------------------------
@@ -790,7 +943,10 @@
 
   renderCharge();
   var mount = document.getElementById("speelgoed-text");
+  var doc = document.getElementById("document");
   api.ready = mount
     ? ensureText(mount).then(function () { arrange(mount); buildMenu(); }, function (e) { failure(mount, e); })
-    : Promise.resolve();
+    : doc
+      ? ensureText(doc, doc.getAttribute("data-source")).then(function () { documentPage(doc); })
+      : Promise.resolve();
 })();

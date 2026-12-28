@@ -78,7 +78,7 @@ The equations of §2 and §3 take a small set of planetary quantities. Earth's v
 | Drempel, Wijk, Stilte's Trek "never off" (§III; *Formal Structure* §II; *Formal Structure* §VI) | The geodynamo: two symmetric signs, irregular reversals and a weakening field as the driving source fails | Constraint (symmetry) + Correspondence (measured) | §2.4 |
 | What a Relatie leaves over (§VIII.3) | The material- and temperature-dependent transition in which gravity relaxes a body's shape | Correspondence (computed) | §2.5 |
 | Trouw y (§II.2; *Formal Structure* §II) | The overturning flow between two ocean basins, set by the basins' own difference; its hysteresis in a full climate model | Correspondence | §3.1 |
-| Zelf (§VII.4) | The carbonate–silicate thermostat, and how far temperatures have wandered under it; the habitable zone | Correspondence (measured) | §3.2 |
+| Zelf (§VII.1) | The carbonate–silicate thermostat, and how far temperatures have wandered under it; the habitable zone | Correspondence (measured) | §3.2 |
 | Start (§IX.3; *Formal Structure* §XI) | The Moon from a giant impact | Correspondence | §3.3 |
 | Rouw and Diepte (§IX.10; §II.2) | The magnetic stripes of the sea floor; Venus's deuterium | Correspondence (measured) | §3.4 |
 | Triniteit (§III; *Weefsel* §XX; *Mensen en Parasieten* §IX) | None of its own: a level of nesting between Sol and the dark, with the air and the sea between them and a second fire inside | Correspondence | §3.5 |
@@ -229,7 +229,7 @@ The Cellular Octaaf found a Trouw whose value depends on which member leads, and
 
 ### 3.2 The Zelf: the planet's thermostat
 
-§VII.4: the Zelf is "a Relatie with itself", and "With a strong Zelf, a Relatie holds its Eigen steady". The Cellular Octaaf found a bacterium holding its own activity steady by integral feedback: a slow internal record that adds up every departure from the set point and pushes back against it (*Cellular Octaaf* §3.2).
+§VII.1: the Zelf is a "Relatie with itself", and "With a strong Zelf, a Relatie holds its Eigen steady". The Cellular Octaaf found a bacterium holding its own activity steady by integral feedback: a slow internal record that adds up every departure from the set point and pushes back against it (*Cellular Octaaf* §3.2).
 
 **The mechanism.** Earth has a candidate loop of the same kind on geologic timescales. Volcanoes supply carbon; rain and warmer, wetter conditions can increase silicate weathering; dissolved products form carbonate rock and return carbon to the lithosphere. A warmer model planet can therefore draw CO₂ down, while cooling can weaken weathering and let volcanic input rebuild it (Walker, Hays & Kasting 1981). In one Earth-system model, a large CO₂ perturbation is drawn down on an e-folding scale of about 240 kyr, with a 170–380 kyr range across fits (Colbourn, Ridgwell & Lenton 2015). The loop is conditional on exposed silicate rock, liquid water, tectonic/volcanic outgassing and the carbon-cycle reservoirs.
 

@@ -54,7 +54,7 @@ An **Identity** shows that the Speelgoed uses the same mathematics as the scienc
 
 | Speelgoed (section) | Value at this Octaaf | Grade | Here |
 |---|---|---|---|
-| Vol and Leeg (§VII.2, §IX; Lexicon) | A lean toward giving or receiving electrons, read within each bond; not a charge | Correspondence | §2.1 |
+| Vol and Leeg (§VII.4, §IX; Lexicon) | A lean toward giving or receiving electrons, read within each bond; not a charge | Correspondence | §2.1 |
 | Drempel θ (§II.2; *Formal Structure* §VI) | Chiral symmetry breaking: a pitchfork between two mirror-image hands, with the mixture of both as Van-mode | Identity (mean-field model, near the threshold) + Correspondence (measured) | §2.2 |
 | Stilte's Trek and the Wijk (§III, *Formal Structure* §II) | Slow racemisation; finite equilibrium constants; dynamic bond and proton exchange in Water | Correspondence (measured) + Constraint (equilibrium) | §2.3 |
 | What a Relatie leaves over (§VIII.3) | Covalent and hydrogen bonding; London dispersion in vacuum; medium-dependent Casimir–Lifshitz forces | Correspondence (model-specific) | §2.4 |
@@ -76,7 +76,7 @@ An **Identity** shows that the Speelgoed uses the same mathematics as the scienc
 
 ### 2.1 Vol and Leeg: giving and receiving
 
-Vol and Leeg are not charges. The Lexicon defines Vol as "The full, self‑sufficient pole of a Spectrum, as a stomach is full" and Leeg as "The empty, dependent pole of a Spectrum, as a stomach is empty". §VII.2 says that towards Vol a Relatie "holds itself where it is", and that towards Leeg "it takes what its Partners give, and lets it go easily", and §IX adds that "no Relatie is ever a pure giver or pure receiver". The spectrum is about what a member does in a bond: whether it gives or receives, and how much it needs the bond to be whole. It is a matter of affinity and preference, not a property a member carries alone.
+Vol and Leeg are not charges. The Lexicon defines Vol as "The full, self‑sufficient pole of a Spectrum, as a stomach is full" and Leeg as "The empty, dependent pole of a Spectrum, as a stomach is empty". §VII.4 says that towards Vol a Relatie "holds itself where it is", and that towards Leeg "it takes what its Partners give, and lets it go easily", and §IX adds that "no Relatie is ever a pure giver or pure receiver". The spectrum is about what a member does in a bond: whether it gives or receives, and how much it needs the bond to be whole. It is a matter of affinity and preference, not a property a member carries alone.
 
 **Full and empty.** At this Octaaf the words can be read almost literally for the main elements near Hydrogen and Oxygen. Chemistry describes an atom by its outer shell of electrons, and a shell can be full or have places available. Lewis proposed in 1916 that many main-group atoms bond so as to obtain a filled shell: two electrons for hydrogen, eight for the second-row atoms after it (Lewis 1916; Langmuir 1919). The duet and octet are counting rules, not universal laws: electron-deficient, odd-electron, hypervalent and transition-metal systems break their simplest forms. An atom whose shell is already full, such as helium or neon, needs little bonding to complete that shell. It is Vol: it needs nobody to be whole. An atom with available places can gain by bonding. Oxygen has two in this count, and *Weefsel* §VIII names the Spectrum of the Atom Octaaf plainly: "the craving for a full outer shell".
 
