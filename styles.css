@@ -1548,7 +1548,7 @@ td {
 }
 
 /* who wrote it */
-.prose > h1 + p {
+.prose > .byline {
   color: var(--white-soft);
 }
 
@@ -2191,7 +2191,7 @@ body.spiral .spiral-flash {
   border-radius: 50%;
   border: 1px solid var(--gold);
   color: var(--gold);
-  font-family: var(--display);
+  font-family: var(--mark);
   font-size: 1.8rem;
   box-shadow: 0 0 24px var(--gold-faint);
 }

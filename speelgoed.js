@@ -911,6 +911,7 @@
       if (/^O/i.test(name)) lines(kin);
       else kin.forEach(function (p) { p.className = "reference"; });
     });
+    $$("h1 + p", doc).forEach(function (p) { if (/^By\s/.test(p.textContent.trim())) p.classList.add("byline"); });
     // the full text holds the drawings too
     if (/PseudoScienceSpeelgoed\.md$/.test(doc.getAttribute("data-source"))) FIGURES.forEach(placeFigure);
     $$(".graph-source").forEach(drawGraph);
