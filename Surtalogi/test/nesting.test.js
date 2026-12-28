@@ -134,6 +134,35 @@ test("§VIII.2: from outside a bound Relatie is looked at as one, and none of it
   assert.equal(veld.read("D").spectra.Band.zin, "ABC");
 });
 
+test("§VIII.2: a whole whose Lid is set down elsewhere is read as one all the while", () => {
+  // All hold themselves across, their Vervorming too small to move anything,
+  // and none aims, so nothing forms and nothing ends.
+  const { veld, of } = run(room({
+    solos: ["A", "B", "C"],
+    wholes: [["AB", ["A", "B"]]],
+    edit: (d, all) => {
+      d.octaven[0].waarden.kMed = 0;
+      for (const relatie of Object.values(all)) {
+        Object.assign(relatie.waarden, { ups: 1e-9, thetaA: 1e6 });
+        Object.assign(relatie.spectra.Band, { drempel: 0.6, leeg: 0.7, trouw: 0.3, zelfEigen: 0.3, zelfEcho: 1 });
+        if (relatie.leden.length === 0) relatie.spectra.Band.eigen = 1;
+      }
+    }
+  }), 3);
+  const C = () => veld.save().wetten.General.state.find(({ naam }) => naam === "C");
+  assert.deepEqual(Object.keys(C().read), ["AB"]);
+  for (let k = 0; k < 12; k += 1) {
+    veld.write({ relatie: "B", value: { plaats: { x: 0.2 + 0.1 * (k % 3), y: 0.05 } } });
+    // Neither while word of that move is on its way, nor once it has come.
+    for (const wait of [0.01, 0.1, 0.5]) {
+      veld.advanceTo(veld.moment + wait);
+      assert.deepEqual(Object.keys({ ...C().read, ...C().opens }), ["AB"]);
+    }
+  }
+  assert.deepEqual(["A", "B", "C", "AB"].map((naam) => veld.read(naam).state), Array(4).fill("live"));
+  assert.ok(of("look").every((record) => record.relatie !== "C" || record.what.at === "AB"));
+});
+
 test("§III, Zin: a Relatie of Leden reads by the share of its Leden that answer", () => {
   // One of its three answers D: a third of it reads, past a θ_π of 0.3, short
   // of one of 0.4.

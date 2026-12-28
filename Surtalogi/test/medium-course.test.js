@@ -146,6 +146,28 @@ test("§IV: courses that bring two within reach, and apart again, each draw a lo
   assert.equal(far.records.length, 0);
 });
 
+test("§IV: a course that carries a pull across θ_A, in and out again, draws a look at each, whichever of the two it is", () => {
+  const pace = 0.1;
+  const near = -Math.log(0.8); // how far apart a pull of e^(−d) passes 0.8
+  for (const reader of ["A", "B"]) {
+    const declaration = courseVeld([
+      { naam: "A", plaats: { x: 0, y: 0 } },
+      { naam: "B", plaats: { x: 3, y: 0 }, koers: { x: -pace, y: 0 } }
+    ]);
+    // Nothing grows used to anything here, and one of the two alone aims.
+    Object.assign(declaration.octaven[0].waarden, { gZ: 0, gz: Number.MIN_VALUE });
+    declaration.relaties.find(({ naam }) => naam === reader).waarden.thetaA = 0.8;
+    const { veld, records } = recorded(declaration, "look");
+    veld.advanceTo(100);
+    const due = [(3 - near) / pace + near / SPEED, (3 + near) / pace + near / SPEED];
+    const moments = records
+      .filter((record) => record.relatie === reader && record.moment > 25 && record.moment < 35)
+      .map((record) => record.moment);
+    assert.equal(moments.length, 2, `${reader} looked at ${moments}`);
+    moments.forEach((moment, k) => assert.ok(Math.abs(moment - due[k]) < 1e-6, `${moment} against ${due[k]}`));
+  }
+});
+
 test("a Veld that carries courses saves and loads with each where it runs", () => {
   const veld = Veld.open(courseVeld([
     { naam: "A", plaats: { x: 0, y: 0 } },

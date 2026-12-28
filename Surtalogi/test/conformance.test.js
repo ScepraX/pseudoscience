@@ -169,6 +169,37 @@ test("§IV: an aim that turns is new to the one it turns to, and a pull that pas
   assert.equal(wetState(aims.veld, "B").read.A.aims, true);
 });
 
+test("§IV: where a move carries a pull across θ_A, that is new to its reader, whichever of the two moved", () => {
+  // Nothing grows used to anything here, so A's pull at B is e^(−d/0.8), and
+  // passes 0.8 where the two stand 0.8·ln(1/0.8) = 0.1785 apart.
+  const declaration = quietRoom((a) => {
+    Object.assign(a.waarden, { thetaA: 0.8, lam0: 8 });
+  });
+  Object.assign(declaration.octaven[0].waarden, { gZ: 0, gz: Number.MIN_VALUE });
+  const { veld, records } = recorded(declaration);
+  const looks = () => records.filter((record) => record.kind === "look" && record.relatie === "A");
+  const move = (naam, x, at) => {
+    veld.advanceTo(at);
+    veld.write({ relatie: naam, value: { plaats: { x, y: 0 } } });
+  };
+  move("B", 0.3, 10);
+  veld.advanceTo(20);
+  const settled = looks().length;
+  move("A", 0.05, 20); // 0.25 apart: on the same side
+  move("A", 0.2, 30);  // 0.1 apart: A itself carried it across, and reads that at once
+  move("B", 0.35, 40); // 0.15 apart: on the same side
+  move("B", 0.5, 50);  // 0.3 apart: B carried it back, and A reads that a Vertraging later
+  move("B", 0.25, 60); // 0.05 apart: and across again
+  veld.advanceTo(80);
+  const moments = looks().slice(settled).map((record) => record.moment);
+  const due = [30, 50 + 0.3 / 1.2, 60 + 0.05 / 1.2];
+  assert.equal(moments.length, due.length, `A looked at ${moments}`);
+  moments.forEach((moment, k) => assert.ok(Math.abs(moment - due[k]) < 1e-9, `${moment} against ${due[k]}`));
+  // Each of those looks reads its aim again.
+  const zin = records.filter((record) => record.relatie === "A" && record.what?.quantity === "Zin");
+  assert.deepEqual(zin.map((record) => record.what.after), ["B", null, "B"]);
+});
+
 test("§II: Greep counts every positive Trouw once, whatever its pole, and a bond quickens its two Leden", () => {
   const declaration = makeDeclaration();
   declaration.relaties = declaration.relaties.filter((relation) => ["A", "B", "AB"].includes(relation.naam));

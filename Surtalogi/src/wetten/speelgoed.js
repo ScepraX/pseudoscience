@@ -142,7 +142,7 @@ export class SpeelgoedWet extends Wet {
   static capabilities = Object.freeze({
     spectra: "multiple, each with its own Zin, Echoes, Gewenning and Diepte",
     topology: "Solos, Duos, Relaties of all of three or more, and Relaties of Relaties, at any depth, seeded or formed",
-    looks: "every Relatie looks by its own Tijd, and only where Stilte stands open: at one from whom something new has reached it since it last read it",
+    looks: "every Relatie looks by its own Tijd, and only where Stilte stands open: at one from whom something new has reached it since it last read it, or where its own reach or pull at that one has turned",
     warmte: "kept inside each Relatie; a declared Medium field or outside supply is traded at crossings",
     courses: "a Solo's Plaats held as its course where its Medium carries courses, until a Schrift writes another; this Wet bends none",
     forming: "where two Zins answer, the Duo of the two that answered forms, and beside it, where one is a Relatie of Leden, the Relatie of all those Leden and the other; each Trouw at y⁰, where the Octaaf declares vorming; otherwise the Veld halts with a refusal",
@@ -155,7 +155,7 @@ export class SpeelgoedWet extends Wet {
     zelfRouw: "an ended holder's Zelf-Rouw rests in the Medium's Warmte, one of each sign, and a forming binds of it by the share of that Warmte it takes in",
     nesting: "in full, at every level by one rule: a Relatie of Leden is read, looks, aims, answers, crosses, bears and ends as one; it reads by those of its Leden that answer, and from outside none of its Leden is met beside it",
     kringen: "unsupported by this Wet: no Medium lays one",
-    axes: "read only as where each stands: no aim, Echo or Gewenning of a Plaats is kept",
+    axes: "read only as where each stands: no aim, Echo or Gewenning of a Plaats is kept, and no look of a Zelf at itself moves how far it reads another",
     reinkarnatie: "an ended holder leaves Zelf-Rouw in the Medium, and a later forming binds its share",
     gevoelen: "unsupported by this Wet",
     brein: "unsupported by this Wet",
@@ -264,9 +264,11 @@ export class SpeelgoedWet extends Wet {
       formed: Object.create(null),
       born: now,
       endedAt: null,
-      // When it came to stand where others read it, where the Veld saw it come,
-      // and when it last came out of a whole it was read in.
+      // When it came to stand where others read it, where the Veld saw it come;
+      // when a Schrift last set it down elsewhere; and when it last came out of
+      // a whole it was read in.
       comes,
+      moved: null,
       bare: null,
       tijd: waarden.t0,
       bore: 0,
@@ -840,7 +842,7 @@ export class SpeelgoedWet extends Wet {
     const moved = [state, ...this.#above(state)];
     this.#gaps = new WeakMap();
     for (const each of moved) {
-      if (next.plaats) each.comes = this.#now;
+      if (next.plaats) each.moved = this.#now;
       this.#enter(each);
     }
     for (const other of this.#state.values()) {
@@ -854,6 +856,15 @@ export class SpeelgoedWet extends Wet {
       this.#waking.add(other);
     }
     for (const each of moved) this.#waking.add(each);
+    if (!next.plaats) return;
+    // From here on it holds each from where it stands now, the wholes it stands
+    // in among them, and answers it from there.
+    for (const whole of this.#above(state)) this.#hear(state, whole, true);
+    for (const naam in state.read) {
+      const reach = this.#reach(state, this.#state.get(naam));
+      if (state.read[naam].within && this.#reaches(state, reach)) state.read[naam].reach = reach;
+    }
+    this.#reopenBy([state]);
   }
 
   // --- Schedule -------------------------------------------------------------
@@ -1420,25 +1431,42 @@ export class SpeelgoedWet extends Wet {
     return most > -1e-9 * whole * Math.max(1, Math.abs(level));
   }
 
-  // Where courses move them: the next moment one passes the edge of the
-  // reader's reach, as that reaches it. Read between Solos alone.
+  // Where courses move them, whichever of the two: the next moment they pass
+  // the edge of the reader's reach or, within it, how far apart its own pull
+  // passes θ_A, as that reaches it. Read between Solos alone.
   #passes(reader, other) {
     if (!reader.koers || !other.koers) return Infinity;
-    const span = this.#span(reader);
-    if (!Number.isFinite(span)) return Infinity;
-    const [a, b] = [this.#plaatsOf(reader), this.#plaatsOf(other)];
-    let [square, half, rest] = [0, 0, -span * span];
-    for (const axis of this.#octaaf.medium.axes) {
-      const [apart, moves] = [b[axis] - a[axis], other.koers[axis] - reader.koers[axis]];
-      square += moves * moves;
-      half += apart * moves;
-      rest += apart * apart;
+    const { axes, reach, speed } = this.#octaaf.medium;
+    const spans = [this.#span(reader)];
+    if (reader.read[other.naam]?.within) {
+      // Its pull falls with how far apart they stand, from what it is beside it.
+      const beside = this.#pull(reader, other, new Map(), this.#each(() => 1));
+      for (const pull of Object.values(beside)) spans.push(reach * Math.log(pull / reader.waarden.thetaA));
     }
-    const root = half * half - square * rest;
-    if (!(square > 0) || root < 0) return Infinity;
-    const q = -(half + (half < 0 ? -1 : 1) * Math.sqrt(root));
-    const next = Math.min(...[q / square, rest / q].filter((after) => after > 0));
-    return this.#now + next + span / this.#octaaf.medium.speed;
+    const [a, b] = [this.#plaatsOf(reader), this.#plaatsOf(other)];
+    let [square, half, apart] = [0, 0, 0];
+    for (const axis of axes) {
+      const [gap, moves] = [b[axis] - a[axis], other.koers[axis] - reader.koers[axis]];
+      square += moves * moves;
+      half += gap * moves;
+      apart += gap * gap;
+    }
+    let first = Infinity;
+    for (const span of spans) {
+      const rest = apart - span * span;
+      const root = half * half - square * rest;
+      if (!(square > 0 && span > 0 && root >= 0)) continue;
+      const q = -(half + (half < 0 ? -1 : 1) * Math.sqrt(root));
+      const next = Math.min(...[q / square, rest / q].filter((after) => after > 0));
+      first = Math.min(first, this.#now + next + span / speed);
+    }
+    return first;
+  }
+
+  // Since when one stands where it stands: as the Veld saw it come, or as a
+  // Schrift set it down there; from ever, where it was declared there.
+  #standsSince({ comes, moved }) {
+    return Math.max(comes ?? -Infinity, moved ?? -Infinity);
   }
 
   // When Stilte opens from a reader towards another: it stands open from the
@@ -1468,17 +1496,23 @@ export class SpeelgoedWet extends Wet {
     const within = perceives && this.#reaches(reader, reach);
     const whole = reader.leden.length > 0;
     let opens = this.#passes(reader, other);
+    // What a move of the other's changed comes a Vertraging after it, and what
+    // its reader's own changed, at once. So too what more or fewer of a
+    // whole's own Leden answer, which it holds from inside.
+    const comes = (way) => {
+      const since = other.endedAt ?? Math.max(this.#standsSince(other), other.bare ?? -Infinity);
+      return (live && whole) || since === -Infinity ? this.#now : Math.max(this.#now, since + way);
+    };
     if (within !== Boolean(read?.within)) {
       // It came within reach, or left it, or ended: from one written away,
-      // the last of what it sent comes from where its reader read it. What
-      // more or fewer of a whole's own Leden answer, it holds at once.
-      const since = other.endedAt ?? Math.max(other.comes ?? -Infinity, other.bare ?? -Infinity);
-      const way = live && !within ? read.way : delay;
-      opens = (live && whole) || since === -Infinity ? this.#now : Math.max(this.#now, since + way);
+      // the last of what it sent comes from where its reader read it.
+      opens = comes(live && !within ? read.way : delay);
     } else if (within) {
-      opens = whole && this.#octaaf.spectra.some((name) => reach[name] !== read.reach[name])
-        ? this.#now
-        : Math.min(opens, this.#turns(reader, other, read.shown));
+      const turned = whole
+        ? this.#octaaf.spectra.some((name) => reach[name] !== read.reach[name])
+        : (elsewhere || reader.koers) && this.#pullTurned(reader, read, this.#pull(reader, other, new Map(), reach));
+      if (turned) opens = Math.min(opens, comes(delay));
+      if (opens > this.#now) opens = Math.min(opens, this.#turns(reader, other, read.shown));
     }
     if (opens === Infinity) delete reader.opens[naam];
     else reader.opens[naam] = opens;
@@ -1678,7 +1712,7 @@ export class SpeelgoedWet extends Wet {
   // that one showed; and its own pull at that one, on each side of θ_A, as
   // this look finds it.
   #takeDown(reader, other, relation, at, reach = this.#reach(reader, other)) {
-    const pull = this.#pull(reader, other, at);
+    const pull = this.#pull(reader, other, at, reach);
     const ways = this.#ways(reader, other);
     const arrives = this.#each((name) => this.#arriving(ways, other, name, this.#now));
     const colour = this.#octaaf.waarden.beta *
@@ -1838,9 +1872,8 @@ export class SpeelgoedWet extends Wet {
   }
 
   // Formal Structure §III, Zin: its pull at one on each Spectrum, Dᵢ·π̂ᵢⱼ·ζᵢⱼ.
-  #pull(reader, other, at) {
+  #pull(reader, other, at, reach = this.#reachRead(reader, other)) {
     const used = this.#used(reader, other, at);
-    const reach = this.#reachRead(reader, other);
     return this.#each((name) => zinStrength({
       trek: reader.waarden.D,
       reach: reach[name],
@@ -1874,20 +1907,33 @@ export class SpeelgoedWet extends Wet {
     for (const reader of readers) this.#reopen(reader, now);
   }
 
-  // Where what it is used to of one has carried its own pull at that one
-  // across θ_A since it last read it, that turn is new to it too, and to each
-  // whole that reads by it.
+  // Where its own pull at one, as it holds that one, has passed θ_A since it
+  // last read it, that turn is new to it too, and to each whole that reads by
+  // it (§IV, What is new of one). Of one that moves, or was set down elsewhere
+  // since, how far apart it passes moves with what its reader is used to, and
+  // is read again.
   #reopen(reader, now) {
     if (reader.state !== "live") return;
     this.#waking.add(reader);
     for (const { other, at } of this.#pulls(reader, now)) {
       const read = reader.read[other.naam];
       if (!read) continue;
-      if (read.within && this.#octaaf.spectra.some((name) => (at[name] > reader.waarden.thetaA) !== read.pull[name])) {
+      if (read.within && this.#pullTurned(reader, read, at)) {
         reader.opens[other.naam] = Math.min(this.#now, reader.opens[other.naam] ?? Infinity);
+      } else if (
+        read.within && reader.leden.length === 0 && this.#perceives(reader, other) &&
+        (other.koers || (other.moved ?? -Infinity) >= read.at)
+      ) {
+        this.#hear(reader, other, !other.koers);
       }
       this.#answersBy(reader, other, at);
     }
+  }
+
+  // Whether its pull at one stands on another side of θ_A than its last look
+  // at that one found it on.
+  #pullTurned(reader, read, pull) {
+    return this.#octaaf.spectra.some((name) => (pull[name] > reader.waarden.thetaA) !== read.pull[name]);
   }
 
   // Formal Structure §III, Zin: a Lid answers one where that one stands within
@@ -2866,7 +2912,7 @@ export class SpeelgoedWet extends Wet {
     // has reached it, weighted by its Trouw with that one; where none has, at
     // where they began.
     const reached = leden.filter((lid) =>
-      this.#reaches(state, this.#reach(state, lid)) && (lid.comes === null || lid.comes <= this.#left(state, lid)));
+      this.#reaches(state, this.#reach(state, lid)) && this.#standsSince(lid) <= this.#left(state, lid));
     const read = reached.length > 0 ? reached : leden;
     const at = new Map();
     for (const lid of read) this.#takeDown(state, lid, null, at);

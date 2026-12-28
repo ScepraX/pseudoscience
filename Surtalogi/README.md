@@ -50,7 +50,7 @@ the *Formal Structure* as it stood on 28 December 2026.
 | §III, Zin | `zinStrength`, one aim per Spectrum; a Relatie of Leden reaches one by the share of its Leden that answer that one |
 | §III, How a Relatie of Leden forms | where two Zins answer each other, the Duo of those two forms; to each of them that is a Relatie of Leden the other is a newcomer, and the Relatie of all those Leden and that newcomer forms beside |
 | §IV, Waarneming | `lookClaim` (χᵢⱼ = Σ_C Dᵢ,C·πᵢⱼ·ζᵢⱼ·wᵢ,C) and the owed-look rule, over those towards whom Stilte stands open |
-| §IV, What is new of one | `passingOf` and `sideOf`: when something new reaches a reader is solved from the motions as they are written, a Vertraging late |
+| §IV, What is new of one | `passingOf` and `sideOf`: when something new reaches a reader is solved from the motions and the Plaatsen as they are written, a Vertraging late |
 | §V, read Binding versus standing Binding | `pole`, `bindingRead`, `bindingStanding` |
 | §VI, At a Drempel | `crossingMoment`, `weightedCrossingMoment`, `sideOf`: what turns back at a Drempel, or comes to rest on it, stands on the side it came from, and what has no side yet stands short of it |
 | §VI, the Vonk and the supply | `vonkParts`, `learnTrouw`, `bindingEnergie` (each Trouw once); every part booked in the Warmte inside the Relatie that holds its Trouw |
@@ -259,8 +259,11 @@ one). That is, on any Spectrum and a Vertraging late:
 - its aim turned to the reader, or from it;
 - it came within the reader's reach, left it, or ended;
 
-and, on the reader's own side, where what it is used to of that one carried its
-pull at it across θ_A.
+and, on the reader's own side, where its pull at that one passed θ_A: as what it
+is used to of that one grew or faded, or as either of the two came to stand
+nearer or further. Its own move a reader notices at once; another's, a
+Vertraging later, and until it looks it holds that one as far off as it last
+read it.
 
 Each of these moments is solved from the motions as they are written, so
 nothing polls: one that stands as it was last read draws no look, however fast
@@ -306,8 +309,9 @@ veld.write({ relatie: "Earth", at: 3600, value: { koers: { x: -29.78, y: -0.02, 
   Trouw its Relatie holds and the Warmte inside it. Every Lid declares a
   `massa` above zero, so an Instantie that knows no mass for a body leaves it
   out.
-- Two whose courses carry them within reach, or apart again, hear of it a
-  Vertraging later. A `plaats` in a Schrift sets a Lid down elsewhere.
+- Two whose courses carry them within reach or apart again, or past where the
+  pull of one at the other passes its θ_A, hear of it a Vertraging later. A
+  `plaats` in a Schrift sets a Lid down elsewhere.
 - Two Leden may stand at one Plaats: one Plaats keeps as many books as there
   are Relaties there.
 
@@ -655,7 +659,10 @@ It runs these rules more simply than the book:
   and the Vervorming a look adds; and with no Voorspelling, nothing is foreseen,
   so every such change is new;
 - the Medium's axes are read only as how far each stands, as it stands at that
-  moment: no aim, Echo or Gewenning of a Plaats, and no share of a look there;
+  moment: no aim, Echo or Gewenning of a Plaats, and no share of a look there.
+  So no look a Zelf takes at itself moves how far it reads another, and one that
+  stands still at the edge of its reach draws no look after its first, where the
+  book has it draw them again and again;
 - a look of a Relatie of Leden closes the Echoes of its Solos each by that
   Solo's own Tijd;
 - where a Relatie of Leden loses one, what its Solos read of that one goes on

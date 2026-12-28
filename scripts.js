@@ -326,7 +326,7 @@
       "bound unbound relational sacred ancient modern silent loud vast tiny strong weak " +
       "wide narrow heavy quiet living golden inner outer hidden secret pure simple " +
       "complex many much few several each every all some any more most less least " +
-      "early late huge immense brief eternal infinite finite divine mortal cosmic primal " +
+      "early late huge immense slight brief eternal infinite finite divine mortal cosmic primal " +
       "other such second third certain unlike fast slow near large rich poor fine thin thick " +
       "sharp smooth safe clean clear close fair faint light tight loose steep plain mild raw " +
       "sweet sour wise sick easy busy lazy happy sad angry proud cheap dense firm gentle " +
@@ -367,7 +367,7 @@
       "agree allow alternate amplify appear apply approach argue arise arrange arrive ask " +
       "assert attach attract avoid bear beat become beg begin behave believe belong bend bid " +
       "bind bite blend bless blow borrow bounce break breathe breed bring build burn burst " +
-      "bury buy calculate call cancel carry carve cast catch celebrate chase cheat choose " +
+      "bury buy calculate call cancel capture carry carve cast catch celebrate chase cheat choose " +
       "clean clear climb cling close collide collapse color colour collect combine come commit compare compensate " +
       "compete complain complete compose compress compute conceal conceive conclude confirm " +
       "connect consider consist constrain consume contain continue contribute converge convert " +
@@ -385,7 +385,7 @@
       "hinder hit hold hover hum hunt hurry hurt identify ignore imagine imitate imply impose instantiate lag poll ripple flourish oscillate " +
       "improve include indicate infect infer inflate inhale inherit inhibit injure insist " +
       "integrate introduce invent invert invite involve join keep kick kill kiss knit knock know last " +
-      "laugh launch lay lean leap learn leave lend let lie listen live loosen lose lower lure " +
+      "laugh launch lay leak lean leap learn leave lend let lie listen live loosen lose lower lure " +
       "lurk maintain make manage marry mature mean meet melt mend mention merge mimic miss mix " +
       "modify mourn move multiply narrow nod notice obey observe obtain occur open oppose " +
       "organise outlast outlive outnumber outrun overcome overfill overflow overtake overturn " +
@@ -570,7 +570,7 @@
         if (p && p.lw === "all" && !n && !prev(ws, i - 1)) return "n";
         if (det || d && PREP[d.lw] || p && ONE[p.lw] && !(PAST[x.lw] && n && (PRON[n.lw] || PREP[n.lw] && n.lw !== "of"))) return "n";
         if (EITHER[x.lw] && p && p.k === "v" && !LETS[p.lw] && !(PAST[x.lw] && (BE[p.lw] || AUX[p.lw]))) return "n";
-        if (p && p.lw === "that" && (n && n.v && /[sx]/.test(n.v.form) || (c = prev(ws, i - 1)) && PREP[c.lw] && !object(n))) return "n";
+        if (p && p.lw === "that" && (n && n.v && /[sx]/.test(n.v.form) || (c = prev(ws, i - 1)) && (PREP[c.lw] && !object(n) || c.k === "v" && n && n.lw === "to"))) return "n";
         if (x.lw === "need" && n && n.lw === "not") return "v";
       } else if (f === "s") {
         c = p && prev(ws, i - 1);
@@ -582,7 +582,7 @@
         // of the smaller reaches the larger; seven leaves one over, six nests evenly
         if (n && (det && p !== d && DET[n.lw] && (compared(p.lw) || p.lw === "other") ||
           p && MANY[p.lw] && p.w !== p.lw && !prev(ws, i - 1) && (n.lw === "one" || /ly$/.test(n.lw)))) return "v";
-        if (!EITHER[x.v.stem] && n && p && (p.lw === "own" && PREP[n.lw] || MANY[p.lw] && (DET[n.lw] ||
+        if (!EITHER[x.v.stem] && n && p && (p.lw === "own" && (PREP[n.lw] || DET[n.lw]) || MANY[p.lw] && (DET[n.lw] ||
           n.lw === "at" && (c = prev(ws, i - 1)) && c.lw === "between") || p.lw === "other" && d && d.lw === "that" ||
           p.lw === "of" && object(n) && (n.lw !== "that" || (c = next(ws, i + 1)) && ONE[c.lw]))) return "v";
         if (det && !(p !== d && d.lw === "the" && /^(first|second|third|last|next|other|same)$/.test(p.lw))) return "n";
@@ -618,7 +618,7 @@
         return f === "s" && d && (/^(a|an)$/.test(c.lw) && d.lw === "what" || c.lw === "that" && thing(d)) ? "v" : "n";
       }
       if (p.k === "v") {
-        for (j = i - 1, c = p; c; j--) { if (WH[c.lw]) return "v"; c = prev(ws, j); }
+        for (j = i - 1, c = p; c; j--) { d = prev(ws, j); if (WH[c.lw] && !(c.lw === "that" && d && PREP[d.lw])) return "v"; c = d; }
         return "n";
       }
       return plural(p) && p.lw !== "leden" && !ONE[p.lw] ? "n" : "v";
