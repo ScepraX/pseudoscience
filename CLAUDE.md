@@ -40,7 +40,7 @@ The grades of the Octaven, a live question in *Open Problems* and a contested fi
 | `_tools/solar/` | Makes `SolarSystem/solar-system-data.js` (`generate_solar_data.py`) and `SolarSystem/solar-system-past.js` (`solar_past.py`) from JPL Horizons. |
 | `Scrolls/` | The twelve Octaaf documents (Thermodynamic, Cosmic, Quantum, Neuroscience, Ecological, Cellular, Social, Chemical, Planetary, Immunological, Taste, Stilte) and the MHD paper (`.txt`). The Taste Octaaf was written anew on 27 December 2026; before that it was an essay, first called *The Echo of Origin*. |
 | `PseudoScienceSpeelgoed - Newcomer's Guide.md` | Plain-language introduction. |
-| `Diagrams/` | The twelve SVG diagrams, of §II.3, §VI.3, §VI.5, §VII.3, §VIII.2, §IX.2, §X, *Formal Structure* §II, §VI, §VII and §XIII, *Mensen en Parasieten* §IV.1, placed in the text by `FIGURES` in `speelgoed.js`. When the text they draw changes, redraw them. A figure stands at the paragraph that holds the words of its `after`; where those words are gone it is skipped, and nothing reports it. `styles.css` greys every image, so a diagram carries its meaning by shape, solid and hollow, never by colour alone. |
+| `Diagrams/` | The twelve SVG diagrams, of §II.3, §VI.3, §VI.5, §VII.3, §VIII.2, §IX.2, §X, *Formal Structure* §II, §VI, §VII and §XIII, *Mensen en Parasieten* §IV.1, placed in the text by `FIGURES` in `speelgoed.js`. When the text they draw changes, redraw them. A figure stands after the first paragraph that holds the words of its `after`; where those words are gone the page leaves it out, and `check.py` reports it. `styles.css` greys every image, so a diagram carries its meaning by shape, solid and hollow, never by colour alone. |
 | `Surtalogi/` | The engine of both simulations: a JavaScript library without dependencies that runs *Formal Structure* event by event. `src/veld.js` holds the schedule and the border with the host, `src/wetten/speelgoed.js` the mechanism, `src/formulas.js` its formulas, `test/` the tests. Its `README.md` names the date of the *Formal Structure* it follows, what it leaves out and what it simplifies. |
 | `Veld/` | *The Veld in Motion*: Relaties form, nest, bear and end. `veld-surtalogi.js` opens the Veld, its values in `DEFAULTS`, and reads it; `veld.js` draws it. |
 | `SolarSystem/` | *The Solar System as a Veld*: every body is a Solo on its course, bent by gravity (`gravity.js`). `solar-system-veld.js` opens the Veld, `solar-system.js` draws it. The two data files are generated; never edit them by hand. |
@@ -66,10 +66,11 @@ The grades of the Octaven, a live question in *Open Problems* and a contested fi
   - kramdown hazards in every published `.md`;
   - an Oracle copy out of date with the `.md`, and the Oracle's size;
   - Octaaf quotes that the last commit's text holds and the current text does not, and section references the text no longer has (a Revision Note records the text of its own date, so it is skipped);
+  - a figure whose anchor words the text no longer has, or whose drawing is missing;
   - retired terms anywhere on the site;
   - XML errors in the feed and sitemap, and an `index.html` that is no longer a shell.
 
-  Once an edit is committed, it no longer sees the quotes that edit left behind. It never reads equations, paraphrases, figure anchors, or a claim that the Speelgoed does not say something: check those against the `.md` with a script.
+  Once an edit is committed, it no longer sees the quotes that edit left behind. It never reads equations, paraphrases, or a claim that the Speelgoed does not say something: check those against the `.md` with a script.
 
   Preview locally with `_tools/serve.py`. It renders with marked and the live site with kramdown, so check the live page after pushing.
 - **What follows an edit.** The homepage follows by itself. These hold words or rules of the text and are brought in line by hand:
