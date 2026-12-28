@@ -1098,7 +1098,7 @@ function renderPicker() {
   $("body-count").textContent = `${activeNames.size} of ${BODIES.length} in the Veld`;
 }
 
-// The pace asked for always shows; where this device cannot carry it, a note
+// The speed asked for always shows; where this device cannot carry it, a note
 // beside it says what it does carry, read over the last second, and asking
 // for more is closed, since it would not run any faster.
 let clockShown = "";
@@ -1120,7 +1120,7 @@ function updateClock() {
   reached.textContent = reachedText;
   reached.hidden = !lagging;
   $("faster").disabled = lagging || state.speed === SPEEDS.length - 1;
-  $("faster").title = lagging ? "This device carries no faster pace" : "Faster (])";
+  $("faster").title = lagging ? "This device runs no faster" : "Faster (])";
   $("slower").disabled = state.speed === 0;
 }
 

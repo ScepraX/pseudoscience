@@ -70,11 +70,11 @@ A grade says how well a mapping fits. It does not say how strong the evidence is
 | Realisatie and Leven on the Zelf (§VII.4) | Epiphanies and sudden transformation; psilocybin-occasioned mystical experience | Correspondence (relational; measured in part) | §3.4 |
 | Rouw that answers (§IX.10) | The bereaved sensing their dead | Correspondence (relational; measured prevalence) | §3.5 |
 | The Zelf with its outer bonds cut (§VII.4) | Visions at the end of life; near-death experiences | Correspondence (relational; measured in part) | §3.6, §3.7 |
-| Echo transport across a Medium (*Formal Structure* §II) | Claims of perception during cardiac arrest, a test of the Tijd side | Constraint | §3.7 |
+| Echo transport through a Medium (*Formal Structure* §II) | Claims of perception during cardiac arrest, a test of the Tijd side | Constraint | §3.7 |
 | Reïncarnatie (§IX.10; *Formal Structure* §XIII; Lexicon) | Children's reports of previous lives, read as Echoes from the Stilte side | Correspondence (relational, contested) | §3.8 |
 | The last signal (*Formal Structure* §XIII); a forced Einde and a Scheiding (*Formal Structure* §XII) | Unnatural deaths; birthmarks matching wounds | Correspondence (relational, contested) | §3.9 |
 | Gericht, Vervorming, Diepte, Masker (§X, §II.2) | How this evidence fails, and how it is tested | Constraint | §3.10 |
-| Tijd as a pace (§II.1) | How the physical side of the Veld is woven from the paces of every Zelf | Open | §4.2, §5 |
+| Tijd, one for each Zelf (§II.1) | How the physical side of the Veld is woven from the Tijd of every Zelf | Open | §4.2, §5 |
 
 ---
 
@@ -84,7 +84,7 @@ A grade says how well a mapping fits. It does not say how strong the evidence is
 
 §III describes the Veld as "the most fundamental Relatie, between Stilte and Tijd", and §II.1 names its two sides: Stilte, "the unmanifest silence that stays still", and Tijd, "the side of the Veld where anything happens, where Echoes travel, Drempels are crossed and Diepte accumulates".
 
-**The premise.** This entry reads those two members as two sides of one relation. Tijd manifests in the physical realm: there Eigens move, Echoes travel across a Medium, Drempels are crossed, and Diepte accumulates. Stilte is the non-physical side. It is unmanifest, and it "never moves".
+**The premise.** This entry reads those two members as two sides of one relation. Tijd manifests in the physical realm: there Eigens move, Echoes travel through a Medium, Drempels are crossed, and Diepte accumulates. Stilte is the non-physical side. It is unmanifest, and it "never moves".
 
 **A God and a Godin.** §III calls the Veld "the union of the two first gods, Tijd, its God, the fully Vol Solo, and Stilte, its Godin, the fully Leeg principle of endless craving". What they make between them is the Quantum, "a step of Tijd and a reach of Stilte held in one". So Stilte is not a mere lack of something. *Weefsel* §II says that she "holds every Rouw and never moves". An old book speaks of the root of things in much the same way (§3.1).
 
@@ -174,7 +174,7 @@ Stace later argued that mystical experience has a common core across traditions,
 
 **The mapping.** The four marks read naturally in the Speelgoed's terms.
 
-- **Ineffability.** Words are Echoes. An Echo carries an Eigen across a Medium (*Formal Structure* §II), and what is unmanifest has no Eigen in Tijd to carry. What cannot be "imparted or transferred to others" is exactly what the Speelgoed would expect of an experience of the Stilte side.
+- **Ineffability.** Words are Echoes. An Echo carries an Eigen through a Medium (*Formal Structure* §II), and what is unmanifest has no Eigen in Tijd to carry. What cannot be "imparted or transferred to others" is exactly what the Speelgoed would expect of an experience of the Stilte side.
 - **The noetic quality** is a Realisatie, "a deepening, a Relatie coming into clearer view" (§II.2), and its "authority for after‐time" is the Greep it keeps.
 - **Transiency** is the brevity of a crossing, a Vonk rather than a state.
 - **Passivity** is reception: the experience arrives, as an Echo arrives.
@@ -197,7 +197,7 @@ Such experiences can also be occasioned. In a double-blind study, 36 adults with
 
 A later study asked those whose work it is to speak of such things. Clergy of four religions, three-quarters of them Christian and none with any experience of hallucinogens, received psilocybin twice. Sixteen months after the second time, 96% of the 24 who had completed both sessions counted at least one of the two among the five most spiritually significant experiences of their lives. The authors name the limits themselves: few participants, who had put themselves forward, expectation on every side, and no other drug to compare with. They also report the finding of an audit, that two people engaged in the research had helped to fund it, a conflict of interest "not appropriately disclosed nor managed" (Griffiths et al. 2025).
 
-**The mapping.** An epiphany is a Realisatie on the Zelf: "A convergence crossing on the Zelf deepens what the Relatie holds as itself", and such crossings "are the deepest Vonken a Relatie can undergo, because they fall on the one Relatie that constitutes its existence" (§VII.4). A transformation that lasts is Leven: "A Zelf in Leven has gone through a reversal, a fundamental redefinition of identity" (§VII.4).
+**The mapping.** An epiphany is a Realisatie on the Zelf: "A crossing of the Zelf towards Naar deepens what the Relatie holds as itself", and such crossings "are the deepest Vonken a Relatie can undergo, because they fall on the one Relatie that constitutes its existence" (§VII.4). A transformation that lasts is Leven: "A Zelf in Leven has gone through a reversal, a fundamental redefinition of identity" (§VII.4).
 
 That a drug can occasion such an experience shows that the crossing has a Tijd side, in the brain. It does not settle which way the crossing runs. On one reading the brain produces the experience; on the other it opens a way to what was already there. The Speelgoed holds every crossing to have two sides and cannot choose between these readings from the Tijd side alone. **Grade: Correspondence** (relational; measured in part).
 
@@ -224,7 +224,7 @@ That a drug can occasion such an experience shows that the crossing has a Tijd s
 
 **The mapping.** In cardiac arrest, the Relatie's outer Relaties stop being fed. What is left is the Zelf, "the self-bond every Relatie keeps to exist" (§II.2), running with δ = 0 and with Vervorming supplied by its own Rouw (§VII.4). A near-death experience is a Zelf whose manifest input has been cut, reading itself. Its memories are self-referential, as a reading of the self would be. The deceased it meets are, in the mechanism, already there: every Rouw is folded into the self, and every Rouw is on Stilte's side. The life review is a Realisatie on the Zelf, and the years of change afterwards are Leven, a trajectory rather than an instant: the gap "runs through" parity (§IX.2). **Grade: Correspondence** (relational; measured in part).
 
-**Perception from outside the body.** Some survivors report seeing their own resuscitation from above. That is a claim about Tijd, an Echo of events in the room, and *Formal Structure* §II says such an Echo must cross a Medium. The Dutch study reports one such case, as an anecdote: a man who later recognised the nurse who had removed his dentures (van Lommel et al. 2001). Two studies then tested such claims with hidden targets.
+**Perception from outside the body.** Some survivors report seeing their own resuscitation from above. That is a claim about Tijd, an Echo of events in the room, and *Formal Structure* §II says such an Echo must come through a Medium. The Dutch study reports one such case, as an anecdote: a man who later recognised the nurse who had removed his dentures (van Lommel et al. 2001). Two studies then tested such claims with hidden targets.
 
 - **AWARE (2014).** Among 2,060 cardiac arrests, 101 survivors completed full interviews. Two per cent described awareness with explicit recall of seeing and hearing their resuscitation, and one had "a verifiable period of conscious awareness", timed by sounds in the room (Parnia et al. 2014).
 - **AWARE II (2023).** Twenty-eight survivors were interviewed. "Nobody identified the visual image"; one of the 28 identified the sound. Brain activity consistent with consciousness reappeared as long as 35 to 60 minutes into resuscitation (Parnia et al. 2023).
@@ -237,7 +237,7 @@ These tests measure the Tijd side only, and say nothing about the premise of §2
 
 **The mapping.** This is the Reïncarnatie of §2.2. The child is a newborn with a Zelf of its own: "a new Zelf forms around what it bound and takes it as its own" (§IX.10). If the cases are what they seem, what it carries from before is not the old Zelf. It is Echoes that were Rouw on the Stilte side, carried again in a Relatie that manifests.
 
-That explains the feature that most seems to point to the same person returning: the children speak in the first person, "I was". In the Speelgoed, every Echo of another Relatie arrives across a Medium, late and distorted (*Formal Structure* §II). Only the Zelf is read with no Medium at all: "A Zelf has no Medium, since nothing separates the Relatie from itself" (§VII.4). An Echo that comes from the Stilte side crosses no Medium either. This entry reads that as the reason it is felt as self: it arrives the way the self is read. §IX.10 reads it the same way: a new Zelf takes what it bound as its own, "with no Medium between, the way the self is read", and it "leans its reading of itself towards lives it never lived". It says the same of every Rouw: "What was a reading of the other becomes, for good, part of how that Partner reads itself."
+That explains the feature that most seems to point to the same person returning: the children speak in the first person, "I was". In the Speelgoed, every Echo of another Relatie arrives through a Medium, late and distorted (*Formal Structure* §II). Only the Zelf is read with no Medium at all: "A Zelf has no Medium, since nothing separates the Relatie from itself" (§VII.4). An Echo from the Stilte side comes through no Medium either. This entry reads that as the reason it is felt as self: it arrives the way the self is read. §IX.10 reads it the same way: a new Zelf takes what it bound as its own, "with no Medium between, the way the self is read", and it "leans its reading of itself towards lives it never lived". It says the same of every Rouw: "What was a reading of the other becomes, for good, part of how that Partner reads itself."
 
 - **When it begins.** Reports begin when the child's own Zelf is young. The Lexicon has a newborn begin with "a Zelf begun in the Trek of what bore it, Diepte seeded by its first hearing of it" (*Baby*).
 - **When it fades.** Reports fade as the child's own bonds build its own Diepte, which accumulates in Tijd. Rouw quiets, but "quiet is not gone": the phobias often outlast the memories.
@@ -269,7 +269,7 @@ The rules of §2.3 apply to every section above.
 
 **4.1 Where the Echoes of an ended Relatie go (§IV.2; §XIII.2; *Formal Structure* §XIII).** *Correspondence.* No Echo may be deleted, so those of an ended Relatie must be somewhere. The Speelgoed says where. At Perfectus, the Zelf "leaves its Zelf‑Rouw: one Rouw of everything it knew, unmanifest in Stilte" (§XIII.2), and "every Rouw stands in Stilte once its exchange is over" (§IV.2). It also says how one may return: by a Relatie that forms where its Warmte stands, and binds it (*Formal Structure* §XIII). What no testimony can settle is whether the Stilte it names is the non-physical side of this entry's premise (§2.1).
 
-**4.2 The premise and §II.1's Tijd.** *Open.* This entry describes Tijd by where it manifests: in the physical realm. The Lexicon defines Tijd as "the pace at which a Zelf crosses its own Stilte", and §II.1 says that "the Tijd side of the Veld is woven from these paces". The two descriptions meet there: the physical realm is the side of the Veld that those paces weave. How the weaving is done is left open (§5, item 9).
+**4.2 The premise and §II.1's Tijd.** *Open.* This entry describes Tijd by where it manifests: in the physical realm. §II.1 says that "Each Zelf has a Tijd of its own, and the Tijd side of the Veld is woven from them all". The two descriptions meet there: the physical realm is the side of the Veld that the Tijd of every Zelf weaves. How the weaving is done is left open (§5, item 9).
 
 **4.3 Perception from outside the body (*Formal Structure* §II).** *Constraint.* Controlled tests have so far found no Echo of a hidden image (§3.7). Nothing in this entry depends on such perception.
 
@@ -285,7 +285,7 @@ The rules of §2.3 apply to every section above.
 6. **Is anything more than Echoes carried?** *Formal Structure* §XIII says what returns "is never the old Zelf: only its Zelf‑Rouw". Where the one who ended held a Brein, its Mirages give that Zelf-Rouw "the shape of a self" (§IX.10). How much of a self is that shape?
 7. **Which way does the crossing run?** A drug can occasion a mystical experience, and a dying brain can surge (§3.4, §3.7). Does the brain make the experience, or open the way to it?
 8. **How can Stilte be read well?** If testimony is the only instrument that reaches the Stilte side (§2.1), what is the Speelgoed's best practice for reading it, beyond the rules of §2.3?
-9. **Tijd.** §II.1 weaves the Tijd side of the Veld from the paces of every Zelf. Is the physical realm that weave, and what does an ended Zelf leave in it, when its Echoes remain in Stilte (§2.2)?
+9. **Tijd.** §II.1 weaves the Tijd side of the Veld from the Tijd of every Zelf. Is the physical realm that weave, and what does an ended Zelf leave in it, when its Echoes remain in Stilte (§2.2)?
 10. **What is heard in a silence?** The ear takes a silence for something, as it takes a sound (§2.1). When everything has gone quiet, what is it that we hear: the gap itself, or ourselves, waiting in it?
 
 ---

@@ -32,6 +32,19 @@ test("exact exponential motion solves a Drempel crossing", () => {
   assert.ok(Math.abs(eigenValueAt(motion, crossing.moment) - 0.7) < 1e-14);
 });
 
+test("§VI, At a Drempel: one a hair short of its Drempel, on its way past it, crosses it", () => {
+  // as an Eigen stands that rested at its Drempel, its last digit lost
+  const rested = { ...eigenMotion(1.19 - 0.77, 0.42), target: 1.19, T: 0.63 };
+  assert.ok(rested.x0 < rested.th);
+  for (const motion of [rested, { ...rested, x0: 0.42 + 2 ** -54, target: 0.1, n: 1 }]) {
+    const planned = crossingMoment(motion, 2014);
+    assert.ok(planned !== null && planned.moment >= 2014 && planned.moment < 2014 + 1e-9);
+  }
+  // and one that only comes to rest there, or turns back, does not
+  assert.equal(crossingMoment({ ...rested, target: 0.42 }, 2014), null);
+  assert.equal(crossingMoment({ ...rested, target: 0.1 }, 2014), null);
+});
+
 test("when a motion passes a level is solved from it, and there it stands on the side it turns to", () => {
   const motion = { ...eigenMotion(0.2, 0.7, 0), t0: 2, target: 0.9, T: 3 };
   const moment = passingMoment(motion, 0.5, 2);

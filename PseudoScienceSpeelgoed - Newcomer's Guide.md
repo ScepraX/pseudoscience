@@ -49,7 +49,7 @@ You are a Relatie. Your crew is one, and you are a Lid of it. Your crew, taken a
 
 **Eigen** is where you actually stand, right now, on a **Spectrum**: a range you can lean along, such as trade, land, belief or plain friendship. Your Eigen is what others pick up from you: how far you lean towards someone tonight, the warmth in your voice before you have said a word. Each Spectrum runs by itself. You can fight someone over land and get on well with them over music.
 
-**Trouw** is the weight of a Relatie. It is one value, and both sides share it. Positive Trouw pulls you towards the other wherever your picture of them shows them committed. Negative Trouw pushes you away. A Relatie lasts no longer than it holds some Trouw: where its Trouw has come to nothing on every Spectrum you share, the two of you share nothing, and it has ended.
+**Trouw** is the weight of a Relatie. It is one value, and both sides share it. Positive Trouw carries you towards the other wherever your picture of them shows them committed. Negative Trouw pushes you away. A Relatie lasts no longer than it holds some Trouw: where its Trouw has come to nothing on every Spectrum you share, the two of you share nothing, and it has ended.
 
 The weight is shared. The seeing never is. Every Relatie is lopsided twice: the two of you lean apart, and each of you sees the other through a picture bent its own way. The Speelgoed calls this **doubly asymmetric**. Two siblings share one bond, and each swears they gave more to it.
 
@@ -149,13 +149,13 @@ You can leave anyone else. This one you keep for as long as you exist.
 
 Every Relatie keeps one Relatie with itself: its **Zelf** (self). In it, the one who looks and the one looked at are the same. It needs no Partner to answer. It is the listener in you: it hears what you take in.
 
-Your Zelf has an Echo too: your picture of yourself. It has no distance to cross, and it still bends, because you read yourself through your Rouw. The gap between what you are and your picture of yourself is your **self-gap**. Small is clarity. Large is self-deception.
+Your Zelf has an Echo too: your picture of yourself. It has no distance to travel, and it still bends, because you read yourself through your Rouw. The gap between what you are and your picture of yourself is your **self-gap**. Small is clarity. Large is self-deception.
 
 Your Zelf's Trouw is how much your own signal weighs in your own eyes. High, and you trust yourself without anyone confirming it. Low, and you read yourself like a Partner you cannot quite believe. Self-doubt is low Trouw on your Zelf.
 
 - **Your Zelf is the core of your Greep.** With a weak one, you fade, held only as far as other people hold you.
-- **Your Zelf follows you across.** When you cross a line, your Zelf reads you across and follows, then holds you there. To cross back, your pull has to fall that much further. Only its own moving carries it across: trusting yourself more or less moves no line by itself.
-- **Doubt is the easy way out.** Unless your other pulls have already fallen far short, the easiest way out of where you stand is to doubt yourself first.
+- **Your Zelf follows you across.** When you cross a line, your Zelf reads you across and follows, then holds you there. To cross back, everything else that holds you has to fall that much further. Only its own moving carries it across: trusting yourself more or less moves no line by itself.
+- **Doubt is the easy way out.** Unless everything else that holds you has already fallen far short, the easiest way out of where you stand is to doubt yourself first.
 - **A picture of yourself comes true** where your Zelf can carry it. Past that, it is a lie you tell yourself, a **Leugen** (The Masker), and it wears you down like any mask.
 
 Your Zelf can move, freeze or turn over, like any Relatie (Where a Bond Goes).
@@ -176,7 +176,7 @@ Where two Zins answer each other, each as the other reads it, a Relatie forms. A
 
 The more used to someone you grow, the less your aim pulls there. Kept from them, it pulls harder, at them alone.
 
-An aim can drop. Your pull at them may fall short, or they may be gone for good. Someone else may overtake them, by more than the aim's Marge. Or they are a stranger, and go out of reach. Your Zin then turns back into plain Trek, free to aim again. Dropping an aim costs nothing by itself. What losing a target costs is the bond that crossed on it crossing back. A live Relatie outlasts a lost aim.
+An aim can drop. Your pull at them may fall short, or they may be gone for good. Someone else may overtake them, by more than the aim's Marge. Or they are a stranger, and go out of reach. Your Zin then turns back into plain Trek, free to aim again. Dropping an aim costs nothing by itself. What losing a target costs is the bond that crossed on it crossing back. A Relatie outlasts a lost aim.
 
 You read ahead, too. From the order things have come in before, you see the next one coming: a **Voorspelling** (prediction). Where what you see coming shows the bond made, you cross on it now, and gain only what is really there. Where it does not come, you cross back at the look that finds it missing. Set on a burger, someone is lit up all afternoon, flat the moment the plan falls through, and asking for days when it will be.
 
@@ -338,7 +338,7 @@ You cannot set Trouw by hand. You can give a Relatie crossings that bind and loo
 4. **Check your Echo against their Eigen.** The further your Echo had drifted, the more the check teaches. *Try:* "I heard this. Did I get it right?"
 5. **Repeat small Realisaties.** One grand gesture is one crossing. Many small ones, spread out, keep moving the Trouw, and teach them to expect good when you come. The same words every week wear in, though: what is done again and again is got used to. Vary them, and now and then do something new together. What builds is Greep, and Greep keeps your Marge deep: a push has to be larger to carry the bond across. *Try:* "Thanks for the coffee." Something different next week.
 6. **Hold the Stilte without filling it.** Between looks, what they are used to of you settles, so the next look sinks deeper into what they keep. Looks crowded together are soon got used to and soon gone. *Try:* wait a few seconds after they finish before you answer.
-7. **Share their Winst, and stay with their Rouw.** Good news met with interest is a Winst in your Relatie too. Grief widens the Stilte a Zelf has to cross, and the shared Echoes of people bound together narrow it. *Try:* "I'm sorry it hurts. I'm here, and I don't need to fix it."
+7. **Share their Winst, and stay with their Rouw.** Good news met with interest is a Winst in your Relatie too. Grief widens the Stilte a Zelf has to go through, and the shared Echoes of people bound together narrow it. *Try:* "I'm sorry it hurts. I'm here, and I don't need to fix it."
 
 None of the seven makes a crossing certain. They tilt each crossing towards Naar, again and again. A frozen bond they cannot wake from inside: bring in a third, or change yourself.
 
@@ -436,11 +436,11 @@ Their Diepte does fill, from your Masker's signal. They deepen on something that
 4. **Dood.** The gap stops moving, and they stop expecting it to: they have learned that nothing follows your promises, and no longer cross on them. They keep the rituals. Nothing lands.
 5. **Exit or exposure.** They leave, or the Masker breaks.
 
-**When they leave.** Leaving ends the bond cleanly only where you let go too. Where you still aim at them, it stays live on your aim, and ends, if it ends, in an Einde. Leaving feels to them like falling, and it is: the Greep the bond lent them on credit is called in at once.
+**When they leave.** Leaving ends the bond cleanly only where you let go too. Where you still aim at them, it still stands on your aim, and ends, if it ends, in an Einde. Leaving feels to them like falling, and it is: the Greep the bond lent them on credit is called in at once.
 
 **What leaving takes.** What the bond bore away since it formed, children among it, has to be given back as it parts. Only what meets the bond from outside can give it: their friends, their family, their means. Cut off from those, they do not part, however over it seems. The bond holds until something outside can pay, or one of you is gone.
 
-**When you are exposed.** Something asks for a commitment your Masker cannot keep. The truth reaches them, their crossing back is forced, and every Relatie they stood across in loses that binding at once. The Schok is huge. It is also the first moment they see clearly. From then on their Echo closes, look by look, on the empty Eigen behind the Masker, and they can start building Trouw with their own Zelf.
+**When you are exposed.** Something asks for a commitment your Masker cannot keep. The truth reaches them, their crossing back is forced, and every Relatie they stood across in loses what it held there, at once. The Schok is huge. It is also the first moment they see clearly. From then on their Echo closes, look by look, on the empty Eigen behind the Masker, and they can start building Trouw with their own Zelf.
 
 **Where it turns against you.** The exposure can turn their Trouw into an enmity. Then the bond is held together from outside, by what you still share: children, family, a home. It ends only when what you share lets go of it, or something outside pays for the parting.
 
@@ -529,7 +529,7 @@ A Masker holds until the first real commitment. Everything you hold, you hold fo
 | **Knipoog** | KNIP-ohkh | A wink: a Masker admitted to the one who reads it. |
 | **Kruispunt** | KROUS-punt | A crossing point: where two meet. |
 | **Leden, Lid** | LAY-dun, lit | Members; one member. |
-| **Leugen** | LUH-khun | A lie: a binding read past its Drempel while the true one stands short of it. |
+| **Leugen** | LUH-khun | A lie: someone read past the line while their true Eigen stands short of it. |
 | **Leven** | LAY-vun | A bond whose gap runs through: the two swap places. |
 | **Marge** | MAR-zhuh | What it takes to leave where you stand. |
 | **Masker** | MAS-kur | A mask: an Eigen you choose to show in place of your own, for a while. |

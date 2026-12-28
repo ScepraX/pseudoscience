@@ -379,9 +379,10 @@ test("§I.1: a look a hair away still lies ahead when its Relatie's pace moves",
   const [moment] = new Float64Array(bits.buffer);
   assert.ok(moment < look);
   veld.write({ relatie: "A", spectrum: "Band", value: 1, at: moment });
-  veld.advanceTo(3);
+  veld.advanceTo(look + 1e-3); // before Stilte's Trek wears their bond
   assert.ok(records.some((record) => record.kind === "crossing" && record.relatie === "A" && record.moment === moment));
   assert.ok(veld.read("B").tijd > 2 * before);
+  veld.advanceTo(3);
   assert.ok(records.filter((record) => record.kind === "zelf look" && record.relatie === "B").length > 2);
 });
 

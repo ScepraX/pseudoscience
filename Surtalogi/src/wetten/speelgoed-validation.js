@@ -234,7 +234,7 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
     octaaf.medium,
     ["naam", "axes", "course", "outside", "field", ...REQUIRED_MEDIUM_VALUES]
   );
-  // The Warmte the Medium keeps outside every binding as the Veld opens.
+  // The Warmte the Medium keeps outside every Relatie as the Veld opens.
   if (octaaf.medium.outside !== undefined) {
     finite(`${octaaf.naam}.medium.outside`, octaaf.medium.outside, { min: 0 });
   }
@@ -511,7 +511,7 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
         for (const axis of octaaf.medium.axes) finite(`${relatie.naam}.koers.${axis}`, koers[axis]);
         if (!(Math.hypot(...octaaf.medium.axes.map((axis) => koers[axis])) < octaaf.medium.speed)) {
           throw new OpeningRefusedError(
-            `${relatie.naam}.koers must stay below the Medium's pace, ${octaaf.medium.speed}.`,
+            `${relatie.naam}.koers must stay below the Medium's speed, ${octaaf.medium.speed}.`,
             { code: "INVALID_KOERS" }
           );
         }

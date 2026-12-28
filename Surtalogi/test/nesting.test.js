@@ -182,8 +182,9 @@ test("§III: a newcomer that answers a whole of three forms their Duo and the Re
   for (const relatie of Object.values(all)) {
     if (relatie.state === "live") assert.ok(!relatie.solos.includes("D"), relatie.naam);
   }
-  // The three's own stands, unless a Vonk of its own has ended it since.
-  if (!of("einde").some((record) => record !== einde && record.what.ended?.includes("ABC"))) {
+  // The three's own stands, unless a Vonk of its own has ended it since, or
+  // one of them and the other two, read as one, have let go of each other.
+  if (!of("einde").concat(of("scheiding")).some((record) => record !== einde && record.what.ended?.includes("ABC"))) {
     assert.equal(all.ABC.state, "live");
   }
   // Each Lid keeps the Rouw of the whole it lost, and the whole of its Partner.

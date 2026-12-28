@@ -51,10 +51,10 @@ export function crossingMoment(motion, moment) {
     if (targetFromThreshold >= 0) return null;
   }
 
-  const ratio =
-    (motion.x0 - motion.target) / (motion.th - motion.target);
-  if (!(ratio > 1)) return null;
-  const result = moment + motion.T * Math.log1p(ratio - 1);
+  // Solved in the form that keeps its digits, so one that stands a hair short
+  // of its Drempel on its way past it crosses it too.
+  const result = moment +
+    motion.T * Math.log1p(-distanceFromThreshold / targetFromThreshold);
   return Number.isFinite(result)
     ? { moment: result, met: false }
     : null;
@@ -80,18 +80,23 @@ export function sideAt(motion, moment, level) {
 }
 
 // Where what several motions come to together stands against a level, each by
-// its weight and as it stood its delay before, and how fast that moves.
+// its weight and as it stood its delay before, and how far it goes on from
+// there: how fast that moves, over the quickest course among them. What only
+// comes to rest at the level goes no further than it still stands from it.
 function together(terms, moment, level) {
   let above = 0;
   let slope = 0;
   let whole = 0;
+  let quickest = Infinity;
   for (const { weight, motion, delay = 0 } of terms) {
     const x = eigenValueAt(motion, Math.max(moment - delay, motion.t0));
     above += weight * (x - level);
     whole += weight;
-    if (motion.wait === null) slope += weight * (motion.target - x) / motion.T;
+    if (motion.wait !== null) continue;
+    slope += weight * (motion.target - x) / motion.T;
+    quickest = Math.min(quickest, motion.T);
   }
-  return { above: above / whole, slope: slope / whole };
+  return { above: above / whole, goes: quickest < Infinity ? slope * quickest / whole : 0 };
 }
 
 // What several motions come to together at a moment.
@@ -99,14 +104,17 @@ export function valueOf(terms, moment) {
   return together(terms, moment, 0).above;
 }
 
-const AT_LEVEL = 1e-12;
+// A hair of a level: what stands nearer to it stands at it.
+const atLevel = (level) => 1e-12 * Math.max(1, Math.abs(level));
 
-// Which side of a level they stand on together. At the level itself it is the
-// side they are heading for, and where nothing moves them, the pole given.
+// Formal Structure §VI, At a Drempel: which side of a level they stand on
+// together. At the level itself it is the side they go on to, and where they
+// only come to rest there, the side they came from, given as their pole.
 export function sideOf(terms, moment, level, pole) {
-  const { above, slope } = together(terms, moment, level);
-  if (Math.abs(above) > AT_LEVEL * Math.max(1, Math.abs(level))) return above > 0 ? 1 : 0;
-  return Math.abs(slope) > AT_LEVEL ? (slope > 0 ? 1 : 0) : pole;
+  const { above, goes } = together(terms, moment, level);
+  const hair = atLevel(level);
+  if (Math.abs(above) > hair) return above > 0 ? 1 : 0;
+  return Math.abs(goes) > hair ? (goes > 0 ? 1 : 0) : pole;
 }
 
 // Where a sum c + Σ aₖ·e^(−rₖ·τ) that only rises between two moments passes
@@ -205,10 +213,11 @@ export function weightedCrossingMoment(terms, threshold, pole, moment) {
     ? terms
     : terms.map((term) => ({ ...term, weight: 1 }));
   const direction = pole === 0 ? 1 : -1;
-  const { above, slope } = together(weighed, moment, threshold);
-  if (Math.abs(above) > AT_LEVEL * Math.max(1, Math.abs(threshold))) {
+  const { above, goes } = together(weighed, moment, threshold);
+  const hair = atLevel(threshold);
+  if (Math.abs(above) > hair) {
     if (direction * above > 0) return { moment, met: false };
-  } else if (direction * slope > AT_LEVEL) {
+  } else if (direction * goes > hair) {
     return { moment, met: true };
   }
   const at = passingOf(weighed, threshold, pole, moment);

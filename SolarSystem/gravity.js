@@ -5,7 +5,7 @@
 // Gravity is every Relatie's Trek, read on a Medium's axes. The Veld runs
 // each Lid's Trek as its own, which bends no way, and "a host that runs
 // physics writes that reading into the courses it gives" (Mensen en
-// Parasieten §XII.5). So this file holds the physics, and the Veld the bodies.
+// Parasieten §XI.5). So this file holds the physics, and the Veld the bodies.
 
 import { G, LIGHT } from "./solar-system-data.js";
 
@@ -39,7 +39,7 @@ function courseAt(courses, moment) {
 }
 
 // What one standing at `at` reads of a body at a moment: how late, found where
-// the pace of light and the distance it crossed agree, and where the course
+// the speed of light and the distance it went agree, and where the course
 // that body kept as it left has carried it since.
 export function readAcross(courses, at, moment) {
   let course = courses[courses.length - 1];
@@ -56,9 +56,9 @@ export function readAcross(courses, at, moment) {
 }
 
 // A koers bent over `elapsed` by a pull: what it bends is the course's
-// Beweging, its Energie times how it moves over the square of light's pace.
+// Beweging, its Energie times how it moves over the square of light's speed.
 // For each of its Energie that is γ·v, which grows by γ·pull·elapsed, and how
-// it moves is read back from it, so it never reaches the pace of light.
+// it moves is read back from it, so it never reaches the speed of light.
 export function bendBeweging(koers, pull, elapsed) {
   const gamma = 1 / Math.sqrt(1 - (size(koers) / LIGHT) ** 2);
   const u = {

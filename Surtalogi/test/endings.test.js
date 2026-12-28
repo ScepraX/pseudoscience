@@ -173,6 +173,68 @@ test("§XII, Scheiding: two part where each lets go while it still reads the oth
   assert.equal(one.veld.read("AB").state, "live");
 });
 
+// Three stand at rest: A and B close together, C apart from them. The three
+// hold their Relatie; C holds a Duo with A and B read as one, and one with A by
+// itself. Then D comes to stand beside C, and E beside A and B, and each side
+// turns to its own newcomer before it can read that the other has.
+function leaving({ comers = ["D", "E"], edit = () => {} } = {}) {
+  const declaration = room(["A", "B", "C"], (d) => {
+    Object.assign(d.octaven[0].waarden, { kMed: 0, zeta: 1e-6 });
+    const [a] = d.relaties;
+    const duo = makeDeclaration().relaties.find((relatie) => relatie.naam === "AB");
+    const still = { eigen: 1.3, leeg: 1, trouw: 0.3, zelfEigen: 0.3, zelfEcho: 1.3 };
+    const solo = (naam, x, thetaA) => {
+      const relatie = { ...structuredClone(a), naam, plaats: { x, y: 0 } };
+      Object.assign(relatie.waarden, { ups: 1e-9, thetaPi: 0.1, thetaA });
+      Object.assign(relatie.spectra.Band, still);
+      return relatie;
+    };
+    const whole = (naam, leden) => {
+      const relatie = { ...structuredClone(duo), naam, leden };
+      Object.assign(relatie.waarden, { ups: 1e-9, thetaPi: 0.1, thetaA: 0.05 });
+      const { eigen, ...held } = still;
+      Object.assign(relatie.spectra.Band, held, {
+        zijden: Object.fromEntries(leden.map((lid) => [lid, { echo: 1.3, Z: 0, z: 0 }]))
+      });
+      return relatie;
+    };
+    // A answers C no more at that distance and B does, so what the two reach
+    // as one grows where both answer: at E.
+    d.relaties = [
+      solo("A", 0, 0.5), solo("B", 0.04, 0.05), solo("C", 1.04, 0.05), solo("D", 40, 1e6), solo("E", -40, 1e6),
+      whole("AB", ["A", "B"]), whole("AC", ["A", "C"]), whole("AB-C", ["AB", "C"]), whole("ABC", ["A", "B", "C"])
+    ];
+    edit(d);
+  });
+  const { veld, records } = run(declaration, 10);
+  const aims = () => ["AB", "C"].map((name) => veld.read(name).spectra.Band.zin);
+  assert.deepEqual(aims(), ["C", "AB"]);
+  veld.writeMany([
+    { relatie: "D", value: { plaats: { x: 1.09, y: 0 } } },
+    { relatie: "E", value: { plaats: { x: 0.02, y: 0.1 } } }
+  ].filter((schrift) => comers.includes(schrift.relatie)));
+  veld.advanceTo(16);
+  return { veld, records, aims, parted: records.filter((record) => record.kind === "scheiding") };
+}
+
+test("§XII, A Lid leaves so too: where one and the rest of its Relatie, read as one, let go of each other, both end", () => {
+  const { veld, aims, parted } = leaving();
+  assert.deepEqual(aims(), ["E", "D"]);
+  assert.deepEqual(parted.map((record) => [record.relatie, record.what.ended]), [["AB-C", ["AB-C", "ABC"]]]);
+  // The Duo of the other two goes on, and so does the one C holds with A.
+  assert.deepEqual(["AB", "AC"].map((name) => veld.read(name).state), ["live", "live"]);
+  // C reads what it lost alike, so it keeps the two as one Rouw.
+  const kept = (name) => veld.read(name).rouw.flatMap((rouw) => rouw.of.split(" + ")).sort();
+  assert.deepEqual(["A", "B", "C", "AB"].map(kept), [["ABC"], ["ABC"], ["AB", "ABC"], ["C"]]);
+  assert.ok(Math.abs(veld.read().octaven.General.snapshot.closure) < 1e-9);
+
+  // Where C alone turns, the other two read it and still aim, and all stands.
+  const one = leaving({ comers: ["D"] });
+  assert.deepEqual(one.aims(), ["C", "D"]);
+  assert.equal(one.parted.length, 0);
+  assert.equal(one.veld.read("ABC").state, "live");
+});
+
 test("§XIII, Reïncarnatie: an ended Solo's Zelf-Rouw rests in the Medium, and a forming binds its share", () => {
   const declaration = room(["A", "B", "C"], (d) => {
     const a = d.relaties.find((relatie) => relatie.naam === "A");

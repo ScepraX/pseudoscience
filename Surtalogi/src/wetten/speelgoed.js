@@ -142,12 +142,12 @@ export class SpeelgoedWet extends Wet {
   static capabilities = Object.freeze({
     spectra: "multiple, each with its own Zin, Echoes, Gewenning and Diepte",
     topology: "Solos, Duos, Relaties of all of three or more, and Relaties of Relaties, at any depth, seeded or formed",
-    looks: "every Relatie looks at its own pace, and only where Stilte stands open: at one from whom something new has reached it since it last read it",
-    warmte: "kept inside each binding; a declared Medium field or outside supply is traded at crossings",
+    looks: "every Relatie looks by its own Tijd, and only where Stilte stands open: at one from whom something new has reached it since it last read it",
+    warmte: "kept inside each Relatie; a declared Medium field or outside supply is traded at crossings",
     courses: "a Solo's Plaats held as its course where its Medium carries courses, until a Schrift writes another; this Wet bends none",
     forming: "where two Zins answer, the Duo of the two that answered forms, and beside it, where one is a Relatie of Leden, the Relatie of all those Leden and the other; each Trouw at y⁰, where the Octaaf declares vorming; otherwise the Veld halts with a refusal",
     einde: "a Relatie ends at a Vonk of its own that leaves it unable to hold, and every Relatie it stands in ends with it, at every level; each leaves its Rouw",
-    scheiding: "a Duo parts where each lets go of its last aim at the other while it still reads an aim of the other's, at the later of the two or once what the parting lacks can be given",
+    scheiding: "two part where each lets go of its last aim at the other while it still reads an aim of the other's, at the later of the two or once what the parting lacks can be given; where the one is a Lid of a larger Relatie and the other the rest of it, read as one, that Relatie ends with their Duo",
     lack: "a parting takes what it lacks from the bonds its Leden hold outside it, and waits, bound, where they cannot give it",
     start: "a Winst past the Vol pole bears a newborn for each θ_new of its excess, bound to each parent by its share and carried by the one that binds it most; the Relatie of the parents and the newborn forms beside",
     turning: "where no Solo lives, the Veld turns: it records what Stilte carries, its Zelf-Rouw, for a next Veld to open with as its first Solos' Trouw",
@@ -173,8 +173,8 @@ export class SpeelgoedWet extends Wet {
   // Every Relatie of Leden that stands, by who its Leden are.
   #byLeden = new Map();
   #noise;
-  // Formal Structure §VI, The supply: the Warmte inside each binding, kept by
-  // the Relatie that holds its Trouw.
+  // Formal Structure §VI, The supply: the Warmte inside each Relatie, where its
+  // own Trouw is booked.
   #inside = new Map();
   #bindingBase = new Map();
   #base = 0;
@@ -182,7 +182,7 @@ export class SpeelgoedWet extends Wet {
   #maximumDelay = 0;
   #statistics = {};
   #now = 0;
-  // The Warmte the Medium keeps outside every binding, and the Zelf-Rouw
+  // The Warmte the Medium keeps outside every Relatie, and the Zelf-Rouw
   // resting in it, one of each sign of Trouw.
   // Formal Structure §VI, Where it stands: the Medium keeps its Warmte at the
   // Plaatsen its own Leden stand, stretch by stretch. A Medium declared with
@@ -194,7 +194,7 @@ export class SpeelgoedWet extends Wet {
   #index = new Map();
   #widest = 0;
   #heard = new Map();
-  // What an event moved, read again once it is done: the bindings whose Warmte
+  // What an event moved, read again once it is done: the Relaties whose Warmte
   // it moved; those whose Binding, Trouw or Tijd it moved, which travel anew;
   // those a whole reads otherwise from now; those whose Tijd it reads anew;
   // those others may hear of; and those whose next look is planned again.
@@ -824,7 +824,7 @@ export class SpeelgoedWet extends Wet {
       refuse(`A Schrift on ${state.naam} writes a plaats${state.koers ? ", a koers or both" : ""}.`, "INVALID_SCHRIFT");
     }
     if (next.koers && !(Math.hypot(...Object.values(next.koers)) < speed)) {
-      refuse(`${state.naam}: no koers reaches the Medium's pace.`, "INVALID_KOERS");
+      refuse(`${state.naam}: no koers reaches the Medium's speed.`, "INVALID_KOERS");
     }
     const before = { plaats: this.#plaatsOf(state), koers: state.koers };
     if (this.#widest > 0) for (const each of [state, ...this.#above(state)]) this.#leave(each);
@@ -1276,13 +1276,17 @@ export class SpeelgoedWet extends Wet {
   // Formal Structure §IV, What is new of one: what a reader reads another by,
   // as that one stood when what reaches it now left it. On each Spectrum: the
   // side of the reader's own Drempel it stood on, its own pole, and whether it
-  // aimed at the reader.
+  // aimed at the reader. One at rest on that Drempel stands on the side it came
+  // from (§VI, At a Drempel): its own where it waits there, else the one it was
+  // last read on, and short of it where it was read on none.
   #shown(reader, other, arrives) {
     const left = this.#left(reader, other);
+    const last = reader.read[other.naam]?.shown;
     return this.#each((name) => {
       const { history, aimHistory } = other.spectra[name];
-      const { n } = heldAt(history, left);
-      const side = sideOf(arrives[name], this.#now, reader.spectra[name].motion.th, n);
+      const { n, wait } = heldAt(history, left);
+      const came = wait === null ? +(last?.[name][0] ?? 0) : n;
+      const side = sideOf(arrives[name], this.#now, reader.spectra[name].motion.th, came);
       return `${side}${n}${heldAt(aimHistory, left).naam === reader.naam ? 1 : 0}`;
     });
   }
@@ -2046,8 +2050,8 @@ export class SpeelgoedWet extends Wet {
   // Quanta is carried across where the Vervorming of that look, read on it,
   // carries it over, at the share L̂. What holds many wears by that share,
   // read as one; what holds one holds whole, or is carried across. The
-  // Quanta carried across are the parts of the look's Vonk, booked in its
-  // binding, and a look that carries none fires no Vonk; a wear that is a
+  // Quanta carried across are the parts of the look's Vonk, booked inside its
+  // Relatie, and a look that carries none fires no Vonk; a wear that is a
   // Winst waits where the Warmte cannot pay it.
   #wear(state, spectrum, elapsed, runtime) {
     const readAcross = spectrum.zelfEcho > spectrum.motion.th;
@@ -2151,7 +2155,7 @@ export class SpeelgoedWet extends Wet {
     const isDuo = state.leden.length === 2;
     const stood = this.#each((naam) => state.spectra[naam].trouw);
 
-    // The bindings this crossing joins or leaves: the Relatie's own, and for
+    // Whose Trouw this crossing joins or leaves: the Relatie's own, and for
     // its Eigen, every Duo it is a side of.
     const pairs = own ? this.#duos(state) : [];
     const bindings = [state, ...pairs];
@@ -2233,7 +2237,7 @@ export class SpeelgoedWet extends Wet {
     for (const relation of bindings) this.#trade(relation, runtime);
 
     // A Winst among its parts happens only where the Warmte inside its
-    // binding can pay it (§VI, The supply).
+    // Relatie can pay it (§VI, The supply).
     const needs = vonk.filter((part) => part.energie > 0);
     if (needs.some((part) => part.energie > this.#insideOf(part.binding))) {
       return waitAt("hunger", { needs });
@@ -2273,7 +2277,7 @@ export class SpeelgoedWet extends Wet {
   }
 
   // What a Vonk of one leaves to be done at that moment: a wear that waited is
-  // taken where its Warmte came, the books of every binding it moved close, a
+  // taken where its Warmte came, the books of every Relatie it moved close, a
   // Relatie it leaves unable to hold ends, and a parting both have let go to
   // ends once what it lacks can be given. What it moved is read again once all
   // of it stands (#settle).
@@ -2346,7 +2350,7 @@ export class SpeelgoedWet extends Wet {
       return motion.waitBinding === binding && motion.x0 === motion.th ? "balans" : null;
     }
     if (!leads) return null;
-    // A part asked of a binding that has since ended no longer stands.
+    // A part asked of a Relatie that has since ended no longer stands.
     const needs = (motion.waitNeeds ?? []).filter(
       (need) => this.#state.get(need.binding)?.state === "live"
     );
@@ -2504,25 +2508,42 @@ export class SpeelgoedWet extends Wet {
     );
   }
 
-  // What a parting lacks: its books at its forming less its books now.
+  // What a parting lacks: its books at its forming less its books now, and
+  // nothing where they differ by no more than arithmetic loses.
   #lack(state) {
-    return this.#booksOf(state.naam) - (this.#bindingTotal(state) + this.#insideOf(state.naam));
+    const books = this.#booksOf(state.naam);
+    const lack = books - (this.#bindingTotal(state) + this.#insideOf(state.naam));
+    return lack > ARITHMETIC_EPSILON * Math.max(1, Math.abs(books)) ? lack : 0;
+  }
+
+  // Formal Structure §XII, A Lid leaves so too: in a larger Relatie the rest
+  // of it, read as one, is each Lid's Partner. The answer that brings a
+  // newcomer forms their Duo and the Relatie of them all, and the parting that
+  // lets one go ends both: these, held with the Duo of the two that part.
+  #heldWith(duo) {
+    const [a, b] = duo.leden.map((naam) => this.#state.get(naam));
+    return [[a, b], [b, a]]
+      .filter(([rest]) => rest.leden.length > 0)
+      .map(([rest, lid]) => this.#byLeden.get(keyOf([...rest.leden, lid.naam])))
+      .filter((naam) => naam !== undefined)
+      .map((naam) => this.#state.get(naam));
   }
 
   // An ending, an Einde or a Scheiding. Where a Lid ends, every Relatie it
   // stands in ends with it, at every level, and the rest go on. Each it ends
-  // books what ε held of it, each part its own, in its own binding; leaves
+  // books what ε held of it, each part its own, inside its own Relatie; leaves
   // every sum it stood in; stays in its Leden as Rouw; and its Warmte goes to
   // its Leden that live on, alike, or, a Solo's, into the Medium where it
   // ended. What stood is its Trouw as it was before the Vonk that ends it.
   #einde(state, cause, runtime, { stood = null, quiet = false } = {}) {
     const solo = state.leden.length === 0;
-    const ending = [state, ...this.#above(state)];
+    const parting = cause === "scheiding" ? [state, ...this.#heldWith(state)] : [state];
+    const ending = [...new Set(parting.flatMap((relation) => [relation, ...this.#above(relation)]))];
     const partsOf = () => ending.flatMap((relation) => Object.values(relation.spectra)
       .map((spectrum) => ({ binding: relation.naam, energie: -this.#bindingEnergieOf(relation, spectrum) }))
       .filter((part) => part.energie !== 0));
     // A part of it that is a Winst, where what it ends held an enmity, is paid
-    // by the Warmte inside that binding, or the ending waits.
+    // by the Warmte inside that Relatie, or the ending waits.
     const costs = new Map();
     for (const { binding, energie } of partsOf()) costs.set(binding, (costs.get(binding) ?? 0) + Math.max(0, energie));
     if ([...costs].some(([binding, energie]) => energie > this.#insideOf(binding))) return false;
@@ -2530,15 +2551,9 @@ export class SpeelgoedWet extends Wet {
     // standing apart takes what it lacks from the Relaties that meet it from
     // outside, what holds it and the bonds its Leden hold with others, its
     // newborns' among them; where they cannot give all of it, it waits, bound.
-    const owed = solo ? 0 : this.#lack(state);
-    const paid = owed > ARITHMETIC_EPSILON * Math.max(1, Math.abs(this.#booksOf(state.naam))) ? owed : 0;
-    if (!solo && !this.#payLack(state, runtime)) {
-      if (!quiet) {
-        runtime.emit("wait", {
-          relatie: state.naam,
-          what: { cause: "lack", lack: this.#lack(state), ending: cause }
-        });
-      }
+    const lack = solo ? 0 : parting.reduce((sum, relation) => sum + this.#lack(relation), 0);
+    if (lack > 0 && !this.#payLack(parting, runtime)) {
+      if (!quiet) runtime.emit("wait", { relatie: state.naam, what: { cause: "lack", lack, ending: cause } });
       return false;
     }
     const now = this.#now;
@@ -2563,7 +2578,7 @@ export class SpeelgoedWet extends Wet {
     const parts = partsOf();
     runtime.emit(cause, {
       relatie: state.naam,
-      what: { ended: [...names], parts, ...(paid > 0 ? { paid } : {}) }
+      what: { ended: [...names], parts, ...(lack > 0 ? { paid: lack } : {}) }
     });
     for (const part of parts) this.#bookPart(part.binding, part.energie, runtime);
 
@@ -2939,60 +2954,68 @@ export class SpeelgoedWet extends Wet {
   // What the Relaties that meet it from outside give, each from what it
   // holds, goes into the Medium inside it, so its Leden stand apart as they
   // stood.
-  #payLack(state, runtime) {
-    const lack = this.#lack(state);
-    const tolerance = ARITHMETIC_EPSILON * Math.max(1, Math.abs(this.#booksOf(state.naam)));
-    if (!(lack > tolerance)) return true;
-    // What its Leden hold with one another stands inside it, and gives nothing.
-    const meets = new Set([state, ...state.leden.map((naam) => this.#state.get(naam))]
-      .flatMap((each) => each.lidVan)
-      .map((naam) => this.#state.get(naam)));
-    const givers = [];
-    for (const pair of meets) {
-      if (pair.solos.every((naam) => state.solos.includes(naam))) continue;
-      for (const spectrum of Object.values(pair.spectra)) {
-        const holds = this.#bindingEnergieOf(pair, spectrum);
-        if (holds > 0) givers.push({ pair, spectrum, holds });
-      }
-    }
-    // What each bond gives is a step in its Trouw, so it comes in whole Quanta:
-    // the lack is met by as many as cover it, each bond giving by its share
-    // and none more than it holds.
+  #payLack(parting, runtime) {
     const yq = this.#yq;
-    const owed = Math.ceil(lack / yq - QUANTUM_HAIR);
-    const counts = givers.map((giver) => Math.round(giver.holds / yq));
-    const can = counts.reduce((sum, count) => sum + count, 0);
-    if (can < owed) return false;
-    const ideal = counts.map((count) => owed * count / can);
-    const gives = ideal.map((value) => Math.floor(value));
-    let left = owed - gives.reduce((sum, count) => sum + count, 0);
-    const order = ideal
-      .map((value, index) => ({ index, remainder: value - Math.floor(value) }))
-      .sort((a, b) => b.remainder - a.remainder || a.index - b.index);
-    for (const { index } of order) {
-      if (left <= 0) break;
-      if (gives[index] < counts[index]) {
-        gives[index] += 1;
-        left -= 1;
+    // The Quanta each bond already gives to another that parts here, by what
+    // it holds on a Spectrum: all of them are paid, or none.
+    const promised = new Map();
+    const plans = [];
+    for (const state of parting) {
+      const lack = this.#lack(state);
+      if (lack === 0) continue;
+      // What its Leden hold with one another stands inside it, and gives nothing.
+      const meets = new Set([state, ...state.leden.map((naam) => this.#state.get(naam))]
+        .flatMap((each) => each.lidVan)
+        .map((naam) => this.#state.get(naam)));
+      const givers = [];
+      for (const pair of meets) {
+        if (pair.solos.every((naam) => state.solos.includes(naam))) continue;
+        for (const spectrum of Object.values(pair.spectra)) {
+          const holds = this.#bindingEnergieOf(pair, spectrum);
+          if (holds > 0) givers.push({ pair, spectrum, count: Math.round(holds / yq) - (promised.get(spectrum) ?? 0) });
+        }
       }
+      // What each bond gives is a step in its Trouw, so it comes in whole Quanta:
+      // the lack is met by as many as cover it, each bond giving by its share
+      // and none more than it holds.
+      const owed = Math.ceil(lack / yq - QUANTUM_HAIR);
+      const can = givers.reduce((sum, { count }) => sum + count, 0);
+      if (can < owed) return false;
+      const ideal = givers.map(({ count }) => owed * count / can);
+      const gives = ideal.map((value) => Math.floor(value));
+      let left = owed - gives.reduce((sum, count) => sum + count, 0);
+      const order = ideal
+        .map((value, index) => ({ index, remainder: value - Math.floor(value) }))
+        .sort((a, b) => b.remainder - a.remainder || a.index - b.index);
+      for (const { index } of order) {
+        if (left <= 0) break;
+        if (gives[index] < givers[index].count) {
+          gives[index] += 1;
+          left -= 1;
+        }
+      }
+      givers.forEach(({ spectrum }, index) => promised.set(spectrum, (promised.get(spectrum) ?? 0) + gives[index]));
+      plans.push({ state, lack, givers, gives });
     }
-    let given = 0;
-    givers.forEach((giver, index) => {
-      if (gives[index] === 0) return;
-      const before = giver.spectrum.trouw;
-      const part = gives[index] * yq;
-      this.#setTrouw(giver.pair, giver.spectrum, (Math.round(before / yq) - Math.sign(before) * gives[index]) * yq);
-      giver.pair.bore += part;
-      given += part;
-      this.#pacedBy(giver.pair);
-      this.#change(runtime, giver.pair, giver.spectrum, "Trouw", before, giver.spectrum.trouw);
-    });
-    this.#inside.get(state.naam).add(given);
-    state.bore -= given;
-    runtime.emit("change", {
-      relatie: state.naam,
-      what: { quantity: "Warmte", before: this.#insideOf(state.naam) - given, after: this.#insideOf(state.naam), lack, given, from: givers.map((giver) => giver.pair.naam) }
-    });
+    for (const { state, lack, givers, gives } of plans) {
+      let given = 0;
+      givers.forEach(({ pair, spectrum }, index) => {
+        if (gives[index] === 0) return;
+        const before = spectrum.trouw;
+        const part = gives[index] * yq;
+        this.#setTrouw(pair, spectrum, (Math.round(before / yq) - Math.sign(before) * gives[index]) * yq);
+        pair.bore += part;
+        given += part;
+        this.#pacedBy(pair);
+        this.#change(runtime, pair, spectrum, "Trouw", before, spectrum.trouw);
+      });
+      this.#inside.get(state.naam).add(given);
+      state.bore -= given;
+      runtime.emit("change", {
+        relatie: state.naam,
+        what: { quantity: "Warmte", before: this.#insideOf(state.naam) - given, after: this.#insideOf(state.naam), lack, given, from: givers.map(({ pair }) => pair.naam) }
+      });
+    }
     return true;
   }
 
@@ -3284,7 +3307,7 @@ export class SpeelgoedWet extends Wet {
     });
   }
 
-  // A binding that has ended and been let go holds no Warmte.
+  // A Relatie that has ended and been let go holds no Warmte.
   #insideOf(name) {
     return this.#inside.get(name)?.value ?? 0;
   }
@@ -3330,8 +3353,9 @@ export class SpeelgoedWet extends Wet {
     return total.value;
   }
 
-  // What a binding's books must come to: what it held as it formed, and all
-  // that has crossed its edge since, its digits kept however long it stands.
+  // What a Relatie's books must come to: what it held as it formed, and all
+  // that has gone into it or out of it since, its digits kept however long it
+  // stands.
   #openBooks(naam, value) {
     const sum = new CompensatedSum();
     sum.add(value);
@@ -3342,7 +3366,7 @@ export class SpeelgoedWet extends Wet {
     return this.#bindingBase.get(naam).value;
   }
 
-  // Each binding's books close at every Vonk, ε + T_◌ the same there before
+  // Each Relatie's books close at every Vonk, ε + T_◌ the same there before
   // and after it, and so do the Veld's.
   #assertTelraam(names = null) {
     const states = names

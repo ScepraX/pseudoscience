@@ -140,7 +140,7 @@ The quadrature noise can be redistributed but not removed. The gravitational-wav
 
 ### 2.5 Trouw is the coupling
 
-In the landscape of *Formal Structure* §VI, Trouw y is the pair term, `−y_ij·nᵢ·nⱼ`, by which one member's pole pulls another's. Choose the two-level sector in which `N̂_A` and `N̂_B` are projectors onto the two bound poles, so their eigenvalues n_A and n_B are 0 or 1. The interaction
+In the landscape of *Formal Structure* §VI, Trouw y is the pair term, `−y_ij·nᵢ·nⱼ`, by which one member's pole weighs on another's. Choose the two-level sector in which `N̂_A` and `N̂_B` are projectors onto the two bound poles, so their eigenvalues n_A and n_B are 0 or 1. The interaction
 
 ```
 Ĥ_int = g · N̂_A ⊗ N̂_B
@@ -157,7 +157,7 @@ has the energy `g·n_A·n_B` on a pole eigenstate. On that stated sector, settin
 
 ### 3.1 The Eigen: a vector, made definite by being echoed
 
-§II.2 defines the Eigen as "Where a Relatie sits on a Spectrum", and *Formal Structure* §II writes it as a real number, xᵢ ∈ ℝ, of which only its pole, past its Drempel or short of it, enters a binding. At this Octaaf a system's state is a vector of complex amplitudes:
+§II.2 defines the Eigen as "Where a Relatie sits on a Spectrum", and *Formal Structure* §II writes it as a real number, xᵢ ∈ ℝ, of which only its pole, past its Drempel or short of it, enters a Binding. At this Octaaf a system's state is a vector of complex amplitudes:
 
 ```
 |ψ⟩ = Σᵢ cᵢ · |φᵢ⟩
@@ -189,7 +189,7 @@ so neither member has a preferred outcome by itself. Look at both along the same
 
 These correlations are not two independent Echoes carrying local pre-existing instructions. Bell (1964) showed that a local hidden-variable account under the standard Bell assumptions cannot reproduce them, and experiments closing the detection and locality loopholes have tested that exclusion (Hensen et al., 2015). Quantum theory has a limit of its own, 2√2 on the scale such tests use (Cirel'son, 1980), and pairs of photons have come within a thousandth of it (Poh et al., 2015). The bond is more than two independent local states plus their Echoes. **Grade: Tension** with §II.2 read alone.
 
-**The Speelgoed has the repair.** The *Weefsel* says it of half spins outright: such a Duo "holds one state across any distance: its Trouw, held on neither side, moves for both at once". The first look at either "finds it on either side as often", from then on the other stands along that same axis on the opposite side, and "neither side’s own outcomes show the other’s setting" (*Weefsel* §IV). That is the singlet, with its −cos θ. The rule behind it is older in the book. Every Relatie is "both, by the scale it is read at" (§I), and under §VIII.2's *Scale invariance* "the others on its Octaaf relate to it from outside as one Relatie, a Solo of its own". An entangled pair is the case where only the far view gives a definite Eigen. Read at the scale of the pair, the bond is a Solo with a definite Eigen. Read at the scale of its members, each still has a state, as §II.2 requires of every Relatie, but it is maximally mixed: definite as an object, with no definite outcome. The Relatie, taken as one, is the Solo. **Grade: Tension, resolved** within the Speelgoed by §VIII.2 and *Weefsel* §IV.
+**The Speelgoed has the repair.** The *Weefsel* says it of half spins outright: such a Duo "holds one state over any distance: its Trouw, held on neither side, moves for both at once". The first look at either "finds it on either side as often", from then on the other stands along that same axis on the opposite side, and "neither side’s own outcomes show the other’s setting" (*Weefsel* §IV). That is the singlet, with its −cos θ. The rule behind it is older in the book. Every Relatie is "both, by the scale it is read at" (§I), and under §VIII.2's *Scale invariance* "the others on its Octaaf relate to it from outside as one Relatie, a Solo of its own". An entangled pair is the case where only the far view gives a definite Eigen. Read at the scale of the pair, the bond is a Solo with a definite Eigen. Read at the scale of its members, each still has a state, as §II.2 requires of every Relatie, but it is maximally mixed: definite as an object, with no definite outcome. The Relatie, taken as one, is the Solo. **Grade: Tension, resolved** within the Speelgoed by §VIII.2 and *Weefsel* §IV.
 
 **The Echoes still lag.** Entanglement correlates without communicating. No choice of local measurement can change the statistics available to the distant observer: this is the *no-signalling theorem*. Only when the two classical records are compared can the correlation be learned, and that comparison obeys a light-speed channel. The Relatie is shared, but the Echo that carries information still obeys Vertraging (*Cosmic Octaaf* §2.1).
 
@@ -241,7 +241,7 @@ The construction has been found before. Bell (1966) used an evenly spread hidden
 
 - **Doorgang (O):** transmission. The Reiziger passes.
 - **Weigering (P):** reflection. The Reiziger is turned back.
-- **Doorbraak (Y):** an inelastic or reactive collision, in which both the Reiziger and the target change state. This is the case *Formal Structure* §IV describes: "In a Doorbraak, two crossings are live at one site."
+- **Doorbraak (Y):** an inelastic or reactive collision, in which both the Reiziger and the target change state. This is the case *Formal Structure* §IV describes: "In a Doorbraak, two crossings are under way at one site."
 
 For a lossless one-dimensional barrier with only transmission and reflection, `T + R = 1`. More generally, the complete closed S-matrix obeys `S†S = I`: all outgoing channels, including reaction and inelastic channels, account for the incoming probability. That is *unitarity*, and it is the Telraam of this Octaaf. The three names close the account only where each stands for all the channels of its kind. Many acts of seeing are scattering of this kind, and reflected light can transfer momentum to an object (§2.3). **Grade: Correspondence.**
 
@@ -303,7 +303,7 @@ That is the Wijk's shape. The rate falls exponentially as more members join the 
 
 **4.1 The real-valued Eigen (*Formal Structure* §II).** *Constraint (scope).* At this Octaaf the Eigen is a complex vector (§3.1). *Formal Structure* §II's xᵢ ∈ ℝ describes the Eigen after decoherence. The Speelgoed needs no change, only the statement that *Formal Structure* §II applies to observed Eigens.
 
-**4.2 "each with its own Eigen" (§II.2, Relatie).** *Tension, resolved within the Speelgoed.* Entangled members still have reduced density-matrix states, but a maximally entangled member has no preferred pure-state Eigen or pointer outcome (§3.2). §VIII.2's scale invariance allows the bond to be definite as a whole, and *Weefsel* §IV says how a Duo holds one state across any distance.
+**4.2 "each with its own Eigen" (§II.2, Relatie).** *Tension, resolved within the Speelgoed.* Entangled members still have reduced density-matrix states, but a maximally entangled member has no preferred pure-state Eigen or pointer outcome (§3.2). §VIII.2's scale invariance allows the bond to be definite as a whole, and *Weefsel* §IV says how a Duo holds one state over any distance.
 
 **4.3 "Never off" (§III, *Formal Structure* §II).** *Constraint, with a prediction.* The rule holds for a finite metastable barrier through tunnelling, and for a true ground state only when an environment supplies transitions (§2.2). For the proton it becomes a falsifiable prediction: if the rule has no exception, absolute proton stability is excluded.
 
@@ -324,13 +324,13 @@ That is the Wijk's shape. The rate falls exponentially as more members join the 
 5. **Gewenning and Trouw.** Entanglement is a candidate for Gewenning (§3.3), and like Gewenning it leaves the coupling constant as it is. The Speelgoed's Gewenning fades a little at every look its holder takes, wherever that look falls (*Formal Structure* §II). Does a pair's entanglement fade the same way as either member interacts with others, as monogamy suggests, and is the candidate right?
 6. **Interpretation.** The Speelgoed resembles relational and decoherence-based readings of quantum mechanics (§0.1). Is it committed to them, or compatible with all of them? Size may help to tell. Lumps of more than 7,000 sodium atoms have now been seen to interfere with themselves (Pedalino et al., 2026). A theory in which superposition ends somewhere on the way up has that much less room, and nobody has found an end yet.
 7. **Uniqueness.** Is this the only consistent instantiation of the Speelgoed at this scale, or one of several?
-8. **Tijd.** No mapping is attempted. As at the cosmic Octaaf (*Cosmic Octaaf* §5, item 8), how the Speelgoed's felt Tijd relates to measured time is deliberately left open.
+8. **Tijd.** No mapping is attempted. As at the cosmic Octaaf (*Cosmic Octaaf* §5, item 9), how the Speelgoed's felt Tijd relates to measured time is deliberately left open.
 
 ---
 
 ## 6. Closing
 
-The quantum Octaaf is where the Speelgoed is tested at its smallest scale, and where its intuitions turn out to be sharper than they had to be. That an arbitrary unknown quantum state cannot be copied is a theorem here. In the stated two-level sector, Trouw is the shared coefficient of a Hermitian interaction. A half spin's odds are those of a Vervorming that reaches it from every way alike, and a pair of them holds one state across any distance. Rouw is a record copied beyond practical recall, and the spin echo returns, as §II.2's echo does, quieter and later than it left. The exponential knee of the Wijk spans thirty-three orders of magnitude in a single table of nuclei. One monogamous entanglement measure gives the Maxim a theorem behind it. A hundred circuits, each soon lost, keep one state longer than the best of them. The Speelgoed's real-valued Eigen bends only into a statement about recorded pointer states, and its Relatie is rescued by its own rule of scale invariance. One sentence of the Lexicon did not survive as written, and it has been mended (§4.5). And one claim becomes a prediction a detector could someday check: if Stilte's Trek has no exception, absolute proton stability is excluded.
+The quantum Octaaf is where the Speelgoed is tested at its smallest scale, and where its intuitions turn out to be sharper than they had to be. That an arbitrary unknown quantum state cannot be copied is a theorem here. In the stated two-level sector, Trouw is the shared coefficient of a Hermitian interaction. A half spin's odds are those of a Vervorming that reaches it from every way alike, and a pair of them holds one state over any distance. Rouw is a record copied beyond practical recall, and the spin echo returns, as §II.2's echo does, quieter and later than it left. The exponential knee of the Wijk spans thirty-three orders of magnitude in a single table of nuclei. One monogamous entanglement measure gives the Maxim a theorem behind it. A hundred circuits, each soon lost, keep one state longer than the best of them. The Speelgoed's real-valued Eigen bends only into a statement about recorded pointer states, and its Relatie is rescued by its own rule of scale invariance. One sentence of the Lexicon did not survive as written, and it has been mended (§4.5). And one claim becomes a prediction a detector could someday check: if Stilte's Trek has no exception, absolute proton stability is excluded.
 
 At this Octaaf, being definite is something an Eigen earns by being echoed, and being held is never the same as being safe.
 

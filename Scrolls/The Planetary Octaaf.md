@@ -213,7 +213,7 @@ dS₁/dt = |q| · (S₂ − S₁) + F          dS₂/dt = |q| · (S₁ − S₂)
 q = k · ( a·ΔT − b·ΔS )
 ```
 
-where a and b say how strongly temperature and salt change the water's density. Each basin is pulled toward the other at a rate \|q\|, one value for the pair. That is one shared weight, felt by both basins, as Trouw is. It is no Identity: the Speelgoed pulls an Eigen toward the poles at which its Partners stand, while the basins mix in proportion to the difference of two continuous salinities. **Grade: Correspondence.**
+where a and b say how strongly temperature and salt change the water's density. Each basin is pulled toward the other at a rate \|q\|, one value for the pair. That is one shared weight, felt by both basins, as Trouw is. It is no Identity: the Speelgoed moves an Eigen by the poles at which its Partners stand, while the basins mix in proportion to the difference of two continuous salinities. **Grade: Correspondence.**
 
 **A weight set by the pair itself.** Here the shared weight depends on the members. The flow is driven by the difference between the two basins, and the flow in turn mixes that difference away. Hold the temperatures fixed and write r = b·ΔS/(a·ΔT) and f for the fresh water, suitably scaled. The model reduces to
 
@@ -287,7 +287,7 @@ The Cellular Octaaf found a Trouw whose value depends on which member leads, and
 
 ### 3.6 Tijd: the pacemaker of the ice ages
 
-§IV.1 says that "A Relatie passes its Tijd on to its Leden, by the Greep it gives each." Earth's orbit has three families of slow rhythm: the precession of perihelion and axis, axial tilt and orbital eccentricity. In the past 450 kyr, Hays, Imbrie and Shackleton (1976) found climate variance concentrated near 23, 42 and 100 kyr and called the orbit a pacemaker. This is a correspondence of repeating pace, not a reading of Tijd as one universal clock. **Grade: Correspondence.**
+§IV.1 says that "A Relatie passes the pace of its Tijd on to its Leden, by the Greep it gives each." Earth's orbit has three families of slow rhythm: the precession of perihelion and axis, axial tilt and orbital eccentricity. In the past 450 kyr, Hays, Imbrie and Shackleton (1976) found climate variance concentrated near 23, 42 and 100 kyr and called the orbit a pacemaker. This is a correspondence of repeating pace, not a reading of Tijd as one universal clock. **Grade: Correspondence.**
 
 **Not a copy.** The late-Quaternary 100-kyr climate beat is stronger than a linear calculation from the direct eccentricity forcing would suggest: "an explanation of the correlation between climate and eccentricity probably requires an assumption of nonlinearity" (Hays et al. 1976). Orbital forcing can pace a nonlinear ice-sheet, ocean and carbon system without the climate response reproducing the forcing in amplitude or phase. The Lid answers an inherited rhythm through its own history, thresholds and memory.
 

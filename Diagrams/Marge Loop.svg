@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" role="img" aria-labelledby="title" aria-describedby="desc" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif">
   <title id="title">The Marge of one Drempel: a Relatie, its Zelf, and the loop they make</title>
-  <desc id="desc">One Relatie read alone with its Zelf, from §II.2 and Formal Structure §II and §VI of the Speelgoed. Left, its Eigen against its pull, the pull read without its Zelf. The Eigen rests at the Binding it reads. Rising, the Eigen meets its Drempel θ where the pull does. The Relatie crosses, its Zelf crosses after it and adds its own Trouw y_ii, so the Eigen stands higher by that much: a Winst. Falling, the Eigen meets the same Drempel only where the pull has fallen by y_ii further. There it crosses back, its Zelf lets go, and it stands lower by y_ii: a Verlies. Between the two lies Balans: both poles are Kamers, and a small push decides. Right, how often the Relatie stands past its Drempel while its pull rises and falls at three speeds, under Vervorming of strength 0.08 of y_ii: the loop is 0.98, 0.71 and 0.42 of y_ii wide, the narrower the more slowly the pull moves.</desc>
+  <desc id="desc">One Relatie read alone with its Zelf, from §II.2 and Formal Structure §II and §VI of the Speelgoed. Left, its Eigen against its Binding, that Binding read without its Zelf. The Eigen rests at the Binding it reads. Rising, the Eigen meets its Drempel θ where all else in its Binding does. The Relatie crosses, its Zelf crosses after it and adds its own Trouw y_ii, so the Eigen stands higher by that much: a Winst. Falling, the Eigen meets the same Drempel only where all else in its Binding has fallen by y_ii further. There it crosses back, its Zelf lets go, and it stands lower by y_ii: a Verlies. Between the two lies Balans: both poles are Kamers, and a small push decides. Right, how often the Relatie stands past its Drempel while its Binding rises and falls at three speeds, under Vervorming of strength 0.08 of y_ii: the loop is 0.98, 0.71 and 0.42 of y_ii wide, the narrower the more slowly its Binding moves.</desc>
   <defs>
     <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="720">
       <feGaussianBlur stdDeviation="2.4" result="blur"/>
@@ -20,7 +20,7 @@
   <line x1="440.0" y1="102.0" x2="560.0" y2="102.0" stroke="#d4af37" stroke-width="1" opacity="0.45"/>
   <rect x="70.0" y="118.0" width="560.0" height="432.0" fill="none" stroke="#4a3f22" stroke-width="1"/>
   <text x="350.0" y="148.0" font-size="21" fill="#efebe2" text-anchor="middle">One Drempel, met twice</text>
-  <text x="350.0" y="170.0" font-size="16" fill="#cfcac0" text-anchor="middle" font-style="italic">its Eigen, while its pull rises and falls</text>
+  <text x="350.0" y="170.0" font-size="16" fill="#cfcac0" text-anchor="middle" font-style="italic">its Eigen, while its Binding rises and falls</text>
   <rect x="257.0" y="188.0" width="190.3" height="324.0" fill="#d4af37" opacity="0.07"/>
   <line x1="257.0" y1="188.0" x2="257.0" y2="512.0" stroke="#4a3f22" stroke-width="1" stroke-dasharray="3 5"/>
   <line x1="447.3" y1="188.0" x2="447.3" y2="512.0" stroke="#4a3f22" stroke-width="1" stroke-dasharray="3 5"/>
@@ -50,10 +50,10 @@
   <text x="352.1" y="497.0" font-size="15.5" fill="#f1d27c" text-anchor="middle">the Marge: <tspan font-style="italic">y</tspan><tspan font-size="70%" dy="4">ii</tspan><tspan dy="-4">​</tspan></text>
   <text x="129.5" y="482.4" font-size="17" fill="#efebe2">Van</text>
   <text x="561.5" y="189.4" font-size="17" fill="#f1d27c" text-anchor="end">Naar</text>
-  <text x="350.0" y="538.0" font-size="14.5" fill="#8d877c" text-anchor="middle">its pull, its Zelf left out:  <tspan font-style="italic">u</tspan> − <tspan font-style="italic">y</tspan><tspan font-size="70%" dy="4">ii</tspan><tspan dy="-4">​</tspan>·<tspan font-style="italic">n</tspan><tspan font-size="70%" dy="4">ii</tspan><tspan dy="-4">​</tspan></text>
+  <text x="350.0" y="538.0" font-size="14.5" fill="#8d877c" text-anchor="middle">its Binding, its Zelf left out:  <tspan font-style="italic">u</tspan> − <tspan font-style="italic">y</tspan><tspan font-size="70%" dy="4">ii</tspan><tspan dy="-4">​</tspan>·<tspan font-style="italic">n</tspan><tspan font-size="70%" dy="4">ii</tspan><tspan dy="-4">​</tspan></text>
   <text x="94.0" y="350.0" font-size="14.5" fill="#8d877c" text-anchor="middle" transform="rotate(-90 94.0 350.0)">its Eigen</text>
   <rect x="660.0" y="118.0" width="270.0" height="432.0" fill="none" stroke="#4a3f22" stroke-width="1"/>
-  <text x="795.0" y="148.0" font-size="17" fill="#efebe2" text-anchor="middle">The more slowly its pull moves</text>
+  <text x="795.0" y="148.0" font-size="17" fill="#efebe2" text-anchor="middle">The slower its Binding moves</text>
   <text x="795.0" y="170.0" font-size="14.5" fill="#cfcac0" text-anchor="middle" font-style="italic">the sooner Vervorming carries it over</text>
   <rect x="740.4" y="212.0" width="115.2" height="268.0" fill="#d4af37" opacity="0.07"/>
   <line x1="740.4" y1="212.0" x2="740.4" y2="480.0" stroke="#4a3f22" stroke-width="1" stroke-dasharray="3 5"/>
@@ -77,7 +77,7 @@
   <text x="876.0" y="537.0" font-size="14" fill="#8d877c" text-anchor="middle">0.42 <tspan font-style="italic">y</tspan><tspan font-size="70%" dy="4">ii</tspan><tspan dy="-4">​</tspan></text>
   <text x="500.0" y="590.0" font-size="23" fill="#f1d27c" text-anchor="middle"><tspan font-style="italic">θ</tspan>ᵢ − <tspan font-style="italic">y</tspan><tspan font-size="70%" dy="4">ii</tspan><tspan dy="-4">​</tspan>  &lt;  <tspan font-style="italic">u</tspan>ᵢ − <tspan font-style="italic">y</tspan><tspan font-size="70%" dy="4">ii</tspan><tspan dy="-4">​</tspan>·<tspan font-style="italic">n</tspan><tspan font-size="70%" dy="4">ii</tspan><tspan dy="-4">​</tspan>  &lt;  <tspan font-style="italic">θ</tspan>ᵢ</text>
   <text x="500.0" y="624.0" font-size="15.5" fill="#cfcac0" text-anchor="middle">Once a Relatie is across, its Zelf crosses after it and holds it there with a Trouw of its own, <tspan font-style="italic">y</tspan><tspan font-size="70%" dy="4">ii</tspan><tspan dy="-4">​</tspan>.</text>
-  <text x="500.0" y="647.0" font-size="15.5" fill="#cfcac0" text-anchor="middle">So it crosses back only when its pull has fallen by <tspan font-style="italic">y</tspan><tspan font-size="70%" dy="4">ii</tspan><tspan dy="-4">​</tspan> further: the Marge of a single Drempel.</text>
+  <text x="500.0" y="647.0" font-size="15.5" fill="#cfcac0" text-anchor="middle">So it crosses back only when all else in its Binding has fallen by <tspan font-style="italic">y</tspan><tspan font-size="70%" dy="4">ii</tspan><tspan dy="-4">​</tspan> further: the Marge of a single Drempel.</text>
   <text x="500.0" y="679.0" font-size="16.5" fill="#d4af37" text-anchor="middle" font-style="italic">The crossing back is never where the crossing over was.</text>
-  <text x="500.0" y="703.0" font-size="13" fill="#8d877c" text-anchor="middle">Right: the crossings of §VI’s landscape at ‖<tspan font-style="italic">υ</tspan>‖ = 0.08 <tspan font-style="italic">y</tspan><tspan font-size="70%" dy="4">ii</tspan><tspan dy="-4">​</tspan>, its pull moving 0.05, 0.01 and 0.002 <tspan font-style="italic">y</tspan><tspan font-size="70%" dy="4">ii</tspan><tspan dy="-4">​</tspan> at each look.</text>
+  <text x="500.0" y="703.0" font-size="13" fill="#8d877c" text-anchor="middle">Right: the crossings of §VI’s landscape at ‖<tspan font-style="italic">υ</tspan>‖ = 0.08 <tspan font-style="italic">y</tspan><tspan font-size="70%" dy="4">ii</tspan><tspan dy="-4">​</tspan>, its Binding moving 0.05, 0.01 and 0.002 <tspan font-style="italic">y</tspan><tspan font-size="70%" dy="4">ii</tspan><tspan dy="-4">​</tspan> at each look.</text>
 </svg>

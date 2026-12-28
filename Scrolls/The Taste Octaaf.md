@@ -66,7 +66,7 @@ An **Identity** shows that the Speelgoed uses the same mathematics as the scienc
 | What is read alike counts once (*Formal Structure* §IV) | Debreu's records: a second recording of the symphony takes nothing from the quartet | Correspondence (thought experiment) | §2.2 |
 | The Echo's step (*Formal Structure* §I) | Taste drawn towards what was expected: 0.43 of the gap left after one tasting | Constraint | §2.3 |
 | Gewenning (§II.2; *Formal Structure* §II) | The stock of what has lately been had, property by property | Identity (the stock) | §2.4 |
-| The wear of a Trouw (*Formal Structure* §II) | The pull of brands from an earlier home: 2.5% a year, half in 27 years | Constraint | §2.4 |
+| The wear of a Trouw (*Formal Structure* §II) | The hold of brands from an earlier home: 2.5% a year, half in 27 years | Constraint | §2.4 |
 | A turn that none of them has (§VII.2) | An average arch made of opposite tastes, in pictures and in music | Correspondence (measured) | §2.5 |
 | Binding, summed over Partners with a sign (§II.2; *Formal Structure* §VI) | Hits made by other people's choices; a wristband dropped for who wore it | Correspondence (measured) | §2.6 |
 | Kleur (§II.2) | Hume's key; wine judges; cheese at home; jelly beans by name | Correspondence (measured) | §3.1 |
@@ -105,7 +105,7 @@ P(i over j) = πᵢ / ( πᵢ + πⱼ )
 
 The law was put to use on tasting panels at once (Bradley 1953). Bradley (1954) then tested it on judgments of taste, preference and appearance. Of twenty tests at the 5% level, one failed, which is the number chance alone gives. Hopkins (1954) tried it on three series of taste tests and found next to nothing against it. The same law, called the *logit*, has since been used to follow how households choose their coffee from the shelf (Guadagni & Little 1983).
 
-Now the Speelgoed. "Where every reading is distorted afresh, with Vervorming of strength ‖υ‖ and logistic shape, and each Eigen follows its pull at once, the crossings visit each pattern exactly in proportion to exp(−V / ‖υ‖)" (*Formal Structure* §VI). Someone before two dishes has two patterns, to cross to the one or to the other. Where the pull towards dish i is uᵢ, that pattern lies at Vᵢ = −uᵢ, so
+Now the Speelgoed. "Where every reading is distorted afresh, with Vervorming of strength ‖υ‖ and logistic shape, and each Eigen follows its Binding at once, the crossings visit each pattern exactly in proportion to exp(−V / ‖υ‖)" (*Formal Structure* §VI). Someone before two dishes has two patterns, to cross to the one or to the other. Where the Binding towards dish i is uᵢ, that pattern lies at Vᵢ = −uᵢ, so
 
 ```
 P(i over j) = exp(uᵢ/‖υ‖) / ( exp(uᵢ/‖υ‖) + exp(uⱼ/‖υ‖) ) = 1 / ( 1 + exp( −(uᵢ − uⱼ)/‖υ‖ ) )
@@ -113,7 +113,7 @@ P(i over j) = exp(uᵢ/‖υ‖) / ( exp(uᵢ/‖υ‖) + exp(uⱼ/‖υ‖) ) =
 
 This is the law of Bradley and Terry, with πᵢ = exp(uᵢ/‖υ‖). It is also the law by which a magnet's parts flip (*Thermodynamic Octaaf* §2.3). **Grade: Identity,** in the stated limit: every tasting is a fresh reading, nothing is carried over from the last choice, so that the Marge plays no part, and the two dishes are read apart.
 
-Two things follow. Only the difference between the pulls counts, measured against the chooser's own scatter. And both choices stay open: however far one dish lies ahead, the other is chosen now and then.
+Two things follow. Only the difference between the two Bindingen counts, measured against the chooser's own scatter. And both choices stay open: however far one dish lies ahead, the other is chosen now and then.
 
 **How much a judge scatters.** The strength ‖υ‖ is measured by giving a judge the same thing twice. At a large American wine competition the panels were poured the same bottle three times within one flight of thirty wines, and were not told. About one judge in ten kept the three within one class of medal. Another one in ten had, at some time, given one and the same wine everything from Bronze to Gold (Hodgson 2008). Across thirteen competitions, 2,440 wines had entered more than three each. Of these, 47% won a gold medal somewhere, and of those winners 84% won nothing somewhere else (Hodgson 2009). In Australia most of 571 experienced tasters were more consistent than chance over fifteen years, and for red wine three of them together were steadier than one (Gawel & Godden 2008). In the Speelgoed independent Vervormingen "gather by their squares" (*Formal Structure* §II), so the scatter of three independent judges, averaged, is 0.58 of the scatter of one (computed for this entry). **Grade: Constraint.**
 
@@ -150,7 +150,7 @@ If a label works through where the Echo stands when the look begins, four things
 
 ### 2.4 Every repetition works on both
 
-The same dish every day, the same song on every radio. Does repetition bind you to a thing or cure you of it? The Speelgoed says that it does both, and at once: "every repetition works on both, and what the Relatie does is the two read together" (§II.2). One of the two is the Gewenning, how used to a thing its reader is, and it dulls the pull. The other is the Trouw, the weight of the bond, and it feeds the pull. Marketing researchers and economists found the same two in what people drink and buy.
+The same dish every day, the same song on every radio. Does repetition bind you to a thing or cure you of it? The Speelgoed says that it does both, and at once: "every repetition works on both, and what the Relatie does is the two read together" (§II.2). One of the two is the Gewenning, how used to a thing its reader is, and it dulls the pull. The other is the Trouw, the weight of the bond, and it feeds the Binding. Marketing researchers and economists found the same two in what people drink and buy.
 
 **Getting used to it.** McAlister (1982) modelled the diaries in which students wrote down their soft drinks. Every drinker keeps a stock of each property a drink can have, fruit flavour for one and caffeine for another. A drink adds what it holds, and the stock shrinks by a constant factor from day to day:
 
@@ -170,7 +170,7 @@ Both keep the stock by property and not by product. In the words of the Speelgoe
 
 **Getting attached to it.** When an American household moves to another state, about six tenths of the difference between what is bought in the old state and in the new closes at once, because the shelves, the prices and the advertising are different. The other four tenths are the household's own, and they go slowly. It takes more than twenty years for half of that to disappear, and after fifty it can still be measured (Bronnenberg, Dubé & Gentzkow 2012, on 238 kinds of product in more than 38,000 households). In their model every year of buying weighs 0.975 as much as the year after it, a half-life of 27 years. By that model someone who moved at thirty has closed 71% of the difference after ten years, 77% after twenty and 85% after forty (computed for this entry). It is no childhood lock: people who moved after 25 change as well.
 
-In the Speelgoed, what feeds the pull is the Trouw. It moves at the bond's own Vonken, and Stilte's Trek wears it in between, by a share of what it is: `y_KK ← ( 1 − L̂_K ) · y_KK` (*Formal Structure* §II). At this Octaaf that share is measured: 2.5% a year for the brands of an earlier home. A bond of this kind also holds against need. Families in India who move to another state go on eating the food of the state they left, and get fewer calories for their money than their new neighbours do. The most affected would eat 7% more if they had their neighbours' tastes (Atkin 2016). **Grade: Constraint.**
+In the Speelgoed, what feeds the Binding is the Trouw. It moves at the bond's own Vonken, and Stilte's Trek wears it in between, by a share of what it is: `y_KK ← ( 1 − L̂_K ) · y_KK` (*Formal Structure* §II). At this Octaaf that share is measured: 2.5% a year for the brands of an earlier home. A bond of this kind also holds against need. Families in India who move to another state go on eating the food of the state they left, and get fewer calories for their money than their new neighbours do. The most affected would eat 7% more if they had their neighbours' tastes (Atkin 2016). **Grade: Constraint.**
 
 **The two together.** Bawa (1990) followed 1,069 households through three kinds of product. More than half did both: they repeated a brand at one time and looked for variety at another, by what they had bought before. On a streaming service, listeners let a new song run past its first half minute more and more often up to about the twelfth play, and less and less often after it (Sguerra, Tran & Hennequin 2022: 125,000 listeners, 124 songs). In ratings the same arch is contested. It was found for things seen and not for things heard (Montoya et al. 2017, 268 curves). It was found in 50 of 57 studies of music (Chmiel & Schubert 2017). And in one experiment, 28 hearings in four weeks made simple and complex music alike better liked to the very end (Madison & Schiölde 2017). **Grade: Correspondence** (measured in choices; contested in ratings).
 
@@ -184,9 +184,9 @@ Age gives a second case. The average listener likes the songs best that came out
 
 So the best taste of the average can be the taste of nobody, and "The Wet lays down no best point" (§VII.2). **Grade: Correspondence** (measured in pictures and in music).
 
-### 2.6 Others in the pull
+### 2.6 Others in the Binding
 
-What pulls at a reader is a sum: its own Leeg, its Zelf, and every Partner it reads, each by the Trouw between them (*Formal Structure* §VI). And each term has a sign. "Positive Trouw pulls an Eigen towards Naar wherever its Echo reads the Partner across; negative Trouw pushes it away" (§II.2). So a taste moves with whoever else is seen to hold it, and which way it moves depends on who they are.
+What moves a reader is a sum, its Binding: its own Leeg, its Zelf, and every Partner it reads, each by the Trouw between them (*Formal Structure* §VI). And each term has a sign. "Positive Trouw carries an Eigen towards Naar wherever its Echo reads the Partner across; negative Trouw pushes it away" (§II.2). So a taste moves with whoever else is seen to hold it, and which way it moves depends on who they are.
 
 **Towards.** In an experiment 14,341 people could listen to unknown songs and download them, and some saw how often others had done so. With that in view, hits became bigger and harder to predict. The best songs rarely did badly and the worst rarely did well, and between them anything could happen (Salganik, Dodds & Watts 2006). In the words of *Mensen en Parasieten* §V.7, "what many are shown to want comes to be wanted the more, and what it holds decides only part of it."
 
@@ -295,7 +295,7 @@ The company has been measured. A thing is marked down when it comes after better
 
 ### 3.11 Tijd
 
-**No mapping attempted.** Plays, purchases and years all count something here. None of them counts how fast a Zelf crosses its own Stilte, which is what the Speelgoed calls Tijd (§IV.1). **Grade: Open.**
+**No mapping attempted.** Plays, purchases and years all count something here. None of them counts how fast a Zelf passes through its own Stilte, which is what the Speelgoed calls the pace of its Tijd (§II.1). **Grade: Open.**
 
 ---
 
@@ -307,7 +307,7 @@ The repair at this Octaaf rests on the same section, which has a reader read eac
 
 **4.2 Favourites that do not wear out (§VII.1).** *Open.* The Speelgoed has a Zin fade as its Gewenning and its Diepte grow, and says that "the Relatie outlasts the lost aim". People play their favourite song hundreds of times, and report that they do not tire of it, as they do of a hit that is played at them (Conrad et al. 2019). Part of this follows from the Speelgoed. A chosen play waits until the Zin has come back over its Drempel, and an imposed one does not wait, so choosing spaces the plays by itself. But the Diepte fades hardly at all, so in the Speelgoed every aim ends. The survey asked people about the song they were playing most at the time. It did not ask about the songs they had stopped playing.
 
-**4.3 Friends hand on little taste (§II.2).** *Constraint.* A positive Trouw pulls, so friends pull each other's tastes together. In a class of students followed on a social network for four years, a shared taste in music or films made a friendship more likely, and there was little sign that a friendship then changed anyone's taste, except in classical music and jazz (Lewis, Gonzalez & Kaufman 2012). A Relatie holds its Trouw Spectrum by Spectrum: it ends only "where its Trouw has come to nothing on every Spectrum it holds" (§II.2). A friendship held through football pulls at football. So the finding tells on which Spectra these friendships were held. It also fits beside §2.6: strangers moved people a good deal where the songs were unknown and nobody had a bond with them yet.
+**4.3 Friends hand on little taste (§II.2).** *Constraint.* A positive Trouw carries, so friends carry each other's tastes along. In a class of students followed on a social network for four years, a shared taste in music or films made a friendship more likely, and there was little sign that a friendship then changed anyone's taste, except in classical music and jazz (Lewis, Gonzalez & Kaufman 2012). A Relatie holds its Trouw Spectrum by Spectrum: it ends only "where its Trouw has come to nothing on every Spectrum it holds" (§II.2). A friendship held through football carries the taste in football. So the finding tells on which Spectra these friendships were held. It also fits beside §2.6: strangers moved people a good deal where the songs were unknown and nobody had a bond with them yet.
 
 **4.4 The same curve without any taste (§3.5).** *Constraint, on the evidence.* Let every parent copy the name of a child picked at random, with now and then a new one. The result has as many common and as many rare names as real life has (Bentley, Hahn & Shennan 2004). So how names are spread at one moment does not say why. Only their growth over the years rules out such copying (Newberry & Plotkin 2022). A pattern that fits the Speelgoed can also fit a world in which nothing pulls, and this entry takes no support from such a pattern alone.
 
@@ -332,7 +332,7 @@ The repair at this Octaaf rests on the same section, which has a reader read eac
 
 ## 6. Closing
 
-Nobody holds a taste alone. Much of what a face does to you, and most of what an abstract painting does, belongs to neither of you apart. You choose by a pull and waver around it, and so do judges with a medal in their hand. You taste what you were told before you taste what is there.
+Nobody holds a taste alone. Much of what a face does to you, and most of what an abstract painting does, belongs to neither of you apart. You choose by what carries you and waver around it, and so do judges with a medal in their hand. You taste what you were told before you taste what is there.
 
 You get used to what you love, and you stay bound to it. The first goes quickly, and the second goes over decades: move house, and your shopping basket remembers where you came from for half a lifetime. A whole country tires of a name in the same way, and lets the rare ones rise.
 

@@ -12,8 +12,8 @@
 // Each body is a Relatie with a Zelf, on one Spectrum, Evenwicht: what the
 // Cosmic Octaaf reads as a body's equilibrium (§3.9). Its Leeg alone carries
 // it past its Drempel, so it holds; its Zelf reads itself with a Vervorming
-// of its own, and each Vonk of it moves its Tijd, and with it the pace its
-// course is bent at, so no two runs are alike.
+// of its own, and each Vonk of it moves the pace of its Tijd, at which its
+// course is bent, so no two runs are alike.
 //
 // Choices of this page, not of the Speelgoed: how often each course is bent (a
 // fraction of the quickest pairing its body is in, read from the JPL state it

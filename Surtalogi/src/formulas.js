@@ -79,7 +79,7 @@ export function energyHeld({ eigen, trouwZelf, poleZelf, partners }) {
   );
 }
 
-// Formal Structure §VI, The Vonk: what one binding holds, its one Trouw once,
+// Formal Structure §VI, The Vonk: what one Relatie holds, its one Trouw once,
 // joined, and only where every side it binds stands across. A Solo's own
 // Trouw binds its Eigen and its Zelf; a Duo's binds its two sides.
 export function bindingEnergie({ trouw, joined, poles }) {

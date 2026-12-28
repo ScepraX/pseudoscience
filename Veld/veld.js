@@ -222,7 +222,7 @@
           if (ev.owner.kind === "solo" && ev.which === "e" && ev.owner.state === "live") {
             label("rests", ev.owner.x, ev.owner.y - ev.owner.R - 8, WHITE);
             if (ev.owner === state.selNode || ev.owner.lastSchrift > field.t - 2)
-              addLog(nm(ev.owner) + " rests at its Drempel: its Vonk taken, its pull would not hold it " + (ev.up ? "across." : "back.") );
+              addLog(nm(ev.owner) + " rests at its Drempel: its Vonk taken, its Binding would not hold it " + (ev.up ? "across." : "back.") );
           }
           break;
         case "bound":
@@ -472,7 +472,7 @@
   }
 
   // the Medium: each stretch glows with the Warmte it holds, and the sun that
-  // fills them crosses above the field by day, as bright as what it gives
+  // fills them passes above the field by day, as bright as what it gives
   function drawMedium() {
     var all = field.stretches(), f = field.frame(), k, g, x, y, r;
     for (k = 0; k < all.length; k++) {
@@ -683,7 +683,7 @@
       ctx.beginPath(); ctx.arc(end[1], end[2], 2.4, 0, 6.283); ctx.fill();
     });
 
-    // signals crossing the Medium, one lane each way, a Vertraging late: gold
+    // signals on their way through the Medium, one lane each way, a Vertraging late: gold
     // where the sender stood past its Drempel when it left, white where it did not
     var every = 0.25, lanes = [[a, c, 1], [c, a, -1]];
     for (var l = 0; l < 2; l++) {
@@ -1124,9 +1124,9 @@
     card.classList.toggle("nested", !solos);
     $("k-title").innerHTML = countName(d.leden.length) + " " + nm(d);
     var across = d.leden.filter(function (lid) { return lid.e.n; }).length;
-    var txt = ended ? (d.ended === "scheiding" ? "Ended in a Scheiding. Each keeps the other as Rouw."
-      : d.ended === "lid" ? "Ended with a Lid of it. Those that stay keep it as Rouw."
-      : "Ended in an Einde. " + (two ? "Each keeps the other as Rouw." : "Its Leden keep Rouw of it."))
+    var txt = ended ? (d.ended === "lid" ? "Ended with a Lid of it. Those that stay keep it as Rouw."
+      : "Ended in " + (d.ended === "scheiding" ? "a Scheiding. " : "an Einde. ") +
+        (two ? "Each keeps the other as Rouw." : "Its Leden keep Rouw of it."))
       : "Read as one, " + (d.e.n ? "in Naar" : "at Van") + (d.zs.n ? ", its Zelf holding it" : ", its Zelf not holding it") +
         (across === d.leden.length ? "; " + (two ? "both" : "all") + " its Leden across" : "; " + across + " of its " + d.leden.length + " Leden across") +
         (d.bound ? "; held bound: what meets it from outside cannot give back what it bore away past its Vol"
@@ -1344,7 +1344,7 @@
   on("play", function () { setRunning(!state.running); });
   on("replay", function () {
     newField(true);
-    addLog("The same field again: its looks draw their Vervorming anew, and it parts from the last run at its first look.");
+    addLog("The same field again, with new Vervorming at every look, and it parts from the last run at its first look.");
   });
   on("newfield", function () { newField(false); });
   Array.prototype.forEach.call(document.querySelectorAll("[data-speed]"), function (btn) {

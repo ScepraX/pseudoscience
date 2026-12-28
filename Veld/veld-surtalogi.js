@@ -28,7 +28,7 @@ const whole = (trouw) => Math.max(1, Math.round(trouw / YQ)) * YQ;
 
 // The values this Instantie opens with (Formal Structure, Open quantities).
 // No Octaaf document gives these numbers; they are characters of the page.
-// Its Warmte stands in a few wide stretches, and its sun crosses them by day.
+// Its Warmte stands in a few wide stretches, and its sun passes over them by day.
 // What the sun gives bounds how many Solos the Veld holds: where many draw on
 // it their Winsten wait, and where few are left it warms again. A Solo that its
 // Relaties carry across while its own Zelf stands apart gains Trouw at each
@@ -89,7 +89,7 @@ export function valueAt(s, t) {
   if (s.wait) return s.th;
   return s.target + (s.x0 - s.target) * Math.exp(-(t - s.t0) / s.T);
 }
-// What a binding holds, ε: read from the Veld, each Trouw once.
+// What a Relatie holds, ε: read from the Veld, each Trouw once.
 export function held(d) {
   return d.energie ?? 0;
 }
@@ -464,10 +464,14 @@ export class Field {
           break;
         case "einde":
         case "scheiding": {
-          // what ended with it: every Relatie it stood in, at every level
-          const also = (what.ended ?? []).filter((name) => name !== r.relatie)
+          // what ended with it: every Relatie it stood in, at every level, and
+          // the one a Lid leaves as it and the rest of it part
+          const ended = what.ended ?? [];
+          const also = ended.filter((name) => name !== r.relatie)
             .map((name) => this.views.get(name)).filter(Boolean);
-          for (const each of also) this.over(each, "lid", r.moment);
+          for (const each of also) {
+            this.over(each, each.leden.some((lid) => ended.includes(lid.name)) ? "lid" : r.kind, r.moment);
+          }
           this.stats.partners += also.length;
           if (!owner) break;
           if (owner.kind === "solo") {
