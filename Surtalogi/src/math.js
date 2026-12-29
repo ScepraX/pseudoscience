@@ -21,11 +21,14 @@ export function eigenMotion(x, threshold, pole = 0) {
   };
 }
 
+// Formal Structure §II, A course is kept as it ran: the first motion kept
+// stands at its opening value for every moment before it began.
 export function eigenValueAt(motion, moment) {
   if (motion.wait !== null) return motion.th;
+  if (moment <= motion.t0) return motion.x0;
   return motion.target +
     (motion.x0 - motion.target) *
-      Math.exp(-(moment - motion.t0) / motion.T);
+    Math.exp(-(moment - motion.t0) / motion.T);
 }
 
 export function crossingMoment(motion, moment) {

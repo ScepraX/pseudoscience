@@ -28,7 +28,11 @@
       color-scheme: dark;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -40,11 +44,30 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    a { color: var(--gold); text-decoration: none; }
-    a:hover { color: var(--gold-bright); }
-    b, strong { color: var(--white); font-weight: 600; }
-    ::selection { background: var(--gold); color: var(--black); }
-    :focus-visible { outline: 1px solid var(--gold-soft); outline-offset: 3px; }
+    a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--gold-bright);
+    }
+
+    b,
+    strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    ::selection {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    :focus-visible {
+      outline: 1px solid var(--gold-soft);
+      outline-offset: 3px;
+    }
 
     .topbar {
       display: flex;
@@ -54,20 +77,68 @@
       margin: 0 auto;
       padding: 14px 16px;
     }
-    .brand { color: var(--gold); letter-spacing: .08em; font-size: 15px; }
-    .brand-zero { display: inline-block; margin-right: .4em; color: var(--gold-bright); }
-    .topbar nav a { font-size: 15px; margin-left: 18px; }
-    .topbar { gap: 8px 24px; flex-wrap: wrap; }
-    .topbar nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
-    .topbar nav .anim-switch a { margin-left: 0; }
+
+    .brand {
+      color: var(--gold);
+      letter-spacing: .08em;
+      font-size: 15px;
+    }
+
+    .brand-zero {
+      display: inline-block;
+      margin-right: .4em;
+      color: var(--gold-bright);
+    }
+
+    .topbar nav a {
+      font-size: 15px;
+      margin-left: 18px;
+    }
+
+    .topbar {
+      gap: 8px 24px;
+      flex-wrap: wrap;
+    }
+
+    .topbar nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 18px;
+    }
+
+    .topbar nav .anim-switch a {
+      margin-left: 0;
+    }
 
     /* ?embed=1: the field alone, as the crystal ball on the homepage shows it */
-    body.embed .topbar, body.embed main > :not(.stage), body.embed .stage > :not(.field-wrap),
-    body.embed .field-wrap > :not(canvas) { display: none !important; }
-    body.embed main { padding: 0; max-width: none; }
-    body.embed #veld { position: fixed; inset: 0; width: 100vw; height: 100vh; min-height: 0; border: 0; border-radius: 0; }
+    body.embed .topbar,
+    body.embed main> :not(.stage),
+    body.embed .stage> :not(.field-wrap),
+    body.embed .field-wrap> :not(canvas) {
+      display: none !important;
+    }
 
-    main { max-width: 1320px; margin: 0 auto; padding: 0 16px 72px; }
+    body.embed main {
+      padding: 0;
+      max-width: none;
+    }
+
+    body.embed #veld {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      min-height: 0;
+      border: 0;
+      border-radius: 0;
+    }
+
+    main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 16px 72px;
+    }
 
     h1 {
       font-weight: 400;
@@ -76,6 +147,7 @@
       font-size: clamp(28px, 4.4vw, 44px);
       margin: 12px 0 6px;
     }
+
     h2 {
       font-weight: 400;
       color: var(--gold);
@@ -83,6 +155,7 @@
       font-size: 22px;
       margin: 44px 0 10px;
     }
+
     h3 {
       font-weight: 400;
       color: var(--gold);
@@ -91,7 +164,11 @@
       text-transform: uppercase;
       margin: 0 0 8px;
     }
-    .lede { max-width: 96ch; margin: 0 0 16px; }
+
+    .lede {
+      max-width: 96ch;
+      margin: 0 0 16px;
+    }
 
     .stage {
       display: grid;
@@ -99,13 +176,32 @@
       gap: 16px;
       align-items: start;
     }
+
     @media (min-width: 1001px) {
-      .stage { grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: auto 1fr; }
-      .field-wrap { grid-column: 1; grid-row: 1; }
-      .panel { grid-column: 2; grid-row: 1 / span 2; }
-      .key { grid-column: 1; grid-row: 2; }
+      .stage {
+        grid-template-columns: minmax(0, 1fr) 360px;
+        grid-template-rows: auto 1fr;
+      }
+
+      .field-wrap {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .panel {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+      }
+
+      .key {
+        grid-column: 1;
+        grid-row: 2;
+      }
     }
-    .key h2 { margin-top: 18px; }
+
+    .key h2 {
+      margin-top: 18px;
+    }
 
     .controls {
       display: flex;
@@ -115,7 +211,13 @@
       margin-bottom: 10px;
       font-size: 15px;
     }
-    .group { display: inline-flex; gap: 4px; align-items: center; }
+
+    .group {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
     button {
       font: inherit;
       font-size: 15px;
@@ -126,10 +228,28 @@
       padding: 4px 10px;
       cursor: pointer;
     }
-    button:hover:not(:disabled) { border-color: var(--gold); color: var(--gold-bright); }
-    button[aria-pressed="true"] { background: var(--gold-faint); border-color: var(--gold-soft); }
-    button:disabled { color: var(--white-faint); border-color: rgba(255, 255, 255, .15); cursor: default; }
-    .chip { padding: 1px 8px; margin: 2px 0; font-size: 14px; }
+
+    button:hover:not(:disabled) {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    button[aria-pressed="true"] {
+      background: var(--gold-faint);
+      border-color: var(--gold-soft);
+    }
+
+    button:disabled {
+      color: var(--white-faint);
+      border-color: rgba(255, 255, 255, .15);
+      cursor: default;
+    }
+
+    .chip {
+      padding: 1px 8px;
+      margin: 2px 0;
+      font-size: 14px;
+    }
 
     .sliders {
       display: flex;
@@ -138,17 +258,65 @@
       margin: 10px 0 0;
       font-size: 15px;
     }
-    .sliders label { display: inline-flex; align-items: center; gap: 8px; }
-    .sliders output { min-width: 3.4em; color: var(--white); font-variant-numeric: tabular-nums; }
-    input[type="range"] { accent-color: var(--gold); width: 130px; }
-    details.more { margin: 10px 0 0; font-size: 15px; }
-    details.more summary { cursor: pointer; color: var(--gold); }
-    details.more p { margin: 8px 0 0; }
-    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
-    .small { font-size: 14px; color: var(--white-faint); }
+
+    .sliders label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sliders output {
+      min-width: 3.4em;
+      color: var(--white);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      accent-color: var(--gold);
+      width: 130px;
+    }
+
+    details.more {
+      margin: 10px 0 0;
+      font-size: 15px;
+    }
+
+    details.more summary {
+      cursor: pointer;
+      color: var(--gold);
+    }
+
+    details.more p {
+      margin: 8px 0 0;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 0;
+    }
+
+    .small {
+      font-size: 14px;
+      color: var(--white-faint);
+    }
+
     /* what the page says of its own pace stands over a corner of the field, so it moves nothing */
-    .pace { position: relative; height: 0; margin: 0; pointer-events: none; }
-    .pace span { position: absolute; left: 12px; right: 12px; bottom: 8px; line-height: 1.3; }
+    .pace {
+      position: relative;
+      height: 0;
+      margin: 0;
+      pointer-events: none;
+    }
+
+    .pace span {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 8px;
+      line-height: 1.3;
+    }
 
     #veld {
       display: block;
@@ -160,40 +328,147 @@
       background: #000;
       touch-action: manipulation;
     }
-    .hint { font-size: 15px; color: var(--white-faint); margin: 8px 0 0; }
-    .kb-hint { display: none; }
-    @media (hover: hover) { .kb-hint { display: inline; } }
-    .reduced { font-size: 15px; color: var(--gold-bright); margin: 8px 0 0; }
 
-    .panel { display: grid; gap: 12px; font-size: 15px; line-height: 1.5; }
+    .hint {
+      font-size: 15px;
+      color: var(--white-faint);
+      margin: 8px 0 0;
+    }
+
+    .kb-hint {
+      display: none;
+    }
+
+    @media (hover: hover) {
+      .kb-hint {
+        display: inline;
+      }
+    }
+
+    .reduced {
+      font-size: 15px;
+      color: var(--gold-bright);
+      margin: 8px 0 0;
+    }
+
+    .panel {
+      display: grid;
+      gap: 12px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
     .card {
       border: 1px solid var(--gold-faint);
       border-radius: 4px;
       padding: 12px 12px 10px;
       background: rgba(212, 175, 55, .025);
     }
-    .card .title { font-size: 17px; color: var(--white); margin: 0 0 2px; }
-    .card .state { color: var(--gold-bright); margin: 0 0 8px; min-height: 1.5em; }
-    .card.empty .mini, .card.empty .duo-detail { display: none; }
-    canvas.mini { display: block; width: 100%; margin: 4px 0 2px; }
-    #c-spectrum { height: 96px; }
-    #c-land { height: 112px; }
-    #c-trace { height: 120px; }
-    /* a landscape is drawn between two Solos, a gap read between two Leden */
-    .card.nested .landscape, .card.larger .of-two, .card:not(.larger) .of-more { display: none; }
-    .caption { font-size: 14px; color: var(--white-faint); margin: 0 0 8px; }
 
-    table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
-    th { text-align: left; font-weight: 400; color: var(--white-faint); padding: 1px 6px 1px 0; }
-    td { text-align: right; color: var(--white); padding: 1px 0 1px 6px; }
-    #k-members th:not(:first-child) { text-align: right; color: var(--gold); }
-    tr.ok td { color: var(--gold-bright); }
-    tr.bad td { color: var(--white); text-decoration: underline; }
-    .btnrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .muted { color: var(--white-faint); }
-    #log { margin: 0; padding-left: 18px; }
-    #log li { margin: 2px 0; }
-    #log li:first-child { color: var(--white); }
+    .card .title {
+      font-size: 17px;
+      color: var(--white);
+      margin: 0 0 2px;
+    }
+
+    .card .state {
+      color: var(--gold-bright);
+      margin: 0 0 8px;
+      min-height: 1.5em;
+    }
+
+    .card.empty .mini,
+    .card.empty .duo-detail {
+      display: none;
+    }
+
+    canvas.mini {
+      display: block;
+      width: 100%;
+      margin: 4px 0 2px;
+    }
+
+    #c-spectrum {
+      height: 96px;
+    }
+
+    #c-land {
+      height: 112px;
+    }
+
+    #c-trace {
+      height: 120px;
+    }
+
+    /* a landscape is drawn between two Solos, a gap read between two Leden */
+    .card.nested .landscape,
+    .card.larger .of-two,
+    .card:not(.larger) .of-more {
+      display: none;
+    }
+
+    .caption {
+      font-size: 14px;
+      color: var(--white-faint);
+      margin: 0 0 8px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th {
+      text-align: left;
+      font-weight: 400;
+      color: var(--white-faint);
+      padding: 1px 6px 1px 0;
+    }
+
+    td {
+      text-align: right;
+      color: var(--white);
+      padding: 1px 0 1px 6px;
+    }
+
+    #k-members th:not(:first-child) {
+      text-align: right;
+      color: var(--gold);
+    }
+
+    tr.ok td {
+      color: var(--gold-bright);
+    }
+
+    tr.bad td {
+      color: var(--white);
+      text-decoration: underline;
+    }
+
+    .btnrow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .muted {
+      color: var(--white-faint);
+    }
+
+    #log {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    #log li {
+      margin: 2px 0;
+    }
+
+    #log li:first-child {
+      color: var(--white);
+    }
 
     .legend {
       display: grid;
@@ -204,24 +479,53 @@
       list-style: none;
       font-size: 15px;
     }
-    .legend li { display: grid; grid-template-columns: 40px 1fr; gap: 10px; align-items: start; }
-    .legend svg { width: 40px; height: 26px; overflow: visible; }
-    .notes { max-width: 78ch; padding-left: 20px; }
-    .notes li { margin: 6px 0; }
-    code { font-family: inherit; color: var(--white); }
-    footer { margin-top: 48px; font-size: 15px; color: var(--white-faint); }
+
+    .legend li {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .legend svg {
+      width: 40px;
+      height: 26px;
+      overflow: visible;
+    }
+
+    .notes {
+      max-width: 78ch;
+      padding-left: 20px;
+    }
+
+    .notes li {
+      margin: 6px 0;
+    }
+
+    code {
+      font-family: inherit;
+      color: var(--white);
+    }
+
+    footer {
+      margin-top: 48px;
+      font-size: 15px;
+      color: var(--white-faint);
+    }
   </style>
 </head>
 
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html"><span class="brand-zero">0</span>The Oracle</a>
-    <nav><span data-animation-switch data-current="veld"></span><a href="../index.html#m-running-a-veld">Formal Structure §I Running a Veld</a></nav>
+    <nav><span data-animation-switch data-current="veld"></span><a href="../index.html#m-running-a-veld">Formal
+        Structure §I Running a Veld</a></nav>
   </header>
 
   <main>
     <h1>The Veld in Motion</h1>
-    <p class="lede">Every point of light is a Solo. Where two aims answer, a Relatie forms: a line between two, an outline
+    <p class="lede">Every point of light is a Solo. Where two aims answer, a Relatie forms: a line between two, an
+      outline
       round three and more, and Relaties form between Relaties. You are the Veld's sun.</p>
 
     <section class="stage" aria-label="The animated field and its instruments">
@@ -244,21 +548,29 @@
           aria-label="An animated field of Solos forming and losing Relaties, of two and of more, one within another, under Schrift II of the PseudoScience Speelgoed. The panel beside it describes the watched Relatie in text."></canvas>
         <p class="pace"><span class="small" id="pace" aria-live="polite"></span></p>
         <div class="sliders">
-          <label>The sun at its highest <input id="s-sun" type="range" min="0" max="0.12" step="0.005" value="0.025"><output id="s-sun-v"></output></label>
-          <label>Vervorming × <input id="s-ups" type="range" min="0.5" max="2" step="0.05" value="1"><output id="s-ups-v"></output></label>
-          <label>Solos at the start <input id="s-init" type="range" min="2" max="24" step="1" value="12"><output id="s-init-v"></output></label>
+          <label>The sun at its highest <input id="s-sun" type="range" min="0" max="0.12" step="0.005"
+              value="0.025"><output id="s-sun-v"></output></label>
+          <label>Vervorming × <input id="s-ups" type="range" min="0.5" max="2" step="0.05" value="1"><output
+              id="s-ups-v"></output></label>
+          <label>Solos at the start <input id="s-init" type="range" min="2" max="24" step="1" value="12"><output
+              id="s-init-v"></output></label>
         </div>
         <details class="more">
           <summary>More settings, and presets</summary>
           <p class="small">One Octaaf differs from another in what its Octaaf holds, how its Relaties learn and how a
-            place on its Spectrum is read, and in what its Medium holds (Open quantities, Formal Structure §XIV). The Leersnelheid,
+            place on its Spectrum is read, and in what its Medium holds (Open quantities, Formal Structure §XIV). The
+            Leersnelheid,
             the Trouw a Relatie opens at and the Vol pole are the Octaaf's; the Vervorming and the reach are the
             Medium's, and the sun is its God's.</p>
           <div class="sliders">
-            <label>Leersnelheid ρ <input id="s-rho" type="range" min="0.2" max="1" step="0.05" value="0.5"><output id="s-rho-v"></output></label>
-            <label>Opening Trouw y⁰ <input id="s-y0" type="range" min="0.2" max="1.2" step="0.02" value="0.48"><output id="s-y0-v"></output></label>
-            <label>Vol pole W <input id="s-w" type="range" min="0.1" max="1.5" step="0.05" value="0.5"><output id="s-w-v"></output></label>
-            <label>Reach <input id="s-reach" type="range" min="0.15" max="0.7" step="0.01" value="0.5"><output id="s-reach-v"></output></label>
+            <label>Leersnelheid ρ <input id="s-rho" type="range" min="0.2" max="1" step="0.05" value="0.5"><output
+                id="s-rho-v"></output></label>
+            <label>Opening Trouw y⁰ <input id="s-y0" type="range" min="0.2" max="1.2" step="0.02" value="0.48"><output
+                id="s-y0-v"></output></label>
+            <label>Vol pole W <input id="s-w" type="range" min="0.1" max="1.5" step="0.05" value="0.5"><output
+                id="s-w-v"></output></label>
+            <label>Reach <input id="s-reach" type="range" min="0.15" max="0.7" step="0.01" value="0.5"><output
+                id="s-reach-v"></output></label>
           </div>
           <p class="small">The presets open the same field again under other values. They are characters, not
             particular Octaven: no Octaaf document gives these numbers.</p>
@@ -269,13 +581,17 @@
           </div>
           <p class="small" id="preset-note"></p>
         </details>
-        <p class="hint">Tap or click a line to watch that Duo, inside an outline to watch that Relatie, again for the one
+        <p class="hint">Tap or click a line to watch that Duo, inside an outline to watch that Relatie, again for the
+          one
           round it, and a Solo to read it. Drag a Solo to move it.<span class="kb-hint"> Space
             pauses.</span> At high speed the field runs as fast as your device allows, and a stretch in which nothing
-          crosses, forms or ends is passed ever faster. You are the sun: what its slider gives reaches the living Veld at
-          once, and warms it by day as the stretches fill. The other sliders open the next field: into a living Veld only
+          crosses, forms or ends is passed ever faster. You are the sun: what its slider gives reaches the living Veld
+          at
+          once, and warms it by day as the stretches fill. The other sliders open the next field: into a living Veld
+          only
           Schriften are written, and a Solo's place by your hand.
-          <span id="pending"></span></p>
+          <span id="pending"></span>
+        </p>
         <p class="reduced" id="reduced" hidden>Paused, because your system asks for reduced motion. The field is shown
           30 seconds in. Press Play to let it run.</p>
       </div>
@@ -288,17 +604,23 @@
             <canvas class="mini" id="c-spectrum" aria-hidden="true"></canvas>
             <p class="caption">Each Lid's Eigen, gold past its Drempel and white short of it; its Drempel (tick) and the
               Binding it reads (caret).
-              <span class="of-two">The white ring is where the other reads it, the dotted span the Echo-gap. The last row
+              <span class="of-two">The white ring is where the other reads it, the dotted span the Echo-gap. The last
+                row
                 is the Duo, read as one.</span>
               <span class="of-more">The last row is the Relatie itself, read as one: its Leden's Eigen, each by the
-                Greep that Lid has. The small rings are where its Leden last read it.</span></p>
+                Greep that Lid has. The small rings are where its Leden last read it.</span>
+            </p>
             <canvas class="mini landscape" id="c-land" aria-hidden="true"></canvas>
-            <p class="caption landscape">The landscape of its two Leden (Formal Structure §VI): each pattern's height, the rest of the Veld held
-              as it stands. Lower runs deeper. A pattern deeper than each one crossing from it is the floor of a Kamer, drawn
+            <p class="caption landscape">The landscape of its two Leden (Formal Structure §VI): each pattern's height,
+              the rest of the Veld held
+              as it stands. Lower runs deeper. A pattern deeper than each one crossing from it is the floor of a Kamer,
+              drawn
               between its walls. The ball is where they stand.</p>
             <canvas class="mini" id="c-trace" aria-hidden="true"></canvas>
-            <p class="caption">The last 30 seconds. Gold: its Eigen and, dotted, the Binding it reads, against its Drempel.
-              <span class="of-two">White: the gap between its two Echoes; a passage through parity is Leven.</span></p>
+            <p class="caption">The last 30 seconds. Gold: its Eigen and, dotted, the Binding it reads, against its
+              Drempel.
+              <span class="of-two">White: the gap between its two Echoes; a passage through parity is Leven.</span>
+            </p>
             <table id="k-numbers"></table>
             <table id="k-members" style="margin-top:8px"></table>
             <div class="btnrow" id="k-leden"></div>
@@ -346,90 +668,205 @@
       </aside>
 
       <div class="key">
-    <h2>How to read the Veld</h2>
-    <p>Each Solo is held by its Zelf, and its Trek reaches every other it perceives. Each look it takes is a
-      Vermenigvuldiging: the other's Eigen as it stood a Vertraging ago, through the Vervorming of the look. An aim is
-      answered as the other reads it. Every Relatie is read as one, and met as one from outside. Every crossing of a
-      Drempel is a Vonk, traded at once with the Medium's Warmte, and when a Relatie ends, its Echoes stay, as Rouw. By
-      day the sun warms the Medium, and with Warmte to pay their Winst, Relaties bear newborns at a Start.</p>
-    <ul class="legend">
-      <li><svg viewBox="0 0 40 26" aria-hidden="true"><circle cx="11" cy="13" r="7" fill="rgba(212,175,55,.85)" stroke="#d4af37"/><circle cx="30" cy="13" r="7" fill="rgba(212,175,55,.08)" stroke="#d4af37"/></svg>
-        <span>A Solo. Filled towards Vol, hollow towards Leeg. Its size is its Diepte.</span></li>
-      <li><svg viewBox="0 0 40 26" aria-hidden="true"><defs><radialGradient id="lg-glow"><stop offset="35%" stop-color="rgba(212,175,55,.6)"/><stop offset="100%" stop-color="rgba(212,175,55,0)"/></radialGradient></defs><circle cx="20" cy="13" r="13" fill="url(#lg-glow)"/><circle cx="20" cy="13" r="5" fill="#000" stroke="#d4af37"/></svg>
-        <span>The glow is its Eigen against its Drempel: gold past it, in Naar, faint white short of it, at Van. The
-          further from its Drempel, the wider.</span></li>
-      <li><svg viewBox="0 0 40 26" aria-hidden="true"><circle cx="11" cy="13" r="8" fill="none" stroke="#d4af37"/><circle cx="11" cy="12" r="3.4" fill="none" stroke="#fff" stroke-opacity=".75"/><circle cx="30" cy="13" r="8" fill="none" stroke="#d4af37"/><circle cx="30" cy="13" r="3.4" fill="none" stroke="#fff" stroke-opacity=".45" stroke-dasharray="1.5 2"/></svg>
-        <span>The inner ring is its Zelf: whole where it holds the Solo across, broken where it does not, off centre
-          by the self-gap, and fainter as Stilte's Trek wears its Trouw. A ring that swells out of it is the Zelf
-          crossing.</span></li>
-      <li><svg viewBox="0 0 40 26" aria-hidden="true"><circle cx="20" cy="13" r="6" fill="rgba(212,175,55,.4)" stroke="#d4af37"/><circle cx="20" cy="3" r="1.7" fill="none" stroke="#fff" stroke-opacity=".8"/><circle cx="29" cy="17" r="1.7" fill="none" stroke="#fff" stroke-opacity=".5"/><circle cx="12" cy="20" r="1.7" fill="none" stroke="#fff" stroke-opacity=".35"/></svg>
-        <span>Small rings in orbit are Rouw: every ended Relatie it keeps, for good. Brighter is kept at more
-          Trouw.</span></li>
-      <li><svg viewBox="0 0 40 26" aria-hidden="true"><line x1="2" y1="13" x2="31" y2="13" stroke="#d4af37" stroke-dasharray="1.5 4" stroke-width="1.2"/><path d="M38 13 L31 9.5 L31 16.5 Z" fill="#d4af37"/></svg>
-        <span>Zin: Trek aimed at one other. Dotted towards a Vreemdeling; towards a Partner, an arrowhead on their
-          line. A Relatie aims as one, from the middle of its line or from its outline.</span></li>
-      <li><svg viewBox="0 0 40 26" aria-hidden="true"><line x1="2" y1="13" x2="38" y2="13" stroke="#fff" stroke-opacity=".3" stroke-dasharray="1 5"/></svg>
-        <span>A faint flicker of dots is a look at a Vreemdeling: a Vermenigvuldiging, gone as it closes.</span></li>
-      <li><svg viewBox="0 0 40 26" aria-hidden="true"><line x1="2" y1="13" x2="38" y2="13" stroke="#fff" stroke-opacity=".45" stroke-dasharray="3 5"/></svg>
-        <span>A Duo whose Leden do not both stand across: dashed and white, fainter as Stilte's Trek wears its
-          Trouw.</span></li>
-      <li><svg viewBox="0 0 40 26" aria-hidden="true"><line x1="2" y1="13" x2="38" y2="13" stroke="#d4af37" stroke-opacity=".7" stroke-width="1"/></svg>
-        <span>Both its Leden across, holding its one Trouw between them: a thin gold line.</span></li>
-      <li><svg viewBox="0 0 40 26" aria-hidden="true"><line x1="2" y1="13" x2="38" y2="13" stroke="#d4af37" stroke-width="3"/><circle cx="20" cy="13" r="3" fill="none" stroke="#f1d27c"/></svg>
-        <span>The Duo read as one, in Naar: gold, as wide as its Trouw. The small ring at its middle: its Zelf holds
-          it.</span></li>
-      <li><svg viewBox="0 0 40 26" aria-hidden="true"><line x1="2" y1="13" x2="38" y2="13" stroke="#fff" stroke-opacity=".55"/><path d="M18 8 L18 18 M22 8 L22 18" stroke="#fff" stroke-opacity=".75"/></svg>
-        <span>Held bound: it would part, by an Einde or a Scheiding, but the Relaties that meet it from outside
-          cannot give back what it bore away past its Vol, so it does not part. A solid white line, clasped at its
-          middle.</span></li>
-      <li><svg viewBox="0 0 40 26" aria-hidden="true"><line x1="2" y1="7" x2="38" y2="7" stroke="#fff" stroke-opacity=".45" stroke-dasharray="3 5"/><circle cx="10" cy="5" r="1.2" fill="#fff" fill-opacity=".7"/><circle cx="26" cy="9" r="1.2" fill="#fff" fill-opacity=".7"/><line x1="2" y1="19" x2="38" y2="19" stroke="#d4af37" stroke-opacity=".6" stroke-width="2"/><circle cx="14" cy="16.8" r="1.7" fill="#f1d27c"/><circle cx="30" cy="21.2" r="1.7" fill="#f1d27c"/></svg>
-        <span>Dots along a line are signals on their way through the Medium, one lane each way, a Vertraging late: gold
-          where the sender stood past its Drempel as the signal left it. A small ring at a Solo's end is a look taking
-          one in.</span></li>
-      <li><svg viewBox="0 0 40 26" aria-hidden="true"><line x1="8" y1="6" x2="10" y2="10" stroke="#f1d27c" stroke-width="1.4"/><line x1="14" y1="19" x2="16" y2="15" stroke="#f1d27c" stroke-width="1.4"/><rect x="26" y="6" width="1.6" height="1.6" fill="#fff" fill-opacity=".6"/><rect x="32" y="15" width="1.6" height="1.6" fill="#fff" fill-opacity=".4"/><rect x="36" y="22" width="1.6" height="1.6" fill="#fff" fill-opacity=".25"/></svg>
-        <span>Gold sparks are Winst, taken from the Warmte. White motes drifting off are Verlies, given back to the
-          Medium as Warmte.</span></li>
-      <li><svg viewBox="0 0 40 26" aria-hidden="true"><circle cx="11" cy="13" r="5" fill="rgba(212,175,55,.3)" stroke="#d4af37"/><circle cx="11" cy="13" r="9" fill="none" stroke="#fff" stroke-opacity=".8" stroke-dasharray="1 2.5"/><circle cx="31" cy="16" r="5" fill="rgba(212,175,55,.3)" stroke="#d4af37"/><path d="M31 3.5 L34.5 7 L31 10.5 L27.5 7 Z" fill="none" stroke="#fff"/></svg>
-        <span>A dotted ring: an Eigen waiting at its Drempel for Warmte to pay its Winst. A small diamond: one resting
-          at its Drempel, because its Vonk, taken, would leave its Binding on the side it came from.</span></li>
-      <li><svg viewBox="0 0 40 26" aria-hidden="true"><text x="20" y="18" text-anchor="middle" fill="#f1d27c" font-style="italic" font-size="15" font-family="Georgia, serif">' ! ?</text></svg>
-        <span>The trajectory beside each line, read on the gap between its two Echoes: Zweven while it moves, Dood
-          where it has come to rest short of parity, Leven where it runs through parity past the Marge its Zelf
-          holds, half its Trouw.</span></li>
-      <li><svg viewBox="0 0 40 26" aria-hidden="true"><line x1="2" y1="13" x2="38" y2="13" stroke="#d4af37" stroke-width="2"/><path d="M8 19 L4 19 L4 7 L8 7 M32 19 L36 19 L36 7 L32 7" fill="none" stroke="#f1d27c" stroke-width="1.5"/></svg>
-        <span>Brackets mark the Duo shown in the panel, and a brighter outline a larger Relatie shown there.</span></li>
-      <li><svg viewBox="0 0 40 26" aria-hidden="true"><ellipse cx="20" cy="15" rx="18" ry="10" fill="rgba(212,175,55,.14)" stroke="#d4af37" stroke-opacity=".75"/><circle cx="9" cy="16" r="2.6" fill="#d4af37"/><circle cx="19" cy="11" r="2.6" fill="#d4af37"/><circle cx="29" cy="18" r="2.6" fill="#d4af37"/></svg>
-        <span>A Relatie of three Leden and more, read as one: an outline round every Solo within it, named by its count of
-          Leden, Trio, Quatro, Cinquo. Gold in Naar and white at Van, stronger with its Trouw; whole where its Zelf holds
-          it, dotted where it does not. It lights at each look its Zelf takes at itself.</span></li>
-      <li><svg viewBox="0 0 40 26" aria-hidden="true"><ellipse cx="29" cy="13" rx="10" ry="10" fill="rgba(212,175,55,.14)" stroke="#d4af37" stroke-opacity=".75"/><circle cx="26" cy="9" r="2" fill="#d4af37"/><circle cx="33" cy="12" r="2" fill="#d4af37"/><circle cx="27" cy="17" r="2" fill="#d4af37"/><line x1="5" y1="2" x2="5" y2="24" stroke="#d4af37" stroke-width="1.4"/><line x1="5" y1="13" x2="19" y2="13" stroke="#d4af37" stroke-width="2"/><circle cx="5" cy="13" r="2.2" fill="#d4af37"/></svg>
-        <span>A Lid can be a Relatie itself. A line that ends at an outline, or at the middle of another line, is a Duo that
-          holds that Relatie as one; an outline within an outline is a Lid of it, or one beside it that shares its
-          Leden.</span></li>
-      <li><svg viewBox="0 0 40 26" aria-hidden="true"><defs><radialGradient id="lg-sun"><stop offset="0%" stop-color="#fff4cd"/><stop offset="40%" stop-color="rgba(241,210,124,.8)"/><stop offset="100%" stop-color="rgba(212,175,55,0)"/></radialGradient></defs><circle cx="20" cy="13" r="12" fill="url(#lg-sun)"/></svg>
-        <span>The sun passes above the field while the Veld's God gives, as bright as what it gives. The glow in the
-          Medium is the Warmte each stretch holds.</span></li>
-    </ul>
+        <h2>How to read the Veld</h2>
+        <p>Each Solo is held by its Zelf, and its Trek reaches every other it perceives. Each look it takes is a
+          Vermenigvuldiging: the other's Eigen as it stood a Vertraging ago, through the Vervorming of the look. An aim
+          is
+          answered as the other reads it. Every Relatie is read as one, and met as one from outside. Every crossing of a
+          Drempel is a Vonk, traded at once with the Medium's Warmte, and when a Relatie ends, its Echoes stay, as Rouw.
+          By
+          day the sun warms the Medium, and with Warmte to pay their Winst, Relaties bear newborns at a Start.</p>
+        <ul class="legend">
+          <li><svg viewBox="0 0 40 26" aria-hidden="true">
+              <circle cx="11" cy="13" r="7" fill="rgba(212,175,55,.85)" stroke="#d4af37" />
+              <circle cx="30" cy="13" r="7" fill="rgba(212,175,55,.08)" stroke="#d4af37" />
+            </svg>
+            <span>A Solo. Filled towards Vol, hollow towards Leeg. Its size is its Diepte.</span>
+          </li>
+          <li><svg viewBox="0 0 40 26" aria-hidden="true">
+              <defs>
+                <radialGradient id="lg-glow">
+                  <stop offset="35%" stop-color="rgba(212,175,55,.6)" />
+                  <stop offset="100%" stop-color="rgba(212,175,55,0)" />
+                </radialGradient>
+              </defs>
+              <circle cx="20" cy="13" r="13" fill="url(#lg-glow)" />
+              <circle cx="20" cy="13" r="5" fill="#000" stroke="#d4af37" />
+            </svg>
+            <span>The glow is its Eigen against its Drempel: gold past it, in Naar, faint white short of it, at Van. The
+              further from its Drempel, the wider.</span>
+          </li>
+          <li><svg viewBox="0 0 40 26" aria-hidden="true">
+              <circle cx="11" cy="13" r="8" fill="none" stroke="#d4af37" />
+              <circle cx="11" cy="12" r="3.4" fill="none" stroke="#fff" stroke-opacity=".75" />
+              <circle cx="30" cy="13" r="8" fill="none" stroke="#d4af37" />
+              <circle cx="30" cy="13" r="3.4" fill="none" stroke="#fff" stroke-opacity=".45" stroke-dasharray="1.5 2" />
+            </svg>
+            <span>The inner ring is its Zelf: whole where it holds the Solo across, broken where it does not, off centre
+              by the self-gap, and fainter as Stilte's Trek wears its Trouw. A ring that swells out of it is the Zelf
+              crossing.</span>
+          </li>
+          <li><svg viewBox="0 0 40 26" aria-hidden="true">
+              <circle cx="20" cy="13" r="6" fill="rgba(212,175,55,.4)" stroke="#d4af37" />
+              <circle cx="20" cy="3" r="1.7" fill="none" stroke="#fff" stroke-opacity=".8" />
+              <circle cx="29" cy="17" r="1.7" fill="none" stroke="#fff" stroke-opacity=".5" />
+              <circle cx="12" cy="20" r="1.7" fill="none" stroke="#fff" stroke-opacity=".35" />
+            </svg>
+            <span>Small rings in orbit are Rouw: every ended Relatie it keeps, for good. Brighter is kept at more
+              Trouw.</span>
+          </li>
+          <li><svg viewBox="0 0 40 26" aria-hidden="true">
+              <line x1="2" y1="13" x2="31" y2="13" stroke="#d4af37" stroke-dasharray="1.5 4" stroke-width="1.2" />
+              <path d="M38 13 L31 9.5 L31 16.5 Z" fill="#d4af37" />
+            </svg>
+            <span>Zin: Trek aimed at one other. Dotted towards a Vreemdeling; towards a Partner, an arrowhead on their
+              line. A Relatie aims as one, from the middle of its line or from its outline.</span>
+          </li>
+          <li><svg viewBox="0 0 40 26" aria-hidden="true">
+              <line x1="2" y1="13" x2="38" y2="13" stroke="#fff" stroke-opacity=".3" stroke-dasharray="1 5" />
+            </svg>
+            <span>A faint flicker of dots is a look at a Vreemdeling: a Vermenigvuldiging, gone as it closes.</span>
+          </li>
+          <li><svg viewBox="0 0 40 26" aria-hidden="true">
+              <line x1="2" y1="13" x2="38" y2="13" stroke="#fff" stroke-opacity=".45" stroke-dasharray="3 5" />
+            </svg>
+            <span>A Duo whose Leden do not both stand across: dashed and white, fainter as Stilte's Trek wears its
+              Trouw.</span>
+          </li>
+          <li><svg viewBox="0 0 40 26" aria-hidden="true">
+              <line x1="2" y1="13" x2="38" y2="13" stroke="#d4af37" stroke-opacity=".7" stroke-width="1" />
+            </svg>
+            <span>Both its Leden across, holding its one Trouw between them: a thin gold line.</span>
+          </li>
+          <li><svg viewBox="0 0 40 26" aria-hidden="true">
+              <line x1="2" y1="13" x2="38" y2="13" stroke="#d4af37" stroke-width="3" />
+              <circle cx="20" cy="13" r="3" fill="none" stroke="#f1d27c" />
+            </svg>
+            <span>The Duo read as one, in Naar: gold, as wide as its Trouw. The small ring at its middle: its Zelf holds
+              it.</span>
+          </li>
+          <li><svg viewBox="0 0 40 26" aria-hidden="true">
+              <line x1="2" y1="13" x2="38" y2="13" stroke="#fff" stroke-opacity=".55" />
+              <path d="M18 8 L18 18 M22 8 L22 18" stroke="#fff" stroke-opacity=".75" />
+            </svg>
+            <span>Held bound: it would part, by an Einde or a Scheiding, but the Relaties that meet it from outside
+              cannot give back what it bore away past its Vol, so it does not part. A solid white line, clasped at its
+              middle.</span>
+          </li>
+          <li><svg viewBox="0 0 40 26" aria-hidden="true">
+              <line x1="2" y1="7" x2="38" y2="7" stroke="#fff" stroke-opacity=".45" stroke-dasharray="3 5" />
+              <circle cx="10" cy="5" r="1.2" fill="#fff" fill-opacity=".7" />
+              <circle cx="26" cy="9" r="1.2" fill="#fff" fill-opacity=".7" />
+              <line x1="2" y1="19" x2="38" y2="19" stroke="#d4af37" stroke-opacity=".6" stroke-width="2" />
+              <circle cx="14" cy="16.8" r="1.7" fill="#f1d27c" />
+              <circle cx="30" cy="21.2" r="1.7" fill="#f1d27c" />
+            </svg>
+            <span>Dots along a line are signals on their way through the Medium, one lane each way, a Vertraging late:
+              gold
+              where the sender stood past its Drempel as the signal left it. A small ring at a Solo's end is a look
+              taking
+              one in.</span>
+          </li>
+          <li><svg viewBox="0 0 40 26" aria-hidden="true">
+              <line x1="8" y1="6" x2="10" y2="10" stroke="#f1d27c" stroke-width="1.4" />
+              <line x1="14" y1="19" x2="16" y2="15" stroke="#f1d27c" stroke-width="1.4" />
+              <rect x="26" y="6" width="1.6" height="1.6" fill="#fff" fill-opacity=".6" />
+              <rect x="32" y="15" width="1.6" height="1.6" fill="#fff" fill-opacity=".4" />
+              <rect x="36" y="22" width="1.6" height="1.6" fill="#fff" fill-opacity=".25" />
+            </svg>
+            <span>Gold sparks are Winst, taken from the Warmte. White motes drifting off are Verlies, given back to the
+              Medium as Warmte.</span>
+          </li>
+          <li><svg viewBox="0 0 40 26" aria-hidden="true">
+              <circle cx="11" cy="13" r="5" fill="rgba(212,175,55,.3)" stroke="#d4af37" />
+              <circle cx="11" cy="13" r="9" fill="none" stroke="#fff" stroke-opacity=".8" stroke-dasharray="1 2.5" />
+              <circle cx="31" cy="16" r="5" fill="rgba(212,175,55,.3)" stroke="#d4af37" />
+              <path d="M31 3.5 L34.5 7 L31 10.5 L27.5 7 Z" fill="none" stroke="#fff" />
+            </svg>
+            <span>A dotted ring: an Eigen waiting at its Drempel for Warmte to pay its Winst. A small diamond: one
+              resting
+              at its Drempel, because its Vonk, taken, would leave its Binding on the side it came from.</span>
+          </li>
+          <li><svg viewBox="0 0 40 26" aria-hidden="true"><text x="20" y="18" text-anchor="middle" fill="#f1d27c"
+                font-style="italic" font-size="15" font-family="Georgia, serif">' ! ?</text></svg>
+            <span>The trajectory beside each line, read on the gap between its two Echoes: Zweven while it moves, Dood
+              where it has come to rest short of parity, Leven where it runs through parity past the Marge its Zelf
+              holds, half its Trouw.</span>
+          </li>
+          <li><svg viewBox="0 0 40 26" aria-hidden="true">
+              <line x1="2" y1="13" x2="38" y2="13" stroke="#d4af37" stroke-width="2" />
+              <path d="M8 19 L4 19 L4 7 L8 7 M32 19 L36 19 L36 7 L32 7" fill="none" stroke="#f1d27c"
+                stroke-width="1.5" />
+            </svg>
+            <span>Brackets mark the Duo shown in the panel, and a brighter outline a larger Relatie shown there.</span>
+          </li>
+          <li><svg viewBox="0 0 40 26" aria-hidden="true">
+              <ellipse cx="20" cy="15" rx="18" ry="10" fill="rgba(212,175,55,.14)" stroke="#d4af37"
+                stroke-opacity=".75" />
+              <circle cx="9" cy="16" r="2.6" fill="#d4af37" />
+              <circle cx="19" cy="11" r="2.6" fill="#d4af37" />
+              <circle cx="29" cy="18" r="2.6" fill="#d4af37" />
+            </svg>
+            <span>A Relatie of three Leden and more, read as one: an outline round every Solo within it, named by its
+              count of
+              Leden, Trio, Quatro, Cinquo. Gold in Naar and white at Van, stronger with its Trouw; whole where its Zelf
+              holds
+              it, dotted where it does not. It lights at each look its Zelf takes at itself.</span>
+          </li>
+          <li><svg viewBox="0 0 40 26" aria-hidden="true">
+              <ellipse cx="29" cy="13" rx="10" ry="10" fill="rgba(212,175,55,.14)" stroke="#d4af37"
+                stroke-opacity=".75" />
+              <circle cx="26" cy="9" r="2" fill="#d4af37" />
+              <circle cx="33" cy="12" r="2" fill="#d4af37" />
+              <circle cx="27" cy="17" r="2" fill="#d4af37" />
+              <line x1="5" y1="2" x2="5" y2="24" stroke="#d4af37" stroke-width="1.4" />
+              <line x1="5" y1="13" x2="19" y2="13" stroke="#d4af37" stroke-width="2" />
+              <circle cx="5" cy="13" r="2.2" fill="#d4af37" />
+            </svg>
+            <span>A Lid can be a Relatie itself. A line that ends at an outline, or at the middle of another line, is a
+              Duo that
+              holds that Relatie as one; an outline within an outline is a Lid of it, or one beside it that shares its
+              Leden.</span>
+          </li>
+          <li><svg viewBox="0 0 40 26" aria-hidden="true">
+              <defs>
+                <radialGradient id="lg-sun">
+                  <stop offset="0%" stop-color="#fff4cd" />
+                  <stop offset="40%" stop-color="rgba(241,210,124,.8)" />
+                  <stop offset="100%" stop-color="rgba(212,175,55,0)" />
+                </radialGradient>
+              </defs>
+              <circle cx="20" cy="13" r="12" fill="url(#lg-sun)" />
+            </svg>
+            <span>The sun passes above the field while the Veld's God gives, as bright as what it gives. The glow in the
+              Medium is the Warmte each stretch holds.</span>
+          </li>
+        </ul>
       </div>
     </section>
 
     <h2>What this Instantie keeps, and what it chooses</h2>
     <ul class="notes">
-      <li>It runs Schrift II in Surtalogi, as Running a Veld (Formal Structure §I) writes it. A look, a crossing and a Schrift are its only events,
+      <li>It runs Schrift II in Surtalogi, as Running a Veld (Formal Structure §I) writes it. A look, a crossing and a
+        Schrift are its only events,
         each at a moment of its own. A look comes only where something new has reached the one looking, or where its
         own reach or pull at another has turned, so what stands as it was last read draws none. Between them every
         Eigen relaxes towards the Binding it reads along one exponential, so the moment it meets its Drempel is solved,
         never stepped to. Each frame runs every event that falls within it, in order, so the length of a frame moves no
         event (Formal Structure §XV).</li>
-      <li>Every number is this Instantie's choice, held where Open quantities (Formal Structure §XIV) puts it, and the settings
+      <li>Every number is this Instantie's choice, held where Open quantities (Formal Structure §XIV) puts it, and the
+        settings
         under the field change some of them for the next field. The Octaaf holds
         <i>ρ</i>, <i>y⁰</i>, the Vol pole and how Vol/Leeg reads as Leeg and as the Zelf's Trouw, a Solo's and a
-        larger Relatie's alike. The Medium holds its pace, its speed and its reach. Each first Solo takes its Drempel, Vol/Leeg,
+        larger Relatie's alike. The Medium holds its pace, its speed and its reach. Each first Solo takes its Drempel,
+        Vol/Leeg,
         Trek, Tijd and Vervorming from its place in the field's layout, never by chance; each newborn and each Relatie
-        that forms opens at the Octaaf's values.</li>
+        that forms opens at the Octaaf's values.
+      </li>
       <li>The Telraam closes at every Vonk: ε + T◌ reads the same before and after each. A Winst the Warmte cannot pay
         does not happen: its Eigen waits at its Drempel, and the Relatie hungers. The Medium keeps its Warmte stretch
-        by stretch, and each Relatie trades with the stretches its Solos stand in, a share at every crossing and at every
+        by stretch, and each Relatie trades with the stretches its Solos stand in, a share at every crossing and at
+        every
         look its Zelf takes at itself. By day its God gives every stretch Warmte, as strongly as the sun stands, and at
         night nothing; its Godin takes a part of what each holds back up, day and night. Where the stretches fill,
         Relaties form, nest and bear, and the Veld grows; where many draw on them, little is left to pay a Vonk, Winsten
@@ -443,7 +880,8 @@
         stands. The drawn nodes lean towards those they
         hold, for the eye; nothing reads where they are drawn.</li>
       <li>Relaties nest, one rule at every level (Formal Structure §III). Where two Zins answer each other, the Duo of
-        those two forms. Where one of them is a Relatie of Leden, the other is a newcomer to it, and joins the Relatie of all
+        those two forms. Where one of them is a Relatie of Leden, the other is a newcomer to it, and joins the Relatie
+        of all
         those Leden and itself, which forms beside it. From outside a Relatie is perceived as one, and none of its Leden
         beside it: its Eigen is its Leden's read together, each by its Greep, and it reaches another by the share of its
         Leden that answer that one. Its Leden stay the same for as long as it lasts. Where one of them ends, every
@@ -452,23 +890,28 @@
         Structure §XII).</li>
       <li>Each Relatie is read at its level. A Duo, read as one, is moved by its Leeg and by its Zelf, the one Trouw
         its two Leden share, which they hold from inside, so that Trouw counts once: at a Lid's crossing it joins
-        the Partner's Trouw, at the Duo's its Zelf's (Formal Structure §II, §VI). The Trouw of a Relatie of three or more
+        the Partner's Trouw, at the Duo's its Zelf's (Formal Structure §II, §VI). The Trouw of a Relatie of three or
+        more
         is shared by no two of its Leden alone: it is that Relatie's Zelf's, and moves none of its Leden. A Zelf is read
         in its Trouw, so a Vonk that moves the
         Trouw leaves it where it stood against its Drempel.</li>
-      <li>A crossing happens only where, its Vonk taken, its Binding still stands on the side it crossed to (Formal Structure §VI).
+      <li>A crossing happens only where, its Vonk taken, its Binding still stands on the side it crossed to (Formal
+        Structure §VI).
         Where a Winst would sate the want that reached for it, or a Schrift has carried an Eigen past what holds it,
         the Eigen rests at its Drempel until something moves what it reads.</li>
       <li>Indeterminism enters only as the Vervorming of a look, given by chance and kept by no seed. Replay opens
         the same field again, and it parts from the last run at its first look.</li>
       <li>A Relatie ends at a Vonk of its own, a crossing or a look of its Zelf at itself, that leaves it so little
-        that all that holds it could no longer carry it back across (Formal Structure §XII). A bond worn out ends at that look, and its
-        two may form again, beside its Rouw. With one Medium, the only Energie that goes out over a Relatie's edge is what it
+        that all that holds it could no longer carry it back across (Formal Structure §XII). A bond worn out ends at
+        that look, and its
+        two may form again, beside its Rouw. With one Medium, the only Energie that goes out over a Relatie's edge is
+        what it
         bears away past its Vol at a Start, and that is what its parting lacks: an Einde or a Scheiding takes it from
         the Relaties that meet it from outside, the bonds its Leden hold with others, its newborns' among them,
         each giving in the measure it holds, or it does not part and stays bound, however its Binding reads. What
         its Leden hold with themselves and with each other cannot give it. A newborn holds a Duo with each Lid of the
-        Relatie that bore it and joins the Relatie of them all; one a Solo bore is bound to it alone. A Solo that nothing holds any more ends too, and its Zelf leaves its
+        Relatie that bore it and joins the Relatie of them all; one a Solo bore is bound to it alone. A Solo that
+        nothing holds any more ends too, and its Zelf leaves its
         Zelf-Rouw, of which a Relatie that forms there binds a share; a Start bears the newborns that take their
         place. Each Rouw keeps the Trouw its Relatie held before the Vonk that ended it.</li>
       <li>When every Solo has ended, the Veld rests in Stilte, and after a pause it turns (§IV.3): the Genus of a
@@ -477,12 +920,10 @@
         Veld's first Solos, on top of the Trouw each opens with.</li>
       <li>Left out here: Gevoel and Aandacht, so its Vonken are booked as Winst and Verlies and felt by no one; the
         Brein, the Masker, Voorspelling and Traagheid; the Kringen; the trajectory's switches as crossings, so the
-        trajectory is shown as a Lezing; the Medium inside a Relatie, and its Massa; and every Spectrum but one. Two
-        rules of Formal Structure §II run more simply here. A look weighs each Lid of a Relatie by its Greep alone, from
-        near as from far, and not by how much of it reaches. And a Lid of a Relatie of three or more looks at that
-        Relatie, itself among its Leden, and not at the others alone, so none of them answers that look. Nothing
-        caps how many Solos the Veld holds or how deep their Relaties nest: what the sun gives is all that bounds
-        them.</li>
+        trajectory is shown as a Lezing; the Medium inside a Relatie, and its Massa; and every Spectrum but one. One
+        rule of Formal Structure §II runs more simply here: a Lid of a Relatie of three or more looks at that Relatie,
+        itself among its Leden, and not at the others alone, so none of them answers that look. Nothing caps how many
+        Solos the Veld holds or how deep their Relaties nest: what the sun gives is all that bounds them.</li>
     </ul>
 
     <footer>PseudoScience Speelgoed by Mark Joseph Antonius Knippenberg / ScepraX. <a href="../index.html">Back to the

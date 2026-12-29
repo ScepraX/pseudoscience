@@ -13,7 +13,7 @@ import { makeDeclaration } from "../test-support/fixtures.js";
 const near = (a, b, tolerance = 1e-12) => assert.ok(Math.abs(a - b) <= tolerance, `${a} is not ${b}`);
 const key = (leden) => [...leden].sort().join(" ");
 
-function room({ solos = ["A", "B", "C", "D"], wholes = [], start = false, edit = () => {} } = {}) {
+function room({ solos = ["A", "B", "C", "D"], wholes = [], start = false, edit = () => { } } = {}) {
   const declaration = makeDeclaration();
   const [octaaf] = declaration.octaven;
   const [a, , , ab] = declaration.relaties;
@@ -132,6 +132,45 @@ test("§VIII.2: from outside a bound Relatie is looked at as one, and none of it
   assert.ok(of("look").some((record) => record.relatie === "A" && record.what.at === "B"));
   assert.equal(of("forming").filter((record) => record.what.leden.includes("D")).length, 0, "none answers it");
   assert.equal(veld.read("D").spectra.Band.zin, "ABC");
+});
+
+test("§II: an outside look weighs each Solo of a whole by what reaches it", () => {
+  const declaration = room({
+    solos: ["A", "B", "C"],
+    wholes: [["AB", ["A", "B"]]],
+    edit: (d, { A, B, C, AB }) => {
+      Object.assign(d.octaven[0].waarden, { kMed: 0, gz: 0, kz: 0 });
+      Object.assign(d.octaven[0].medium, { reach: 1, speed: 1 });
+      A.plaats = { x: 0.1, y: 0 };
+      B.plaats = { x: 10, y: 0 };
+      C.plaats = { x: 0, y: 0 };
+      AB.spectra.Band.zijden.B.z = 100;
+      for (const relatie of Object.values({ A, B, C })) {
+        Object.assign(relatie.waarden, { ups: 1e-12, thetaA: 1e6 });
+      }
+      for (const [relatie, eigen, trouw] of [[A, 0.1, 0.3], [B, 0.9, 0.1]]) {
+        Object.assign(relatie.spectra.Band, {
+          eigen,
+          drempel: 2,
+          leeg: eigen,
+          trouw,
+          zelfEigen: 0,
+          zelfEcho: 0
+        });
+      }
+    }
+  });
+  const { veld } = run(declaration, 1);
+  const reader = veld.save().wetten.General.state.find(({ naam }) => naam === "C");
+  const nearWeight = 0.6 * Math.exp(-0.1);
+  const farWeight = 0.4 * Math.exp(-10);
+  const reach = nearWeight + farWeight;
+  const depth = farWeight * 100 / reach;
+  const eigen = (nearWeight * 0.1 + farWeight * 0.9) / reach -
+    declaration.octaven[0].waarden.beta * depth;
+  assert.ok(reader.read.AB, "C must read AB as one");
+  near(reader.read.AB.reach.Band, reach);
+  near(reader.read.AB.echo.Band, eigen, 1e-10);
 });
 
 test("§VIII.2: a whole whose Lid is set down elsewhere is read as one all the while", () => {

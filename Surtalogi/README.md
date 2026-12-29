@@ -35,7 +35,8 @@ checks the formula the Wet runs. Its behaviour through a running Veld is
 checked chapter by chapter in
 [`test/conformance.test.js`](test/conformance.test.js), and that of Relaties
 within Relaties in [`test/nesting.test.js`](test/nesting.test.js). It follows
-the *Formal Structure* as it stood on 28 December 2026.
+the *Formal Structure* as it stood on 29 December 2026, including the rule
+that the first retained motion stands for every moment before it began.
 
 | Formal Structure | Surtalogi mechanism |
 |---|---|
@@ -43,6 +44,7 @@ the *Formal Structure* as it stood on 28 December 2026.
 | §I.1, only what moved is planned again | a crossing re-anchors the crosser, the Relaties it is read in or reads, and those whose Tijd or Warmte moved; a look moves only where the pace of its reader's Tijd moved, keeping its place on its own clock, or where Stilte opens at another moment; one planned on an older motion is stale, and passed over |
 | §I, three event classes and host boundary | `Veld.write`, `Wet.handle`, `Veld.read` |
 | §II, A Relatie of Leden read as one | its Eigen is its Leden's read together, each by its Greep, through every level down to its Solos, each on its own course: `valueOf`, `sideOf`. It moves only as they move, and is read again once after every event, the innermost first; its crossing is solved on that weighted sum of exponentials, `weightedCrossingMoment` and `passingOf`, which rule out whole every stretch that holds none |
+| §II, As a reader across a Medium reads a whole | each arriving Solo is weighted by its share in the whole's Greep and by the Medium's fall on that way; its Eigen, Diepte and distortion are read from that same delayed weight |
 | §II, Echo, Gewenning and Diepte | `closeEcho`, `echoAlpha`, `growGewenning`, `growDiepte`; `fadeGewenning` at every look, `fadeDiepte` at every look of a Zelf at itself, the more slowly the greater its Greep |
 | §II, Tijd and Greep | `tijd`, `energyHeld` |
 | §II, Wijk | `marge`, `mediumYield` (L_◌ = 1 − exp(−Δt/(τ_◌·tᵢ)), Δt since the last look of the Zelf at itself), `wijk` |
@@ -539,7 +541,9 @@ The bundled Wet implements the explicitly supported formal core:
 - Energie with each Trouw once, Vonken booked part by part in the Warmte
   inside each Relatie, hunger per Relatie, and a Telraam that closes for
   every Relatie and for the Veld;
-- bounded exact motion history, and a Vervorming given by chance to each look;
+- bounded exact motion history, with the oldest retained motion standing at
+  its opening value for every moment before it began, and a Vervorming given
+  by chance to each look;
 - complete saves of what the Veld holds, continued by chance.
 
 ### Forming, endings and Rouw

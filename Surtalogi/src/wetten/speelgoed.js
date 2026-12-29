@@ -799,7 +799,7 @@ export class SpeelgoedWet extends Wet {
 
   #mayHear(solo, other) {
     if (this.#span(solo) === 0) return;
-    if (solo.koers || this.#between(solo, other).falls > solo.waarden.thetaPi) this.#heard.get(other.naam)?.add(solo);
+    if (solo.koers || this.#reaches(solo, this.#reach(solo, other))) this.#heard.get(other.naam)?.add(solo);
   }
 
   // It stands there no more, and reads no one from there.
@@ -1178,15 +1178,14 @@ export class SpeelgoedWet extends Wet {
     return reader.lidVan.includes(other.naam) ? other : this.#pair(reader, other);
   }
 
-  // What the Medium sets between two: how much of the one falls on the other,
-  // and the least Vertraging between them. A Relatie of Leden stands where its
-  // Leden stand, and at no distance from itself.
+  // What the Medium sets between two: the least and greatest Vertraging
+  // between their Solos. A Relatie of Leden stands where its Leden stand, and
+  // at no distance from itself.
   #between(reader, other) {
-    const { reach, speed, course } = this.#octaaf.medium;
+    const { speed, course } = this.#octaaf.medium;
     let row = this.#gaps.get(reader);
     const known = row?.get(other);
     if (known) return known;
-    let falls = 0;
     let least = null;
     let most = 0;
     for (const from of reader.solos) {
@@ -1196,17 +1195,30 @@ export class SpeelgoedWet extends Wet {
           continue;
         }
         const apart = this.#distance(this.#state.get(from), this.#state.get(to));
-        falls += Math.exp(-apart / reach);
         least = least === null ? apart : Math.min(least, apart);
         most = Math.max(most, apart);
       }
     }
-    const between = { falls, delay: (least ?? 0) / speed, longest: most / speed };
+    const between = { delay: (least ?? 0) / speed, longest: most / speed };
     if (!course) {
       if (!row) this.#gaps.set(reader, row = new WeakMap());
       row.set(other, between);
     }
     return between;
+  }
+
+  #fall(from, to) {
+    if (from === to) return 1;
+    return Math.exp(-this.#between(from, to).delay *
+      this.#octaaf.medium.speed / this.#octaaf.medium.reach);
+  }
+
+  #weightedSolos(state) {
+    if (state.leden.length === 0) return [[state, 1]];
+    const shares = this.#shares(state);
+    return state.leden.flatMap((naam, index) =>
+      this.#weightedSolos(this.#state.get(naam)).map(([solo, weight]) =>
+        [solo, shares[index] * weight]));
   }
 
   // Formal Structure §III, Zin: how much of one reaches its reader on each
@@ -1215,8 +1227,9 @@ export class SpeelgoedWet extends Wet {
   // its own Zin, at its own scale.
   #reach(reader, other) {
     if (reader.leden.length === 0) {
-      const { falls } = this.#between(reader, other);
-      return this.#each(() => falls);
+      const reach = this.#weightedSolos(other).reduce((sum, [solo, weight]) =>
+        sum + weight * this.#fall(reader, solo), 0);
+      return this.#each(() => reach);
     }
     const reads = reader.leden.map((naam) => this.#state.get(naam).read[other.naam]);
     return this.#each((name) => reads.reduce((count, read) => count + (read?.answers[name] ? 1 : 0), 0) / reads.length);
@@ -1255,27 +1268,32 @@ export class SpeelgoedWet extends Wet {
   // each it is made of, each at its own Vertraging (§XIX, What a reading of a
   // whole costs).
   #ways(reader, other) {
-    return this.#readsBy(reader, other).flatMap(([from, share]) => other.solos.map((naam, at) => ({
-      at,
-      share,
-      delay: naam === from.naam ? 0 : this.#between(from, this.#state.get(naam)).delay
-    })));
+    return this.#readsBy(reader, other).flatMap(([from, share]) => other.solos.map((naam, at) => {
+      const to = this.#state.get(naam);
+      return {
+        at,
+        share,
+        fall: this.#fall(from, to),
+        delay: this.#between(from, to).delay
+      };
+    }));
   }
 
   // What reaches a reader along those ways at a moment: each Solo on the
-  // course it ran, and by the weight it held, when that left it.
+  // course it ran, by the weight it held and by how much of it arrives.
   #arriving(ways, other, name, moment) {
     const { history } = other.spectra[name];
-    return ways.map(({ at, share, delay }) =>
-      this.#partOf(heldAt(history, moment - delay + this.#hair), at, share, delay));
+    return ways.map(({ at, share, fall, delay }) =>
+      this.#partOf(heldAt(history, moment - delay + this.#hair), at, share, fall, delay));
   }
 
   // What one of the Solos another is made of brings along a way: a Solo its own
-  // course, one of a whole's the course it runs there, by the weight it holds.
-  #partOf(entry, at, share, delay) {
-    if (!entry.terms) return { weight: share, motion: entry, delay };
+  // course, one of a whole's the course it runs there, by the weight it holds
+  // and the Medium fall on that way.
+  #partOf(entry, at, share, fall, delay) {
+    if (!entry.terms) return { weight: share * fall, motion: entry, delay };
     const { weight, motion } = entry.terms[at];
-    return { weight: share * weight, motion: entry.wait === null ? motion : entry, delay };
+    return { weight: share * fall * weight, motion: entry.wait === null ? motion : entry, delay };
   }
 
   // The moment what reaches a reader now left the one it reads, its digits
@@ -1363,12 +1381,12 @@ export class SpeelgoedWet extends Wet {
     const { history } = other.spectra[name];
     const level = reader.spectra[name].motion.th;
     const moments = new Set([this.#now]);
-    const comes = ways.map(({ at, share, delay }) => {
+    const comes = ways.map(({ at, share, fall, delay }) => {
       const parts = [];
       for (let k = indexAt(history, this.#now - delay + this.#hair); k < history.length; k += 1) {
         const from = parts.length === 0 ? this.#now : history[k].t0 + delay;
         if (from >= before) break;
-        const part = this.#partOf(history[k], at, share, delay);
+        const part = this.#partOf(history[k], at, share, fall, delay);
         const last = parts[parts.length - 1];
         if (last && last.motion === part.motion && last.weight === part.weight) continue;
         moments.add(from);
@@ -1716,7 +1734,7 @@ export class SpeelgoedWet extends Wet {
     const ways = this.#ways(reader, other);
     const arrives = this.#each((name) => this.#arriving(ways, other, name, this.#now));
     const colour = this.#octaaf.waarden.beta *
-      (this.#depth(reader) - this.#depthAt(other, this.#left(reader, other)));
+      (this.#depth(reader) - this.#depthArriving(other, ways, this.#now));
     const distortion = this.#distortion(reader, other, relation, ways);
     const echo = this.#each((name) =>
       valueOf(arrives[name], this.#now) + colour + distortion * this.#noise.normal());
@@ -2105,10 +2123,10 @@ export class SpeelgoedWet extends Wet {
     const beforeWijk = spectrum.wijk;
     spectrum.eta = readAcross
       ? positivePart(marge({
-          bindingAcross: binding,
-          threshold: spectrum.motion.th,
-          trouwZelf: spectrum.trouw
-        }))
+        bindingAcross: binding,
+        threshold: spectrum.motion.th,
+        trouwZelf: spectrum.trouw
+      }))
       : positivePart(this.#holdAll(state, spectrum) - spectrum.motion.th);
     const yieldOfMedium = mediumYield({
       elapsed,
@@ -3317,12 +3335,12 @@ export class SpeelgoedWet extends Wet {
     spectrum.leeg =
       spectrum.born.leeg -
       (this.#octaaf.waarden.S0 / this.#octaaf.waarden.Y0) *
-        (spectrum.trouw - spectrum.born.trouw);
+      (spectrum.trouw - spectrum.born.trouw);
     // The Zelf keeps its side of its Drempel as the Trouw moves.
     spectrum.zelf.x0 = old !== 0
       ? 0.5 * value +
-        (eigenValueAt(spectrum.zelf, this.#now) - 0.5 * old) *
-          Math.abs(value) / Math.abs(old)
+      (eigenValueAt(spectrum.zelf, this.#now) - 0.5 * old) *
+      Math.abs(value) / Math.abs(old)
       : 0.5 * value;
     spectrum.zelf.t0 = this.#now;
     spectrum.zelf.th = 0.5 * value;
@@ -3588,21 +3606,35 @@ export class SpeelgoedWet extends Wet {
     return this.#fading(state).reduce((sum, kept) => sum + deep(kept), own);
   }
 
-  // Its Diepte as it stood at a moment gone by: a whole's by the weights its
-  // Eigen was then read by, on what each of its Solos had kept.
-  #depthAt(state, moment) {
-    if (state.leden.length === 0) return heldAt(state.depths, moment).z;
-    const { terms } = heldAt(state.spectra[this.#octaaf.spectra[0]].history, moment);
-    const weights = new Map(terms.map(({ naam, weight }) => [naam, weight]));
-    const bound = (whole) => {
-      if (whole.leden.length === 0) return 0;
-      const weight = whole.solos.reduce((sum, naam) => sum + weights.get(naam), 0);
-      const own = whole.rouw.reduce((sum, kept) =>
-        sum + Object.values(kept.spectra).reduce((z, each) => z + positivePart(each.z), 0), 0);
-      return whole.leden.reduce((sum, naam) => sum + bound(this.#state.get(naam)), weight * whole.waarden.gR * own);
+  // Its Diepte as each way of a look reads it: each Solo at its own
+  // Vertraging, by the weight it held in the whole then and by how much reached
+  // the reader. A whole's own Rouw belongs to those same arriving ways.
+  #depthArriving(state, ways, moment) {
+    const received = new Map();
+    let whole = 0;
+    let depth = 0;
+    for (const { at, share, fall, delay } of ways) {
+      const left = moment - delay + this.#hair;
+      const entry = heldAt(state.spectra[this.#octaaf.spectra[0]].history, left);
+      const own = entry.terms ? entry.terms[at].weight : 1;
+      const weight = share * fall * own;
+      const naam = state.solos[at];
+      whole += weight;
+      depth += weight * heldAt(this.#state.get(naam).depths, left).z;
+      received.set(naam, (received.get(naam) ?? 0) + weight);
+    }
+    if (!(whole > 0)) return 0;
+    const bound = (relation) => {
+      if (relation.leden.length === 0) return 0;
+      const weight = relation.solos.reduce((sum, naam) =>
+        sum + (received.get(naam) ?? 0), 0) / whole;
+      const own = relation.rouw.reduce((sum, kept) =>
+        sum + Object.values(kept.spectra).reduce((z, each) =>
+          z + positivePart(each.z), 0), 0);
+      return relation.leden.reduce((sum, naam) =>
+        sum + bound(this.#state.get(naam)), weight * relation.waarden.gR * own);
     };
-    return terms.reduce((sum, { naam, weight }) =>
-      sum + weight * heldAt(this.#state.get(naam).depths, moment).z, bound(state));
+    return depth / whole + bound(state);
   }
 
   // A Solo's Diepte as others will read it, a Vertraging late.
@@ -3633,8 +3665,8 @@ export class SpeelgoedWet extends Wet {
     const { terms } = newest(other.spectra[this.#octaaf.spectra[0]].history);
     let square = 0;
     let whole = 0;
-    for (const { at, share, delay } of ways) {
-      const weight = share * (terms ? terms[at].weight : 1);
+    for (const { at, share, fall, delay } of ways) {
+      const weight = share * fall * (terms ? terms[at].weight : 1);
       square += weight * weight * delay * speed / reach;
       whole += weight;
     }
