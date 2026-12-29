@@ -536,17 +536,28 @@
         (/[^s]s$/.test(x.lw) && !/(?:ic|i)s$/.test(x.lw) || x.k === "t" && /en$/.test(x.lw) && !/^(eigen|leven|zweven)$/.test(x.lw));
     }
     function role(ws, i) {
-      var x = ws[i], p = prev(ws, i), n = next(ws, i), f, d, j, c, det, opens;
+      var x = ws[i], p = prev(ws, i), n = next(ws, i), f, d, j, c, o, det, opens;
       if (/^(well|back)$/.test(x.lw) && p && (owns(p) || /est$/.test(p.lw) || p.lw === "that" && !n)) return "n";
       if (x.lw === "round" && !(p && p.lw === "by" || n && n.lw === "by" && (c = next(ws, i + 1)) && c.lw === "round") && !(p && (owns(p) || ONE[p.lw] || MANY[p.lw] && p.lw !== "all" || p.k === "a" && !ADV[p.lw])))
         return n && (/[nt]/.test(n.k) || DET[n.lw] || MANY[n.lw]) ? "p" : "a";
       if (/^(present|sound|fluid|hollow)$/.test(x.lw) && p && (BE[p.lw] || x.lw === "present" &&
-        (/^(already|always|something)$/.test(p.lw) || p.lw === "as" && !n))) return "a";
+        (/^(already|always|something)$/.test(p.lw) || p.lw === "as" && (!n || ADV[n.lw])))) return "a";
+      // a whole, what the larger whole holds: a thing, unless it colours the one after it
+      if (x.lw === "whole" && p && (DET[p.lw] || ONE[p.lw] && (p.lw !== "each" || n && (PRON[n.lw] || WH[n.lw])) || p.lw === "that" ||
+        (compared(p.lw) || p.lw === "new") && (c = prev(ws, i - 1)) && DET[c.lw]) &&
+        !(n && (/[nt]/.test(n.k) && !PRON[n.lw] || n.v && n.v.form === "b" && (EITHER[n.lw] && n.lw !== "need" || /^(reach|glow)$/.test(n.lw))))) return "n";
+      // poles near and far; a holder's inside; its Energie times how it moves
+      if (x.lw === "near" && (p && BE[p.lw] && n && n.lw === "and" || n && n.lw === "and" && (c = next(ws, i + 1)) && c.lw === "far" ||
+        p && p.lw === "and" && (c = prev(ws, i - 1)) && c.lw === "far")) return "a";
+      if (x.lw === "inside" && p && p.own) return "n";
+      if (x.lw === "times" && p && !MANY[p.lw] && n && (/^(how|that|the)$/.test(n.lw) || n.lw === "its" && p.k === "t")) return "p";
+      // a Brein opens and lets go
+      if (x.lw === "let" && p && p.lw === "and" || x.lw === "open" && n && n.lw === "and" && (c = next(ws, i + 1)) && c.lw === "let") return "v";
       if (x.lw === "light" && p && owns(p) && !(n && (/[nt]/.test(n.k) || n.v && n.v.form === "b"))) return "n";
       // past reach, has left reach
       if (x.lw === "reach" && p && /^(past|left|leaves|or)$/.test(p.lw)) return "n";
       if (/^(four|fif|six|seven|eigh|nin|ten)th$/.test(x.lw)) return n && (thing(n) && !n.v || p && p.lw === "the" && n.v && /[bg]/.test(n.v.form)) ? "a" : "n";
-      if (x.both) return p && (p.lw === "to" || AUX[p.lw] || p.lw !== "it" && WHO[p.lw] && object(n) || plural(p) && object(n)) ? "v" : "a";
+      if (x.both) return p && (p.lw === "to" || p.lw === "also" && n && /^(it|them)$/.test(n.lw) || AUX[p.lw] || p.lw !== "it" && WHO[p.lw] && object(n) || plural(p) && object(n)) ? "v" : "a";
       if (x.k === "n" && !x.own) {
         if (/-/.test(x.lw) && /^[^A-Z]+$/.test(x.w) && thing(n) && !object(n)) return "a";
         if (p && p.lw === "to" && !PRON[x.lw] && !object(x) && n && /^(it|them|him|us|me)$/.test(n.lw)) return "v";
@@ -572,6 +583,15 @@
         (c.lw !== "other" || (c = prev(ws, --j))) && c.lw === "the" && (c = prev(ws, j - 1)) && c.lw === "of") return "v";
       if (f === "b") {
         if (x.lw === "need" && n && n.lw === "not") return "v";
+        // two that each hold one; answers that look; from look to look; let the Brein of a holder end
+        c = p && prev(ws, i - 1);
+        if (c && p.lw === "each" && /^(which|that|who)$/.test(c.lw) && (!EITHER[x.lw] || n && n.lw === "already")) return "v";
+        if (c && EITHER[x.lw] && (p.lw === "that" && c.k === "v" && !(n && object(n) && !WH[n.lw]) || p.lw === "to" && c.lw === x.lw)) return "n";
+        if (c && (!n || PREP[n.lw] || n.lw === "to") && (thing(p) && !p.own || p.lw === "third" && !EITHER[x.lw])) {
+          if (x.lw === "end" && n && n.lw === "by") return "v";
+          for (j = i - 1; (o = prev(ws, j)) && ws[j].k !== "v"; j--);
+          if (!o && ws[j].lw === "let") return "v";
+        }
         // more of the Leden of its Waarneming answer that one
         if (EITHER[x.lw] && p && /[nt]/.test(p.k) && n && n.lw === "that" && (c = next(ws, i + 1)) && c.lw === "one" && (c = prev(ws, i - 1)) && DET[c.lw] && (c = prev(ws, i - 2)) && c.lw === "of") return "v";
         // two that reach for the same light compound and share it
@@ -612,7 +632,7 @@
         // of the smaller reaches the larger; seven leaves one over, six nests evenly
         if (n && (det && p !== d && DET[n.lw] && (compared(p.lw) || p.lw === "other") ||
           p && MANY[p.lw] && p.w !== p.lw && !prev(ws, i - 1) && (n.lw === "one" || /ly$/.test(n.lw)))) return "v";
-        if (!EITHER[x.v.stem] && n && p && (p.lw === "own" && (PREP[n.lw] || DET[n.lw]) || MANY[p.lw] && (DET[n.lw] ||
+        if (!EITHER[x.v.stem] && n && p && (p.lw === "own" && (PREP[n.lw] || DET[n.lw] || n.lw === "to") || p.lw === "less" && d && d.lw === "the" || MANY[p.lw] && (DET[n.lw] ||
           n.lw === "at" && (c = prev(ws, i - 1)) && c.lw === "between") || p.lw === "other" && d && d.lw === "that" ||
           p.lw === "of" && object(n) && (n.lw !== "that" || (c = next(ws, i + 1)) && ONE[c.lw]))) return "v";
         if (det && !(p !== d && d.lw === "the" && /^(first|second|third|last|next|other|same)$/.test(p.lw))) return "n";
