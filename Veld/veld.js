@@ -91,7 +91,8 @@
       ups: [D.ups[0] * f, D.ups[1] * f], duoUps: [D.duoUps[0] * f, D.duoUps[1] * f],
       sun: +$("s-sun").value, nInit: +$("s-init").value,
       rho: +$("s-rho").value, y0: +$("s-y0").value, W: +$("s-w").value,
-      reach: +$("s-reach").value, thetaLambda: +$("s-theta-lambda").value
+      reach: +$("s-reach").value, I0: +$("s-inertia").value,
+      thetaLambda: +$("s-theta-lambda").value
     };
   }
 
@@ -1154,6 +1155,7 @@
       row("Its Eigen · its Drempel", fmt(valueAt(d.e, t)) + " · " + fmt(d.th)) +
       row("Its Leeg · all that holds it", fmt(d.S) + " · " + fmt(field.holdAll(d))) +
       row("Its Tijd", d.tijd.toFixed(2)) +
+      row("Traagheid I⁰ · Zelf Echo rate", fmt(d.traagheid) + " · " + fmt(d.eSR)) +
       (d.trajectory ? row("Trajectory · gap · Helling λ",
         TRAJ_NAMES[d.trajectory.symbol] + " " + d.trajectory.symbol + " · " +
         fmt(d.trajectory.gap) + " · " + fmt(d.trajectory.helling)) +
@@ -1169,7 +1171,7 @@
         ["Vol/Leeg · Leeg S", function (n) { return fmt(n.vol) + " · " + fmt(n.S); }],
         ["Eigen x · Drempel θ", function (n) { return fmt(valueAt(n.e, t)) + " · " + fmt(n.th); }],
         ["Binding read · as it stands", function (n) { return fmt(field.bindingRead(n)) + " · " + fmt(field.standing(n)); }],
-        ["Its Echo of the other", function (n) { return fmt(d.sides[n.name].echo); }],
+        ["Its Echo · rate of the other", function (n) { return fmt(d.sides[n.name].echo) + " · " + fmt(d.sides[n.name].rate); }],
         // a Relatie of Leden keeps these two in its Leden
         ["Gewenning · Diepte of it", function (n) { return n.kind === "solo" ? fmt(d.sides[n.name].Z) + " · " + fmt(d.sides[n.name].z) : "in its Leden"; }],
         ["Its Zelf holds it", function (n) { return n.zs.n ? "yes" : "no"; }],
@@ -1208,6 +1210,7 @@
       row("Eigen x · Drempel θ", fmt(x) + " · " + fmt(n.th) + (n.e.n ? " (Naar)" : " (Van)")) +
       row("Binding read · as it stands", fmt(field.bindingRead(n)) + " · " + fmt(field.standing(n))) +
       row("self-Echo · self-gap", fmt(n.eS) + " · " + fmt(x - n.eS)) +
+      row("Traagheid I⁰ · self-Echo rate", fmt(n.traagheid) + " · " + fmt(n.eSR)) +
       row("Its Zelf", (n.zs.n ? "holds it across" : "does not hold it") +
         (Math.abs(n.trouw) < 0.001 ? ", its Trouw worn almost to nothing; " +
           (n.within.some(function (d) { return d.trouw > 0; }) ? "its Leeg and its Relaties hold it" : "its Leeg alone holds it") : "")) +
@@ -1383,7 +1386,7 @@
   var SLIDERS = {
     "s-ups": [1, 2], "s-sun": ["sun", 3], "s-init": ["nInit", 0],
     "s-rho": ["rho", 2], "s-y0": ["y0", 2], "s-w": ["W", 2], "s-reach": ["reach", 2],
-    "s-theta-lambda": ["thetaLambda", 2]
+    "s-inertia": ["I0", 2], "s-theta-lambda": ["thetaLambda", 2]
   };
   var sunChanged = false;
   // the sun set on release, and while the hand moves it at most a few times a second

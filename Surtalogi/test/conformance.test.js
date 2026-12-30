@@ -29,6 +29,7 @@ function strangerRoom() {
     waarden: {
       t0: 1,
       lam0: 3,
+      I0: 0,
       ups: 0.3,
       upsR: 0.03,
       lean: 0.4,
@@ -281,12 +282,43 @@ test("supported capabilities name the mechanisms the Wet actually runs", () => {
   const reading = Veld.open(makeDeclaration()).read();
   const capabilities = reading.octaven.General.snapshot.capabilities;
   assert.match(capabilities.start, /newborn/i);
-  assert.match(capabilities.reinkarnatie, /Zelf-Rouw/i);
-  assert.match(capabilities.nesting, /at every level/i);
+  assert.match(capabilities.topology, /cross-Octaaf.*unsupported/i);
+  assert.match(capabilities.turning, /net Trouw/i);
+  assert.match(capabilities.reinkarnatie, /ended Solo/i);
+  assert.match(capabilities.zelfRouw, /omitted/i);
+  assert.match(capabilities.nesting, /documented/i);
+  assert.match(capabilities.departures, /Vreemdelingen/i);
   assert.match(capabilities.trajectories, /switch/i);
+  assert.match(capabilities.traagheid, /second-order/i);
   assert.equal(reading.relaties.AB.spectra.Band.trajectory.state, "Zweven");
   assert.ok(Math.abs(reading.relaties.AB.spectra.Band.trajectory.gap + 0.02) < 1e-12);
   assert.match(capabilities.gevoelen, /unsupported/i);
+});
+
+test("§II: Traagheid keeps the Zelf Echo's rate at the next look and in a save", () => {
+  const declaration = makeDeclaration();
+  declaration.octaven[0].waarden.kMed = 0;
+  declaration.relaties = declaration.relaties.filter((relation) => relation.naam === "A");
+  const solo = declaration.relaties[0];
+  Object.assign(solo.waarden, { I0: 0.5, ups: 1e-9 });
+  Object.assign(solo.spectra.Band, {
+    eigen: 0.2,
+    drempel: 0.7,
+    zelfEcho: 0.1,
+    zelfEigen: 0,
+    joined: true
+  });
+  const veld = Veld.open(declaration);
+  const look = veld.save().queue.items.find((event) => event.kind === "zelf look");
+  assert.ok(look);
+  veld.advanceTo(look.t);
+  const spectrum = wetState(veld, "A").spectra.Band;
+  assert.ok(Math.abs(spectrum.zelfEchoRate) > 0);
+  assert.ok(Number.isFinite(spectrum.zelfEcho));
+  const saved = veld.save();
+  const loaded = Veld.load(saved, { wetten: [SpeelgoedWet] });
+  assert.deepEqual(loaded.read(), veld.read());
+  assert.deepEqual(loaded.save(), saved);
 });
 
 test("§VII: a Duo's self-look does not step the gap between its two side Echoes", () => {

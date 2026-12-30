@@ -21,6 +21,7 @@ const REQUIRED_LID_VALUES = Object.freeze([
   "D",
   "t0",
   "lam0",
+  "I0",
   "ups",
   "upsR",
   "lean",
@@ -93,6 +94,14 @@ function requireKeys(path, value, keys) {
   }
 }
 
+function canonical(value) {
+  if (Array.isArray(value)) return value.map(canonical);
+  if (!value || typeof value !== "object") return value;
+  return Object.fromEntries(
+    Object.keys(value).sort().map((key) => [key, canonical(value[key])])
+  );
+}
+
 function rejectUnknownKeys(path, value, keys) {
   const unknown = Object.keys(value).filter((key) => !keys.includes(key));
   if (unknown.length > 0) {
@@ -109,9 +118,11 @@ function validateSideValues(path, spectrum, members) {
   for (const reader of members) {
     const side = requireObject(`${path}.zijden.${reader}`, sides[reader]);
     requireKeys(`${path}.zijden.${reader}`, side, ["echo", "Z", "z"]);
-    rejectUnknownKeys(`${path}.zijden.${reader}`, side, ["echo", "Z", "z"]);
-    for (const key of ["echo", "Z", "z"]) {
-      finite(`${path}.zijden.${reader}.${key}`, side[key]);
+    rejectUnknownKeys(`${path}.zijden.${reader}`, side, ["echo", "rate", "Z", "z"]);
+    for (const key of ["echo", "rate", "Z", "z"]) {
+      if (key !== "rate" || side.rate !== undefined) {
+        finite(`${path}.zijden.${reader}.${key}`, side[key]);
+      }
     }
   }
 }
@@ -153,7 +164,11 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
     const values = requireObject(`${octaaf.naam}.start.nieuw.waarden`, nieuw.waarden);
     requireKeys(`${octaaf.naam}.start.nieuw.waarden`, values, REQUIRED_LID_VALUES);
     rejectUnknownKeys(`${octaaf.naam}.start.nieuw.waarden`, values, REQUIRED_LID_VALUES);
-    for (const key of REQUIRED_LID_VALUES) finite(`${octaaf.naam}.start.nieuw.waarden.${key}`, values[key]);
+    for (const key of REQUIRED_LID_VALUES) {
+      finite(`${octaaf.naam}.start.nieuw.waarden.${key}`, values[key], {
+        min: key === "I0" ? 0 : -Infinity
+      });
+    }
   }
   // Schrift I §IV.3: a Veld that opens from a turning names what Stilte
   // carried across, the old Veld's Rouw, on each Spectrum.
@@ -175,7 +190,7 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
     const keys = REQUIRED_LID_VALUES.filter((key) => key !== "D");
     requireKeys(`${octaaf.naam}.vorming.waarden`, values, keys);
     rejectUnknownKeys(`${octaaf.naam}.vorming.waarden`, values, keys);
-    for (const key of keys) finite(`${octaaf.naam}.vorming.waarden.${key}`, values[key], { min: key === "lean" || key === "gR" || key === "etaA" || key === "thetaPi" ? 0 : Number.MIN_VALUE });
+    for (const key of keys) finite(`${octaaf.naam}.vorming.waarden.${key}`, values[key], { min: key === "lean" || key === "gR" || key === "etaA" || key === "thetaPi" || key === "I0" ? 0 : Number.MIN_VALUE });
   }
   requireObject(`${octaaf.naam}.waarden`, octaaf.waarden);
   requireKeys(`${octaaf.naam}.waarden`, octaaf.waarden, REQUIRED_OCTAAF_VALUES);
@@ -346,9 +361,17 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
       "waarden",
       "spectra"
     ]);
-    // Formal Structure, Composition: Relaties that share no Lid, each read as
-    // one, can hold a Relatie of all of them, two or more, at every level; and
-    // the same Leden hold one.
+    // Formal Structure, Composition: this Wet runs one Octaaf at a time.
+    // Cross-Octaaf meetings need the not-yet-implemented walk and union.
+    const foreign = relatie.leden.filter((lid) => !byName.has(lid));
+    if (foreign.length > 0) {
+      throw new OpeningRefusedError(
+        `${relatie.naam} holds Leden from another Octaaf (${foreign.join(", ")}); this Wet does not implement cross-Octaaf meetings.`,
+        { code: "CROSS_OCTAAF_RELATIE" }
+      );
+    }
+    // Relaties that share no Lid, each read as one, can hold a Relatie of all
+    // of them, two or more, at every level; and the same Leden hold one.
     if (relatie.leden.length === 1) {
       throw new OpeningRefusedError(
         `${relatie.naam}: a Relatie of Leden holds two or more; one alone is itself.`,
@@ -398,6 +421,7 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
     finite(`${relatie.naam}.waarden.lam0`, relatie.waarden.lam0, {
       min: Number.MIN_VALUE
     });
+    finite(`${relatie.naam}.waarden.I0`, relatie.waarden.I0, { min: 0 });
     finite(`${relatie.naam}.waarden.ups`, relatie.waarden.ups, {
       min: Number.MIN_VALUE
     });
@@ -452,14 +476,17 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
         `${relatie.naam}.spectra.${spectrum}`,
         values,
         relatie.leden.length === 0
-          ? required
-          : [...required, "zijden", "eigen"]
+          ? [...required, "zelfEchoRate"]
+          : [...required, "zijden", "eigen", "zelfEchoRate"]
       );
       for (const key of required) {
         if (key !== "joined") finite(
           `${relatie.naam}.spectra.${spectrum}.${key}`,
           values[key]
         );
+      }
+      if (values.zelfEchoRate !== undefined) {
+        finite(`${relatie.naam}.spectra.${spectrum}.zelfEchoRate`, values.zelfEchoRate);
       }
       wholeQuanta(`${relatie.naam}.spectra.${spectrum}.trouw`, values.trouw, octaaf.waarden.yq);
       if (typeof values.joined !== "boolean") {
@@ -540,15 +567,11 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
       );
     }
 
-    const signature = JSON.stringify({
-      kind: relatie.kind,
-      waarden: relatie.waarden,
-      spectra: relatie.spectra,
-      plaats: relatie.plaats ?? null
-    });
+    const { naam: relationName, ...declared } = relatie;
+    const signature = JSON.stringify(canonical(declared));
     if (signatures.has(signature)) {
       throw new OpeningRefusedError(
-        `${relatie.naam} is seeded alike to another Relatie.`,
+        `${relationName} is seeded alike to another Relatie.`,
         { code: "ALIKE_RELATIES" }
       );
     }

@@ -9,7 +9,7 @@ import { RecordBus } from "./records.js";
 import { assertAcyclicMembers, validateOpening } from "./declarations.js";
 
 const SAVE_FORMAT = "surtalogi.veld";
-const SAVE_VERSION = 2;
+const SAVE_VERSION = 3;
 const CORE_RECORD_KINDS = new Set([
   "look",
   "zelf look",

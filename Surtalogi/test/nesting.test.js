@@ -38,7 +38,7 @@ function room({ solos = ["A", "B", "C", "D"], wholes = [], start = false, edit =
     ...solos.map(lid),
     ...wholes.map(([naam, leden], k) => whole(naam, leden, k))
   ];
-  const values = { t0: 0.8, lam0: 3, ups: 0.01, upsR: 0.03, lean: 0.4, gR: 0.5, thetaA: 0.05, etaA: 0.02, thetaPi: 0.3, thetaLambda: 0.12 };
+  const values = { t0: 0.8, lam0: 3, I0: 0, ups: 0.01, upsR: 0.03, lean: 0.4, gR: 0.5, thetaA: 0.05, etaA: 0.02, thetaPi: 0.3, thetaLambda: 0.12 };
   octaaf.vorming = { y0: 0.4, drempel: 0.4, leeg: 0.3, waarden: values };
   octaaf.medium.outside = 400;
   if (start) {
@@ -90,6 +90,18 @@ test("Leden that share a Lid at any level, the same Leden twice, and a Relatie o
   refused([["AB", ["A", "B"]], ["BC", ["B", "C"]], ["AB-BC-D", ["AB", "BC", "D"]]], "OVERLAPPING_LEDEN");
   refused([["ABC", ["A", "B", "C"]], ["CAB", ["C", "A", "B"]]], "DUPLICATE_RELATIE");
   refused([["A1", ["A"]]], "UNSUPPORTED_RELATIE");
+});
+
+test("a SpeelgoedWet refuses cross-Octaaf membership with an explicit code", () => {
+  const declaration = makeDeclaration();
+  declaration.relaties = declaration.relaties.filter((relation) => ["A", "B", "AB"].includes(relation.naam));
+  const { wet, ...serialisable } = declaration.octaven[0];
+  declaration.octaven.push({ ...structuredClone(serialisable), naam: "Other", wet });
+  declaration.relaties.find((relation) => relation.naam === "B").octaaf = "Other";
+  assert.throws(
+    () => Veld.open(declaration),
+    (error) => error instanceof OpeningRefusedError && error.code === "CROSS_OCTAAF_RELATIE"
+  );
 });
 
 test("what moves a Lid moves at once every Relatie it stands in, at every level, and its Partner only at a look", () => {

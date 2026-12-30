@@ -47,9 +47,26 @@ test("pre-trajectory v1 saves are refused instead of inventing an open quantity"
   );
 });
 
-test("a malformed v2 Speelgoed save is refused instead of reconstructing trajectory state", () => {
+test("pre-Traagheid v2 saves are refused instead of inventing Echo rates", () => {
+  const saved = JSON.parse(JSON.stringify(Veld.open(makeDeclaration()).save()));
+  saved.version = 2;
+  assert.throws(
+    () => Veld.load(saved, { wetten: [SpeelgoedWet] }),
+    (error) => error.name === "PersistenceError" && /Unknown Surtalogi save format/.test(error.message)
+  );
+});
+
+test("a malformed v3 Speelgoed save is refused instead of reconstructing open state", () => {
   const opened = Veld.open(makeDeclaration()).save();
   for (const damage of [
+    (saved) => delete saved.wetten.General.state[0].waarden.I0,
+    (saved) => delete saved.wetten.General.state[0].spectra.Band.zelfEchoRate,
+    (saved) => delete saved.wetten.General.state[3].sides.A.spectra.Band.rate,
+    (saved) => {
+      const rest = saved.wetten.General.cells[0][1].rest;
+      rest.positive = { spectra: { Band: { trouw: 0.1, z: 0.1, echo: 0.2, rate: 0, signal: 0.3 } } };
+      delete rest.positive.spectra.Band.signal;
+    },
     (saved) => delete saved.wetten.General.state[0].spectra.Band.trajectory,
     (saved) => delete saved.wetten.General.state[0].spectra.Band.trajectory.waking,
     (saved) => { saved.wetten.General.state[0].spectra.Band.trajectory.gap = null; },

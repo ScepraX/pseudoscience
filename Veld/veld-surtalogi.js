@@ -43,7 +43,7 @@ export const DEFAULTS = {
   rho: 0.35, y0: 0.8, W: 0.5, reach: 0.5, sun: 0.025, ups: [0.12, 0.152],
   nInit: 12, thetaNew: 0.42, kMed: 0.05, stretch: 0.5, even: 3, capacity: 1, g: 0.6, takeUp: 0.0003,
   theta: [0.44, 0.56], vol: [0.15, 0.45], volNew: 0.32, D: [1.2, 1.8], t0: [0.8, 1.0],
-  lam0: [3.0, 4.0], upsR: [0.02, 0.04], lean: [0.2, 0.6], gR: [0.3, 0.7],
+  lam0: [3.0, 4.0], I0: 0.32, upsR: [0.02, 0.04], lean: [0.2, 0.6], gR: [0.3, 0.7],
   thetaA: [0.15, 0.22], etaA: [0.06, 0.1], thetaPi: [0.08, 0.12], thetaLambda: 0.12,
   Tt: 3.5, ageMed: 120, tauM: 0.7, beta: 0.05, alpha: 0.3,
   duoTheta: 0.35, duoLeeg: 0.025, duoUps: [0.064, 0.096], duoPi: [0.34, 0.34], duoA: [0.15, 0.22],
@@ -138,7 +138,7 @@ export class Field {
         leden: [],
         plaats: { x, y },
         waarden: {
-          D: pick(P.D, u(2)), t0: pick(P.t0, u(3)), lam0: pick(P.lam0, u(4)),
+          D: pick(P.D, u(2)), t0: pick(P.t0, u(3)), lam0: pick(P.lam0, u(4)), I0: P.I0,
           ups: pick(P.ups, u(5)), upsR: pick(P.upsR, u(6)), lean: pick(P.lean, u(7)),
           gR: pick(P.gR, u(8)), thetaA: pick(P.thetaA, u(9)), etaA: pick(P.etaA, u(10)),
           thetaPi: pick(P.thetaPi, u(11)), thetaLambda: P.thetaLambda
@@ -154,7 +154,7 @@ export class Field {
     }
     const mid = (range) => (range[0] + range[1]) / 2;
     const duoValues = {
-      t0: mid(P.t0), lam0: mid(P.lam0), ups: mid(P.ups), upsR: mid(P.upsR), lean: mid(P.lean),
+      t0: mid(P.t0), lam0: mid(P.lam0), I0: P.I0, ups: mid(P.ups), upsR: mid(P.upsR), lean: mid(P.lean),
       gR: mid(P.gR), thetaA: mid(P.thetaA), etaA: mid(P.etaA), thetaPi: mid(P.thetaPi),
       thetaLambda: P.thetaLambda
     };
@@ -271,6 +271,8 @@ export class Field {
     v.S = b.leeg;
     v.vol = b.trouw / Y0;
     v.eS = b.zelfEcho;
+    v.eSR = b.zelfEchoRate;
+    v.traagheid = r.traagheid;
     v.energie = b.energie;
     v.z = r.diepte;
     v.rouw = r.rouw.map((ro) => ({ name: ro.of, y: ro.spectra[SPECTRUM].trouw, ang: 6.283 * unit(ro.endedAt * 7.1, 3, ro.of.length) }));

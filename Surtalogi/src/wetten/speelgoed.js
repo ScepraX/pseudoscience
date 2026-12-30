@@ -6,9 +6,8 @@ import {
   bindingEnergie,
   bindingRead,
   bindingStanding,
-  closeEcho,
   crossingMoment,
-  echoAlpha,
+  echoStep,
   eigenMotion,
   eigenValueAt,
   energyHeld,
@@ -148,6 +147,37 @@ const TRAJECTORY_SWITCHES = Object.freeze({
   Verstijving: { from: "Zweven", to: "Dood", direction: -1, thresholds: 1 }
 });
 
+function validEcho(spectrum) {
+  return spectrum && Number.isFinite(spectrum.echo) && Number.isFinite(spectrum.rate);
+}
+
+function validEchoHolder(holder) {
+  return holder && holder.spectra && Object.values(holder.spectra).every(validEcho);
+}
+
+function validRouwHolder(holder) {
+  return validEchoHolder(holder) &&
+    Object.values(holder.spectra).every((spectrum) => Number.isFinite(spectrum.signal));
+}
+
+function validRest(rest) {
+  return rest === null || validRouwHolder(rest);
+}
+
+function validTraagheidState(state) {
+  const holders = state.leden.length > 0 ? state.sides : state.kept;
+  return Number.isFinite(state.waarden?.I0) &&
+    state.waarden.I0 >= 0 &&
+    Object.values(state.spectra).every((spectrum) =>
+      Number.isFinite(spectrum.zelfEchoRate) &&
+      validTrajectory(spectrum.trajectory, state.naam)
+    ) &&
+    Array.isArray(state.rouw) &&
+    state.rouw.every(validRouwHolder) &&
+    Boolean(holders) &&
+    Object.values(holders).every(validEchoHolder);
+}
+
 function validTrajectory(trajectory, relationName) {
   if (!trajectory || typeof trajectory !== "object") return false;
   if (!["Zweven", "Leven", "Dood"].includes(trajectory.state)) return false;
@@ -178,7 +208,7 @@ export class SpeelgoedWet extends Wet {
   static id = "surtalogi.speelgoed";
   static capabilities = Object.freeze({
     spectra: "multiple, each with its own Zin, Echoes, Gewenning and Diepte",
-    topology: "Solos, Duos, Relaties of all of three or more, and Relaties of Relaties, at any depth, seeded or formed",
+    topology: "Solos, Duos, Relaties of all of three or more, and Relaties of Relaties, at any depth within one Octaaf; cross-Octaaf meetings and unions are unsupported",
     looks: "every Relatie looks by its own Tijd, and only where Stilte stands open: at one from whom something new has reached it since it last read it, or where its own reach or pull at that one has turned",
     warmte: "kept inside each Relatie; a declared Medium field or outside supply is traded at crossings",
     courses: "a Solo's Plaats held as its course where its Medium carries courses, until a Schrift writes another; this Wet bends none",
@@ -187,14 +217,16 @@ export class SpeelgoedWet extends Wet {
     scheiding: "two part where each lets go of its last aim at the other while it still reads an aim of the other's, at the later of the two or once what the parting lacks can be given; where the one is a Lid of a larger Relatie and the other the rest of it, read as one, that Relatie ends with their Duo",
     lack: "a parting takes what it lacks from the bonds its Leden hold outside it, and waits, bound, where they cannot give it",
     start: "a Winst past the Vol pole bears a newborn for each θ_new of its excess, bound to each parent by its share and carried by the one that binds it most; the Relatie of the parents and the newborn forms beside",
-    turning: "where no Solo lives, the Veld turns: it records what Stilte carries, its Zelf-Rouw, for a next Veld to open with as its first Solos' Trouw",
+    turning: "where no Solo lives, the Veld turns: it records the net Trouw of retained Solo Zelf-Rouw for the next Veld; ended-whole Zelf-Rouw, individual Rouw state and resting Warmte are not carried",
     trajectories: "gap and Helling read at the Relatie's own looks; Zweven, Leven and Dood enter through their six named switch crossings, each booked as a Vonk",
+    traagheid: "each Echo keeps the rate of its second-order filter; I⁰ = 0 is the first-order limit, and I⁰ > 1/4 overshoots before settling",
     rouw: "kept by each Partner, and by each Lid of a larger Relatie, and never fading; it moves only at the looks that read something alike with it, and past the last signals by its keeper's Vervorming alone; what reads alike is one; it leans its keeper's Zelf",
-    zelfRouw: "an ended holder's Zelf-Rouw rests in the Medium's Warmte, one of each sign, and a forming binds of it by the share of that Warmte it takes in",
-    nesting: "in full, at every level by one rule: a Relatie of Leden is read, looks, aims, answers, crosses, bears and ends as one; it reads by those of its Leden that answer, and from outside none of its Leden is met beside it",
+    zelfRouw: "an ended Solo leaves Zelf-Rouw in the Medium's Warmte, one of each sign, and a forming binds its share; Zelf-Rouw from an ended Relatie of Leden is omitted",
+    nesting: "at every level by one structural rule, with the documented look and Echo simplifications: a Relatie of Leden is read, looks, aims, answers, crosses, bears and ends as one",
     kringen: "unsupported by this Wet: no Medium lays one",
     axes: "read only as where each stands: no aim, Echo or Gewenning of a Plaats is kept, and no look of a Zelf at itself moves how far it reads another",
-    reinkarnatie: "an ended holder leaves Zelf-Rouw in the Medium, and a later forming binds its share",
+    reinkarnatie: "an ended Solo leaves Zelf-Rouw in the Medium, and a later forming binds its share; ended Relaties of Leden are not retained",
+    departures: "one Octaaf's SpeelgoedWet does not implement cross-Octaaf meetings; Vreemdelingen are read separately; novelty ignores the colour/Vervorming of a look; Plaats has no aim/Echo state and one speed serves every Spectrum; whole looks close Solo Echoes at each Solo's Tijd; Rouw merging and Zelf-Rouw provenance are simplified, and turning carries net Trouw only; Massa/composition is tracked only for course-bearing Solos; courses stay below the Medium speed; newborn and unread-Rouw starting states are simplified",
     gevoelen: "unsupported by this Wet",
     brein: "unsupported by this Wet",
   });
@@ -220,8 +252,8 @@ export class SpeelgoedWet extends Wet {
   #maximumDelay = 0;
   #statistics = {};
   #now = 0;
-  // The Warmte the Medium keeps outside every Relatie, and the Zelf-Rouw
-  // resting in it, one of each sign of Trouw.
+  // The Warmte the Medium keeps outside every Relatie, and the retained Solo
+  // Zelf-Rouw resting in it, one aggregate of each sign of Trouw.
   // Formal Structure §VI, Where it stands: the Medium keeps its Warmte at the
   // Plaatsen its own Leden stand, stretch by stretch. A Medium declared with
   // no field is one stretch.
@@ -349,7 +381,7 @@ export class SpeelgoedWet extends Wet {
 
   #spectrum({
     naam, eigen = 0, drempel, leeg, trouw, joined = false, zelfEigen, zelfEcho = eigen,
-    pole: n = pole(eigen, drempel), zelfPole = pole(zelfEigen, 0.5 * trouw)
+    zelfEchoRate = 0, pole: n = pole(eigen, drempel), zelfPole = pole(zelfEigen, 0.5 * trouw)
   }) {
     const motion = { ...eigenMotion(eigen, drempel, n), t0: this.#now };
     return {
@@ -360,6 +392,7 @@ export class SpeelgoedWet extends Wet {
       history: [{ ...motion }],
       zelf: { ...eigenMotion(zelfEigen, 0.5 * trouw, zelfPole), t0: this.#now, planned: null },
       zelfEcho,
+      zelfEchoRate,
       leeg,
       trouw,
       joined,
@@ -399,7 +432,7 @@ export class SpeelgoedWet extends Wet {
       for (const lid of relatie.leden) {
         state.sides[lid] = {
           lastLook: moment,
-          spectra: this.#each((naam) => ({ Z: 0, z: 0, ...relatie.spectra[naam].zijden[lid] }))
+          spectra: this.#each((naam) => ({ rate: 0, Z: 0, z: 0, ...relatie.spectra[naam].zijden[lid] }))
         };
       }
       this.#state.set(state.naam, state);
@@ -574,6 +607,7 @@ export class SpeelgoedWet extends Wet {
         zelfEigen: eigenValueAt(spectrum.zelf, runtime.moment),
         zelfPole: spectrum.zelf.n,
         zelfEcho: spectrum.zelfEcho,
+        zelfEchoRate: spectrum.zelfEchoRate,
         zin: spectrum.aim,
         ...(whole ? {
           sides: Object.fromEntries(state.leden.map((lid) => [lid, { ...state.sides[lid].spectra[spectrum.naam] }]))
@@ -596,6 +630,7 @@ export class SpeelgoedWet extends Wet {
       solos: [...state.solos],
       plaats: whole ? null : this.#plaatsOf(state),
       tijd: state.tijd,
+      traagheid: state.waarden.I0,
       trek: state.waarden.D,
       greep: this.#greep(state),
       diepte: this.#depth(state),
@@ -667,13 +702,22 @@ export class SpeelgoedWet extends Wet {
       !Array.isArray(saved.state) ||
       !saved.inside ||
       !saved.bindingBase ||
+      !Array.isArray(saved.cells) ||
+      !saved.cells.every((entry) =>
+        Array.isArray(entry) &&
+        entry.length === 2 &&
+        entry[1]?.rest &&
+        validRest(entry[1].rest.positive) &&
+        validRest(entry[1].rest.negative)
+      ) ||
       !saved.state.every((state) =>
         Array.isArray(state.solos) &&
+        Array.isArray(state.leden) &&
         state.read &&
         Number.isFinite(state.waarden?.thetaLambda) &&
         state.waarden.thetaLambda > 0 &&
         state.spectra &&
-        Object.values(state.spectra).every((spectrum) => validTrajectory(spectrum.trajectory, state.naam)) &&
+        validTraagheidState(state) &&
         (state.leden.length > 0 ? state.sides : state.kept)
       )
     ) {
@@ -1985,6 +2029,13 @@ export class SpeelgoedWet extends Wet {
   // own form. A Rouw takes in nothing: it looks at the present through it. A
   // Relatie of Leden keeps each Echo as one, and its Gewenning and Diepte in
   // its Leden, which read by these same steps.
+  #stepEcho(state, echo, rate, reading, reach, pace, elapsed) {
+    const frequency = reach * pace;
+    return frequency > 0
+      ? echoStep({ echo, rate, reading, elapsed, tau: 1 / frequency, inertia0: state.waarden.I0 })
+      : { echo, rate };
+  }
+
   #serve(reader, other, relation, pace, runtime) {
     const { gZ, gz, alpha: width } = this.#octaaf.waarden;
     const { kleur, reach, echo } = reader.read[other.naam];
@@ -1997,7 +2048,7 @@ export class SpeelgoedWet extends Wet {
     }
     if (solo) {
       if (served.length === 0) {
-        reader.kept[kleur] ??= { unread: true, spectra: this.#each((name) => ({ echo: echo[name], Z: 0, z: 0 })) };
+        reader.kept[kleur] ??= { unread: true, spectra: this.#each((name) => ({ echo: echo[name], rate: 0, Z: 0, z: 0 })) };
       }
       if (reader.kept[kleur]) served.push([reader.kept[kleur], null]);
     }
@@ -2011,14 +2062,21 @@ export class SpeelgoedWet extends Wet {
         // as can be, since that Echo begins at what it reads.
         const near = kept.unread ? 1 : Math.exp(-((echo[name] - each.echo) ** 2) / (2 * width ** 2));
         const signTrouw = this.#growsBy(holds?.spectra[name].trouw);
-        const alpha = echoAlpha({ reach: reach[name], lookPace: pace, elapsed });
-        each.echo = kept.unread ? echo[name] : closeEcho({ echo: each.echo, reading: echo[name], alpha });
+        if (kept.unread) {
+          each.echo = echo[name];
+          each.rate = 0;
+        } else {
+          const stepped = this.#stepEcho(reader, each.echo, each.rate, echo[name], reach[name], pace, elapsed);
+          each.echo = stepped.echo;
+          each.rate = stepped.rate;
+        }
         if (solo) {
           each.Z = growGewenning({ gewenning: before.Z, gain: gZ, signTrouw, reach: reach[name], near });
           each.z = growDiepte({ diepte: before.z, gain: gz, signTrouw, reach: reach[name], near, gewenning: before.Z });
         }
         const spectrum = reader.spectra[name];
         this.#change(runtime, reader, spectrum, "Echo", kept.unread ? null : before.echo, each.echo, of.naam);
+        this.#change(runtime, reader, spectrum, "Echo rate", kept.unread ? null : before.rate, each.rate, of.naam);
         this.#change(runtime, reader, spectrum, "Gewenning", before.Z, each.Z, of.naam);
         this.#change(runtime, reader, spectrum, "Diepte", before.z, each.z, of.naam);
         // A Partner's pole as it reads it now moves its Binding.
@@ -2291,8 +2349,12 @@ export class SpeelgoedWet extends Wet {
       const reading =
         x + this.#rouwLean(state, spectrum.naam, x) + state.waarden.ups * this.#noise.normal();
       const before = spectrum.zelfEcho;
-      spectrum.zelfEcho += -Math.expm1(-elapsed * state.tijd) * (reading - before);
+      const beforeRate = spectrum.zelfEchoRate;
+      const stepped = this.#stepEcho(state, before, beforeRate, reading, 1, state.tijd, elapsed);
+      spectrum.zelfEcho = stepped.echo;
+      spectrum.zelfEchoRate = stepped.rate;
       this.#change(runtime, state, spectrum, "zelfEcho", before, spectrum.zelfEcho);
+      this.#change(runtime, state, spectrum, "zelfEcho rate", beforeRate, spectrum.zelfEchoRate);
       if (state.leden.length !== 2) this.#markTrajectory(state, spectrum, false);
     }
     // Every Diepte it holds fades at the looks its Zelf takes at itself, the
@@ -2797,6 +2859,7 @@ export class SpeelgoedWet extends Wet {
       lastLook: this.#now,
       spectra: this.#each((name) => ({
         echo: echo[name],
+        rate: 0,
         Z: solo ? growGewenning({ gewenning: 0, gain: gZ, signTrouw: signOf(name), reach: reach[name], near: 1 }) : 0,
         z: solo ? growDiepte({ diepte: 0, gain: gz, signTrouw: signOf(name), reach: reach[name], near: 1, gewenning: 0 }) : 0
       }))
@@ -2809,7 +2872,7 @@ export class SpeelgoedWet extends Wet {
     return {
       unread: true,
       lastLook: this.#now,
-      spectra: this.#each((name) => ({ echo: -1 - 2 * Math.abs(this.#octaaf.vorming.drempel), Z: 0, z: 0 }))
+      spectra: this.#each((name) => ({ echo: -1 - 2 * Math.abs(this.#octaaf.vorming.drempel), rate: 0, Z: 0, z: 0 }))
     };
   }
 
@@ -2853,7 +2916,10 @@ export class SpeelgoedWet extends Wet {
   #stands(formed, runtime) {
     for (const state of formed) {
       this.#readLeden(state);
-      for (const spectrum of Object.values(state.spectra)) spectrum.zelfEcho = spectrum.motion.x0;
+      for (const spectrum of Object.values(state.spectra)) {
+        spectrum.zelfEcho = spectrum.motion.x0;
+        spectrum.zelfEchoRate = 0;
+      }
       this.#openTrajectory(state);
       state.due = this.#now + this.#step(state);
       this.#enter(state);
@@ -2881,7 +2947,7 @@ export class SpeelgoedWet extends Wet {
   // its Trouw at y⁰ and joined to nothing yet; and to each of the two that is
   // a Relatie of Leden the other is a newcomer. All that forms stands, then
   // each takes in what its forming keeps of the Medium's Warmte, and with it
-  // its share of every Zelf-Rouw resting there.
+  // its share of every retained Solo Zelf-Rouw resting there.
   #form(a, b, runtime) {
     const { y0 } = this.#octaaf.vorming;
     const nothing = this.#each(() => 0);
@@ -2906,9 +2972,9 @@ export class SpeelgoedWet extends Wet {
     });
   }
 
-  // Formal Structure §XIII, Reïncarnatie: a forming binds of each Zelf-Rouw
-  // resting in the Warmte where it forms the share of that Warmte it took in,
-  // one Rouw of each sign, and no Gewenning comes with it.
+  // Formal Structure §XIII, Reïncarnatie, within the retained Solo subset: a
+  // forming binds each aggregate Zelf-Rouw by the Warmte share it took, one
+  // Rouw of each sign, and no Gewenning comes with it.
   #bindZelfRouw(state, cell, share) {
     if (!(share > 0)) return [];
     const bound = [];
@@ -2917,7 +2983,7 @@ export class SpeelgoedWet extends Wet {
       if (!resting) continue;
       const part = { of: "Zelf-Rouw", endedAt: this.#now, until: this.#now, lastLook: this.#now, spectra: Object.create(null) };
       for (const [name, kept] of Object.entries(resting.spectra)) {
-        part.spectra[name] = { trouw: kept.trouw * share, Z: 0, z: kept.z * share, echo: kept.echo, signal: kept.echo };
+        part.spectra[name] = { trouw: kept.trouw * share, Z: 0, z: kept.z * share, echo: kept.echo, rate: kept.rate, signal: kept.signal };
         kept.trouw *= 1 - share;
         kept.z *= 1 - share;
       }
@@ -3078,9 +3144,9 @@ export class SpeelgoedWet extends Wet {
       until: this.#now + this.#delay(keeper, lost),
       lastLook: side.lastLook,
       spectra: this.#each((name) => {
-        const { echo, Z, z } = side.spectra[name];
+        const { echo, rate, Z, z } = side.spectra[name];
         const signal = this.#eigen(lost, lost.spectra[name]);
-        return { trouw: stood?.[name] ?? relation.spectra[name].trouw, Z, z, echo: side.unread ? signal : echo, signal };
+        return { trouw: stood?.[name] ?? relation.spectra[name].trouw, Z, z, echo: side.unread ? signal : echo, rate: side.unread ? 0 : rate, signal };
       })
     });
   }
@@ -3098,7 +3164,9 @@ export class SpeelgoedWet extends Wet {
     for (const [name, kept] of Object.entries(rouw.spectra)) {
       if (!lost) kept.signal += keeper.waarden.upsR * this.#noise.normal();
       const reading = lost ? valueOf(this.#arriving(ways, lost, name, this.#now), this.#now) : kept.signal;
-      kept.echo = closeEcho({ echo: kept.echo, reading, alpha: echoAlpha({ reach: reach[name], lookPace: pace, elapsed }) });
+      const stepped = this.#stepEcho(keeper, kept.echo, kept.rate, reading, reach[name], pace, elapsed);
+      kept.echo = stepped.echo;
+      kept.rate = stepped.rate;
     }
   }
 
@@ -3125,6 +3193,7 @@ export class SpeelgoedWet extends Wet {
           Z: a.Z + b.Z,
           z: a.z + b.z,
           echo: mean(a.echo, b.echo),
+          rate: mean(a.rate, b.rate),
           signal: mean(a.signal, b.signal)
         };
       }
@@ -3134,11 +3203,9 @@ export class SpeelgoedWet extends Wet {
     });
   }
 
-  // Formal Structure §XIII, Reïncarnatie: a Zelf ends when its holder does,
-  // and leaves its Zelf-Rouw, its reading of itself as it ended at its Zelf's
-  // Trouw, with the Diepte it ended at. It rests in the Medium's Warmte, read
-  // as one with every other there of its sign: its reading on every Spectrum,
-  // and on each its Trouw and its Diepte in the Rouw of the sign it held there.
+  // This Wet retains the Zelf-Rouw of an ended Solo: its ending Eigen x_R stays
+  // separate from its self-Echo E_R, together with rate, Zelf Trouw and Diepte.
+  // Relaties of Leden still omit their own Zelf-Rouw (the documented departure).
   #restZelfRouw(state, stood) {
     const cell = this.#cellAt(this.#plaatsOf(state));
     const held = this.#each((name) => stood?.[name] ?? state.spectra[name].trouw);
@@ -3148,7 +3215,11 @@ export class SpeelgoedWet extends Wet {
       const before = cell.rest[signName];
       cell.rest[signName] = {
         spectra: this.#each((name) => {
-          const kept = before?.spectra[name] ?? { trouw: 0, z: 0, echo: state.spectra[name].zelfEcho };
+          const spectrum = state.spectra[name];
+          const signal = this.#eigen(state, spectrum);
+          const kept = before?.spectra[name] ?? {
+            trouw: 0, z: 0, echo: spectrum.zelfEcho, rate: spectrum.zelfEchoRate, signal
+          };
           const own = signOf(held[name]) === signName;
           const y = own ? held[name] : 0;
           const weight = Math.abs(kept.trouw) + Math.abs(y);
@@ -3156,7 +3227,9 @@ export class SpeelgoedWet extends Wet {
           return {
             trouw: kept.trouw + y,
             z: kept.z + (own ? this.#depth(state, [name]) : 0),
-            echo: kept.echo + share * (state.spectra[name].zelfEcho - kept.echo)
+            echo: kept.echo + share * (spectrum.zelfEcho - kept.echo),
+            rate: kept.rate + share * (spectrum.zelfEchoRate - kept.rate),
+            signal: kept.signal + share * (signal - kept.signal)
           };
         })
       };
@@ -3448,10 +3521,9 @@ export class SpeelgoedWet extends Wet {
     return true;
   }
 
-  // Schrift I §IV.3, The Veld's turning: where no Solo lives any more,
-  // nothing in the Veld is held and it ends towards Van. Stilte carries
-  // across what it leaves, every Rouw already in it: here the Zelf-Rouw that
-  // rests in its Warmte, read as one. A next Veld opens with it as its Trouw.
+  // Schrift I §IV.3, The Veld's turning: once no Solo lives, this Wet carries
+  // only the net Trouw of the retained Solo Zelf-Rouw. Individual Rouw state
+  // and resting Warmte stay behind the turning boundary.
   #turnIfEmpty(runtime) {
     if (this.#turned) return;
     const anyLive = [...this.#state.values()].some((state) => state.leden.length === 0 && state.state === "live");
@@ -3564,9 +3636,11 @@ export class SpeelgoedWet extends Wet {
         if (!resting) continue;
         total[signName] = total[signName] ?? { spectra: Object.create(null) };
         for (const [name, kept] of Object.entries(resting.spectra)) {
-          const sum = total[signName].spectra[name] ?? { trouw: 0, z: 0, echo: 0 };
+          const sum = total[signName].spectra[name] ?? { trouw: 0, z: 0, echo: 0, rate: 0, signal: 0 };
           const weight = Math.abs(sum.trouw) + Math.abs(kept.trouw);
           sum.echo = weight > 0 ? (Math.abs(sum.trouw) * sum.echo + Math.abs(kept.trouw) * kept.echo) / weight : kept.echo;
+          sum.rate = weight > 0 ? (Math.abs(sum.trouw) * sum.rate + Math.abs(kept.trouw) * kept.rate) / weight : kept.rate;
+          sum.signal = weight > 0 ? (Math.abs(sum.trouw) * sum.signal + Math.abs(kept.trouw) * kept.signal) / weight : kept.signal;
           sum.trouw += kept.trouw;
           sum.z += kept.z;
           total[signName].spectra[name] = sum;
@@ -3588,7 +3662,7 @@ export class SpeelgoedWet extends Wet {
   // What a Relatie that forms or is born takes in where it stands: as every
   // inside holds at the temperature around it, a stretch's Warmte over its
   // capacity, at each of its Leden by its weight; with it, its share of the
-  // Zelf-Rouw resting there. A Medium of one stretch gives the even amount, as
+  // retained Solo Zelf-Rouw resting there. A Medium of one stretch gives the even amount, as
   // far as it holds it.
   #takeIn(state) {
     let taken = 0;

@@ -79,7 +79,7 @@ test("Relatie and Spectrum names remain own data keys", () => {
   assert.ok(Object.hasOwn(loaded.read().relaties, "__proto__"));
 });
 
-test("missing open values and equal Plaatsen are refused", () => {
+test("missing open values are refused, and only alike Leden at one Plaats are refused", () => {
   const missing = makeDeclaration();
   const refusals = [];
   delete missing.octaven[0].waarden.rho;
@@ -93,6 +93,13 @@ test("missing open values and equal Plaatsen are refused", () => {
   assert.equal(refusals[0].kind, "refusal");
   assert.match(refusals[0].what.reason, /rho/);
 
+  const inertia = makeDeclaration();
+  inertia.relaties[0].waarden.I0 = -0.1;
+  assert.throws(
+    () => Veld.open(inertia),
+    (error) => error instanceof OpeningRefusedError && /I0/.test(error.message)
+  );
+
   // One Plaats keeps as many books as there are bindings there (Formal
   // Structure §VI, From its Medium, and back): two Leden may stand at one.
   const equal = makeDeclaration();
@@ -100,6 +107,27 @@ test("missing open values and equal Plaatsen are refused", () => {
   const shared = Veld.open(equal);
   assert.deepEqual(shared.read("B").plaats, shared.read("A").plaats);
   shared.advanceTo(5);
+
+  const courses = makeDeclaration();
+  courses.relaties = courses.relaties.filter((relation) => relation.leden.length === 0).slice(0, 2);
+  courses.octaven[0].medium.course = true;
+  courses.octaven[0].medium.speed = 100;
+  for (const relation of courses.relaties) {
+    relation.waarden = structuredClone(courses.relaties[0].waarden);
+    relation.spectra = structuredClone(courses.relaties[0].spectra);
+    relation.plaats = { x: 1, y: 1 };
+  }
+  Object.assign(courses.relaties[0], { koers: { x: 1, y: 0 }, massa: 1 });
+  Object.assign(courses.relaties[1], { koers: { x: 2, y: 0 }, massa: 2 });
+  const distinctCourses = Veld.open(courses);
+  assert.deepEqual(distinctCourses.read("A").plaats, distinctCourses.read("B").plaats);
+
+  courses.relaties[1].koers = structuredClone(courses.relaties[0].koers);
+  courses.relaties[1].massa = courses.relaties[0].massa;
+  assert.throws(
+    () => Veld.open(courses),
+    (error) => error instanceof OpeningRefusedError && error.code === "ALIKE_RELATIES"
+  );
 
   const moving = Veld.open(makeDeclaration());
   moving.write({ relatie: "B", value: { plaats: { ...moving.read("A").plaats } } });

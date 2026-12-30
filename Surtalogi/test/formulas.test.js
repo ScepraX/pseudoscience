@@ -7,6 +7,7 @@ import {
   crossingMoment,
   eigenMotion,
   eigenValueAt,
+  echoStep,
   energyHeld,
   fadeDiepte,
   gapHelling,
@@ -175,6 +176,33 @@ test("§II: L_◌ is what the Eigen moves between two looks of its Zelf at itsel
   assert.equal(mediumYield({ elapsed: 0.7, tauM: 0.7, tijd: 1 }), 1 - Math.exp(-1));
   assert.ok(mediumYield({ elapsed: 1e-9, tauM: 0.7, tijd: 1 }) > 0);
   assert.ok(mediumYield({ elapsed: 50, tauM: 0.7, tijd: 1 }) <= 1);
+});
+
+test("§II: Traagheid advances its Echo and keeps the rate at the next look", () => {
+  const step = { echo: 0.2, rate: 0, reading: 1, elapsed: 0.7, tau: 1.4 };
+  const firstOrder = echoStep({ ...step, inertia0: 0 });
+  assert.ok(Math.abs(firstOrder.echo - (1 - 0.8 * Math.exp(-0.5))) < 1e-14);
+  assert.ok(Math.abs(firstOrder.rate - (0.8 * Math.exp(-0.5) / 1.4)) < 1e-14);
+
+  const critical = echoStep({ ...step, elapsed: 1, tau: 1, inertia0: 0.25 });
+  assert.ok(Math.abs(critical.echo - (1 - 0.8 * 3 * Math.exp(-2))) < 1e-14);
+
+  const swing = echoStep({ ...step, elapsed: 3, tau: 1, inertia0: 0.5 });
+  assert.ok(swing.echo > 1, "the underdamped Echo passes its reading before it settles");
+  assert.ok(echoStep({ ...swing, reading: 1, elapsed: 30, tau: 1, inertia0: 0.5 }).echo < 1 + 1e-10);
+
+  for (const inertia0 of [0, 0.1, 0.25, 0.5]) {
+    const whole = echoStep({ ...step, elapsed: 3, tau: 1.2, inertia0 });
+    const halfway = echoStep({ ...step, elapsed: 1.1, tau: 1.2, inertia0 });
+    const split = echoStep({ ...halfway, reading: 1, elapsed: 1.9, tau: 1.2, inertia0 });
+    assert.ok(Math.abs(split.echo - whole.echo) < 1e-12);
+    assert.ok(Math.abs(split.rate - whole.rate) < 1e-12);
+  }
+  for (const inertia0 of [Number.MIN_VALUE, Number.MAX_VALUE]) {
+    const finite = echoStep({ ...step, elapsed: 3, tau: 1.2, inertia0 });
+    assert.ok(Number.isFinite(finite.echo));
+    assert.ok(Number.isFinite(finite.rate));
+  }
 });
 
 test("§II: a Diepte fades the more slowly the greater its holder's Greep", () => {

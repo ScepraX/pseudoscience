@@ -91,6 +91,7 @@ export function declaration(bodies = BODIES, moment = 0) {
           D: 1,
           t0: 1 / (ZELF_EVERY * h),
           lam0: ZELF_EVERY,
+          I0: 0.28,
           ups: 0.15,
           upsR: 0.03,
           lean: 0.3,

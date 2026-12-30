@@ -10,7 +10,7 @@ const VORMING = {
   drempel: 0.6,
   leeg: 0.3,
   waarden: {
-    t0: 1, lam0: 3, ups: 0.3, upsR: 0.03, lean: 0.4, gR: 0.5,
+    t0: 1, lam0: 3, I0: 0, ups: 0.3, upsR: 0.03, lean: 0.4, gR: 0.5,
     thetaA: 0.01, etaA: 0.05, thetaPi: 0.01, thetaLambda: 0.12
   }
 };
@@ -242,7 +242,7 @@ test("§XIII, Reïncarnatie: an ended Solo's Zelf-Rouw rests in the Medium, and 
     a.waarden.thetaLambda = 1e300;
     a.spectra.Band.leeg = 0.1;
     a.spectra.Band.trouw = 0.2;
-    a.spectra.Band.zelfEcho = a.spectra.Band.eigen;
+    a.spectra.Band.zelfEcho = 0.9;
     a.plaats = { x: 40, y: 40 };
     for (const name of ["B", "C"]) {
       const holder = d.relaties.find((relatie) => relatie.naam === name);
@@ -272,6 +272,7 @@ test("§XIII, Reïncarnatie: an ended Solo's Zelf-Rouw rests in the Medium, and 
   const resting = veld.read().octaven.General.snapshot.zelfRouw.positive;
   assert.ok(resting && resting.spectra.Band.trouw > 0);
   assert.ok(resting.spectra.Band.trouw <= 0.2 + 1e-12);
+  assert.ok(Math.abs(resting.spectra.Band.signal - resting.spectra.Band.echo) > 1e-3);
 });
 
 test("§XII, Einde: one that has ended reads no one any more, while its last is still on its way", () => {

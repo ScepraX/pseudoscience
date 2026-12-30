@@ -108,16 +108,56 @@ export function mediumYield({ elapsed, tauM, tijd }) {
   return -Math.expm1(-elapsed / (tauM * tijd));
 }
 
-export function echoAlpha({
-  reach,
-  lookPace,
-  elapsed
-}) {
-  return 1 - Math.exp(-reach * lookPace * elapsed);
-}
-
-export function closeEcho({ echo, reading, alpha }) {
-  return echo + alpha * (reading - echo);
+// Formal Structure §II, Echo: I·E'' + τ·E' = reading − E, with
+// I = I⁰·τ². The look advances the exact filter state over the time it read.
+export function echoStep({ echo, rate, reading, elapsed, tau, inertia0 }) {
+  if (!(elapsed > 0) || !(tau > 0)) return { echo, rate };
+  const span = elapsed / tau;
+  if (!Number.isFinite(span)) return { echo: reading, rate: 0 };
+  const gap = echo - reading;
+  const speed = rate * tau;
+  if (!(inertia0 > Number.EPSILON)) {
+    const decay = Math.exp(-span);
+    return {
+      echo: reading + gap * decay,
+      rate: -gap * decay / tau
+    };
+  }
+  if (inertia0 < 0.25) {
+    const discriminant = Math.sqrt(1 - 4 * inertia0);
+    const slow = -2 / (1 + discriminant);
+    const fast = -(1 + discriminant) / (2 * inertia0);
+    const slowPart = (speed - fast * gap) / (slow - fast);
+    const fastPart = gap - slowPart;
+    const slowAt = slowPart * Math.exp(slow * span);
+    const fastAt = fastPart * Math.exp(fast * span);
+    return {
+      echo: reading + slowAt + fastAt,
+      rate: (slow * slowAt + fast * fastAt) / tau
+    };
+  }
+  const decay = 1 / (2 * inertia0);
+  if (inertia0 === 0.25) {
+    const bend = speed + 2 * gap;
+    const curve = gap + bend * span;
+    const factor = Math.exp(-2 * span);
+    return {
+      echo: reading + curve * factor,
+      rate: (bend - 2 * curve) * factor / tau
+    };
+  }
+  const frequency = Math.sqrt(4 - 1 / inertia0) / (2 * Math.sqrt(inertia0));
+  const swing = (speed + decay * gap) / frequency;
+  const cosine = Math.cos(frequency * span);
+  const sine = Math.sin(frequency * span);
+  const factor = Math.exp(-decay * span);
+  const nextGap = factor * (gap * cosine + swing * sine);
+  return {
+    echo: reading + nextGap,
+    rate: factor * (
+      speed * cosine - (decay * swing + frequency * gap) * sine
+    ) / tau
+  };
 }
 
 export function growGewenning({

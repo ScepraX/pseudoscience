@@ -21,6 +21,7 @@ export function makeDeclaration({ crossings = false, spectra = ["Band"] } = {}) 
     D: 1 + index * 0.05,
     t0: 0.95 + index * 0.05,
     lam0: 2.8 + index * 0.1,
+    I0: 0,
     ups: 0.25 + index * 0.01,
     upsR: 0.03 + index * 0.002,
     lean: 0.35 + index * 0.02,

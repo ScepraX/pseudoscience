@@ -7,7 +7,7 @@ import { makeDeclaration } from "../test-support/fixtures.js";
 
 const VORMING = {
   y0: 0.4, drempel: 0.5, leeg: 0.3,
-  waarden: { t0: 1, lam0: 3, ups: 0.3, upsR: 0.03, lean: 0.4, gR: 0.5, thetaA: 0.01, etaA: 0.05, thetaPi: 0.01, thetaLambda: 0.12 }
+  waarden: { t0: 1, lam0: 3, I0: 0, ups: 0.3, upsR: 0.03, lean: 0.4, gR: 0.5, thetaA: 0.01, etaA: 0.05, thetaPi: 0.01, thetaLambda: 0.12 }
 };
 
 // A Medium that keeps its Warmte stretch by stretch, under a God that gives.
