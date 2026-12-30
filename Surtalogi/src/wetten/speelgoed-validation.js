@@ -27,7 +27,8 @@ const REQUIRED_LID_VALUES = Object.freeze([
   "gR",
   "thetaA",
   "etaA",
-  "thetaPi"
+  "thetaPi",
+  "thetaLambda"
 ]);
 
 const REQUIRED_MEDIUM_VALUES = Object.freeze([
@@ -425,6 +426,9 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
     finite(`${relatie.naam}.waarden.thetaPi`, relatie.waarden.thetaPi, {
       min: 0,
       max: 1
+    });
+    finite(`${relatie.naam}.waarden.thetaLambda`, relatie.waarden.thetaLambda, {
+      min: Number.MIN_VALUE
     });
 
     const spectrumValues = requireObject(

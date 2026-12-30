@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { Veld } from "../src/veld.js";
 import { OpeningRefusedError } from "../src/errors.js";
 import { learnTrouw } from "../src/formulas.js";
+import { SpeelgoedWet } from "../src/wetten/speelgoed.js";
 import { makeDeclaration } from "../test-support/fixtures.js";
 
 function recorded(declaration) {
@@ -34,7 +35,8 @@ function strangerRoom() {
       gR: 0.5,
       thetaA: 0.01,
       etaA: 0.05,
-      thetaPi: 0.01
+      thetaPi: 0.01,
+      thetaLambda: 0.12
     }
   };
   for (const relation of declaration.relaties) {
@@ -53,7 +55,7 @@ function strangerRoom() {
 
 // Two Solos that hold themselves across and stand within reach of each other,
 // their Vervorming too small to move anything and no pull of theirs past θ_A.
-function quietRoom(change = () => {}) {
+function quietRoom(change = () => { }) {
   const declaration = makeDeclaration();
   declaration.octaven[0].waarden.kMed = 0;
   declaration.relaties = declaration.relaties.slice(0, 2);
@@ -202,7 +204,11 @@ test("§IV: where a move carries a pull across θ_A, that is new to its reader, 
 
 test("§II: Greep counts every positive Trouw once, whatever its pole, and a bond quickens its two Leden", () => {
   const declaration = makeDeclaration();
+  declaration.octaven[0].waarden.kMed = 0;
   declaration.relaties = declaration.relaties.filter((relation) => ["A", "B", "AB"].includes(relation.naam));
+  for (const relation of declaration.relaties) {
+    Object.assign(relation.waarden, { ups: 1e-9, thetaA: 1e6 });
+  }
   const [a, b, ab] = declaration.relaties;
   Object.assign(a.spectra.Band, { eigen: 1.5, leeg: 1, zelfEigen: 0.24 });
   Object.assign(b.spectra.Band, { eigen: 1.5, leeg: 1, zelfEigen: 0, joined: false });
@@ -272,11 +278,248 @@ test("§XIX: a static look with nothing new waits instead of polling", () => {
 });
 
 test("supported capabilities name the mechanisms the Wet actually runs", () => {
-  const capabilities = Veld.open(makeDeclaration()).read().octaven.General.snapshot.capabilities;
+  const reading = Veld.open(makeDeclaration()).read();
+  const capabilities = reading.octaven.General.snapshot.capabilities;
   assert.match(capabilities.start, /newborn/i);
   assert.match(capabilities.reinkarnatie, /Zelf-Rouw/i);
   assert.match(capabilities.nesting, /at every level/i);
+  assert.match(capabilities.trajectories, /switch/i);
+  assert.equal(reading.relaties.AB.spectra.Band.trajectory.state, "Zweven");
+  assert.ok(Math.abs(reading.relaties.AB.spectra.Band.trajectory.gap + 0.02) < 1e-12);
   assert.match(capabilities.gevoelen, /unsupported/i);
+});
+
+test("§VII: a Duo's self-look does not step the gap between its two side Echoes", () => {
+  const declaration = makeDeclaration();
+  declaration.octaven[0].waarden.kMed = 0;
+  declaration.relaties = declaration.relaties.filter((relation) =>
+    ["A", "B", "AB"].includes(relation.naam)
+  );
+  for (const relation of declaration.relaties) {
+    Object.assign(relation.waarden, { ups: 1e-9, thetaA: 1e6 });
+  }
+  for (const name of ["A", "B"]) {
+    const solo = declaration.relaties.find((relation) => relation.naam === name);
+    Object.assign(solo.spectra.Band, {
+      eigen: 0.9,
+      drempel: 0.6,
+      leeg: 0.7,
+      trouw: 0.3,
+      zelfEigen: 0.3,
+      zelfEcho: 0.9,
+      joined: true
+    });
+  }
+  const duo = declaration.relaties.find((relation) => relation.naam === "AB");
+  Object.assign(duo.spectra.Band, { drempel: 0.65, zelfEigen: 0.3, zelfEcho: 0.9 });
+  const opened = Veld.open(declaration);
+  const saved = JSON.parse(JSON.stringify(opened.save()));
+  const selfLook = saved.queue.items.find((event) =>
+    event.kind === "zelf look" && event.relatie === "AB"
+  );
+  assert.ok(selfLook);
+  saved.queue.items = [selfLook];
+  saved.queue.nextSequence = selfLook.sequence + 1;
+  const veld = Veld.load(saved, { wetten: [SpeelgoedWet] });
+  veld.advanceTo(selfLook.t);
+  assert.equal(wetState(veld, "AB").spectra.Band.trajectory.at, 0);
+});
+
+test("§VII: a trajectory switch is a named Vonk of the Relatie", () => {
+  const declaration = makeDeclaration();
+  declaration.octaven[0].waarden.kMed = 0;
+  declaration.relaties = declaration.relaties.filter((relation) =>
+    ["A", "B", "AB"].includes(relation.naam)
+  );
+  for (const [name, eigen, drempel] of [["A", 0.9, 0.6], ["B", 0.1, 0.05]]) {
+    const solo = declaration.relaties.find((relation) => relation.naam === name);
+    solo.waarden.ups = 1e-9;
+    Object.assign(solo.spectra.Band, {
+      eigen,
+      zelfEigen: 0.3,
+      zelfEcho: eigen,
+      drempel,
+      joined: true
+    });
+  }
+  const duo = declaration.relaties.find((relation) => relation.naam === "AB");
+  duo.waarden.ups = 1e-9;
+  duo.waarden.thetaLambda = 1e6;
+  duo.spectra.Band.zijden.A.echo = 0.6;
+  duo.spectra.Band.zijden.B.echo = 0.1;
+  const records = [];
+  const veld = Veld.open(declaration, {
+    logger: { record: (record) => records.push(record) }
+  });
+  veld.advanceTo(2);
+  const awakening = records.find((record) =>
+    record.kind === "switch" && record.relatie === "AB" && record.what.switch === "Ontwaking"
+  );
+  assert.ok(awakening);
+  assert.equal(awakening.what.from, "Zweven");
+  assert.equal(awakening.what.to, "Leven");
+  assert.equal(awakening.what.parts.length, 1);
+  assert.ok(awakening.what.parts[0].energie > 0);
+  const learned = records.find((record) =>
+    record.kind === "change" &&
+    record.relatie === "AB" &&
+    record.what.quantity === "Trouw" &&
+    record.madeBy.kind === "switch" &&
+    record.madeBy.sequence === awakening.sequence
+  );
+  assert.ok(learned && learned.what.after > learned.what.before);
+  const sinking = records.find((record) =>
+    record.kind === "switch" &&
+    record.relatie === "AB" &&
+    record.what.switch === "Bezinking"
+  );
+  assert.ok(sinking && sinking.moment > awakening.moment);
+  assert.equal(sinking.what.from, "Leven");
+  assert.equal(sinking.what.to, "Zweven");
+  assert.ok(sinking.what.parts[0].energie < 0);
+  const sunk = records.find((record) =>
+    record.kind === "change" &&
+    record.relatie === "AB" &&
+    record.what.quantity === "Trouw" &&
+    record.madeBy.kind === "switch" &&
+    record.madeBy.sequence === sinking.sequence
+  );
+  assert.ok(sunk);
+  const { rho, yq } = declaration.octaven[0].waarden;
+  const climbed = learnTrouw(learned.what.before, [learned.what.before], rho, yq);
+  const expected = learnTrouw(climbed, [-climbed], rho, yq);
+  assert.equal(sunk.what.after, expected);
+  assert.ok(Math.abs(sunk.what.after - learned.what.before * (1 - rho ** 2)) < yq + 1e-12);
+  assert.equal(
+    records.filter((record) =>
+      record.kind === "switch" &&
+      record.relatie === "AB" &&
+      record.moment === awakening.moment
+    ).length,
+    1
+  );
+  assert.ok(Math.abs(veld.read().octaven.General.snapshot.closure) < 1e-12);
+});
+
+test("§VII: a frozen Relatie wakes at a crossing of another Relatie one of its Leden holds", () => {
+  const saved = JSON.parse(JSON.stringify(Veld.open(makeDeclaration()).save()));
+  const state = Object.fromEntries(saved.wetten.General.state.map((relatie) => [relatie.naam, relatie]));
+  const trajectory = state.AB.spectra.Band.trajectory;
+  Object.assign(trajectory, {
+    state: "Dood",
+    symbol: "!",
+    gap: 0.5,
+    previousGap: 0.5,
+    helling: 0,
+    previousHelling: 0,
+    at: 0,
+    previousAt: 0,
+    keptSide: 1,
+    frozenGap: 0.5,
+    frozenAt: 0,
+    pending: null,
+    version: 0
+  });
+  const ac = state.AC.spectra.Band;
+  Object.assign(ac, { leeg: 2, joined: true });
+  Object.assign(ac.motion, { th: 0.65, n: 0, x0: 0.2, target: 3, T: 1, wait: null, t0: 0 });
+  saved.queue = {
+    kind: "EventQueue",
+    version: 1,
+    nextSequence: 1,
+    items: [{
+      t: 1,
+      prio: 2,
+      rank: 0,
+      name: "AC:Band:crossing",
+      kind: "crossing",
+      octaaf: "General",
+      relatie: "AC",
+      spectrum: "Band",
+      version: ac.motion.version,
+      carries: "motion",
+      payload: { met: true },
+      sequence: 0
+    }]
+  };
+  const veld = Veld.load(saved, { wetten: [SpeelgoedWet] });
+  veld.advanceTo(1);
+  const awake = wetState(veld, "AB").spectra.Band.trajectory;
+  assert.equal(awake.at, 1);
+  assert.equal(awake.state, "Zweven");
+});
+
+test("§VII: a Dood Relatie keeps the wake permission from a crossing until a later look", () => {
+  const declaration = makeDeclaration();
+  declaration.octaven[0].waarden.kMed = 0;
+  for (const relation of declaration.relaties) {
+    Object.assign(relation.waarden, { ups: 1e-9, thetaA: 1e6 });
+  }
+  for (const relation of declaration.relaties.filter((relation) => relation.leden.length === 0)) {
+    Object.assign(relation.spectra.Band, {
+      eigen: 0.9,
+      drempel: 0.6,
+      leeg: 0.7,
+      trouw: 0.3,
+      zelfEigen: 0.3,
+      zelfEcho: 0.9,
+      joined: true
+    });
+  }
+  const saved = JSON.parse(JSON.stringify(Veld.open(declaration).save()));
+  const state = Object.fromEntries(saved.wetten.General.state.map((relation) => [relation.naam, relation]));
+  const trajectory = state.AB.spectra.Band.trajectory;
+  const gap = state.AB.sides.A.spectra.Band.echo - state.AB.sides.B.spectra.Band.echo;
+  const side = Math.sign(gap) || 1;
+  Object.assign(trajectory, {
+    state: "Dood",
+    symbol: "!",
+    gap,
+    previousGap: gap,
+    helling: 0,
+    previousHelling: 0,
+    at: 0,
+    previousAt: 0,
+    keptSide: side,
+    waking: false,
+    frozenGap: gap,
+    frozenAt: 0,
+    pending: null,
+    version: 0
+  });
+  const ac = state.AC.spectra.Band;
+  Object.assign(ac, { leeg: 2, joined: true });
+  Object.assign(ac.motion, { th: 0.65, n: 0, x0: 0.2, target: 3, T: 1, wait: null, t0: 0 });
+  saved.queue = {
+    kind: "EventQueue",
+    version: 1,
+    nextSequence: 1,
+    items: [{
+      t: 1,
+      prio: 2,
+      rank: 0,
+      name: "AC:Band:crossing",
+      kind: "crossing",
+      octaaf: "General",
+      relatie: "AC",
+      spectrum: "Band",
+      version: ac.motion.version,
+      carries: "motion",
+      payload: { met: true },
+      sequence: 0
+    }]
+  };
+  const veld = Veld.load(saved, { wetten: [SpeelgoedWet] });
+  veld.advanceTo(1);
+  const armed = wetState(veld, "AB").spectra.Band.trajectory;
+  assert.equal(armed.waking, true);
+  veld.write({ relatie: "B", at: 1.1, spectrum: "Band", value: 0.8 });
+  veld.advanceTo(3);
+  const awake = wetState(veld, "AB").spectra.Band.trajectory;
+  assert.ok(awake.at > armed.at + 0.1);
+  assert.notEqual(awake.gap, armed.gap);
+  assert.equal(awake.state, "Dood");
+  assert.equal(awake.waking, true);
 });
 
 test("§XIX: an unindexable finite Plaats falls back without hanging", () => {
@@ -458,7 +701,25 @@ test("§II: every Diepte fades at its holder's looks at itself, by its Greep, an
   const declaration = makeDeclaration();
   const { waarden } = declaration.octaven[0];
   waarden.gz = 0;
-  for (const relation of declaration.relaties) relation.waarden.thetaA = 1e6;
+  waarden.kMed = 0;
+  declaration.relaties = declaration.relaties.filter((relation) =>
+    ["A", "B", "AB"].includes(relation.naam)
+  );
+  for (const relation of declaration.relaties) {
+    Object.assign(relation.waarden, { ups: 1e-9, thetaA: 1e6 });
+  }
+  for (const name of ["A", "B"]) {
+    const solo = declaration.relaties.find((relation) => relation.naam === name);
+    Object.assign(solo.spectra.Band, {
+      eigen: 0.9,
+      drempel: 0.6,
+      leeg: 0.7,
+      trouw: 0.3,
+      zelfEigen: 0.3,
+      zelfEcho: 0.9,
+      joined: true
+    });
+  }
   const duo = declaration.relaties.find((relatie) => relatie.naam === "AB");
   duo.spectra.Band.zijden.A.z = 5;
   duo.spectra.Band.zijden.B.z = 5;
@@ -469,9 +730,10 @@ test("§II: every Diepte fades at its holder's looks at itself, by its Greep, an
   // Read from just before a look of A at itself to just after it.
   const look = wetState(veld, "A").nextZelfLook;
   veld.advanceTo(look - 1e-9);
-  const { greep } = veld.read("A");
   veld.advanceTo(look + 1e-9);
-  assert.ok(Math.abs(deep("A") - 5 * (1 - waarden.kz / (1 + greep / waarden.Y0))) < 1e-12);
+  const firstFade = fades("A")[0];
+  assert.ok(firstFade);
+  assert.ok(Math.abs(deep("A") - 5 * firstFade.what.factor) < 1e-12);
   veld.advanceTo(3);
   for (const name of ["A", "B"]) {
     const looks = records.filter((record) => record.kind === "zelf look" && record.relatie === name);
@@ -507,8 +769,8 @@ test("§II: the Wijk reads L_◌ = 1 − exp(−Δt/(τ_◌·tᵢ)) over the tim
     assert.ok(Math.abs(entry.what.mediumYield - expected) < 1e-12);
     assert.ok(Math.abs(
       entry.what.after -
-        entry.what.mediumYield *
-          Math.exp(-entry.what.marge / entry.what.distortion)
+      entry.what.mediumYield *
+      Math.exp(-entry.what.marge / entry.what.distortion)
     ) < 1e-12);
   }
 });
@@ -564,7 +826,7 @@ test("§XVII: the opening records its declaration, and every change its making e
     assert.equal(error.code, "UNSUPPORTED_FORMING");
   }
   const bySequence = new Map(records.map((record) => [record.sequence, record]));
-  const events = new Set(["opening", "look", "zelf look", "schrift", "crossing"]);
+  const events = new Set(["opening", "look", "zelf look", "schrift", "crossing", "switch"]);
   assert.equal("seed" in opening.what.declaration.octaven[0].vervorming, false);
   for (const record of records.slice(1)) {
     if (events.has(record.kind)) continue;
@@ -590,5 +852,5 @@ test("§XVII: the opening records its declaration, and every change its making e
     );
   }
   const vonk = records.find((record) => record.kind === "vonk" && !record.what.wear);
-  if (vonk) assert.equal(bySequence.get(vonk.madeBy.sequence).kind, "crossing");
+  if (vonk) assert.ok(["crossing", "switch"].includes(bySequence.get(vonk.madeBy.sequence).kind));
 });

@@ -97,6 +97,9 @@ export function declaration(bodies = BODIES, moment = 0) {
           gR: 0.5,
           thetaA: 0.05,
           etaA: 0.05,
+          // A high Helling Drempel suppresses trajectory freezes here. A
+          // parity switch is still a real Vonk and changes Tijd by the one Wet.
+          thetaLambda: 1e6,
           // Its Waarneming reads no other: nothing of one body reaches
           // another here but its gravity, which this page writes.
           thetaPi: 1
@@ -215,7 +218,7 @@ export class SolarVeld {
   // is a Schrift the Veld takes at that moment.
   #carry(moment) {
     const schriften = [];
-    for (;;) {
+    for (; ;) {
       let next = null;
       for (const turn of this.turns.values()) if (next === null || turn.due < next.due) next = turn;
       if (next === null || next.due > moment) break;

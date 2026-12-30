@@ -56,14 +56,12 @@ that the first retained motion stands for every moment before it began.
 | §V, read Binding versus standing Binding | `pole`, `bindingRead`, `bindingStanding` |
 | §VI, At a Drempel | `crossingMoment`, `weightedCrossingMoment`, `sideOf`: what turns back at a Drempel, or comes to rest on it, stands on the side it came from, and what has no side yet stands short of it |
 | §VI, the Vonk and the supply | `vonkParts`, `learnTrouw`, `bindingEnergie` (each Trouw once); every part booked in the Warmte inside the Relatie that holds its Trouw |
+| §VII, reciprocation trajectories | `gapHelling` and `trajectorySwitch`; gap and Helling at the Relatie's own looks, and the six named switches as `switch` events whose Trouw and Warmte close as Vonken |
 | §XVII, records and refusals | `RecordBus`, `madeBy` provenance, `OpeningRefusedError`, `HostRefusalError` |
 | §XVIII–XIX, exactness and bounded retained work | step-invariance, persistence and bounded-history tests |
 | §XV, one immutable host reading of one moment | `Veld.read` is frozen and memoised until an advance or event changes the Veld |
 | §XIX, What a reading of a whole costs | a reading takes a Vertraging between each Solo it reads by and each Solo it reads; what many readings ask of one moment is read once |
 | §XIX, reach-bounded work | static Solo Plaatsen are indexed by Medium stretch, and a look waits where nothing new is on its way |
-
-`gapHelling` belongs to the reciprocation trajectories, which this Wet does
-not run; it is exported for Wetten that do.
 
 The core is a mechanism host, not a copy of a particular Instantie. Open
 quantities and unsupported higher chapters are therefore explicit at the
@@ -156,7 +154,8 @@ const lid = {
   gR: 0.5,
   thetaA: 0.2,
   etaA: 0.08,
-  thetaPi: 0.1
+  thetaPi: 0.1,
+  thetaLambda: 0.12
 };
 
 const declaration = {
@@ -420,9 +419,11 @@ const restored = load(
 ```
 
 `load` resolves a saved Wet by its stable `Wet.id`. This makes persistence
-explicit and lets applications register their own Wetten. A save from before
-27 December 2026 is refused with code `INVALID_SAVE`: its Relaties held other
-state.
+explicit and lets applications register their own Wetten. Saves currently use
+`surtalogi.veld` version 2. Version 1 is refused rather than guessed: it has no
+`thetaLambda` for the Relaties that now run reciprocation trajectories, and an
+Instantie's open quantities cannot be inferred faithfully. A save from before
+27 December 2026 is also refused: its Relaties held other state.
 
 ## Vervorming: no Veld is made to repeat
 
@@ -511,6 +512,9 @@ The bundled Wet implements the explicitly supported formal core:
 - delayed first-order Echoes, coloured by how the two Diepten differ;
   Gewenning that fades at every look, Diepte at every look of a Zelf at itself,
   the more slowly the greater its Greep;
+- reciprocation trajectories on each Spectrum: a gap sampled at its looks and
+  its Helling over the stretch since its last step, with Zweven, Leven and Dood
+  entered through the six named switches, each a recorded Vonk;
 - what a form keeps of Vreemdelingen, one reading for each Kleur its own
   Drempels read them in;
 - read Binding versus standing Binding, and a crossing only where that Binding
@@ -570,7 +574,7 @@ Relaties form and end while a Veld runs, as *Formal Structure* writes them:
     y0: 0.4,                 // the Trouw a Relatie opens at
     drempel: 0.6, leeg: 0.3, // a new Relatie's Drempel and Leeg
     waarden: { t0: 1, lam0: 3, ups: 0.3, upsR: 0.03, lean: 0.4, gR: 0.5,
-               thetaA: 0.01, etaA: 0.05, thetaPi: 0.01 }
+               thetaA: 0.01, etaA: 0.05, thetaPi: 0.01, thetaLambda: 0.12 }
   }
   ```
 - **Einde** (Einde). At a Vonk of its own, a crossing or a look of its Zelf at
@@ -627,7 +631,7 @@ Relaties form and end while a Veld runs, as *Formal Structure* writes them:
     W: 0.2, thetaNew: 0.4, step: 0.12,
     nieuw: { drempel: 0.6, leeg: 0.2, trouw: 0.3, zelfEigen: 0.05,
              waarden: { D: 1, t0: 0.9, lam0: 3.5, ups: 0.34, upsR: 0.03, lean: 0.4,
-                        gR: 0.5, thetaA: 0.24, etaA: 0.08, thetaPi: 0.1 } }
+                        gR: 0.5, thetaA: 0.24, etaA: 0.08, thetaPi: 0.1, thetaLambda: 0.12 } }
   }
   ```
 - **The Veld's turning** (Schrift I, The Veld's turning). Where no Solo lives
@@ -650,7 +654,7 @@ intentionally refuses:
 - Kringen;
 - topology changes by covenant, unless a custom Wet implements `covenant`;
 - Gevoel, Aandacht, Brein, Masker and Voorspelling;
-- Traagheid and trajectory switches as crossings;
+- Traagheid;
 - other higher chapters that have no implementation in this Wet.
 
 It runs these rules more simply than the book:

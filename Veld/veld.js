@@ -87,8 +87,12 @@
   // and the sun
   function sliderParams() {
     var D = Sim.DEFAULTS, f = +$("s-ups").value;
-    return { ups: [D.ups[0] * f, D.ups[1] * f], sun: +$("s-sun").value, nInit: +$("s-init").value,
-             rho: +$("s-rho").value, y0: +$("s-y0").value, W: +$("s-w").value, reach: +$("s-reach").value };
+    return {
+      ups: [D.ups[0] * f, D.ups[1] * f], duoUps: [D.duoUps[0] * f, D.duoUps[1] * f],
+      sun: +$("s-sun").value, nInit: +$("s-init").value,
+      rho: +$("s-rho").value, y0: +$("s-y0").value, W: +$("s-w").value,
+      reach: +$("s-reach").value, thetaLambda: +$("s-theta-lambda").value
+    };
   }
 
   var query = new URLSearchParams(location.search), urlSeed = +query.get("field") || 0;
@@ -222,7 +226,7 @@
           if (ev.owner.kind === "solo" && ev.which === "e" && ev.owner.state === "live") {
             label("rests", ev.owner.x, ev.owner.y - ev.owner.R - 8, WHITE);
             if (ev.owner === state.selNode || ev.owner.lastSchrift > field.t - 2)
-              addLog(nm(ev.owner) + " rests at its Drempel: its Vonk taken, its Binding would not hold it " + (ev.up ? "across." : "back.") );
+              addLog(nm(ev.owner) + " rests at its Drempel: its Vonk taken, its Binding would not hold it " + (ev.up ? "across." : "back."));
           }
           break;
         case "bound":
@@ -272,10 +276,12 @@
           addLog(nm(ev.node) + ": nothing that holds it could carry it across any more. Its Zelf leaves its Zelf-Rouw, resting in Stilte." + withIt(ev.also));
           if (ev.also.indexOf(state.sel) >= 0) state.endedAt = field.t;
           break;
-        case "traj":
-          if (ev.traj === "?") {
-            label("Leven ?", d.x, d.y - 12, GOLDB);
-            if (d === state.sel) addLog(nm(d) + ": the gap between their Echoes runs through parity. Leven.");
+        case "switch":
+          label(ev.name + " " + ev.symbol, d.x, d.y - 12, ev.up ? GOLDB : WHITE);
+          ring(d.x, d.y, 3, L * 0.04, 0.8, ev.up ? GOLDB : WHITE, ev.up ? "rays" : "jag");
+          if (d === state.sel) {
+            addLog(nm(d) + ": " + ev.name + ", " + ev.from + " to " + ev.to +
+              (ev.T ? ", a " + (ev.T > 0 ? "Winst" : "Verlies") + " of " + fmt(Math.abs(ev.T), 3) : "."));
           }
           break;
         case "moved":
@@ -1085,6 +1091,7 @@
       row("Nested", deepest > 1 ? deepest + " deep" : deepest ? "none within another now" : "none now") +
       row("Rouw kept", rouw) +
       row("Vonken", st.vonken + " (Winst " + st.winsten + ", Verlies " + st.verliezen + ")") +
+      row("Trajectory switches", st.switches) +
       row("Waiting on Warmte now", hungry) +
       row("Held bound by what a parting lacks", bound + " now") +
       row("Relaties ended", (st.eindes + st.scheidingen + st.partners) + " (Einde " + st.eindes + ", Scheiding " + st.scheidingen + ")") +
@@ -1126,13 +1133,13 @@
     var across = d.leden.filter(function (lid) { return lid.e.n; }).length;
     var txt = ended ? (d.ended === "lid" ? "Ended with a Lid of it. Those that stay keep it as Rouw."
       : "Ended in " + (d.ended === "scheiding" ? "a Scheiding. " : "an Einde. ") +
-        (two ? "Each keeps the other as Rouw." : "Its Leden keep Rouw of it."))
+      (two ? "Each keeps the other as Rouw." : "Its Leden keep Rouw of it."))
       : "Read as one, " + (d.e.n ? "in Naar" : "at Van") + (d.zs.n ? ", its Zelf holding it" : ", its Zelf not holding it") +
-        (across === d.leden.length ? "; " + (two ? "both" : "all") + " its Leden across" : "; " + across + " of its " + d.leden.length + " Leden across") +
-        (d.bound ? "; held bound: what meets it from outside cannot give back what it bore away past its Vol"
-          : d.e.wait === "hunger" ? "; waiting at its Drempel for Warmte" : d.zs.wait === "hunger" ? "; its Zelf waiting for Warmte"
+      (across === d.leden.length ? "; " + (two ? "both" : "all") + " its Leden across" : "; " + across + " of its " + d.leden.length + " Leden across") +
+      (d.bound ? "; held bound: what meets it from outside cannot give back what it bore away past its Vol"
+        : d.e.wait === "hunger" ? "; waiting at its Drempel for Warmte" : d.zs.wait === "hunger" ? "; its Zelf waiting for Warmte"
           : d.e.wait === "balans" ? "; resting at its Drempel" : "") +
-        (two ? " · " + TRAJ_NAMES[d.traj] + " (" + d.traj + ")" : "");
+      (two ? " · " + TRAJ_NAMES[d.traj] + " (" + d.traj + ")" : "");
     $("k-state").textContent = txt;
     drawSpectrum(d);
     if (solos) drawLandscape(d);
@@ -1147,6 +1154,10 @@
       row("Its Eigen · its Drempel", fmt(valueAt(d.e, t)) + " · " + fmt(d.th)) +
       row("Its Leeg · all that holds it", fmt(d.S) + " · " + fmt(field.holdAll(d))) +
       row("Its Tijd", d.tijd.toFixed(2)) +
+      (d.trajectory ? row("Trajectory · gap · Helling λ",
+        TRAJ_NAMES[d.trajectory.symbol] + " " + d.trajectory.symbol + " · " +
+        fmt(d.trajectory.gap) + " · " + fmt(d.trajectory.helling)) +
+        row("Helling Drempel θλ", fmt(d.trajectory.thetaLambda)) : "") +
       row("Wijk its Zelf last read · its Marge", d.Lhat.toFixed(4) + " · " + fmt(d.eta)) +
       (solos ? row("Vertraging " + esc(d.a.name) + "→" + esc(d.b.name) + " · back", field.delta(d.b, d.a).toFixed(2) + " · " + field.delta(d.a, d.b).toFixed(2) + " s") : "") +
       (d.within.length ? row("Itself a Lid of", d.within.length + (d.within.length > 1 ? " Relaties" : " Relatie")) : "") +
@@ -1369,8 +1380,11 @@
     upd();
   }
   // the sliders open at the values this Instantie chose
-  var SLIDERS = { "s-ups": [1, 2], "s-sun": ["sun", 3], "s-init": ["nInit", 0],
-                  "s-rho": ["rho", 2], "s-y0": ["y0", 2], "s-w": ["W", 2], "s-reach": ["reach", 2] };
+  var SLIDERS = {
+    "s-ups": [1, 2], "s-sun": ["sun", 3], "s-init": ["nInit", 0],
+    "s-rho": ["rho", 2], "s-y0": ["y0", 2], "s-w": ["W", 2], "s-reach": ["reach", 2],
+    "s-theta-lambda": ["thetaLambda", 2]
+  };
   var sunChanged = false;
   // the sun set on release, and while the hand moves it at most a few times a second
   function shine() {
@@ -1396,10 +1410,14 @@
   // presets: the same field again under other values. Characters, not Octaven
   var PRESETS = {
     instantie: { v: {}, note: "The values this page opens with." },
-    deep: { v: { "s-rho": 0.9, "s-y0": 0.9 },
-      note: "Every Relatie opens deep, and each Vonk moves its Trouw far: bonds are quick to grow and quick to go." },
-    crowd: { v: { "s-init": 24, "s-reach": 0.25 },
-      note: "Many Solos, each reaching only those near it." }
+    deep: {
+      v: { "s-rho": 0.9, "s-y0": 0.9 },
+      note: "Every Relatie opens deep, and each Vonk moves its Trouw far: bonds are quick to grow and quick to go."
+    },
+    crowd: {
+      v: { "s-init": 24, "s-reach": 0.25 },
+      note: "Many Solos, each reaching only those near it."
+    }
   };
   Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function (btn) {
     btn.addEventListener("click", function (ev) {
@@ -1463,7 +1481,7 @@
       else pace = 0.9 * pace + 0.1 * simDt / dt;
       // one that stays quiet at the greatest speed of all, and hungers, waits for the sun
       var shown = passing && quiet ? "a quiet stretch, passed at " + String(fast).replace(/\B(?=(\d{3})+$)/g, ",") + "×" +
-          (fast === PASS_MOST && field.hungeredAt > field.stirredAt ? ". What is left hungers: raise the sun" : "") :
+        (fast === PASS_MOST && field.hungeredAt > field.stirredAt ? ". What is left hungers: raise the sun" : "") :
         state.speed > 1 && pace < 0.85 * state.speed ? "running at " + Math.round(pace) + "×" : "";
       if (shown !== paceShown) { paceShown = shown; $("pace").textContent = shown; }
     }

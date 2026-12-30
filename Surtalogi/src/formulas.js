@@ -71,11 +71,11 @@ export function tijd({
 export function energyHeld({ eigen, trouwZelf, poleZelf, partners }) {
   return eigen * (
     positivePart(trouwZelf) * poleZelf +
-      partners.reduce(
-        (sum, partner) =>
-          sum + positivePart(partner.trouw) * partner.poleOther,
-        0
-      )
+    partners.reduce(
+      (sum, partner) =>
+        sum + positivePart(partner.trouw) * partner.poleOther,
+      0
+    )
   );
 }
 
@@ -91,7 +91,7 @@ export function marge({ bindingAcross, threshold, trouwZelf }) {
   return Math.min(
     bindingAcross - threshold,
     0.5 * trouwZelf +
-      positivePart(bindingAcross - trouwZelf - threshold)
+    positivePart(bindingAcross - trouwZelf - threshold)
   );
 }
 
@@ -140,8 +140,8 @@ export function growDiepte({
 }) {
   return diepte +
     gain *
-      signTrouw *
-      positivePart(reach * near - Math.abs(gewenning));
+    signTrouw *
+    positivePart(reach * near - Math.abs(gewenning));
 }
 
 export function fadeGewenning(value, fade) {
@@ -183,6 +183,52 @@ export function lookClaim({
 export function gapHelling(previousGap, currentGap, elapsed) {
   if (!(elapsed > 0) || previousGap === 0) return 0;
   return -(currentGap - previousGap) / (elapsed * previousGap);
+}
+
+// Formal Structure §VII, Reciprocation trajectories: every switch is decided
+// from the Relatie's own gap and Helling, with half its Trouw as the Marge.
+export function trajectorySwitch({
+  state,
+  previousGap,
+  currentGap,
+  helling,
+  previousHelling,
+  keptSide,
+  frozenGap,
+  elapsed,
+  awakened = false,
+  thetaLambda,
+  trouw
+}) {
+  if (!(elapsed > 0)) return null;
+  const margin = 0.5 * Math.abs(trouw);
+  const side = Math.sign(currentGap);
+  const turned = keptSide !== 0 && side !== 0 && side !== keptSide;
+  const pastParity = turned && Math.abs(currentGap) > margin;
+  const moving = Math.abs(helling) > thetaLambda;
+  const stopped = Math.abs(previousHelling) > thetaLambda && !moving;
+  if (state === "Dood") {
+    if (!awakened || !moving || Math.abs(currentGap - frozenGap) <= margin) return null;
+    return pastParity
+      ? { name: "Herrijzenis", from: "Dood", to: "Leven", direction: 1, thresholds: 2 }
+      : { name: "Ontdooiing", from: "Dood", to: "Zweven", direction: 1, thresholds: 1 };
+  }
+  if (state === "Leven") {
+    if (stopped) {
+      return { name: "Verkwisting", from: "Leven", to: "Dood", direction: -1, thresholds: 2 };
+    }
+    if (side === keptSide && Math.abs(currentGap) > Math.abs(previousGap)) {
+      return { name: "Bezinking", from: "Leven", to: "Zweven", direction: -1, thresholds: 1 };
+    }
+    return null;
+  }
+  if (pastParity) {
+    return { name: "Ontwaking", from: "Zweven", to: "Leven", direction: 1, thresholds: 1 };
+  }
+  if (stopped && Math.abs(currentGap) > margin) {
+    return { name: "Verstijving", from: "Zweven", to: "Dood", direction: -1, thresholds: 1 };
+  }
+  return null;
 }
 
 export {

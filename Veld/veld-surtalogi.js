@@ -35,17 +35,18 @@ const whole = (trouw) => Math.max(1, Math.round(trouw / YQ)) * YQ;
 // crossing and bears none of it away, so a last one can stand deep, and its Zelf
 // joins only once the Medium pays 1 + rho times that Trouw. An emptied stretch
 // warms towards sun / (pi * capacity * takeUp), 26 here, and so pays for one 17
-// deep; the deepest of thirteen hours of Veld time stood at 4.6. So the Veld can
-// die out and turn, and a last Solo, which nothing else reads, crosses again
-// at a misread of its own Zelf, and bears. A weaker sun lowers that ceiling.
+// deep. Vervorming and opening Trouw are low and deep enough for trajectory
+// switches to remain Vonken without shortening every Veld to a flash. The Veld
+// can still die out and turn, and a last Solo crosses again at a misread of its
+// own Zelf. A weaker sun lowers that ceiling.
 export const DEFAULTS = {
-  rho: 0.5, y0: 0.48, W: 0.5, reach: 0.5, sun: 0.025, ups: [0.3, 0.38],
-  nInit: 12, thetaNew: 0.42, kMed: 0.2, stretch: 0.5, even: 3, capacity: 1, g: 0.6, takeUp: 0.0003,
+  rho: 0.35, y0: 0.8, W: 0.5, reach: 0.5, sun: 0.025, ups: [0.12, 0.152],
+  nInit: 12, thetaNew: 0.42, kMed: 0.05, stretch: 0.5, even: 3, capacity: 1, g: 0.6, takeUp: 0.0003,
   theta: [0.44, 0.56], vol: [0.15, 0.45], volNew: 0.32, D: [1.2, 1.8], t0: [0.8, 1.0],
   lam0: [3.0, 4.0], upsR: [0.02, 0.04], lean: [0.2, 0.6], gR: [0.3, 0.7],
-  thetaA: [0.15, 0.22], etaA: [0.06, 0.1], thetaPi: [0.08, 0.12],
+  thetaA: [0.15, 0.22], etaA: [0.06, 0.1], thetaPi: [0.08, 0.12], thetaLambda: 0.12,
   Tt: 3.5, ageMed: 120, tauM: 0.7, beta: 0.05, alpha: 0.3,
-  duoTheta: 0.35, duoLeeg: 0.025, duoUps: [0.24, 0.32], duoPi: [0.34, 0.34], duoA: [0.15, 0.22],
+  duoTheta: 0.35, duoLeeg: 0.025, duoUps: [0.064, 0.096], duoPi: [0.34, 0.34], duoA: [0.15, 0.22],
   day: 120, dawn: 0, speed: 1, fadeTime: 2.5
 };
 
@@ -59,11 +60,11 @@ export function giftAt(P, t) {
   return P.sun * Math.max(0, Math.sin(2 * Math.PI * (hour / HOURS + P.dawn)));
 }
 
-const RECORD_KINDS = ["look", "zelf look", "vonk", "wait", "forming", "einde", "scheiding", "start"];
+const RECORD_KINDS = ["look", "zelf look", "vonk", "switch", "wait", "forming", "einde", "scheiding", "start"];
 
 // What a viewer sees happen, beside an Eigen's crossing: the moment of the last
 // one is a Lezing the page keeps its pace by.
-const STIRS = new Set(["forming", "einde", "scheiding", "start"]);
+const STIRS = new Set(["switch", "forming", "einde", "scheiding", "start"]);
 
 const pick = (range, unit) => range[0] + (range[1] - range[0]) * unit;
 const pos = (v) => (v > 0 ? v : 0);
@@ -140,7 +141,7 @@ export class Field {
           D: pick(P.D, u(2)), t0: pick(P.t0, u(3)), lam0: pick(P.lam0, u(4)),
           ups: pick(P.ups, u(5)), upsR: pick(P.upsR, u(6)), lean: pick(P.lean, u(7)),
           gR: pick(P.gR, u(8)), thetaA: pick(P.thetaA, u(9)), etaA: pick(P.etaA, u(10)),
-          thetaPi: pick(P.thetaPi, u(11))
+          thetaPi: pick(P.thetaPi, u(11)), thetaLambda: P.thetaLambda
         },
         spectra: {
           [SPECTRUM]: {
@@ -154,7 +155,8 @@ export class Field {
     const mid = (range) => (range[0] + range[1]) / 2;
     const duoValues = {
       t0: mid(P.t0), lam0: mid(P.lam0), ups: mid(P.ups), upsR: mid(P.upsR), lean: mid(P.lean),
-      gR: mid(P.gR), thetaA: mid(P.thetaA), etaA: mid(P.etaA), thetaPi: mid(P.thetaPi)
+      gR: mid(P.gR), thetaA: mid(P.thetaA), etaA: mid(P.etaA), thetaPi: mid(P.thetaPi),
+      thetaLambda: P.thetaLambda
     };
     return {
       octaven: [{
@@ -209,7 +211,8 @@ export class Field {
     this.nextId = 1;
     this.ledger = { winst: 0, verlies: 0 };
     this.stats = {
-      looks: 0, zlooks: 0, vonken: 0, winsten: 0, verliezen: 0, hunger: 0, balans: 0, bound: 0, paid: 0,
+      looks: 0, zlooks: 0, vonken: 0, winsten: 0, verliezen: 0, switches: 0,
+      hunger: 0, balans: 0, bound: 0, paid: 0,
       relaties: 0, eindes: 0, scheidingen: 0, partners: 0, starts: 0, born: 0,
       perfectus: 0, schriften: 0
     };
@@ -274,6 +277,8 @@ export class Field {
     v.tijd = r.tijd;
     v.Lhat = b.wijk;
     v.eta = b.eta;
+    v.traj = b.trajectory?.symbol ?? "'";
+    v.trajectory = b.trajectory;
     v.aimName = b.zin;
     v.lidVan = r.lidVan;
     v.temperature = r.temperature;
@@ -319,7 +324,7 @@ export class Field {
       d = {
         kind: r.leden.length === 2 ? "duo" : "many", id: this.nextId++, name, born: this.t, state: "live",
         x: 0, y: 0, hx: 0, hy: 0, r: 2, R: 4, hist: [],
-        gap: [], xh: [], uh: [], gapT: 0, traj: "'", trajT: 0,
+        gap: [], xh: [], uh: [], gapT: 0, traj: "'",
         sparkW: 0, sparkV: 0, flash: 0, zflash: 0, bound: false
       };
       // its Leden never change, and each stands while it stands
@@ -345,40 +350,8 @@ export class Field {
       d.gapT -= 0.1;
       d.xh.push(b.eigen);
       d.uh.push(b.bindingRead);
-      if (two) d.gap.push(b.sides[d.a.name].echo - b.sides[d.b.name].echo);
+      if (two) d.gap.push(b.trajectory.gap);
       for (const past of [d.gap, d.xh, d.uh]) if (past.length > 300) past.shift();
-    }
-    if (two) this.trajectory(d, dt);
-  }
-
-  // Its trajectory (Formal Structure §VII), read from outside on the gap
-  // between its two Echoes: Leven where the gap runs through parity past the
-  // Marge its Zelf holds there, half its own Trouw, so a gap that only
-  // trembles across parity is no Leven; Dood where its Helling has come to
-  // rest short of parity; Zweven while it keeps moving. A Lezing, moving
-  // nothing: this page does not run the switches as crossings.
-  trajectory(d, dt) {
-    const g = d.gap;
-    const n = g.length;
-    if (n < 30) return;
-    const now = g[n - 1];
-    const then = g[n - 30];
-    const marge = Math.max(0.02, 0.5 * Math.abs(d.trouw));
-    let lo = Infinity;
-    let hi = -Infinity;
-    for (let i = n - 30; i < n; i += 1) {
-      lo = Math.min(lo, g[i]);
-      hi = Math.max(hi, g[i]);
-    }
-    const prev = d.traj;
-    if (lo < -marge && hi > marge && then * now < 0 && Math.abs(now) > marge) d.traj = "?";
-    else if (hi - lo < 0.1 * marge && Math.abs(now) > marge) d.traj = "!";
-    else if (prev !== "?" || d.trajT > 6) d.traj = "'";
-    if (d.traj !== prev) {
-      d.trajT = 0;
-      this.events.push({ kind: "traj", rel: d, traj: d.traj });
-    } else {
-      d.trajT += dt;
     }
   }
 
@@ -430,11 +403,28 @@ export class Field {
           this.stats.vonken += 1;
           if (net > 0) this.stats.winsten += 1;
           else if (net < 0) this.stats.verliezen += 1;
-          if (what.wear) break;
+          if (what.wear || what.switch) break;
           const which = what.which === "zelf" ? "zs" : "e";
           if (which === "e") owner.flash = 1;
           else owner.zflash = 1;
           this.events.push({ kind: "vonk", owner, which, up: what.direction > 0, T: net });
+          break;
+        }
+        case "switch": {
+          this.stats.switches += 1;
+          if (owner) {
+            const T = (what.parts ?? []).reduce((sum, part) => sum + part.energie, 0);
+            this.events.push({
+              kind: "switch",
+              rel: owner,
+              name: what.switch,
+              from: what.from,
+              to: what.to,
+              symbol: what.symbol,
+              up: T > 0,
+              T
+            });
+          }
           break;
         }
         case "wait": {

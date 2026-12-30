@@ -148,7 +148,21 @@ test("writeMany validates the whole host batch before it enters the schedule", (
 
 test("writeMany takes each Schrift at its own moment", () => {
   const records = [];
-  const veld = Veld.open(makeDeclaration());
+  const declaration = makeDeclaration();
+  declaration.relaties = declaration.relaties.filter((relation) => relation.leden.length === 0);
+  for (const relation of declaration.relaties) {
+    Object.assign(relation.waarden, { ups: 1e-9, thetaA: 1e6 });
+    Object.assign(relation.spectra.Band, {
+      eigen: 0.9,
+      drempel: 0.6,
+      leeg: 0.7,
+      trouw: 0.3,
+      zelfEigen: 0.3,
+      zelfEcho: 0.9,
+      joined: true
+    });
+  }
+  const veld = Veld.open(declaration);
   veld.onRecord((record) => records.push(record), "schrift");
   veld.advanceTo(1);
   const taken = veld.writeMany([
@@ -387,7 +401,7 @@ test("long runs close the Telraam and keep planned state bounded", () => {
   const scale = Math.max(1, Math.abs(snapshot.octaven.General.snapshot.telraam));
   assert.ok(
     Math.abs(snapshot.octaven.General.snapshot.closure) <=
-      ARITHMETIC_EPSILON * scale
+    ARITHMETIC_EPSILON * scale
   );
   const saved = veld.save();
   // Each Relatie plans one look and one look at itself, each Eigen and each

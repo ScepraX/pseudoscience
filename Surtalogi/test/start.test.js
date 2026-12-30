@@ -7,7 +7,7 @@ import { makeDeclaration } from "../test-support/fixtures.js";
 
 const VORMING = {
   y0: 0.4, drempel: 0.5, leeg: 0.3,
-  waarden: { t0: 1, lam0: 3, ups: 0.3, upsR: 0.03, lean: 0.4, gR: 0.5, thetaA: 0.01, etaA: 0.05, thetaPi: 0.01 }
+  waarden: { t0: 1, lam0: 3, ups: 0.3, upsR: 0.03, lean: 0.4, gR: 0.5, thetaA: 0.01, etaA: 0.05, thetaPi: 0.01, thetaLambda: 0.12 }
 };
 const START = {
   W: 0.3,
@@ -15,7 +15,7 @@ const START = {
   step: 0.02,
   nieuw: {
     drempel: 0.6, leeg: 0.3, trouw: 0.2, zelfEigen: 0.05,
-    waarden: { D: 1, t0: 1, lam0: 3, ups: 0.3, upsR: 0.03, lean: 0.4, gR: 0.5, thetaA: 0.01, etaA: 0.05, thetaPi: 0.01 }
+    waarden: { D: 1, t0: 1, lam0: 3, ups: 0.3, upsR: 0.03, lean: 0.4, gR: 0.5, thetaA: 0.01, etaA: 0.05, thetaPi: 0.01, thetaLambda: 0.12 }
   }
 };
 
@@ -50,7 +50,12 @@ test("§XI: a Winst past the Vol pole bears one newborn for each θ_new of its e
   assert.ok(start, "A must bear in this room");
   assert.equal(start.relatie, "A");
   assert.equal(start.what.newborns.length, Math.floor((start.what.excess + 1e-12) / START.thetaNew));
-  const births = records.filter((record) => record.kind === "forming" && record.what.birth && record.sequence > start.sequence - 50);
+  const births = records.filter((record) =>
+    record.kind === "forming" &&
+    record.what.birth &&
+    record.madeBy.kind === start.madeBy.kind &&
+    record.madeBy.sequence === start.madeBy.sequence
+  );
   const handed = births.reduce((sum, record) => sum + record.what.trouw, 0);
   assert.ok(Math.abs(handed - start.what.excess) < 1e-12, "the excess becomes the newborns' Trouw");
   // Its books close: what it bore is booked as borne, every binding closes.

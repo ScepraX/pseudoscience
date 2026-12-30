@@ -29,7 +29,7 @@ function nuclei(yq, leegs, copies) {
         octaaf: "Kern",
         leden: [],
         plaats: { x: k * 10, y: row * 10 },
-        waarden: { D: 1, t0: 1, lam0: 4, ups: UPS, upsR: 0.03, lean: 0.3, gR: 0.5, thetaA: 0.05, etaA: 0.05, thetaPi: 1 },
+        waarden: { D: 1, t0: 1, lam0: 4, ups: UPS, upsR: 0.03, lean: 0.3, gR: 0.5, thetaA: 0.05, etaA: 0.05, thetaPi: 1, thetaLambda: 0.12 },
         spectra: { Band: { eigen: Y + 0.5, drempel: THETA, leeg, trouw: Y, zelfEigen: Y, zelfEcho: Y + 0.5, joined: true } }
       });
     }

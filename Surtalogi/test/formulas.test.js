@@ -9,9 +9,11 @@ import {
   eigenValueAt,
   energyHeld,
   fadeDiepte,
+  gapHelling,
   learnTrouw,
   lookClaim,
   marge,
+  trajectorySwitch,
   mediumYield,
   passingMoment,
   sideAt,
@@ -97,6 +99,30 @@ test("Tijd, Marge and Wijk retain both poles and remain finite", () => {
     marge: 1,
     distortion: 0.2
   }), 0.04 * Math.exp(-5));
+});
+
+test("§VII: the six reciprocation switches read gap and Helling past their Marge", () => {
+  const base = {
+    previousGap: 0.8,
+    currentGap: -0.8,
+    helling: 1,
+    previousHelling: 1,
+    keptSide: 1,
+    frozenGap: 0.8,
+    elapsed: 1,
+    thetaLambda: 0.1,
+    trouw: 0.4
+  };
+  assert.equal(gapHelling(0.8, -0.8, 1), 2);
+  assert.equal(trajectorySwitch({ ...base, state: "Zweven" }).name, "Ontwaking");
+  assert.equal(trajectorySwitch({ ...base, currentGap: 0.1, state: "Zweven" }), null);
+  assert.equal(trajectorySwitch({ ...base, state: "Zweven", currentGap: 0.5, helling: 0.01 }).name, "Verstijving");
+  assert.equal(trajectorySwitch({ ...base, state: "Dood", currentGap: 1.2, helling: 1, previousHelling: 0.01, awakened: true }).name, "Ontdooiing");
+  assert.equal(trajectorySwitch({ ...base, state: "Dood", previousHelling: 0.01, awakened: true }).name, "Herrijzenis");
+  assert.equal(trajectorySwitch({ ...base, state: "Leven", previousGap: -0.4, currentGap: -0.8, keptSide: -1 }).name, "Bezinking");
+  assert.equal(trajectorySwitch({ ...base, state: "Leven", helling: 0.01 }).name, "Verkwisting");
+  assert.equal(trajectorySwitch({ ...base, state: "Zweven", currentGap: -0.1 }), null);
+  assert.equal(trajectorySwitch({ ...base, state: "Zweven", currentGap: 0.5, helling: 0.01, previousHelling: 0 }), null);
 });
 
 test("a Duo crossing is solved from the weighted sum of its Leden", () => {

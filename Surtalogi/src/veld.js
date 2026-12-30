@@ -9,7 +9,7 @@ import { RecordBus } from "./records.js";
 import { assertAcyclicMembers, validateOpening } from "./declarations.js";
 
 const SAVE_FORMAT = "surtalogi.veld";
-const SAVE_VERSION = 1;
+const SAVE_VERSION = 2;
 const CORE_RECORD_KINDS = new Set([
   "look",
   "zelf look",
@@ -230,7 +230,6 @@ export class Veld {
   #recordSequence = 0;
   #processing = false;
   #opened = false;
-  #activePriority = null;
   #pending = null;
   #provenance = null;
   #halted = null;
@@ -408,7 +407,6 @@ export class Veld {
         this.#moment = at;
         let progressed = false;
         for (const priority of [0, 1, 2, 3]) {
-          this.#activePriority = priority;
           while (
             this.#halted === null &&
             this.#queue.peek()?.t === at &&
@@ -429,7 +427,6 @@ export class Veld {
       if (this.#halted === null) this.#moment = moment;
     } finally {
       this.#processing = false;
-      this.#activePriority = null;
     }
     this.#assertNotHalted();
     this.#assertSchedule();
@@ -742,16 +739,6 @@ export class Veld {
       throw new HostRefusalError(`Unknown scheduled event kind: ${kind}.`, {
         code: "INVALID_EVENT"
       });
-    }
-    if (
-      this.#processing &&
-      event.at === this.#moment &&
-      this.#activePriority !== null &&
-      priority < this.#activePriority
-    ) {
-      throw new InvariantViolationError(
-        `${kind} was planned at a current moment after priority ${this.#activePriority} had run.`
-      );
     }
     if (!Number.isFinite(event.at) || event.at < this.#moment) {
       return this.#refuse("A scheduled event needs a finite future or current moment.");

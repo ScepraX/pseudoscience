@@ -86,10 +86,25 @@ test("§VI, At a Drempel: one at rest on its reader's Drempel is read short of i
   declaration.relaties = declaration.relaties.slice(0, 2);
   const [a, b] = declaration.relaties;
   for (const relatie of [a, b]) Object.assign(relatie.waarden, { ups: 1e-9, thetaA: 1e6, thetaPi: 0.01 });
-  a.spectra.Band.leeg = 0.6; // it holds on its own
+  Object.assign(a.spectra.Band, {
+    eigen: 0.9,
+    leeg: 0.9,
+    trouw: 0.3,
+    zelfEigen: 0.3,
+    zelfEcho: 0.9,
+    joined: true
+  });
   // B holds itself at rest past its own Drempel, on that of A: A has read it on
   // no side yet.
-  Object.assign(b.spectra.Band, { eigen: 0.72, leeg: 0.62, drempel: 0.5, trouw: 0.1, zelfEigen: 0.1, zelfEcho: 0.72, joined: true });
+  Object.assign(b.spectra.Band, {
+    eigen: 0.72,
+    leeg: -0.28,
+    drempel: 0.5,
+    trouw: 1,
+    zelfEigen: 0.6,
+    zelfEcho: 0.72,
+    joined: true
+  });
   const veld = Veld.open(declaration);
   const looks = [];
   veld.onRecord((record) => { if (record.relatie === "A") looks.push(record); }, "look");

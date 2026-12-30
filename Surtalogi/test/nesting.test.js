@@ -38,7 +38,7 @@ function room({ solos = ["A", "B", "C", "D"], wholes = [], start = false, edit =
     ...solos.map(lid),
     ...wholes.map(([naam, leden], k) => whole(naam, leden, k))
   ];
-  const values = { t0: 0.8, lam0: 3, ups: 0.01, upsR: 0.03, lean: 0.4, gR: 0.5, thetaA: 0.05, etaA: 0.02, thetaPi: 0.3 };
+  const values = { t0: 0.8, lam0: 3, ups: 0.01, upsR: 0.03, lean: 0.4, gR: 0.5, thetaA: 0.05, etaA: 0.02, thetaPi: 0.3, thetaLambda: 0.12 };
   octaaf.vorming = { y0: 0.4, drempel: 0.4, leeg: 0.3, waarden: values };
   octaaf.medium.outside = 400;
   if (start) {
@@ -301,7 +301,10 @@ test("§VI, The supply: a whole whose Winst its Warmte cannot pay waits at its D
       // Its Zelf reads it across already, so its own crossing joins its Trouw
       // with C, a Winst that nothing inside it can pay.
       Object.assign(all.AB.spectra.Band, { drempel: 0.6, zelfEigen: 1, zelfEcho: 1 });
-      Object.assign(all["AB-C"].spectra.Band, { drempel: 5, joined: false });
+      all.AB.spectra.Band.zijden.A.echo = 0.2;
+      all.AB.spectra.Band.zijden.B.echo = 0.2;
+      all["AB-C"].waarden.thetaLambda = 1e300;
+      Object.assign(all["AB-C"].spectra.Band, { drempel: 5, zelfEcho: 0.2, joined: false });
       d.octaven[0].medium.outside = 0;
     }
   }), 1.2);

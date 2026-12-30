@@ -57,6 +57,14 @@ class PulseWet extends Wet {
   handle(event, runtime) {
     const state = this.#state.get(event.relatie);
     state.pulses += 1;
+    if (event.kind === "switch") {
+      runtime.schedule({
+        kind: "crossing",
+        at: runtime.moment,
+        relatie: event.relatie,
+        carries: "after switch"
+      });
+    }
     runtime.emit("change", {
       relatie: event.relatie,
       what: { event: event.kind }
@@ -78,8 +86,10 @@ class PulseWet extends Wet {
   }
 
   snapshot() {
-    return { custom: true, pulseCount: [...this.#state.values()]
-      .reduce((sum, state) => sum + state.pulses, 0) };
+    return {
+      custom: true, pulseCount: [...this.#state.values()]
+        .reduce((sum, state) => sum + state.pulses, 0)
+    };
   }
 
   save() {
@@ -130,7 +140,7 @@ test("a project can supply its own Wet without any animation declarations", () =
     atOne.filter((record) => record.kind !== "change").map(
       (record) => record.kind
     ),
-    ["zelf look", "look", "crossing", "crossing", "switch"]
+    ["zelf look", "look", "crossing", "crossing", "switch", "crossing"]
   );
   const pulseEvents = atOne
     .filter((record) => record.kind === "change")
@@ -140,7 +150,8 @@ test("a project can supply its own Wet without any animation declarations", () =
     "look",
     "crossing",
     "crossing",
-    "switch"
+    "switch",
+    "crossing"
   ]);
   assert.deepEqual(
     atOne
@@ -150,9 +161,9 @@ test("a project can supply its own Wet without any animation declarations", () =
           record.what.event === "crossing"
       )
       .map((record) => record.relatie),
-    ["B", "A"]
+    ["B", "A", "A"]
   );
-  assert.equal(veld.read("A").pulses, 3);
+  assert.equal(veld.read("A").pulses, 4);
   assert.equal(veld.read("B").pulses, 2);
 });
 

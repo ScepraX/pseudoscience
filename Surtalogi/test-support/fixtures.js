@@ -27,7 +27,8 @@ export function makeDeclaration({ crossings = false, spectra = ["Band"] } = {}) 
     gR: 0.5,
     thetaA: 0.15,
     etaA: 0.05,
-    thetaPi: 0.01
+    thetaPi: 0.01,
+    thetaLambda: 0.12 + index * 0.01
   });
   const lidSpectrum = (index, name) => ({
     eigen: 0.18 + index * 0.035,

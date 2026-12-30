@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { Veld } from "../src/veld.js";
+import { OpeningRefusedError } from "../src/errors.js";
 import { SpeelgoedWet } from "../src/wetten/speelgoed.js";
 import { makeDeclaration } from "../test-support/fixtures.js";
 
@@ -30,6 +31,37 @@ test("loading refuses a save when its Wet is not supplied", () => {
     () => Veld.load(saved),
     /was not supplied while loading/
   );
+});
+
+test("pre-trajectory v1 saves are refused instead of inventing an open quantity", () => {
+  const saved = JSON.parse(JSON.stringify(Veld.open(makeDeclaration()).save()));
+  saved.version = 1;
+  for (const relation of saved.declaration.relaties) delete relation.waarden.thetaLambda;
+  for (const state of saved.wetten.General.state) {
+    delete state.waarden.thetaLambda;
+    for (const spectrum of Object.values(state.spectra)) delete spectrum.trajectory;
+  }
+  assert.throws(
+    () => Veld.load(saved, { wetten: [SpeelgoedWet] }),
+    (error) => error.name === "PersistenceError" && /Unknown Surtalogi save format/.test(error.message)
+  );
+});
+
+test("a malformed v2 Speelgoed save is refused instead of reconstructing trajectory state", () => {
+  const opened = Veld.open(makeDeclaration()).save();
+  for (const damage of [
+    (saved) => delete saved.wetten.General.state[0].spectra.Band.trajectory,
+    (saved) => delete saved.wetten.General.state[0].spectra.Band.trajectory.waking,
+    (saved) => { saved.wetten.General.state[0].spectra.Band.trajectory.gap = null; },
+    (saved) => { saved.wetten.General.state[0].spectra.Band.trajectory.pending = {}; }
+  ]) {
+    const saved = JSON.parse(JSON.stringify(opened));
+    damage(saved);
+    assert.throws(
+      () => Veld.load(saved, { wetten: [SpeelgoedWet] }),
+      (error) => error instanceof OpeningRefusedError
+    );
+  }
 });
 
 test("save data is frozen and serialisable JSON", () => {

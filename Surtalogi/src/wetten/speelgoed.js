@@ -14,6 +14,7 @@ import {
   energyHeld,
   fadeDiepte,
   fadeGewenning,
+  gapHelling,
   growDiepte,
   growGewenning,
   learnTrouw,
@@ -27,6 +28,7 @@ import {
   QUANTUM_HAIR,
   sideOf,
   tijd,
+  trajectorySwitch,
   valueOf,
   vonkParts,
   weightedCrossingMoment,
@@ -137,6 +139,41 @@ function keyOf(leden) {
   return [...leden].sort().join("\0");
 }
 
+const TRAJECTORY_SWITCHES = Object.freeze({
+  Ontwaking: { from: "Zweven", to: "Leven", direction: 1, thresholds: 1 },
+  Herrijzenis: { from: "Dood", to: "Leven", direction: 1, thresholds: 2 },
+  Bezinking: { from: "Leven", to: "Zweven", direction: -1, thresholds: 1 },
+  Verkwisting: { from: "Leven", to: "Dood", direction: -1, thresholds: 2 },
+  Ontdooiing: { from: "Dood", to: "Zweven", direction: 1, thresholds: 1 },
+  Verstijving: { from: "Zweven", to: "Dood", direction: -1, thresholds: 1 }
+});
+
+function validTrajectory(trajectory, relationName) {
+  if (!trajectory || typeof trajectory !== "object") return false;
+  if (!["Zweven", "Leven", "Dood"].includes(trajectory.state)) return false;
+  if (trajectory.symbol !== (trajectory.state === "Leven" ? "?" : trajectory.state === "Dood" ? "!" : "'")) return false;
+  for (const name of ["gap", "previousGap", "helling", "previousHelling", "at", "previousAt", "thetaLambda"]) {
+    if (!Number.isFinite(trajectory[name])) return false;
+  }
+  if (!(trajectory.thetaLambda > 0) || ![-1, 0, 1].includes(trajectory.keptSide)) return false;
+  if (!Number.isInteger(trajectory.version) || trajectory.version < 0 || typeof trajectory.waking !== "boolean") return false;
+  if (trajectory.frozenGap !== null && !Number.isFinite(trajectory.frozenGap)) return false;
+  if (trajectory.frozenAt !== null && !Number.isFinite(trajectory.frozenAt)) return false;
+  if (trajectory.pending === null) return true;
+  const pending = trajectory.pending;
+  const expected = pending && TRAJECTORY_SWITCHES[pending.name];
+  return Boolean(expected) &&
+    typeof pending === "object" &&
+    pending.from === expected.from &&
+    pending.to === expected.to &&
+    pending.direction === expected.direction &&
+    pending.thresholds === expected.thresholds &&
+    typeof pending.awakened === "boolean" &&
+    pending.binding === relationName &&
+    (pending.energie === null || Number.isFinite(pending.energie)) &&
+    typeof pending.waiting === "boolean";
+}
+
 export class SpeelgoedWet extends Wet {
   static id = "surtalogi.speelgoed";
   static capabilities = Object.freeze({
@@ -151,6 +188,7 @@ export class SpeelgoedWet extends Wet {
     lack: "a parting takes what it lacks from the bonds its Leden hold outside it, and waits, bound, where they cannot give it",
     start: "a Winst past the Vol pole bears a newborn for each θ_new of its excess, bound to each parent by its share and carried by the one that binds it most; the Relatie of the parents and the newborn forms beside",
     turning: "where no Solo lives, the Veld turns: it records what Stilte carries, its Zelf-Rouw, for a next Veld to open with as its first Solos' Trouw",
+    trajectories: "gap and Helling read at the Relatie's own looks; Zweven, Leven and Dood enter through their six named switch crossings, each booked as a Vonk",
     rouw: "kept by each Partner, and by each Lid of a larger Relatie, and never fading; it moves only at the looks that read something alike with it, and past the last signals by its keeper's Vervorming alone; what reads alike is one; it leans its keeper's Zelf",
     zelfRouw: "an ended holder's Zelf-Rouw rests in the Medium's Warmte, one of each sign, and a forming binds of it by the share of that Warmte it takes in",
     nesting: "in full, at every level by one rule: a Relatie of Leden is read, looks, aims, answers, crosses, bears and ends as one; it reads by those of its Leden that answer, and from outside none of its Leden is met beside it",
@@ -204,6 +242,7 @@ export class SpeelgoedWet extends Wet {
   #paced = new Set();
   #stirred = new Set();
   #waking = new Set();
+  #trajectoryReads = new Map();
   // Lezingen kept until what they are read from moves: each one's Greep and
   // how it weighs its Leden, until a Trouw moves; the Relaties each stands in,
   // until one forms or ends; and what the Medium sets between two that stand
@@ -328,6 +367,7 @@ export class SpeelgoedWet extends Wet {
       eta: 0,
       wijk: 0,
       wearWait: null,
+      trajectory: null,
       // Formal Structure §II: a Relatie holds its aim on each Spectrum.
       aim: null,
       aimHistory: [{ t0: this.#now, naam: null }]
@@ -388,6 +428,7 @@ export class SpeelgoedWet extends Wet {
       );
     }
     for (const state of this.#outward(wholes)) this.#readLeden(state);
+    for (const state of states) this.#openTrajectory(state);
     for (const state of wholes) {
       for (const lid of state.leden) {
         const reader = this.#state.get(lid);
@@ -441,7 +482,7 @@ export class SpeelgoedWet extends Wet {
       case "crossing":
         return this.#cross(state, event, runtime);
       case "switch":
-        return false;
+        return this.#switch(state, event, runtime);
       default:
         throw new InvariantViolationError(
           `SpeelgoedWet cannot handle event kind ${event.kind}.`
@@ -539,9 +580,10 @@ export class SpeelgoedWet extends Wet {
         } : {}),
         eta: spectrum.eta,
         wijk: spectrum.wijk,
+        trajectory: spectrum.trajectory ? this.#trajectoryView(spectrum.trajectory) : null,
         energie: this.#bindingEnergieOf(state, spectrum),
         wait: spectrum.motion.wait ?? spectrum.zelf.wait ??
-          (spectrum.wearWait ? "hunger" : null)
+          (spectrum.wearWait || spectrum.trajectory?.pending?.waiting ? "hunger" : null)
       });
     }
     return {
@@ -618,13 +660,22 @@ export class SpeelgoedWet extends Wet {
   }
 
   restore(saved, runtime) {
+    this.#now = runtime.moment;
     if (
       !saved ||
       saved.id !== SpeelgoedWet.id ||
       !Array.isArray(saved.state) ||
       !saved.inside ||
       !saved.bindingBase ||
-      !saved.state.every((state) => Array.isArray(state.solos) && state.read && (state.leden.length > 0 ? state.sides : state.kept))
+      !saved.state.every((state) =>
+        Array.isArray(state.solos) &&
+        state.read &&
+        Number.isFinite(state.waarden?.thetaLambda) &&
+        state.waarden.thetaLambda > 0 &&
+        state.spectra &&
+        Object.values(state.spectra).every((spectrum) => validTrajectory(spectrum.trajectory, state.naam)) &&
+        (state.leden.length > 0 ? state.sides : state.kept)
+      )
     ) {
       throw new OpeningRefusedError("Invalid SpeelgoedWet save.", {
         code: "INVALID_SAVE"
@@ -889,6 +940,8 @@ export class SpeelgoedWet extends Wet {
     if (event.kind === "look") return owner.lookVersion !== event.version;
     if (event.kind === "zelf look") return owner.zelfLookVersion !== event.version;
     const spectrum = owner.spectra[event.spectrum];
+    if (!spectrum) return true;
+    if (event.kind === "switch") return spectrum.trajectory.version !== event.version;
     return (event.carries === "zelf" ? spectrum.zelf : spectrum.motion).version !== event.version;
   }
 
@@ -944,7 +997,8 @@ export class SpeelgoedWet extends Wet {
   // them; and each look that moved with it is planned again.
   #settle(runtime) {
     this.#readTijden(runtime);
-    if (this.#moved.size > 0) this.#feed();
+    if (this.#moved.size > 0) this.#feed(runtime);
+    this.#readTrajectorySteps(runtime);
     for (const state of this.#bent) if (state.state === "live") this.#bend(state, runtime);
     this.#bent.clear();
     if (this.#reread.size > 0) {
@@ -971,12 +1025,31 @@ export class SpeelgoedWet extends Wet {
   }
 
   // Each that waits on Warmte this event moved reads again whether it can pay.
-  #feed() {
+  #feed(runtime) {
     for (const naam of this.#state.inOrder(this.#hungry)) {
       const state = this.#state.get(naam);
       if (state.state !== "live" || !this.#waitsOnWarmte(state)) {
         this.#hungry.delete(naam);
         continue;
+      }
+      for (const spectrum of Object.values(state.spectra)) {
+        const pending = spectrum.trajectory?.pending;
+        if (
+          pending?.waiting &&
+          this.#moved.has(pending.binding) &&
+          this.#insideOf(pending.binding) >= pending.energie
+        ) {
+          pending.waiting = false;
+          this.#plan({
+            kind: "switch",
+            at: this.#now,
+            relatie: state.naam,
+            spectrum: spectrum.naam,
+            version: spectrum.trajectory.version,
+            carries: "trajectory",
+            payload: { name: pending.name }
+          }, runtime);
+        }
       }
       const waits = Object.values(state.spectra).flatMap(({ motion, zelf }) => [motion, zelf]);
       if (waits.some(({ wait, waitNeeds }) => wait === "hunger" && waitNeeds.some((need) => this.#moved.has(need.binding)))) {
@@ -1093,6 +1166,157 @@ export class SpeelgoedWet extends Wet {
     return state.leden.length === 0 || motion.wait !== null
       ? eigenValueAt(motion, this.#now)
       : valueOf(newest(history).terms, this.#now);
+  }
+
+  // Formal Structure §VII: a Duo reads the two side Echoes; every other
+  // Relatie reads its Eigen against its self-Echo.
+  #trajectoryGap(state, spectrum) {
+    if (state.leden.length === 2) {
+      const [left, right] = state.leden;
+      return state.sides[left].spectra[spectrum.naam].echo -
+        state.sides[right].spectra[spectrum.naam].echo;
+    }
+    return this.#eigen(state, spectrum) - spectrum.zelfEcho;
+  }
+
+  #openTrajectory(state) {
+    for (const spectrum of Object.values(state.spectra)) {
+      const gap = this.#trajectoryGap(state, spectrum);
+      spectrum.trajectory = {
+        state: "Zweven",
+        symbol: "'",
+        gap,
+        previousGap: gap,
+        helling: 0,
+        previousHelling: 0,
+        at: this.#now,
+        previousAt: this.#now,
+        keptSide: sign(gap),
+        thetaLambda: state.waarden.thetaLambda,
+        waking: false,
+        frozenGap: null,
+        frozenAt: null,
+        pending: null,
+        version: 0
+      };
+    }
+  }
+
+  #trajectoryView(trajectory) {
+    return {
+      state: trajectory.state,
+      symbol: trajectory.symbol,
+      gap: trajectory.gap,
+      helling: trajectory.helling,
+      thetaLambda: trajectory.thetaLambda,
+      at: trajectory.at,
+      frozenGap: trajectory.frozenGap,
+      frozenAt: trajectory.frozenAt
+    };
+  }
+
+  #trajectorySymbol(state) {
+    return state === "Leven" ? "?" : state === "Dood" ? "!" : "'";
+  }
+
+  #markTrajectory(state, spectrum, awakened) {
+    if (state?.state !== "live" || !spectrum?.trajectory) return;
+    let reads = this.#trajectoryReads.get(state);
+    if (!reads) this.#trajectoryReads.set(state, reads = new Map());
+    reads.set(spectrum.naam, Boolean(reads.get(spectrum.naam)) || awakened);
+  }
+
+  // A crossing of K wakes every whole that holds it and every other Relatie
+  // one of K's Leden holds on this Spectrum. A trajectory switch does not
+  // wake K itself: its one read must not cross a second Drempel in that read.
+  #wakeTrajectories(state, spectrumName, includeSelf = true) {
+    const affected = new Set(this.#above(state));
+    if (includeSelf) affected.add(state);
+    for (const lidName of state.leden) {
+      const lid = this.#state.get(lidName);
+      for (const name of lid.lidVan) {
+        const relation = this.#state.get(name);
+        if (includeSelf || relation !== state) affected.add(relation);
+        for (const whole of this.#above(relation)) {
+          if (includeSelf || whole !== state) affected.add(whole);
+        }
+      }
+    }
+    for (const relation of affected) {
+      this.#markTrajectory(relation, relation.spectra[spectrumName], true);
+    }
+  }
+
+  #readTrajectorySteps(runtime) {
+    const reads = this.#trajectoryReads;
+    this.#trajectoryReads = new Map();
+    for (const [state, spectra] of reads) {
+      if (state.state !== "live") continue;
+      for (const [name, awakened] of spectra) {
+        const spectrum = state.spectra[name];
+        if (spectrum) this.#stepTrajectory(state, spectrum, awakened, runtime);
+      }
+    }
+  }
+
+  #stepTrajectory(state, spectrum, awakened, runtime) {
+    const trajectory = spectrum.trajectory;
+    if (trajectory.pending?.waiting) return;
+    const wake = awakened || trajectory.waking;
+    if (trajectory.state === "Dood" && !wake) return;
+    if (wake && trajectory.state !== "Dood" && trajectory.at !== this.#now) return;
+    if (trajectory.state === "Dood") trajectory.waking = true;
+    const thetaLambda = state.waarden.thetaLambda;
+    if (!(thetaLambda > 0) || !Number.isFinite(thetaLambda)) return;
+    const gap = this.#trajectoryGap(state, spectrum);
+    if (this.#now !== trajectory.at) {
+      trajectory.previousGap = trajectory.gap;
+      trajectory.previousAt = trajectory.at;
+      trajectory.previousHelling = trajectory.helling;
+    }
+    const elapsed = this.#now - trajectory.previousAt;
+    trajectory.gap = gap;
+    trajectory.helling = gapHelling(trajectory.previousGap, gap, elapsed);
+    trajectory.at = this.#now;
+    if (trajectory.keptSide === 0 && sign(gap) !== 0) trajectory.keptSide = sign(gap);
+    const next = trajectorySwitch({
+      state: trajectory.state,
+      previousGap: trajectory.previousGap,
+      currentGap: gap,
+      helling: trajectory.helling,
+      previousHelling: trajectory.previousHelling,
+      keptSide: trajectory.keptSide,
+      frozenGap: trajectory.frozenGap ?? gap,
+      elapsed,
+      awakened: wake,
+      thetaLambda,
+      trouw: spectrum.trouw
+    });
+    if (!next) {
+      if (trajectory.pending && !trajectory.pending.waiting) {
+        trajectory.pending = null;
+        trajectory.version += 1;
+      }
+      return;
+    }
+    if (trajectory.pending?.name === next.name) return;
+    trajectory.version += 1;
+    trajectory.pending = {
+      ...next,
+      awakened,
+      binding: state.naam,
+      energie: null,
+      waiting: false
+    };
+    this.#plan({
+      kind: "switch",
+      at: this.#now,
+      relatie: state.naam,
+      spectrum: spectrum.naam,
+      version: trajectory.version,
+      carries: "trajectory",
+      payload: { name: next.name }
+    }, runtime);
   }
 
   // A past is kept only as far back as a signal can still be on its way: one
@@ -1799,6 +2023,7 @@ export class SpeelgoedWet extends Wet {
         this.#change(runtime, reader, spectrum, "Diepte", before.z, each.z, of.naam);
         // A Partner's pole as it reads it now moves its Binding.
         const { th } = of.spectra[name].motion;
+        if (holds?.leden.length === 2) this.#markTrajectory(holds, holds.spectra[name], false);
         if (holds?.leden.length === 2 && pole(before.echo, th) !== pole(each.echo, th)) this.#bent.add(reader);
       }
       kept.lastLook = this.#now;
@@ -2068,6 +2293,7 @@ export class SpeelgoedWet extends Wet {
       const before = spectrum.zelfEcho;
       spectrum.zelfEcho += -Math.expm1(-elapsed * state.tijd) * (reading - before);
       this.#change(runtime, state, spectrum, "zelfEcho", before, spectrum.zelfEcho);
+      if (state.leden.length !== 2) this.#markTrajectory(state, spectrum, false);
     }
     // Every Diepte it holds fades at the looks its Zelf takes at itself, the
     // more slowly the greater its Greep, each Y₀ of it as much again; a Rouw's
@@ -2202,6 +2428,140 @@ export class SpeelgoedWet extends Wet {
     return spectrum.trouw * pole(spectrum.zelfEcho, spectrum.motion.th);
   }
 
+  // Formal Structure §VII: a trajectory switch is a crossing of the Relatie
+  // itself. Each Drempel crossed is a pole part in its Trouw, and the changed
+  // held Trouw is booked through the Relatie's existing Telraam.
+  #switch(state, event, runtime) {
+    const spectrum = state.spectra[event.spectrum];
+    const trajectory = spectrum?.trajectory;
+    const pending = trajectory?.pending;
+    if (
+      !spectrum ||
+      !pending ||
+      trajectory.version !== event.version ||
+      pending.name !== event.payload.name ||
+      pending.from !== trajectory.state
+    ) {
+      return false;
+    }
+    const next = trajectorySwitch({
+      state: trajectory.state,
+      previousGap: trajectory.previousGap,
+      currentGap: trajectory.gap,
+      helling: trajectory.helling,
+      previousHelling: trajectory.previousHelling,
+      keptSide: trajectory.keptSide,
+      frozenGap: trajectory.frozenGap ?? trajectory.gap,
+      elapsed: this.#now - trajectory.previousAt,
+      awakened: pending.awakened,
+      thetaLambda: state.waarden.thetaLambda,
+      trouw: spectrum.trouw
+    });
+    if (!next || next.name !== pending.name) {
+      trajectory.version += 1;
+      trajectory.pending = next ? {
+        ...next,
+        awakened: pending.awakened,
+        binding: state.naam,
+        energie: null,
+        waiting: false
+      } : null;
+      if (next) {
+        this.#plan({
+          kind: "switch",
+          at: this.#now,
+          relatie: state.naam,
+          spectrum: spectrum.naam,
+          version: trajectory.version,
+          carries: "trajectory",
+          payload: { name: next.name }
+        }, runtime);
+      }
+      return false;
+    }
+    const stood = this.#each((naam) => state.spectra[naam].trouw);
+    const kept = this.#keep(spectrum);
+    const energyBefore = this.#bindingEnergieOf(state, spectrum);
+    const trajectoryParts = Array.from(
+      { length: pending.thresholds },
+      () => pending.direction * spectrum.trouw
+    );
+    this.#trade(state, runtime);
+    const proposed = learnTrouw(spectrum.trouw, trajectoryParts, this.#octaaf.waarden.rho, this.#yq);
+    if (proposed !== spectrum.trouw) this.#setTrouw(state, spectrum, proposed);
+    const energie = this.#bindingEnergieOf(state, spectrum) - energyBefore;
+    if (energie > this.#insideOf(state.naam)) {
+      this.#restore(state, spectrum, kept);
+      pending.waiting = true;
+      pending.energie = energie;
+      this.#hungry.add(state.naam);
+      runtime.emit("wait", {
+        relatie: state.naam,
+        spectrum: spectrum.naam,
+        what: {
+          cause: "hunger",
+          direction: pending.direction,
+          which: "trajectory",
+          switch: pending.name,
+          needs: [{ binding: state.naam, energie }]
+        }
+      });
+      return false;
+    }
+    const from = trajectory.state;
+    trajectory.state = pending.to;
+    trajectory.symbol = this.#trajectorySymbol(trajectory.state);
+    trajectory.keptSide = sign(trajectory.gap) || trajectory.keptSide;
+    trajectory.waking = false;
+    if (trajectory.state === "Dood") {
+      trajectory.frozenGap = trajectory.gap;
+      trajectory.frozenAt = trajectory.at;
+    } else {
+      trajectory.frozenGap = null;
+      trajectory.frozenAt = null;
+    }
+    trajectory.pending = null;
+    trajectory.version += 1;
+    const parts = energie === 0 ? [] : Array.from(
+      { length: pending.thresholds },
+      () => ({ binding: state.naam, energie: energie / pending.thresholds })
+    );
+    this.#pacedBy(state);
+    runtime.emit("vonk", {
+      relatie: state.naam,
+      spectrum: spectrum.naam,
+      what: {
+        switch: pending.name,
+        direction: pending.direction,
+        parts
+      }
+    });
+    for (const part of parts) this.#bookPart(part.binding, part.energie, runtime);
+    if (this.#octaaf.start) {
+      for (const part of parts) {
+        if (part.energie > 0) this.#bear(this.#state.get(part.binding), spectrum.naam, runtime);
+      }
+    }
+    this.#wakeTrajectories(state, spectrum.naam, false);
+    this.#increment("switch");
+    this.#change(runtime, state, spectrum, "Trajectory", from, trajectory.state);
+    this.#change(runtime, state, spectrum, "Trouw", kept.trouw, spectrum.trouw);
+    this.#change(runtime, state, spectrum, "Leeg", kept.leeg, spectrum.leeg);
+    this.#after(state, runtime, stood);
+    return {
+      what: {
+        switch: pending.name,
+        from,
+        to: trajectory.state,
+        symbol: trajectory.symbol,
+        direction: pending.direction,
+        gap: trajectory.gap,
+        helling: trajectory.helling,
+        parts
+      }
+    };
+  }
+
   #cross(state, event, runtime) {
     const spectrum = state.spectra[event.spectrum];
     if (!spectrum) return false;
@@ -2313,6 +2673,7 @@ export class SpeelgoedWet extends Wet {
     motion.t0 = this.#now;
     motion.version += 1;
     this.#pacedBy(state);
+    this.#wakeTrajectories(state, spectrum.naam);
     const what = { direction, which, parts: vonk };
     runtime.emit("vonk", { relatie: state.naam, spectrum: spectrum.naam, what });
     for (const part of vonk) this.#bookPart(part.binding, part.energie, runtime);
@@ -2359,7 +2720,9 @@ export class SpeelgoedWet extends Wet {
 
   #waitsOnWarmte(state) {
     return Object.values(state.spectra).some((spectrum) =>
-      spectrum.motion.wait === "hunger" || spectrum.zelf.wait === "hunger"
+      spectrum.motion.wait === "hunger" ||
+      spectrum.zelf.wait === "hunger" ||
+      spectrum.trajectory?.pending?.waiting
     );
   }
 
@@ -2491,6 +2854,7 @@ export class SpeelgoedWet extends Wet {
     for (const state of formed) {
       this.#readLeden(state);
       for (const spectrum of Object.values(state.spectra)) spectrum.zelfEcho = spectrum.motion.x0;
+      this.#openTrajectory(state);
       state.due = this.#now + this.#step(state);
       this.#enter(state);
       for (const naam of state.leden) {
@@ -2937,6 +3301,7 @@ export class SpeelgoedWet extends Wet {
     const weight = (lid) => handed[leden.indexOf(lid)];
     const whole = read.reduce((sum, lid) => sum + weight(lid), 0);
     begins((name) => read.reduce((sum, lid) => sum + weight(lid) * state.read[lid.naam].echo[name], 0) / whole);
+    this.#openTrajectory(state);
 
     // Its bond with each parent holds that parent's share of its excess,
     // joined from its first moment, on the Spectrum that bore it, and nothing

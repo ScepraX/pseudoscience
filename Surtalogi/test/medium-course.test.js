@@ -35,7 +35,7 @@ function courseVeld(bodies, { warmte = 0, thetaPi = THETA_PI } = {}) {
       massa,
       waarden: {
         D: 1, t0: 1, lam0: 8, ups: 1e-9, upsR: 0.03, lean: 0.3, gR: 0.5,
-        thetaA: 1e6, etaA: 0.05, thetaPi
+        thetaA: 1e6, etaA: 0.05, thetaPi, thetaLambda: 0.12
       },
       spectra: {
         Evenwicht: {

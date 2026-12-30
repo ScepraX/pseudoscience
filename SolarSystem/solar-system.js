@@ -1038,6 +1038,8 @@ function updatePanel(force = false) {
   veldRows.push(["Course bent", `every ${formatSeconds(sky.bentEvery(body.naam))}`]);
   veldRows.push(["Tijd", `${formatNumber(own.tijd, 4)} per s`]);
   veldRows.push(["Zelf", `${evenwicht.zelfPole === 1 ? "across" : "short"}, Trouw ${evenwicht.trouw.toFixed(3)}`]);
+  const trajectory = evenwicht.trajectory;
+  veldRows.push(["Trajectory", `${trajectory.state} ${trajectory.symbol} · gap ${formatNumber(trajectory.gap, 4)} · Helling ${formatNumber(trajectory.helling, 4)} · θλ ${formatNumber(trajectory.thetaLambda, 3)}`]);
   setFacts($("veld-read"), veldRows);
   const reference = pushReference(body);
   $("push").hidden = !reference;

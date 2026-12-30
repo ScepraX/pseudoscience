@@ -11,13 +11,13 @@ const VORMING = {
   leeg: 0.3,
   waarden: {
     t0: 1, lam0: 3, ups: 0.3, upsR: 0.03, lean: 0.4, gR: 0.5,
-    thetaA: 0.01, etaA: 0.05, thetaPi: 0.01
+    thetaA: 0.01, etaA: 0.05, thetaPi: 0.01, thetaLambda: 0.12
   }
 };
 
 // Solos without a Duo between them, within reach and wanting, in a Medium
 // that keeps Warmte of its own outside every binding.
-function room(names = ["A", "B"], change = () => {}) {
+function room(names = ["A", "B"], change = () => { }) {
   const declaration = makeDeclaration();
   declaration.relaties = declaration.relaties.filter((relatie) => names.includes(relatie.naam));
   declaration.octaven[0].vorming = structuredClone(VORMING);
@@ -177,7 +177,7 @@ test("§XII, Scheiding: two part where each lets go while it still reads the oth
 // hold their Relatie; C holds a Duo with A and B read as one, and one with A by
 // itself. Then D comes to stand beside C, and E beside A and B, and each side
 // turns to its own newcomer before it can read that the other has.
-function leaving({ comers = ["D", "E"], edit = () => {} } = {}) {
+function leaving({ comers = ["D", "E"], edit = () => { } } = {}) {
   const declaration = room(["A", "B", "C"], (d) => {
     Object.assign(d.octaven[0].waarden, { kMed: 0, zeta: 1e-6 });
     const [a] = d.relaties;
@@ -238,9 +238,25 @@ test("§XII, A Lid leaves so too: where one and the rest of its Relatie, read as
 test("§XIII, Reïncarnatie: an ended Solo's Zelf-Rouw rests in the Medium, and a forming binds its share", () => {
   const declaration = room(["A", "B", "C"], (d) => {
     const a = d.relaties.find((relatie) => relatie.naam === "A");
+    a.waarden.ups = 1e-9;
+    a.waarden.thetaLambda = 1e300;
     a.spectra.Band.leeg = 0.1;
     a.spectra.Band.trouw = 0.2;
+    a.spectra.Band.zelfEcho = a.spectra.Band.eigen;
     a.plaats = { x: 40, y: 40 };
+    for (const name of ["B", "C"]) {
+      const holder = d.relaties.find((relatie) => relatie.naam === name);
+      Object.assign(holder.waarden, { ups: 1e-9, thetaA: 1e6 });
+      Object.assign(holder.spectra.Band, {
+        eigen: 0.9,
+        drempel: 0.6,
+        leeg: 0.7,
+        trouw: 0.3,
+        zelfEigen: 0.3,
+        zelfEcho: 0.9,
+        joined: true
+      });
+    }
   });
   const { veld, records } = run(declaration, 6);
   const einde = records.find((record) => record.kind === "einde" && record.relatie === "A");
