@@ -67,7 +67,7 @@
   var TURN = 5, GENUS = 3;   // the pause of a turning, and how long its Genus is named, in seconds of the page
   // after so many seconds of the page in which nothing crosses, forms or ends, it
   // passes on at this speed, doubled with every second more, up to this one
-  var QUIET = 5, PASS = 64, PASS_MOST = 16384;
+  var QUIET = 5, PASS = 64, PASS_MOST = 16384, WARM_BUDGET = 6;
   var field = null, cssW = 0, cssH = 0, dpr = 1, L = 400;
   var parts = [], rings = [], labels = [], ghosts = [], tags = [], logLines = [];
 
@@ -113,6 +113,7 @@
     pending.textContent = "";
     // ?warm=60 starts the field 60 seconds in; with reduced motion it starts 30 s in
     warming = turning ? 0 : Math.min(+(query.get("warm") || (reduce ? 30 : 0)), 1800);
+    warmPaint = warming > 0;
     var opened = field.nodes.length;
     if (turning) addLog("The Genus of a new Veld: its " + field.nodes.length + " Solos begin with the old one's Rouw as their Trouw, " +
       fmt(field.carried, 3) + " shared among them, on top of what each opens with.");
@@ -1450,20 +1451,25 @@
   /* ------------------------------- loop ------------------------------- */
   // each frame runs every event that falls within it, at its own moment;
   // the length of a frame changes no event of the Veld
-  var last = performance.now(), pace = 1, paceShown = "", quiet = 0, warming = 0;
+  var last = performance.now(), pace = 1, paceShown = "", quiet = 0, warming = 0, warmPaint = false;
   function frame(now) {
     var dt = Math.min(0.1, Math.max(0, (now - last) / 1000)), simDt = 0;
     last = now;
     if (warming > 0) {
-      // the seconds it starts in, passed as fast as this device runs them
-      var began = performance.now();
-      while (warming > 0 && field.nodes.length && performance.now() - began < 14) {
-        field.advance(Math.min(0.1, warming));
-        warming = warming > 0.1 ? warming - 0.1 : 0;
+      // paint the controls and an answer to input before asking the device to warm the field
+      if (warmPaint) {
+        warmPaint = false;
+      } else {
+        // the seconds it starts in, passed as fast as this device runs them without holding a frame
+        var began = performance.now();
+        while (warming > 0 && field.nodes.length && performance.now() - began < WARM_BUDGET) {
+          field.advance(Math.min(0.1, warming));
+          warming = warming > 0.1 ? warming - 0.1 : 0;
+        }
+        field.settle();
+        if (!field.nodes.length) warming = 0;
+        field.events = [];
       }
-      field.settle();
-      if (!field.nodes.length) warming = 0;
-      field.events = [];
     } else if (state.running && dt > 0) {
       // in steps of a tenth of a second, so every Lezing is read as often as at
       // 1x; when a frame's budget is spent, the Veld runs slower than asked
