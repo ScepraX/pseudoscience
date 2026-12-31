@@ -24,8 +24,9 @@ scalar Euclidean Medium, are listed under Specification status below.
 Two pages run on it. [`Veld/`](../Veld/) is the Veld in Motion: Solos and
 Relaties whose Zins reach for each other, Relaties that form between them at
 every level, bear newborns at a Start, and are held or part, Rouw, and the
-Veld's turning, in a Medium whose Warmte the viewer gives as its sun
-(`Veld/veld-surtalogi.js` declares it and reads it).
+Veld's turning, in a Medium whose Warmte the viewer gives as its sun, and, at
+the press of a button, a Gevoel in each (`Veld/veld-surtalogi.js` declares it
+and reads it).
 [`SolarSystem/`](../SolarSystem/) runs Solos on courses, which its page bends
 by gravity. Serve the repository and open any of them.
 
@@ -74,7 +75,7 @@ since the Veld opened nothing is read before its first signal arrives.
 | §XVIII–XIX, exactness and bounded retained work | step-invariance, persistence and bounded-history tests |
 | §XV, one immutable host reading of one moment | `Veld.read` is frozen and memoised until an advance or event changes the Veld |
 | §XIX, What a reading of a whole costs | a reading takes a Vertraging between each Solo it reads by and each Solo it reads; what many readings ask of one moment is read once |
-| §XIX, reach-bounded work | static Solo Plaatsen are indexed by Medium stretch, and a look waits where nothing new is on its way |
+| §XIX, reach-bounded work | static Solo Plaatsen are indexed by Medium stretch, a look waits where nothing new is on its way, and what a whole can bring to a reader is bounded before it is walked |
 
 The core is a mechanism host, not a copy of a particular Instantie. Open
 quantities and unsupported higher chapters are therefore explicit at the
@@ -331,27 +332,52 @@ Where its `start.nieuw` names a `body` and a `gevoel`, each as `nieuw` itself is
 written, every newborn is born a holder: `nieuw` is then the holder's own, with
 `delta0`, `pi0` and `g` and without a `D`.
 
-Three values decide whether such a Veld lives:
+Six values decide whether such a Veld lives, and how:
 
 - **Where the two rest.** A holder's Eigen is its Leden's read together, so a
   Partner that crosses carries it only as far as its Gevoel feels that. Where
   body and Gevoel rest far past its Drempel or far short of it, no feeling
   carries it across, and the Veld stands still.
+- **What a body does alone.** A Gevoel can end before its body does, and that
+  body then goes on as a Solo. One that could hold itself comes to rest at Van
+  with its Leeg short of its Drempel, and crosses again only where its Zelf
+  misreads itself that far, while what it lost leans that reading. Where its Leeg
+  lies too far short for its Vervorming, or its Rouw leans it too far down, it
+  rests there for hours, and a Veld of which it is the last rests with it. So a
+  body stands as near its own Drempel as a Solo does, and misreads as one.
+- **How deep a body holds itself.** Its holder ends with it. One that holds as
+  deep as a newborn Solo keeps its Veld alive as Solos do, but its holder crosses
+  and feels a quarter as often, and one in four goes on without its Gevoel. One
+  that holds itself by little lets what is felt carry its holder, and its Veld
+  dies out sooner.
+- **How far a Gevoel stands past its own Drempel.** The nearer it stands, the
+  more of its Trouw each look at itself wears away. One that stands close past it
+  is worn through within seconds, and its holder ends with it.
 - **Their `thetaA`.** Each holds an aim at the other only while its pull passes
   it. Where both let go, the holder parts as every Duo does.
 - **The gain of Aandacht.** A whole watches with the Trek of all its Leden, so in
   a Veld of large wholes a small gain is felt much.
 
-[`test-support/holders.js`](test-support/holders.js) opens a Veld of twelve
-holders that lives, and a page can start from its values. Its bodies hold
-themselves deep and misread little, its Gevoelens hold lightly and misread much,
-and both rest where what their holder holds of itself lifts them to about its
-Drempel: there a Realisatie carries it across, and a Schok back. In seven such
-Velden, run for half an hour each, something crossed, formed, bore or ended 1.2
-times a second, their Gevoelens registered 5 parts a second, and the longest
-stretch in which nothing crossed, formed or ended was 105 seconds. Up to 39
-holders stood at once, and one Veld died out after 29 minutes. Run for four minutes at 60 frames a second and read at
-each, a frame took 1 to 2 ms, and under 8 in 99 of 100.
+[`Veld/`](../Veld/) opens such a Veld where its Gevoel button is on, from the
+values it calls `FELT`, and
+[`test-support/holders.js`](test-support/holders.js) opens one from the same
+values for the tests. What a holder holds of itself lifts its two Leden to about
+its Drempel: there a Realisatie carries it across, and a Schok back. In four runs
+of the page's field, 18.5 hours of the Veld together, and in 4,440 small ones run
+to their end, none locked, and the longest stretch in which nothing crossed,
+formed or ended was 300 seconds. Up to 73 holders stood at once.
+
+Half of these fields die out within 16 minutes. That is not the feelings' doing:
+of 64 fields with them half had died after 977 seconds, and of 63 with every
+feeling set to nothing after 822, a difference within chance (log-rank,
+p = 0.11). It is the body's, by which nine of ten holders end (471 of 527
+counted). Where it holds itself by 0.25, as here, 51 fields died in 18.5 hours;
+by 0.5, 12 in 9.0; and by 0.95, as a newborn Solo does, none in 2.7. The same
+bodies opened as Solos, with no Gevoel, had half their fields dead after 108
+seconds.
+
+Run for four minutes at 60 frames a second and read at each, a frame took 1 to
+2 ms, and under 12 in 99 of 100.
 
 ## When a look comes
 

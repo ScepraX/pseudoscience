@@ -62,14 +62,15 @@
 
   var state = {
     running: !reduce || embedded, speed: +opening.get("speed") || 1, sel: null, selNode: null, follow: true, endedAt: 0,
-    seed: 1, carry: 0, turn: null, genus: null
+    seed: 1, carry: 0, turn: null, genus: null,
+    gevoel: opening.get("gevoel") === "1"   // ?gevoel=1 opens it with a Gevoel in each
   };
   var TURN = 5, GENUS = 3;   // the pause of a turning, and how long its Genus is named, in seconds of the page
   // after so many seconds of the page in which nothing crosses, forms or ends, it
   // passes on at this speed, doubled with every second more, up to this one
   var QUIET = 5, PASS = 64, PASS_MOST = 16384, RESTS = 40, WARM_BUDGET = 6;
   var field = null, cssW = 0, cssH = 0, dpr = 1, L = 400;
-  var parts = [], rings = [], labels = [], ghosts = [], tags = [], logLines = [];
+  var parts = [], rings = [], labels = [], ghosts = [], threads = [], tags = [], logLines = [];
 
   /* ------------------------------ sizing ------------------------------ */
   function resize() {
@@ -86,8 +87,10 @@
   // the values a new field opens with; a living Veld takes only Schriften,
   // and the sun
   function sliderParams() {
-    var D = Sim.DEFAULTS, f = +$("s-ups").value;
+    var D = Sim.opening(state.gevoel), f = +$("s-ups").value;
+    function lid(o) { return o && Object.assign({}, o, { ups: o.ups * f }); }
     return {
+      gevoel: state.gevoel, body: lid(D.body), feels: lid(D.feels),
       ups: [D.ups[0] * f, D.ups[1] * f], duoUps: [D.duoUps[0] * f, D.duoUps[1] * f],
       sun: +$("s-sun").value, nInit: +$("s-init").value,
       rho: +$("s-rho").value, y0: +$("s-y0").value, W: +$("s-w").value,
@@ -105,7 +108,7 @@
     if (!keepSeed && !turning) state.carry = 0;
     resize();
     field = new Field({ seed: state.seed, width: cssW, height: cssH, params: sliderParams(), carry: state.carry, round: embedded });
-    parts.length = 0; rings.length = 0; labels.length = 0; ghosts.length = 0;
+    parts.length = 0; rings.length = 0; labels.length = 0; ghosts.length = 0; threads.length = 0;
     if (!turning) logLines.length = 0;
     state.sel = null; state.selNode = null; state.follow = true; drag = null;
     state.turn = null; state.genus = turning ? { t: 0 } : null; quiet = 0;
@@ -115,9 +118,10 @@
     warming = turning ? 0 : Math.min(+(query.get("warm") || (reduce ? 30 : 0)), 1800);
     warmPaint = warming > 0;
     var opened = field.nodes.length;
-    if (turning) addLog("The Genus of a new Veld: its " + field.nodes.length + " Solos begin with the old one's Rouw as their Trouw, " +
+    if (turning) addLog("The Genus of a new Veld: its " + field.nodes.length + " " + ones() + " begin with the old one's Rouw as their Trouw, " +
       fmt(field.carried, 3) + " shared among them, on top of what each opens with.");
-    else addLog("A new field: " + opened + " Solos, each held by its Zelf, none bound yet.");
+    else addLog("A new field: " + opened + (state.gevoel ? " holders, each the Duo of a body and its Gevoel, none bound to another yet."
+      : " Solos, each held by its Zelf, none bound yet."));
     renderLog();
     updatePanel(true);
   }
@@ -195,6 +199,16 @@
   // a Relatie by its Leden, as the Veld names it: A–B, A–B–C, (A–B)–C
   function named(name) { return esc(name).replace(/·\d+/g, "").replace(/[^–()]+/g, "<b>$&</b>"); }
   function nm(o) { return named(o.name); }
+  function ones() { return field.P.gevoel ? "holders" : "Solos"; }
+  // what a crossing or a feeling is laid to; a Relatie of many by two of its Solos
+  function cause(o, name) {
+    if (field.viewOf(name) === o) return "its own Zelf";
+    var of = name.replace(/·\d+/g, "").split(/[–()]+/).filter(Boolean);
+    return of.length > 4 ? "the Relatie of " + named(of[0]) + ", " + named(of[1]) + " and " + (of.length - 2) + " more" : named(name);
+  }
+  function feeling(p) {
+    return p.silent ? "Verlies" : p.ahead ? (p.felt > 0 ? "Liefde" : "Angst") : p.felt > 0 ? "Realisatie" : "Schok";
+  }
   function list(all) { return all.map(nm).join(", "); }
   // what ends with the one that ended: every Relatie it was a Lid of
   function withIt(also) {
@@ -213,12 +227,38 @@
           if (ev.which === "zs") break;            // a Zelf's crossing shows as its ring
           if (o.kind === "solo") {
             ring(o.x, o.y, o.r, o.r + L * 0.05, 1.0, ev.up ? GOLDB : WHITE, ev.up ? "rays" : "jag");
-            label(ev.up ? "Winst" : "Verlies", o.x, o.y - o.R - 8, ev.up ? GOLDB : WHITE);
-            addLog(nm(o) + (ev.up ? " crosses its Drempel towards Naar: a Winst of " : " falls back across its Drempel towards Van: a Verlies of ") + fmt(Math.abs(ev.T), 3) + ".");
+            // a holder that holds nothing across moves no Trouw by its Vonk
+            var none = ev.cause && Math.abs(ev.T) < 5e-4;
+            label(none ? (ev.up ? "Naar" : "Van") : ev.up ? "Winst" : "Verlies", o.x, o.y - o.R - 8, ev.up ? GOLDB : WHITE);
+            addLog(nm(o) + (ev.up ? " crosses its Drempel towards Naar" : " falls back across its Drempel towards Van") +
+              (ev.cause ? ", carried by " + cause(o, ev.cause) : "") +
+              (none ? ", holding nothing there." : (ev.up ? ": a Winst of " : ": a Verlies of ") + fmt(Math.abs(ev.T), 3) + "."));
           } else {
             if (o.kind === "duo") ring(o.x, o.y, 3, L * 0.035, 0.8, ev.up ? GOLDB : WHITE, ev.up ? "rays" : "jag");
             if (o === state.sel) addLog(nm(o) + (ev.up ? ", read as one, crosses towards Naar." : ", read as one, crosses back towards Van."));
           }
+          break;
+        case "felt":
+          ev.parts.forEach(function (p) {
+            var size = 1 - Math.exp(-Math.abs(p.felt) / 0.2);
+            if (size < 0.05) return;
+            if (p.from && p.from !== ev.node) {
+              threads.push({ from: p.from, to: ev.node, up: p.felt > 0, dashed: !!(p.ahead || p.silent), size: size, life: 1.2, max: 1.2 });
+              if (threads.length > 60) threads.shift();
+            }
+            // told in words of the one being read
+            if (ev.node !== state.selNode || size < 0.15) return;
+            label(p.silent ? "an aim let go" : feeling(p), ev.node.x, ev.node.y - ev.node.R - 14, p.felt > 0 ? GOLDB : WHITE);
+            addLog(nm(ev.node) + (p.silent ? " feels an aim let go, a silent Verlies of " : p.ahead ? " feels " + feeling(p) + " ahead, " : " feels a " + feeling(p) + " of ") +
+              fmt(Math.abs(p.felt)) + ", laid to " + cause(ev.node, p.cause) + ".");
+          });
+          break;
+        case "parted":
+          ev.also.forEach(ghost);
+          ring(ev.node.x, ev.node.y, ev.node.R + L * 0.04, ev.node.r, 1.2, WHITE, "ring");
+          label("Einde", ev.node.x, ev.node.y - ev.node.R - 8, WHITE);
+          addLog(named(ev.name) + " ends, and its Gevoel with it. Its body goes on alone, a Solo that feels nothing." + withIt(ev.also));
+          if (ev.also.indexOf(state.sel) >= 0) state.endedAt = field.t;
           break;
         case "hunger":
           // its dotted ring shows it; only the one being read is told
@@ -275,7 +315,7 @@
           ev.also.forEach(ghost);
           ring(ev.node.x, ev.node.y, L * 0.07, 2, 2.2, WHITE, "ring");
           label("Perfectus", ev.node.x, ev.node.y - 16, WHITE);
-          addLog(nm(ev.node) + ": nothing that holds it could carry it across any more. Its Zelf leaves its Zelf-Rouw, resting in Stilte." + withIt(ev.also));
+          addLog(nm(ev.node) + ": nothing that holds it could carry it across any more. Its Zelf leaves its Zelf-Rouw, resting in Stilte." + (ev.node.gevoel ? " Its Gevoel ends with it." : "") + withIt(ev.also));
           if (ev.also.indexOf(state.sel) >= 0) state.endedAt = field.t;
           break;
         case "switch":
@@ -294,7 +334,7 @@
         case "schrift":
           ev.node.lastSchrift = field.t;
           ring(ev.node.x, ev.node.y, ev.node.r, ev.node.r + L * 0.05, 0.9, GOLDB, "ring");
-          addLog("A Schrift writes " + fmt(ev.v) + " into " + nm(ev.node) + "'s Eigen. Its self-Echo stays where it stood.");
+          addLog("A Schrift writes " + fmt(ev.v) + " into " + nm(ev.node) + (ev.node.gevoel ? "'s body" : "'s Eigen") + ". Its self-Echo stays where it stood.");
           break;
       }
     }
@@ -417,6 +457,7 @@
       ctx.closePath(); ctx.fill();
     }
 
+    drawThreads();
     for (i = 0; i < field.nodes.length; i++) drawNode(field.nodes[i], t);
 
     // sparks and motes
@@ -742,6 +783,48 @@
     }
   }
 
+  // What a Gevoel registers, running to its holder from what it is laid to, the
+  // Partner, a bond or a larger Relatie: the one curved line of the field. Gold is
+  // a Realisatie and white a Schok, dashed where no Vonk was booked: felt ahead,
+  // Liefde or Angst, or an aim let go
+  function drawThreads() {
+    for (var i = 0; i < threads.length; i++) {
+      var h = threads[i], u = 1 - h.life / h.max, run = Math.min(1, u / 0.35), fade = Math.min(1, 1.5 * (1 - u));
+      if (h.from.state === "gone" || h.to.state === "gone") continue;
+      var e = span(h.from, h.to), dx = e[2] - e[0], dy = e[3] - e[1];
+      var cx = (e[0] + e[2]) / 2 - 0.22 * dy, cy = (e[1] + e[3]) / 2 + 0.22 * dx;
+      // the part of the curve it has run
+      var mx = e[0] + (cx - e[0]) * run, my = e[1] + (cy - e[1]) * run, nx = cx + (e[2] - cx) * run, ny = cy + (e[3] - cy) * run;
+      var x = mx + (nx - mx) * run, y = my + (ny - my) * run;
+      ctx.strokeStyle = ctx.fillStyle = rgba(h.up ? GOLDB : WHITE, (0.45 + 0.5 * h.size) * fade);
+      ctx.lineWidth = 1.2 + 2 * h.size;
+      if (h.dashed) ctx.setLineDash([2, 4]);
+      ctx.beginPath(); ctx.moveTo(e[0], e[1]); ctx.quadraticCurveTo(mx, my, x, y); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(x, y, 1.8 + 2 * h.size, 0, 6.283); ctx.fill();
+    }
+  }
+
+  // Its Gevoel: a dot at its heart, the larger the further it stands past its own
+  // Drempel; and what it felt and has not worn off, a Realisatie over it and a
+  // Schok beneath it, further out and dotted what no Vonk booked
+  function drawGevoel(n, r, dark, fade) {
+    var g = n.gevoel, mood = field.mood(n);
+    ctx.fillStyle = rgba(dark ? "0,0,0" : GOLDB, 0.9 * fade);
+    ctx.beginPath(); ctx.arc(n.x, n.y, r * (0.1 + 0.15 * clamp((g.x - g.th) / 1.5, 0, 1)), 0, 6.283); ctx.fill();
+    [mood.felt, mood.unbooked].forEach(function (sums, out) {
+      sums.forEach(function (sum, down) {
+        var half = 1.3 * (1 - Math.exp(-sum / 0.15)), mid = down ? 1.5708 : -1.5708;
+        if (half < 0.06) return;
+        if (out) ctx.setLineDash([1.5, 3]);
+        ctx.strokeStyle = rgba(down ? WHITE : GOLDB, 0.95 * fade);
+        ctx.lineWidth = out ? 1.4 : 2.2;
+        ctx.beginPath(); ctx.arc(n.x, n.y, n.R + 2 + 4 * out, mid - half, mid + half); ctx.stroke();
+        ctx.setLineDash([]);
+      });
+    });
+  }
+
   function drawNode(n, t) {
     var fade = n.state === "live" ? 1 : clamp(1 - n.fade / field.P.fadeTime, 0, 1);
     var r = Math.max(1, n.r), sel = n === state.selNode, x = valueAt(n.e, t);
@@ -783,6 +866,7 @@
     if (!n.zs.n) ctx.setLineDash([1.5, 2]);
     ctx.beginPath(); ctx.arc(n.x, n.y - off, r * 0.42, 0, 6.283); ctx.stroke();
     ctx.setLineDash([]);
+    if (n.gevoel) drawGevoel(n, r, dark, fade);
     if (n.zflash > 0) {
       ctx.strokeStyle = rgba(n.zs.n ? GOLDB : WHITE, 0.7 * n.zflash * fade);
       ctx.beginPath(); ctx.arc(n.x, n.y, r * (0.45 + 0.7 * (1 - n.zflash)), 0, 6.283); ctx.stroke();
@@ -814,7 +898,7 @@
     ctx.font = "11px " + SERIF;
     ctx.textAlign = "center";
     ctx.fillStyle = rgba(WHITE, (sel ? 0.95 : 0.6) * fade);
-    var ly = n.y + n.R + 12;
+    var ly = n.y + n.R + (n.gevoel ? 18 : 12);
     if (ly > cssH - 4) ly = n.y - n.R - 5;
     halo(ctx, n.name + (n.rouw.length > 36 ? " · " + n.rouw.length : ""), n.x, ly, fade);
   }
@@ -832,6 +916,7 @@
     for (i = rings.length - 1; i >= 0; i--) { rings[i].life -= dt; if (rings[i].life <= 0) rings.splice(i, 1); }
     for (i = labels.length - 1; i >= 0; i--) { labels[i].life -= dt; if (labels[i].life <= 0) labels.splice(i, 1); }
     for (i = ghosts.length - 1; i >= 0; i--) { ghosts[i].life -= dt; if (ghosts[i].life <= 0) ghosts.splice(i, 1); }
+    for (i = threads.length - 1; i >= 0; i--) { threads[i].life -= dt; if (threads[i].life <= 0) threads.splice(i, 1); }
   }
 
   /* ------------------------------ panel ------------------------------- */
@@ -859,7 +944,7 @@
     if (!m) return;
     var g = m.ctx, w = m.w, h = m.h, t = field.t, padR = 10, i, all = d.leden.concat([d]);
     var at = all.map(function (o) { return valueAt(o.e, t); });
-    var echo = d.leden.map(function (lid) { return d.sides[lid.name].echo; });
+    var echo = d.sides.map(function (side) { return side.echo; });
     var hi = Math.max.apply(null, at.concat(echo, all.map(function (o) { return o.th; }), 1.6)) * 1.08;
     var lo = Math.min.apply(null, at.concat(echo, 0));
     g.font = "11px " + SERIF;
@@ -1001,6 +1086,40 @@
     if (two) g.fillText("ΔE, the gap between its Echoes, against parity", 6, h / 2 + 11);
   }
 
+  var SLIGHT = 0.005;   // felt less than this, a part is neither told nor marked
+  // the last 30 seconds of a Gevoel: where it stands, against its own Drempel and
+  // the Binding it is drawn back to, and a mark for each part it registered,
+  // hollow where no Vonk was booked
+  function drawMood(n) {
+    var m = miniCanvas("c-mood");
+    if (!m) return;
+    var g = m.ctx, w = m.w, h = m.h, all = n.fh, cnt = all.length, hi = n.gevoel.th, lo = hi, i;
+    for (i = 0; i < cnt; i++) { hi = Math.max(hi, all[i][0], all[i][1]); lo = Math.min(lo, all[i][0], all[i][1]); }
+    var X = function (ago) { return w - 6 - ago / 30 * (w - 12); };
+    var Y = function (v) { return h - 16 - (v - lo) / (hi - lo || 1) * (h - 32); };
+    g.lineWidth = 1;
+    g.strokeStyle = rgba(WHITE, 0.4);
+    g.setLineDash([3, 4]);
+    g.beginPath(); g.moveTo(4, Y(n.gevoel.th)); g.lineTo(w - 4, Y(n.gevoel.th)); g.stroke();
+    [1, 0].forEach(function (which) {
+      g.setLineDash(which ? [2, 3] : []);
+      g.strokeStyle = rgba(GOLD, which ? 0.5 : 1);
+      g.lineWidth = which ? 1 : 1.6;
+      g.beginPath();
+      for (i = 0; i < cnt; i++) g[i ? "lineTo" : "moveTo"](X((cnt - 1 - i) / 10), Y(all[i][which]));
+      g.stroke();
+    });
+    g.setLineDash([]);
+    g.lineWidth = 1;
+    n.feelings.forEach(function (p) {
+      var x = X(field.t - p.t), up = p.felt > 0, s = 2 + 5 * (1 - Math.exp(-Math.abs(p.felt) / 0.2)), y = up ? 12 : h - 12, tip = up ? y - s : y + s;
+      if (x < 4 || Math.abs(p.felt) < SLIGHT) return;
+      g.strokeStyle = g.fillStyle = rgba(up ? GOLDB : WHITE, 0.95);
+      g.beginPath(); g.moveTo(x, tip); g.lineTo(x - s * 0.7, y); g.lineTo(x + s * 0.7, y); g.closePath();
+      if (p.ahead || p.silent) g.stroke(); else g.fill();
+    });
+  }
+
   function row(k, v, cls) { return "<tr" + (cls ? ' class="' + cls + '"' : "") + "><th>" + k + "</th><td>" + v + "</td></tr>"; }
 
   var panelT = 0, cache = { nodeRs: null, nodeId: null };
@@ -1056,7 +1175,7 @@
     for (i = 0; i < field.wholes.length; i++) inRel += held(field.wholes[i]);
     var cl = field.closure(), ok = Math.abs(cl) < 1e-9 * Math.max(1, field.base);
     $("telraam").innerHTML =
-      row("Held by the Zelfs of Solos", inSolo.toFixed(4)) +
+      row(P.gevoel ? "Held within the holders" : "Held by the Zelfs of Solos", inSolo.toFixed(4)) +
       row("Held by the Relaties between them", inRel.toFixed(4)) +
       row("Warmte, as each stretch and Relatie last booked it", field.warmte.toFixed(4)) +
       row("Given by the God · taken up by the Godin", "+" + field.given().toFixed(3) + " · −" + field.takenUp().toFixed(3)) +
@@ -1066,11 +1185,12 @@
       row("Account", ok ? "closes at every Vonk" : "off by " + cl.toExponential(2), ok ? "ok" : "bad");
 
     // the field
-    var live = 0, rouw = 0, naar = 0, hungry = 0, bound = 0, worn = 0, deepest = 0, counts = {};
+    var live = 0, alone = 0, rouw = 0, naar = 0, hungry = 0, bound = 0, worn = 0, deepest = 0, counts = {};
     for (i = 0; i < field.nodes.length; i++) {
       var q = field.nodes[i];
       if (q.state !== "live") continue;
       live++; rouw += q.rouw.length;
+      if (!q.gevoel) alone++;
       if (Math.abs(q.trouw) < 0.001) worn++;
       if (q.hungers) hungry++;
     }
@@ -1085,9 +1205,12 @@
     var gtxt = Object.keys(counts).map(function (k) { return k + (counts[k] > 1 ? " ×" + counts[k] : ""); }).join(", ") || "none now";
     var st = field.stats;
     $("fieldstats").innerHTML =
-      row("Solos", live) +
+      (P.gevoel ? row("Holders of a Gevoel", live - alone + (alone ? ", and " + alone + (alone > 1 ? " bodies" : " body") + " alone" : "")) +
+        row("Felt: Realisaties · Schokken", st.realisaties + " · " + st.schokken) +
+        row("Felt ahead: Liefde · Angst", st.liefde + " · " + st.angst) +
+        row("Aims let go, and felt", st.unwatched) : row("Solos", live)) +
       row("The sun: what the God gives", fmt(field.gift, 3) + " Warmte a second to each stretch, " + fmt(P.sun, 3) + " at its highest") +
-      row("Warmte the Medium holds", fmt(field.medium(), 2) + " (" + fmt(field.temperature(), 2) + " where the Solos stand)") +
+      row("Warmte the Medium holds", fmt(field.medium(), 2) + " (" + fmt(field.temperature(), 2) + " where the " + ones() + " stand)") +
       row("Their Zelf's Trouw worn below 0.001", worn + " now") +
       row("Relaties between them", field.wholes.length + " (" + naar + " in Naar)") +
       row("By their count of Leden", gtxt) +
@@ -1129,9 +1252,12 @@
     // two Solos show the landscape between them; a Relatie among them is
     // moved by its own Leden, and more than two have no gap to read
     var t = field.t, ended = d.state !== "live", P = field.P, two = d.kind === "duo";
+    function sideOf(lid) { return d.sides[d.leden.indexOf(lid)]; }
     var solos = two && d.a.kind === "solo" && d.b.kind === "solo";
+    // a holder is moved by its own two Leden, so it has no landscape with another
+    var bare = solos && !d.a.gevoel && !d.b.gevoel;
     card.classList.toggle("larger", !two);
-    card.classList.toggle("nested", !solos);
+    card.classList.toggle("nested", !bare);
     $("k-title").innerHTML = countName(d.leden.length) + " " + nm(d);
     var across = d.leden.filter(function (lid) { return lid.e.n; }).length;
     var txt = ended ? (d.ended === "lid" ? "Ended with a Lid of it. Those that stay keep it as Rouw."
@@ -1145,13 +1271,14 @@
       (two ? " · " + TRAJ_NAMES[d.traj] + " (" + d.traj + ")" : "");
     $("k-state").textContent = txt;
     drawSpectrum(d);
-    if (solos) drawLandscape(d);
+    if (bare) drawLandscape(d);
     drawTrace(d);
-    var rooms = solos ? kamers(d, landscape(d)) : null, called = function (k) { return patternName(d, k); };
+    var rooms = bare ? kamers(d, landscape(d)) : null, called = function (k) { return patternName(d, k); };
     $("k-numbers").innerHTML =
       (rooms ? row(rooms.floors.length > 1 ? "Its Kamers" : "Its Kamer", rooms.floors.map(called).join(" · ")) +
         (rooms.floors.length > 1 ? row("The one its Leden are in", rooms.here.length > 1 ? "between them" : called(rooms.here[0])) : "") : "") +
       row("Trouw y, one for all it holds", fmtT(d.trouw, 3)) +
+      (P.gevoel && !ended && d.read.held ? row("Held: whom it holds most", d.read.held.map(function (set) { return set.map(named).join(" and "); }).join(", or ")) : "") +
       row("What it holds ε, and its Vol pole W", fmt(held(d), 3) + " · " + fmt(P.W)) +
       (d.bore > 0 ? row("Borne away past its Vol: what a parting lacks", fmt(d.bore, 3)) : "") +
       row("Its Eigen · its Drempel", fmt(valueAt(d.e, t)) + " · " + fmt(d.th)) +
@@ -1173,9 +1300,9 @@
         ["Vol/Leeg · Leeg S", function (n) { return fmt(n.vol) + " · " + fmt(n.S); }],
         ["Eigen x · Drempel θ", function (n) { return fmt(valueAt(n.e, t)) + " · " + fmt(n.th); }],
         ["Binding read · as it stands", function (n) { return fmt(field.bindingRead(n)) + " · " + fmt(field.standing(n)); }],
-        ["Its Echo · rate of the other", function (n) { return fmt(d.sides[n.name].echo) + " · " + fmt(d.sides[n.name].rate); }],
+        ["Its Echo · rate of the other", function (n) { var side = sideOf(n); return fmt(side.echo) + " · " + fmt(side.rate); }],
         // a Relatie of Leden keeps these two in its Leden
-        ["Gewenning · Diepte of it", function (n) { return n.kind === "solo" ? fmt(d.sides[n.name].Z) + " · " + fmt(d.sides[n.name].z) : "in its Leden"; }],
+        ["Gewenning · Diepte of it", function (n) { var side = sideOf(n); return n.kind === "solo" ? fmt(side.Z) + " · " + fmt(side.z) : "in its Leden"; }],
         ["Its Zelf holds it", function (n) { return n.zs.n ? "yes" : "no"; }],
         ["Greep J · Tijd", function (n) { return fmt(field.greep(n)) + " · " + n.tijd.toFixed(2); }],
         ["Rouw kept", function (n) { return n.rouw.length; }]
@@ -1187,7 +1314,7 @@
       var whole = d.leden.reduce(function (sum, lid) { return sum + field.greep(lid); }, 0);
       hd = "<tr><th>Lid</th><th>Eigen · θ</th><th>its share</th><th>its Echo of it</th></tr>" + d.leden.map(function (lid) {
         return "<tr><th>" + nm(lid) + "</th><td>" + fmt(valueAt(lid.e, t)) + " · " + fmt(lid.th) + "</td><td>" +
-          Math.round(100 * (whole > 0 ? field.greep(lid) / whole : 1 / d.leden.length)) + "%</td><td>" + fmt(d.sides[lid.name].echo) + "</td></tr>";
+          Math.round(100 * (whole > 0 ? field.greep(lid) / whole : 1 / d.leden.length)) + "%</td><td>" + fmt(sideOf(lid).echo) + "</td></tr>";
       }).join("");
     }
     $("k-members").innerHTML = hd;
@@ -1222,15 +1349,41 @@
       row("Diepte z", fmt(n.z)) +
       row("Pull", aim) +
       (wait ? row("Now", wait) : "");
+    $("n-feels").hidden = !n.gevoel;
+    if (n.gevoel) renderGevoel(n);
     if (cache.nodeId !== n.id) { cache.nodeId = n.id; cache.nodeRs = null; $("n-duos").textContent = ""; }
     syncChips($("n-duos"), n.within.map(function (d) {
       return { id: d.id, text: countName(d.leden.length) + " " + plain(d) + " · " + (d.e.n ? "Naar" : "Van") + (d.kind === "duo" ? " · " + TRAJ_NAMES[d.traj] + " (" + d.traj + ")" : "") };
     }), "none");
-    var rs = n.rouw.slice(-10).reverse().map(function (r) { return esc(r.name.replace(/·\d+/g, "")); });
+    var rs = n.rouw.slice(-10).reverse().map(function (r) {
+      var of = esc(r.name.replace(/·\d+/g, "")).split(" + ");
+      return of.length > 3 ? of.slice(0, 2).join(" + ") + " + " + (of.length - 2) + " more" : of.join(" + ");
+    });
     if (n.rouw.length > 10) rs.push('<span class="muted">and ' + (n.rouw.length - 10) + " more</span>");
     var rj = rs.join(", ");
     if (rj !== cache.nodeRs) { cache.nodeRs = rj; $("n-rouw").innerHTML = rj || '<span class="muted">none yet</span>'; }
     setBtn("n-schrift", live, n.e.n ? "Schrift: write it back towards Van" : "Schrift: write it across, towards Naar");
+  }
+
+  // What it felt last, what it feels ahead, and what it grew used to
+  function renderGevoel(n) {
+    var g = n.gevoel, last = null, next = null, used = null, most = 0;
+    drawMood(n);
+    n.feelings.forEach(function (p) { if (Math.abs(p.felt) < SLIGHT) return; if (p.ahead) next = p; else last = p; });
+    function told(p) {
+      return p ? (p.silent ? "an aim let go" : feeling(p)) + " " + fmt(p.felt) + ", laid to " + cause(n, p.cause) + ", " + Math.floor(field.t - p.t) + " s ago" : "nothing lately";
+    }
+    g.knows.forEach(function (k) {
+      var s = k.spectra[Object.keys(k.spectra)[0]], of = Math.abs(s.Z) + Math.abs(s.z);
+      if (of > most) { most = of; used = k; }
+    });
+    $("n-gevoel").innerHTML =
+      row("Gevoel F · its Drempel", fmt(g.x) + " · " + fmt(g.th)) +
+      row("Felt last", told(last)) +
+      row("Felt ahead", told(next)) +
+      row("On its way to it", g.coming || "nothing now") +
+      row("Causes it knows", g.knows.length + (used ? ", most used to the " + (used.way === "+" ? "Winsten" : "Verliezen") + " of " + cause(n, used.of) : "")) +
+      row("Aandacht on it 𝒜 · g", fmt(g.aandacht.attention) + " · " + fmt(g.aandacht.gain));
   }
 
   /* ---------------------------- interaction --------------------------- */
@@ -1406,17 +1559,22 @@
   function setDefaults() {
     Object.keys(SLIDERS).forEach(function (id) {
       var k = SLIDERS[id][0];
-      $(id).value = typeof k === "number" ? k : Sim.DEFAULTS[k];
+      $(id).value = typeof k === "number" ? k : Sim.opening(state.gevoel)[k];
     });
+  }
+  function showValues() {
+    Object.keys(SLIDERS).forEach(function (id) { $(id + "-v").textContent = (+$(id).value).toFixed(SLIDERS[id][1]); });
   }
   setDefaults();
   Object.keys(SLIDERS).forEach(function (id) { bindSlider(id, SLIDERS[id][1]); });
 
-  // presets: the same field again under other values. Characters, not Octaven
+  // presets: the same field again under other values, with Gevoel in it where it is
+  // on, those of `felt` then. Characters, not Octaven
   var PRESETS = {
     instantie: { v: {}, note: "The values this page opens with." },
     deep: {
       v: { "s-rho": 0.45, "s-y0": 1.2, "s-w": 0.4 },
+      felt: { "s-rho": 0.36, "s-y0": 0.8, "s-w": 0.3 },
       note: "Every Relatie opens deep, and each Vonk moves its Trouw far: bonds are quick to grow, quick to bear and quick to go."
     },
     crowd: {
@@ -1427,15 +1585,35 @@
   Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function (btn) {
     btn.addEventListener("click", function (ev) {
       if (ev.detail) btn.blur();
-      var p = PRESETS[btn.getAttribute("data-preset")];
+      var p = PRESETS[btn.getAttribute("data-preset")], v = state.gevoel && p.felt || p.v;
       setDefaults();
-      Object.keys(p.v).forEach(function (id) { $(id).value = p.v[id]; });
-      Object.keys(SLIDERS).forEach(function (id) { $(id + "-v").textContent = (+$(id).value).toFixed(SLIDERS[id][1]); });
+      Object.keys(v).forEach(function (id) { $(id).value = v[id]; });
+      showValues();
       $("preset-note").textContent = btn.textContent + ". " + p.note;
       newField(true);
       addLog("The same field again, as " + btn.textContent + ".");
     });
   });
+
+  // The Gevoel switch: the same field again, everyone in the same place, and of
+  // the viewer's settings only those moved that a field that feels opens with
+  // otherwise. What a Relatie holds within it is set at its birth, so no living
+  // Veld takes a Gevoel in
+  function showGevoel() { $("gevoel").setAttribute("aria-pressed", state.gevoel ? "true" : "false"); }
+  on("gevoel", function () {
+    var was = Sim.opening(state.gevoel), now = Sim.opening(!state.gevoel);
+    state.gevoel = !state.gevoel;
+    showGevoel();
+    Object.keys(SLIDERS).forEach(function (id) { var k = SLIDERS[id][0]; if (was[k] !== now[k]) $(id).value = now[k]; });
+    showValues();
+    $("preset-note").textContent = "";
+    newField(true);
+    if (state.gevoel) state.selNode = field.nodes[0];
+    addLog(state.gevoel ? "The same field again, each Solo now the Duo of a body and its Gevoel. Tap one to read what it feels, and what moved it."
+      : "The same field again, its Vonken felt by no one.");
+    updatePanel(true);
+  });
+  showGevoel();
 
   document.addEventListener("keydown", function (ev) {
     if (ev.key !== " " || ev.repeat || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
@@ -1515,6 +1693,7 @@
     stepEffects(Math.min(simDt, dt * 4));      // marks fade at a pace the eye can follow
     draw();
     updatePanel(false);
+    if (state.selNode && state.selNode.gevoel && !embedded) drawMood(state.selNode);
     if (state.selNode === null && state.sel && !embedded) {
       drawSpectrum(state.sel); drawTrace(state.sel);
       if (!$("duo-card").classList.contains("nested")) drawLandscape(state.sel);

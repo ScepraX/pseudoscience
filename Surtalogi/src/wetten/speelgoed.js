@@ -289,8 +289,9 @@ export class SpeelgoedWet extends Wet {
   // weighs its Leden and whom it holds most, until a Trouw moves; what each is
   // used to of the others, until its form moves; the Relaties each stands in,
   // until one forms or ends; what the Medium sets between two that stand still,
-  // until one is set down elsewhere; and where each Solo stands in a whole of
-  // wholes, for good.
+  // and the ways from one to the other, until one is set down elsewhere; what a
+  // kept past of a whole ran between, until it is read again; and where each
+  // Solo stands in a whole of wholes, for good.
   #greeps = new Map();
   #weights = new Map();
   #focus = new Map();
@@ -298,6 +299,8 @@ export class SpeelgoedWet extends Wet {
   #aboves = new Map();
   #sides = new Map();
   #gaps = new WeakMap();
+  #paths = new WeakMap();
+  #ranges = new WeakMap();
   #levels = new WeakMap();
   #overlaps = new WeakMap();
   #cuts = new WeakMap();
@@ -1095,6 +1098,7 @@ export class SpeelgoedWet extends Wet {
     // among it; and every Relatie it is read in stands otherwise with it.
     const moved = [state, ...this.#above(state)];
     this.#gaps = new WeakMap();
+    this.#paths = new WeakMap();
     for (const each of moved) {
       if (next.plaats) each.moved = this.#now;
       this.#enter(each);
@@ -1686,7 +1690,11 @@ export class SpeelgoedWet extends Wet {
   // costs). Each weighs by what the one that reads weighs in its own whole and
   // by how much arrives; only how they compare counts, so that is told from the
   // nearest. Where none of the Leden it reads holds Greep, they weigh alike.
+  // Through the Medium, to what reads another as one from outside it, they stay
+  // as they are while both stand still.
   #ways(reader, other) {
+    const known = this.#paths.get(reader)?.get(other);
+    if (known) return known;
     const { terms } = newest(other.spectra[this.#octaaf.spectra[0]].history);
     const rest = this.#restOf(reader, other);
     const alike = terms !== undefined && rest !== other.solos &&
@@ -1707,6 +1715,10 @@ export class SpeelgoedWet extends Wet {
     }
     if (ways.length > 1) {
       for (const way of ways) way.weight *= Math.exp(nearest - way.far);
+    }
+    if (one(reader) && reader.within === null && rest === other.solos && !this.#octaaf.medium.course) {
+      if (!this.#paths.has(reader)) this.#paths.set(reader, new WeakMap());
+      this.#paths.get(reader).set(other, ways);
     }
     return ways;
   }
@@ -1885,6 +1897,65 @@ export class SpeelgoedWet extends Wet {
     return low > th ? 1 : 0;
   }
 
+  // What a kept past of a whole ran between from a moment on: each Solo of it on
+  // its course, and what each of them, and each of its own Leden, weighed. Read
+  // from the newest back, and no further than any reader of it asks.
+  #rangeOf(past, since) {
+    let range = this.#ranges.get(newest(past));
+    if (range?.past !== past) {
+      const { terms, shares } = newest(past);
+      const none = () => [Infinity, -Infinity];
+      range = { past, from: past.length, courses: terms.map(none), weights: terms.map(none), shares: shares.map(none) };
+      this.#ranges.set(newest(past), range);
+    }
+    const widen = (span, low, high) => {
+      if (low < span[0]) span[0] = low;
+      if (high > span[1]) span[1] = high;
+    };
+    while (range.from > 0 && !(past[range.from]?.t0 <= since)) {
+      range.from -= 1;
+      const entry = past[range.from];
+      const { terms, shares } = entry;
+      for (let k = 0; k < terms.length; k += 1) {
+        const [low, high] = runs(entry.wait === null ? terms[k].motion : entry);
+        widen(range.courses[k], low, high);
+        widen(range.weights[k], terms[k].weight, terms[k].weight);
+      }
+      for (let k = 0; k < shares.length; k += 1) widen(range.shares[k], shares[k], shares[k]);
+    }
+    return range;
+  }
+
+  // Whether what reaches a reader of a whole from a moment on falls short of the
+  // other side of a level, though each Solo of it came at the end of its course
+  // and by the weight that bring it furthest there. So most of what never passes
+  // is told from what has to be walked.
+  #fallsShort(history, level, side, ways, begins) {
+    if (newest(history).terms === undefined) return false;
+    const from = begins + this.#hair;
+    const since = from - ways.reduce((most, { delay }) => Math.max(most, delay), 0);
+    const { courses, weights } = this.#rangeOf(history, since);
+    let most = 0;
+    let whole = 0;
+    for (const { at, weight, delay, alike, since: began, levels } of ways) {
+      let [least, greatest] = alike ? [1, 1] : weights[at];
+      if (!alike && levels !== null) {
+        [least, greatest] = [1, 1];
+        for (const { past, k } of levels) {
+          const [low, high] = this.#rangeOf(past, since).shares[k];
+          least *= low;
+          greatest *= high;
+        }
+      }
+      const across = side === 1 ? level - courses[at][0] : courses[at][1] - level;
+      // What has not come yet weighs nothing.
+      if (across > 0) most += weight * greatest * across;
+      else if (began <= from - delay) most += weight * least * across;
+      whole += weight * greatest;
+    }
+    return most <= -2e-9 * whole * Math.max(1, Math.abs(level));
+  }
+
   // The first moment, between two given, at which what reaches a reader of
   // another passes the reader's own Drempel on a Spectrum. What comes along
   // each way runs one course from one moment to the next that moved it; a
@@ -1893,6 +1964,7 @@ export class SpeelgoedWet extends Wet {
   // walked once.
   #passesDrempel(history, level, side, ways, begins, before) {
     if (!(begins < before)) return Infinity;
+    if (ways.length > 1 && this.#fallsShort(history, level, side, ways, begins)) return Infinity;
     const moments = [begins];
     const comes = ways.map((way) => {
       const { delay } = way;

@@ -400,6 +400,10 @@
       height: 120px;
     }
 
+    #c-mood {
+      height: 104px;
+    }
+
     /* a landscape is drawn between two Solos, a gap read between two Leden */
     .card.nested .landscape,
     .card.larger .of-two,
@@ -526,7 +530,8 @@
     <h1>The Veld in Motion</h1>
     <p class="lede">Every point of light is a Solo. Where two aims answer, a Relatie forms: a line between two, an
       outline
-      round three and more, and Relaties form between Relaties. You are the Veld's sun.</p>
+      round three and more, and Relaties form between Relaties. Turn on Gevoel, and see what each one feels and what
+      moved it. You are the Veld's sun.</p>
 
     <section class="stage" aria-label="The animated field and its instruments">
       <div class="field-wrap">
@@ -542,6 +547,8 @@
           </span>
           <button id="replay" title="The same field again, with new Vervorming at every look">Replay</button>
           <button id="newfield">New field</button>
+          <button id="gevoel" aria-pressed="false"
+            title="The same field again, with a Gevoel in each">Gevoel</button>
           <span class="small" id="seed"></span>
         </div>
         <canvas id="veld" role="img"
@@ -564,7 +571,7 @@
             Medium's, and the sun is its God's. The Vervorming multiplier scales both Solos and every Relatie that
             forms.</p>
           <div class="sliders">
-            <label>Leersnelheid ρ <input id="s-rho" type="range" min="0.2" max="0.5" step="0.05" value="0.35"><output
+            <label>Leersnelheid ρ <input id="s-rho" type="range" min="0.2" max="0.5" step="0.01" value="0.35"><output
                 id="s-rho-v"></output></label>
             <label>Opening Trouw y⁰ <input id="s-y0" type="range" min="0.2" max="1.2" step="0.02" value="0.8"><output
                 id="s-y0-v"></output></label>
@@ -589,7 +596,7 @@
         <p class="hint">Tap or click a line to watch that Duo, inside an outline to watch that Relatie, again for the
           one
           round it, and a Solo to read it. Drag a Solo to move it.<span class="kb-hint"> Space
-            pauses.</span> At high speed the field runs as fast as your device allows, and a stretch in which nothing
+            pauses.</span> Gevoel opens the same field again with a Gevoel in each, and draws what it feels. At high speed the field runs as fast as your device allows, and a stretch in which nothing
           crosses, forms or ends is passed ever faster. You are the sun: what its slider gives reaches the living Veld
           at
           once, and warms it by day as the stretches fill. The other sliders open the next field: into a living Veld
@@ -640,6 +647,15 @@
 
         <div class="card" id="node-card" hidden>
           <p class="title" id="n-title" tabindex="-1"></p>
+          <div id="n-feels" hidden>
+            <p style="margin:4px 0 2px" class="muted">Its Gevoel</p>
+            <canvas class="mini" id="c-mood" aria-hidden="true"></canvas>
+            <p class="caption">The last 30 seconds. Gold: where its Gevoel stands, and, dotted, the Binding it is drawn
+              back to, against its Drempel. A mark above is a Realisatie, one beneath a Schok; hollow, where no Vonk was
+              booked: Liefde above and Angst beneath, felt ahead, or an aim let go.</p>
+            <table id="n-gevoel"></table>
+            <p style="margin:8px 0 2px" class="muted">Itself, read as one</p>
+          </div>
           <table id="n-numbers"></table>
           <p style="margin:8px 0 2px" class="muted">Relaties</p>
           <div id="n-duos"></div>
@@ -848,6 +864,39 @@
             <span>The sun passes above the field while the Veld's God gives, as bright as what it gives. The glow in the
               Medium is the Warmte each stretch holds.</span>
           </li>
+          <li><svg viewBox="0 0 40 26" aria-hidden="true">
+              <circle cx="11" cy="13" r="8" fill="none" stroke="#d4af37" />
+              <circle cx="11" cy="13" r="3.4" fill="none" stroke="#fff" stroke-opacity=".75" />
+              <circle cx="11" cy="13" r="1.8" fill="#f1d27c" />
+              <circle cx="30" cy="13" r="8" fill="rgba(212,175,55,.85)" stroke="#d4af37" />
+              <circle cx="30" cy="13" r="3.4" fill="none" stroke="#000" stroke-opacity=".75" />
+              <circle cx="30" cy="13" r="1.2" fill="#000" />
+            </svg>
+            <span>With Gevoel on, a dot at its heart: its Gevoel. The larger, the further it stands past its own
+              Drempel.</span>
+          </li>
+          <li><svg viewBox="0 0 40 26" aria-hidden="true">
+              <circle cx="11" cy="13" r="5" fill="rgba(212,175,55,.3)" stroke="#d4af37" />
+              <path d="M4 7.5 A9 9 0 0 1 18 7.5" fill="none" stroke="#f1d27c" stroke-width="2.2" />
+              <circle cx="31" cy="13" r="5" fill="rgba(212,175,55,.3)" stroke="#d4af37" />
+              <path d="M24 18.5 A9 9 0 0 0 38 18.5" fill="none" stroke="#fff" stroke-width="2.2" />
+              <path d="M26.5 1.6 A12.3 12.3 0 0 1 35.5 1.6" fill="none" stroke="#f1d27c" stroke-width="1.4"
+                stroke-dasharray="1.5 3" />
+            </svg>
+            <span>An arc over one is a Realisatie it felt, an arc beneath it a Schok, the wider the harder it was felt,
+              drawn in as it wears off. Both at once is a mixed feeling. Further out and dotted, what no Vonk booked:
+              Liefde above and Angst beneath, felt ahead of a crossing, or an aim let go.</span>
+          </li>
+          <li><svg viewBox="0 0 40 26" aria-hidden="true">
+              <line x1="2" y1="21" x2="34" y2="21" stroke="#d4af37" stroke-opacity=".6" stroke-width="1.4" />
+              <path d="M17 21 Q25 7 33 18" fill="none" stroke="#f1d27c" stroke-width="2" />
+              <circle cx="33" cy="18" r="2.6" fill="#f1d27c" />
+              <circle cx="36" cy="21" r="3" fill="none" stroke="#d4af37" />
+            </svg>
+            <span>A curved line runs to one that feels from what moved it: the other, the bond between them, or a
+              Relatie round them all. Gold for a Realisatie and white for a Schok, dashed where no Vonk was
+              booked.</span>
+          </li>
         </ul>
       </div>
     </section>
@@ -928,9 +977,22 @@
         new Veld, opened under the settings as they stand, which begins with the old one's Rouw as its Trouw. What
         each Zelf-Rouw keeps, the Trouw of its Zelf and of every Rouw it held, is shared equally among the new
         Veld's first Solos, on top of the Trouw each opens with.</li>
-      <li>Left out here: Gevoel and Aandacht, so its Vonken are booked as Winst and Verlies and felt by no one; the
-        Brein, the Masker and Voorspelling; the Kringen; the Medium inside a Relatie, and its Massa; and
-        every Spectrum but one. One
+      <li>With Gevoel on, each Solo opens as the Duo of a body and its Gevoel, met, reading and read as one where its
+        body stands, and each newborn is born so (Formal Structure §VIII). A Gevoel registers, a Vertraging later, each
+        part of its holder's own Vonken; of a Partner's crossing or ending the part in what the two hold together; and
+        what each Relatie its holder stands across in wins, loses, wears and ends. It lays each part to its cause and
+        grows used to it, cause by cause, so what comes often is felt less. What it feels moves its own Eigen alone, and
+        that is read into its holder's with its body's: so a feeling can carry its holder across its Drempel, or back,
+        and books nothing itself. At each look its holder's Zelf takes at itself it feels ahead what Stilte's Trek will
+        bring: Angst, or Liefde where that would leave an enmity. Where many aim at one, their Aandacht deepens what
+        that one feels, and an aim let go is felt too. What a Relatie holds within it is set at its birth, so the button
+        opens the same field again, everyone in the same place, at values of its own. By those a body holds itself by
+        less than a Solo does, so that what is felt can carry its holder, and such a field dies out sooner, half of them
+        within 16 minutes. The feelings are not what shortens it: with every feeling set to nothing, it lives no
+        longer.</li>
+      <li>Left out here: the Brein, the Masker and Voorspelling; the Kringen; the Medium inside a Relatie, and its Massa;
+        every Spectrum but one; and, with Gevoel off, Gevoel and Aandacht, so its Vonken are booked as Winst and Verlies
+        and felt by no one. One
         rule of Formal Structure §II runs more simply here: where a Lid of a Relatie of three or more looks at the
         others of it, read as one, none of them answers that look. Nothing caps how many
         Solos the Veld holds or how deep their Relaties nest: what the sun gives is all that bounds them.</li>

@@ -52,6 +52,26 @@ export const DEFAULTS = {
   day: 120, dawn: 0, speed: 1, fadeTime: 2.5
 };
 
+// The same field with a Gevoel in each: every one that opened a Solo is then the
+// Duo of a body and its Gevoel, met, reading and read as one, by the same rules
+// (Formal Structure, Gevoel and Aandacht). These values stand in for those above.
+// What a holder holds of itself lifts its two Leden to about its Drempel: there a
+// Realisatie carries it across, and a Schok back. A Gevoel stands well past its own
+// Drempel, since close past it each look at itself wears much of it away. A body
+// stands as near its own as a Solo does and misreads as one, so one that its Gevoel has
+// left crosses again or ends: with its Leeg further short it stood at Van for hours. It
+// holds itself by little, so that what is felt can carry its holder: one as deep as a
+// newborn Solo kept its field alive, and crossed and felt a quarter as often.
+export const FELT = {
+  gevoel: true, rho: 0.29, y0: 0.6, W: 0.25, ups: [0.065, 0.065], thetaNew: 0.39, kMed: 0.09,
+  theta: [0.48, 0.58], vol: [0.12, 0.2], volNew: 0.36, duoUps: [0.3, 0.3],
+  delta0: 0.5, pi0: 0.6, gWithin: 0.25, aandacht: { theta: 3, gain: 0.06 },
+  within: { D: 0.75, t0: 0.8, upsR: 0.03, lean: 0.4, gR: 0.5, thetaA: 0.02, etaA: 0.08, thetaPi: 0.05 },
+  body: { drempel: 0.4, leeg: 0.25, trouw: 0.25, lam0: 3, ups: 0.152 },
+  feels: { drempel: -0.71, leeg: -0.28, trouw: 0.18, lam0: 6, ups: 0.26 }
+};
+export const opening = (gevoel) => (gevoel ? { ...DEFAULTS, ...FELT } : DEFAULTS);
+
 // What the sun gives through its day, from rising over its highest to setting,
 // and nothing at night. It moves in steps, each a covenant on what the Veld's
 // God gives; a day of 0 seconds holds it at its highest.
@@ -106,10 +126,12 @@ function inRound(x, y, w, h, m) {
 }
 
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+// What stands within a holder is named after it, by the page as by the engine.
+const WITHIN = /·(body|Gevoel)$/;
 
 export class Field {
   constructor(opts = {}) {
-    this.P = { ...DEFAULTS, ...(opts.params ?? {}) };
+    this.P = { ...opening(opts.params?.gevoel), ...(opts.params ?? {}) };
     this.W = opts.width || 900;
     this.H = opts.height || 600;
     this.carry = +opts.carry || 0;
@@ -154,12 +176,14 @@ export class Field {
         }
       });
     }
+    const lids = P.gevoel ? [this.lid(P.body), this.lid(P.feels)] : null;
     const mid = (range) => (range[0] + range[1]) / 2;
     const duoValues = {
       t0: mid(P.t0), lam0: mid(P.lam0), I0: P.I0, ups: mid(P.ups), upsR: mid(P.upsR), lean: mid(P.lean),
       gR: mid(P.gR), thetaA: mid(P.thetaA), etaA: mid(P.etaA), thetaPi: mid(P.thetaPi),
       thetaLambda: P.thetaLambda
     };
+    const within = { delta0: P.delta0, pi0: P.pi0, g: P.gWithin };
     return {
       octaven: [{
         naam: "Veld",
@@ -175,9 +199,12 @@ export class Field {
           W: whole(P.W), thetaNew: P.thetaNew, step: 0.05,
           nieuw: {
             drempel: mid(P.theta), leeg: S0 * (1 - P.volNew), trouw: whole(Y0 * P.volNew), zelfEigen: 0,
-            waarden: { D: mid(P.D), ...duoValues }
+            ...(lids
+              ? { waarden: { ...duoValues, ...within }, body: lids[0], gevoel: lids[1] }
+              : { waarden: { D: mid(P.D), ...duoValues } })
           }
         },
+        ...(lids ? { aandacht: P.aandacht } : {}),
         ...(this.carry ? { stilte: { [SPECTRUM]: this.carry } } : {}),
         god: { gift: giftAt(P, 0) },
         godin: { takeUp: P.takeUp },
@@ -192,8 +219,32 @@ export class Field {
           }
         }
       }],
-      relaties
+      relaties: lids ? relaties.flatMap((solo) => this.holder(solo, lids, within)) : relaties
     };
+  }
+
+  // One of the two Leden of a holder, as every holder of this field has it.
+  lid({ drempel, leeg, trouw, lam0, ups }) {
+    const { within, I0, thetaLambda } = this.P;
+    return { drempel, leeg, trouw, zelfEigen: trouw, waarden: { ...within, lam0, ups, I0, thetaLambda } };
+  }
+
+  // A Solo of the opening as a holder: the Duo of a body, which stands where that
+  // Solo stood, and its Gevoel, each at rest with the other across.
+  holder({ naam, octaaf, plaats, waarden: { D, ...waarden }, spectra }, lids, within) {
+    const { eigen, ...own } = spectra[SPECTRUM];
+    const [body, gevoel] = lids.map(({ waarden: values, ...band }, k) => {
+      const rests = band.leeg + band.trouw + own.trouw;
+      return {
+        naam: `${naam}·${k ? "Gevoel" : "body"}`, kind: k ? "Gevoel" : "Solo", octaaf, leden: [], waarden: values,
+        ...(k ? {} : { plaats }), spectra: { [SPECTRUM]: { ...band, eigen: rests, zelfEcho: rests, joined: true } }
+      };
+    });
+    const reads = (lid) => ({ echo: lid.spectra[SPECTRUM].eigen, Z: 0, z: 0 });
+    return [body, gevoel, {
+      naam, kind: "Duo", octaaf, leden: [body.naam, gevoel.naam], waarden: { ...waarden, ...within },
+      spectra: { [SPECTRUM]: { ...own, zijden: { [body.naam]: reads(gevoel), [gevoel.naam]: reads(body) } } }
+    }];
   }
 
   reset() {
@@ -216,7 +267,8 @@ export class Field {
       looks: 0, zlooks: 0, vonken: 0, winsten: 0, verliezen: 0, switches: 0,
       hunger: 0, balans: 0, bound: 0, paid: 0,
       relaties: 0, eindes: 0, scheidingen: 0, partners: 0, starts: 0, born: 0,
-      perfectus: 0, schriften: 0
+      perfectus: 0, schriften: 0,
+      realisaties: 0, schokken: 0, liefde: 0, angst: 0, unwatched: 0, parted: 0
     };
     this.carried = this.carry;
     this.left = 0;
@@ -237,7 +289,9 @@ export class Field {
     // inner first: a Lid holds fewer Solos than what it is a Lid of
     const inner = Object.entries(relaties).sort(([, a], [, b]) => a.solos.length - b.solos.length);
     for (const [name, r] of inner) {
-      if (r.leden.length === 0) this.syncNode(name, r);
+      // what stands within a holder is read with that holder
+      if (r.kind === "Gevoel" || (r.within && r.state === "live")) continue;
+      if (r.leden.length === 0 || r.gevoel) this.syncNode(name, r, dt, relaties[r.gevoel], relaties[r.body]);
       else this.syncWhole(name, r, dt);
     }
     for (const view of this.views.values()) {
@@ -248,9 +302,15 @@ export class Field {
     for (const [name, view] of this.views) {
       if (view.state === "gone" || (view.state === "ended" && this.t - view.endedAt > 60)) this.views.delete(name);
       view.within = (view.lidVan ?? []).map((n) => this.views.get(n)).filter((d) => d && d.state === "live");
-      view.aim = view.aimName ? this.views.get(view.aimName) ?? null : null;
+      view.aim = this.viewOf(view.aimName);
     }
     this.list();
+  }
+
+  // The view of one by its name. A holder's body and its Gevoel are drawn as that
+  // holder, and a body its Gevoel has left goes on in the view its holder had.
+  viewOf(name) {
+    return name ? this.views.get(name) ?? this.views.get(name.replace(WITHIN, "")) ?? null : null;
   }
 
   // What stands, by how it is drawn.
@@ -291,8 +351,8 @@ export class Field {
     while (v.hist.length > 2 && v.hist[1].t < this.t - 6) v.hist.shift();
   }
 
-  syncNode(name, r) {
-    let n = this.views.get(name);
+  syncNode(name, r, dt, gevoel, body) {
+    let n = this.viewOf(name);
     // one that came and went between two readings is never drawn
     if (!n && r.state !== "live") return;
     if (!n) {
@@ -301,21 +361,59 @@ export class Field {
       n = {
         kind: "solo", id, name, hx: r.plaats.x, hy: r.plaats.y, x: 0, y: 0, dx: 0, dy: 0,
         born: this.t, state: "live", fade: 0, r: 0, R: 0, flash: 0, zPulse: 0, lookPulse: 0, zflash: 0,
-        sparkW: 0, sparkV: 0, hist: [],
+        sparkW: 0, sparkV: 0, hist: [], feelings: [], fh: [], fT: 0,
         w1: 0.13 + 0.12 * u(1), w2: 0.11 + 0.12 * u(2), p1: 6.283 * u(3), p2: 6.283 * u(4), spin: 6.283 * u(5)
       };
       this.views.set(name, n);
     }
     if (r.state !== "live") {
-      if (n.state === "live") n.state = "departing";
+      // of a holder that ended, its body may go on under its own name
+      if (n.name === name && n.state === "live") n.state = "departing";
       return;
     }
+    n.name = name;
     if (!n.dragging) {
       n.hx = r.plaats.x;
       n.hy = r.plaats.y;
     }
     n.carriedBy = r.carriedBy;
     this.syncAny(n, r);
+    n.gevoel = gevoel ? this.syncGevoel(n, r, dt, gevoel, body) : null;
+  }
+
+  // Its Gevoel: where that stands, against its own Drempel and against the
+  // Binding it is drawn back to; how fast, by its Tijd against its holder's; and
+  // how much of its holder's Eigen its body gives. Its last half minute is kept,
+  // with all it registered in it.
+  syncGevoel(n, r, dt, gevoel, body) {
+    const b = gevoel.spectra[SPECTRUM];
+    n.fT += dt;
+    while (n.fT >= 0.1) {
+      n.fT -= 0.1;
+      n.fh.push([b.eigen, b.bindingRead]);
+      if (n.fh.length > 300) n.fh.shift();
+    }
+    while (n.feelings.length && n.feelings[0].t < this.t - 30) n.feelings.shift();
+    // what it holds is held within it too, each Trouw once
+    n.energie += b.energie + body.spectra[SPECTRUM].energie;
+    const both = body.greep + gevoel.greep;
+    return {
+      x: b.eigen, th: b.drempel, rests: b.bindingRead, wears: gevoel.tijd / r.tijd,
+      knows: gevoel.knows, coming: r.onItsWay.length, aandacht: r.aandacht[SPECTRUM],
+      share: both > 0 ? body.greep / both : 0.5
+    };
+  }
+
+  // What it felt and has not worn off, above and beneath: its Gevoel stands that
+  // much over and under where it would stand had it felt nothing. Apart from what
+  // a Vonk moved stands what none did, felt ahead of it or as an aim let go.
+  mood(n) {
+    const sums = { felt: [0, 0], unbooked: [0, 0] };
+    for (const { t, felt, ahead, silent } of n.feelings) {
+      const left = felt * Math.exp(-(this.t - t) / n.gevoel.wears);
+      sums[ahead || silent ? "unbooked" : "felt"][left > 0 ? 0 : 1] += Math.abs(left);
+    }
+    return sums;
   }
 
   // A Relatie of Leden, read as one: of two, a line between them; of three and
@@ -333,8 +431,8 @@ export class Field {
         sparkW: 0, sparkV: 0, flash: 0, zflash: 0, bound: false
       };
       // its Leden never change, and each stands while it stands
-      d.leden = r.leden.map((lid) => this.views.get(lid));
-      d.solos = r.solos.map((lid) => this.views.get(lid));
+      d.leden = r.leden.map((lid) => this.viewOf(lid));
+      d.solos = [...new Set(r.solos.map((lid) => this.viewOf(lid)))];
       [d.a, d.b] = d.leden;
       d.level = 1 + Math.max(...d.leden.map((lid) => lid.level ?? 0));
       this.views.set(name, d);
@@ -345,7 +443,9 @@ export class Field {
     }
     d.state = "live";
     this.syncAny(d, r);
-    d.sides = b.sides;
+    // each Lid's side in the order of its Leden: a name can pass from a holder to
+    // its body
+    d.sides = r.leden.map((lid) => b.sides[lid]);
     d.bore = r.bore;
     d.joined = b.joined;
     if (d.bound && this.t - d.boundAt > 3) d.bound = false;
@@ -374,13 +474,16 @@ export class Field {
     const records = this.records;
     this.records = [];
     for (const r of records) {
-      const owner = r.relatie ? this.views.get(r.relatie) : null;
+      const owner = this.viewOf(r.relatie);
       const what = r.what ?? {};
+      // what a holder's own Leden do is its inside: booked, and told of no Solo
+      const inside = owner !== null && owner.name !== r.relatie && WITHIN.test(r.relatie);
       switch (r.kind) {
         case "look": {
           this.stats.looks += 1;
-          const to = what.at ? this.views.get(what.at) : null;
-          if (owner && to) {
+          const to = this.viewOf(what.at);
+          if (owner && what.felt) this.register(owner, what.felt, r.moment);
+          if (owner && to && to !== owner) {
             this.looks.push({ from: owner, to, t: r.moment });
             owner.lookPulse = 1;
           }
@@ -388,7 +491,7 @@ export class Field {
         }
         case "zelf look":
           this.stats.zlooks += 1;
-          if (owner) owner.zPulse = 1;
+          if (owner && !inside) owner.zPulse = 1;
           break;
         case "vonk": {
           if (!owner) break;
@@ -396,7 +499,7 @@ export class Field {
           let net = 0;
           for (const part of parts) {
             net += part.energie;
-            const bound = this.views.get(part.binding);
+            const bound = this.viewOf(part.binding);
             if (part.energie > 0) {
               this.ledger.winst += part.energie;
               if (bound) bound.sparkW = (bound.sparkW ?? 0) + part.energie;
@@ -408,16 +511,16 @@ export class Field {
           this.stats.vonken += 1;
           if (net > 0) this.stats.winsten += 1;
           else if (net < 0) this.stats.verliezen += 1;
-          if (what.wear || what.switch) break;
+          if (what.wear || what.switch || inside) break;
           const which = what.which === "zelf" ? "zs" : "e";
           if (which === "e") owner.flash = 1;
           else owner.zflash = 1;
-          this.events.push({ kind: "vonk", owner, which, up: what.direction > 0, T: net });
+          this.events.push({ kind: "vonk", owner, which, up: what.direction > 0, T: net, cause: what.cause });
           break;
         }
         case "switch": {
           this.stats.switches += 1;
-          if (owner) {
+          if (owner && !inside) {
             const T = (what.parts ?? []).reduce((sum, part) => sum + part.energie, 0);
             this.events.push({
               kind: "switch",
@@ -433,7 +536,7 @@ export class Field {
           break;
         }
         case "wait": {
-          if (!owner) break;
+          if (!owner || inside) break;
           const which = what.which === "zelf" ? "zs" : "e";
           if (what.cause === "hunger") {
             this.stats.hunger += 1;
@@ -463,13 +566,18 @@ export class Field {
           // the one a Lid leaves as it and the rest of it part
           const ended = what.ended ?? [];
           const also = ended.filter((name) => name !== r.relatie)
-            .map((name) => this.views.get(name)).filter(Boolean);
+            .map((name) => this.views.get(name)).filter((view) => view && view.kind !== "solo");
           for (const each of also) {
             this.over(each, each.leden.some((lid) => ended.includes(lid.name)) ? "lid" : r.kind, r.moment);
           }
           this.stats.partners += also.length;
           if (!owner) break;
-          if (owner.kind === "solo") {
+          const holder = r.relatie.replace(WITHIN, "");
+          if (ended.includes(`${holder}·Gevoel`) && !ended.includes(`${holder}·body`)) {
+            // a Gevoel ends with its holder, and its body goes on alone
+            this.stats.parted += 1;
+            this.events.push({ kind: "parted", node: owner, name: holder, also });
+          } else if (owner.kind === "solo") {
             this.stats.perfectus += 1;
             if (owner.state === "live") owner.state = "departing";
             this.events.push({ kind: "perfectus", node: owner, also });
@@ -481,7 +589,7 @@ export class Field {
           break;
         }
         case "start": {
-          const born = (what.newborns ?? []).map((name) => this.views.get(name)).filter(Boolean);
+          const born = (what.newborns ?? []).map((name) => this.viewOf(name)).filter(Boolean);
           this.stats.starts += 1;
           this.stats.born += born.length;
           // a parent, or a newborn, may have formed and ended within one
@@ -501,6 +609,16 @@ export class Field {
     }
     this.looks = this.looks.filter((look) => look.t > this.t - 2);
     this.list();
+  }
+
+  // What a Gevoel registered at a look, part by part, each with its cause.
+  register(node, felt, t) {
+    const parts = felt.map((part) => ({ t, ...part, from: this.viewOf(part.cause) }));
+    for (const { felt: by, ahead, silent } of parts) {
+      this.stats[silent ? "unwatched" : ahead ? (by > 0 ? "liefde" : "angst") : by > 0 ? "realisaties" : "schokken"] += 1;
+    }
+    node.feelings.push(...parts);
+    this.events.push({ kind: "felt", node, parts });
   }
 
   over(view, how, moment) {
@@ -552,7 +670,9 @@ export class Field {
 
   schrift(n, v) {
     if (!n || n.state !== "live") return;
-    this.veld.write({ relatie: n.name, spectrum: SPECTRUM, value: v });
+    // a holder's Eigen is its Leden's read together, so it is written into its body
+    if (n.gevoel) v /= n.gevoel.share;
+    this.veld.write({ relatie: n.gevoel ? n.read.body : n.name, spectrum: SPECTRUM, value: v });
     n.flash = 1;
     this.stats.schriften += 1;
     this.events.push({ kind: "schrift", node: n, v });
@@ -850,7 +970,7 @@ export class Field {
   }
 }
 
-window.VeldSim = { Field, DEFAULTS, valueAt, held };
+window.VeldSim = { Field, opening, valueAt, held };
 const page = document.createElement("script");
 page.src = "veld.js";
 document.body.append(page);
