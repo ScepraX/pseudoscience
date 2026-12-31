@@ -1,5 +1,9 @@
 import { OpeningRefusedError } from "../errors.js";
 
+// Formal Structure §VIII: the kind of a Relatie made to register what moves its
+// holder, a Lid of it beside its body.
+export const GEVOEL = "Gevoel";
+
 const REQUIRED_OCTAAF_VALUES = Object.freeze([
   "rho",
   "gZ",
@@ -31,6 +35,15 @@ const REQUIRED_LID_VALUES = Object.freeze([
   "thetaPi",
   "thetaLambda"
 ]);
+
+// What a whole holds of a Lid's values: its Trek is its Leden's read together.
+const REQUIRED_WHOLE_VALUES = Object.freeze(REQUIRED_LID_VALUES.filter((key) => key !== "D"));
+
+// And what a holder of a Gevoel gives beside them, as the Medium of what stands
+// within it: δ⁰, the steps of its own Tijd a signal takes between two of them;
+// how much of the one reaches the other; and g, the share its own Leden give
+// back of the Warmte between an inside within it and one temperature.
+const REQUIRED_HOLDER_VALUES = Object.freeze([...REQUIRED_WHOLE_VALUES, "delta0", "pi0", "g"]);
 
 const REQUIRED_MEDIUM_VALUES = Object.freeze([
   "tauM",
@@ -127,6 +140,50 @@ function validateSideValues(path, spectrum, members) {
   }
 }
 
+function validateHolderValues(path, values) {
+  finite(`${path}.delta0`, values.delta0, { min: Number.MIN_VALUE });
+  finite(`${path}.pi0`, values.pi0, { min: Number.MIN_VALUE, max: 1 });
+  finite(`${path}.g`, values.g, { min: 0, max: 1 });
+}
+
+// Formal Structure §II.2 and §VIII: a holder that feels is the Duo of its body
+// and its Gevoel, which stand in no other Relatie: what is outside it meets it
+// as one. Who holds whom, by the name of each of the two.
+function validateHolders(relaties, byName) {
+  const held = new Map();
+  const refuse = (message, code) => { throw new OpeningRefusedError(message, { code }); };
+  for (const relatie of relaties) {
+    const gevoelens = relatie.leden.filter((lid) => byName.get(lid)?.kind === GEVOEL);
+    if (relatie.kind === GEVOEL && relatie.leden.length > 0) {
+      refuse(`${relatie.naam}: this Wet runs a Gevoel read as one, never by Leden of its own.`, "UNSUPPORTED_GEVOEL");
+    }
+    if (gevoelens.length === 0) continue;
+    if (gevoelens.length > 1) {
+      refuse(`${relatie.naam} holds a second Gevoel: the first already registers each Vonk that moves what it holds.`, "SECOND_GEVOEL");
+    }
+    const body = relatie.leden.find((lid) => lid !== gevoelens[0]);
+    if (relatie.leden.length !== 2 || byName.get(body)?.leden.length !== 0) {
+      refuse(`${relatie.naam}: this Wet holds a Gevoel beside one body, a Solo.`, "UNSUPPORTED_GEVOEL");
+    }
+    if (held.has(body) || held.has(gevoelens[0])) {
+      refuse(`${body} already stands in a holder with a Gevoel: a second would register each Vonk again.`, "SECOND_GEVOEL");
+    }
+    held.set(body, relatie);
+    held.set(gevoelens[0], relatie);
+  }
+  for (const relatie of relaties) {
+    if (relatie.kind === GEVOEL && !held.has(relatie.naam)) {
+      refuse(`${relatie.naam}: a Gevoel is a Lid of its holder, beside that one's body.`, "UNHELD_GEVOEL");
+    }
+    for (const lid of relatie.leden) {
+      if (held.has(lid) && held.get(lid) !== relatie) {
+        refuse(`${relatie.naam}: ${lid} stands within ${held.get(lid).naam}, and is met from outside as that one.`, "WITHIN_HOLDER");
+      }
+    }
+  }
+  return held;
+}
+
 export function validateSpeelgoedOpening(octaaf, relaties) {
   rejectUnknownKeys(`${octaaf.naam}`, octaaf, [
     "naam",
@@ -135,6 +192,7 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
     "vervorming",
     "vorming",
     "start",
+    "aandacht",
     "stilte",
     "god",
     "godin",
@@ -157,18 +215,34 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
     finite(`${octaaf.naam}.start.W`, start.W);
     finite(`${octaaf.naam}.start.thetaNew`, start.thetaNew, { min: Number.MIN_VALUE });
     finite(`${octaaf.naam}.start.step`, start.step, { min: Number.MIN_VALUE });
-    const nieuw = requireObject(`${octaaf.naam}.start.nieuw`, start.nieuw);
-    requireKeys(`${octaaf.naam}.start.nieuw`, nieuw, ["drempel", "leeg", "trouw", "zelfEigen", "waarden"]);
-    rejectUnknownKeys(`${octaaf.naam}.start.nieuw`, nieuw, ["drempel", "leeg", "trouw", "zelfEigen", "waarden"]);
-    for (const key of ["drempel", "leeg", "trouw", "zelfEigen"]) finite(`${octaaf.naam}.start.nieuw.${key}`, nieuw[key]);
-    const values = requireObject(`${octaaf.naam}.start.nieuw.waarden`, nieuw.waarden);
-    requireKeys(`${octaaf.naam}.start.nieuw.waarden`, values, REQUIRED_LID_VALUES);
-    rejectUnknownKeys(`${octaaf.naam}.start.nieuw.waarden`, values, REQUIRED_LID_VALUES);
-    for (const key of REQUIRED_LID_VALUES) {
-      finite(`${octaaf.naam}.start.nieuw.waarden.${key}`, values[key], {
-        min: key === "I0" ? 0 : -Infinity
-      });
+    const opens = ["drempel", "leeg", "trouw", "zelfEigen", "waarden"];
+    const born = (path, nieuw, keys, required, more = []) => {
+      requireKeys(path, requireObject(path, nieuw), keys);
+      rejectUnknownKeys(path, nieuw, [...keys, ...more]);
+      for (const key of ["drempel", "leeg", "trouw", "zelfEigen"]) finite(`${path}.${key}`, nieuw[key]);
+      const values = requireObject(`${path}.waarden`, nieuw.waarden);
+      requireKeys(`${path}.waarden`, values, required);
+      rejectUnknownKeys(`${path}.waarden`, values, required);
+      for (const key of required) finite(`${path}.waarden.${key}`, values[key], { min: key === "I0" ? 0 : -Infinity });
+    };
+    const path = `${octaaf.naam}.start.nieuw`;
+    // §XI: where its Octaaf holds a Gevoel, a newborn is born with one: what it
+    // opens with is then its holder's, beside its body's and its Gevoel's.
+    if (requireObject(path, start.nieuw).gevoel === undefined) {
+      born(path, start.nieuw, opens, REQUIRED_LID_VALUES);
+    } else {
+      born(path, start.nieuw, [...opens, "body", "gevoel"], REQUIRED_HOLDER_VALUES);
+      validateHolderValues(`${path}.waarden`, start.nieuw.waarden);
+      for (const lid of ["body", "gevoel"]) born(`${path}.${lid}`, start.nieuw[lid], opens, REQUIRED_LID_VALUES);
     }
+  }
+  // Formal Structure §VIII, Aandacht: θ_𝒜 and the gain past it, which those
+  // that aim at one hold together, one for all in this Octaaf.
+  if (octaaf.aandacht !== undefined) {
+    const aandacht = requireObject(`${octaaf.naam}.aandacht`, octaaf.aandacht);
+    requireKeys(`${octaaf.naam}.aandacht`, aandacht, ["theta", "gain"]);
+    rejectUnknownKeys(`${octaaf.naam}.aandacht`, aandacht, ["theta", "gain"]);
+    for (const key of ["theta", "gain"]) finite(`${octaaf.naam}.aandacht.${key}`, aandacht[key], { min: 0 });
   }
   // Schrift I §IV.3: a Veld that opens from a turning names what Stilte
   // carried across, the old Veld's Rouw, on each Spectrum.
@@ -187,7 +261,7 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
     finite(`${octaaf.naam}.vorming.drempel`, vorming.drempel);
     finite(`${octaaf.naam}.vorming.leeg`, vorming.leeg);
     const values = requireObject(`${octaaf.naam}.vorming.waarden`, vorming.waarden);
-    const keys = REQUIRED_LID_VALUES.filter((key) => key !== "D");
+    const keys = REQUIRED_WHOLE_VALUES;
     requireKeys(`${octaaf.naam}.vorming.waarden`, values, keys);
     rejectUnknownKeys(`${octaaf.naam}.vorming.waarden`, values, keys);
     for (const key of keys) finite(`${octaaf.naam}.vorming.waarden.${key}`, values[key], { min: key === "lean" || key === "gR" || key === "etaA" || key === "thetaPi" || key === "I0" ? 0 : Number.MIN_VALUE });
@@ -231,7 +305,9 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
   if (octaaf.vorming !== undefined) wholeQuanta(`${octaaf.naam}.vorming.y0`, octaaf.vorming.y0, yq);
   if (octaaf.start !== undefined) {
     wholeQuanta(`${octaaf.naam}.start.W`, octaaf.start.W, yq);
-    wholeQuanta(`${octaaf.naam}.start.nieuw.trouw`, octaaf.start.nieuw.trouw, yq);
+    const { nieuw } = octaaf.start;
+    wholeQuanta(`${octaaf.naam}.start.nieuw.trouw`, nieuw.trouw, yq);
+    for (const lid of ["body", "gevoel"]) if (nieuw[lid]) wholeQuanta(`${octaaf.naam}.start.nieuw.${lid}.trouw`, nieuw[lid].trouw, yq);
     if (octaaf.start.thetaNew < 2 * yq * (1 - 1e-9)) {
       throw new OpeningRefusedError(
         `${octaaf.naam}.start.thetaNew must be at least two Quanta of yq: each θ_new of excess hands its newborn at least one Quantum from each parent.`,
@@ -344,6 +420,7 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
   }
 
   const byName = new Map(relaties.map((relatie) => [relatie.naam, relatie]));
+  const holders = validateHolders(relaties, byName);
   const solosOf = (relatie) => (relatie.leden.length === 0
     ? [relatie.naam]
     : relatie.leden.flatMap((lid) => solosOf(byName.get(lid))));
@@ -397,9 +474,10 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
     }
 
     requireObject(`${relatie.naam}.waarden`, relatie.waarden);
+    const holds = relatie.leden.some((lid) => holders.get(lid) === relatie);
     const lidValues = relatie.leden.length === 0
       ? REQUIRED_LID_VALUES
-      : REQUIRED_LID_VALUES.filter((key) => key !== "D");
+      : holds ? REQUIRED_HOLDER_VALUES : REQUIRED_WHOLE_VALUES;
     requireKeys(
       `${relatie.naam}.waarden`,
       relatie.waarden,
@@ -415,6 +493,7 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
         min: Number.MIN_VALUE
       });
     }
+    if (holds) validateHolderValues(`${relatie.naam}.waarden`, relatie.waarden);
     finite(`${relatie.naam}.waarden.t0`, relatie.waarden.t0, {
       min: Number.MIN_VALUE
     });
@@ -522,7 +601,14 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
       );
     }
 
-    if (relatie.leden.length === 0) {
+    if (relatie.kind === GEVOEL) {
+      if (relatie.plaats !== undefined || relatie.koers !== undefined || relatie.massa !== undefined) {
+        throw new OpeningRefusedError(
+          `${relatie.naam}: a Gevoel stands where its holder's body stands, and is made of nothing of its own.`,
+          { code: "INVALID_MEDIUM" }
+        );
+      }
+    } else if (relatie.leden.length === 0) {
       const plaats = requireObject(`${relatie.naam}.plaats`, relatie.plaats);
       for (const axis of octaaf.medium.axes) {
         finite(`${relatie.naam}.plaats.${axis}`, plaats[axis]);
@@ -567,8 +653,9 @@ export function validateSpeelgoedOpening(octaaf, relaties) {
       );
     }
 
+    // Two Gevoelens alike stand apart where their holders do.
     const { naam: relationName, ...declared } = relatie;
-    const signature = JSON.stringify(canonical(declared));
+    const signature = JSON.stringify(canonical({ ...declared, within: holders.get(relationName)?.naam ?? null }));
     if (signatures.has(signature)) {
       throw new OpeningRefusedError(
         `${relationName} is seeded alike to another Relatie.`,

@@ -220,55 +220,61 @@ export function lookClaim({
   return zinStrength({ trek, reach, gewenning, diepte, decay }) * w;
 }
 
+// Formal Structure §VII: the rate at which a gap closes towards parity, over
+// the stretch since it last stepped. A step that starts at parity has no gap
+// to close, and reads none.
 export function gapHelling(previousGap, currentGap, elapsed) {
-  if (!(elapsed > 0) || previousGap === 0) return 0;
+  if (!(elapsed > 0) || previousGap === 0) return null;
   return -(currentGap - previousGap) / (elapsed * previousGap);
 }
 
-// Formal Structure §VII, Reciprocation trajectories: every switch is decided
-// from the Relatie's own gap and Helling, with half its Trouw as the Marge.
+// Formal Structure §VII: a gap has passed parity where it stands on the other
+// side of it than the one it kept, by more than the Marge, half its own Trouw.
+export function passesParity(gap, keptSide, trouw) {
+  return gap * keptSide < 0 && Math.abs(gap) > 0.5 * Math.abs(trouw);
+}
+
+// Formal Structure §VII, The switches: a Relatie stands on two Drempels of its
+// own, θ_λ on its Helling, whose Naar is moving, and parity on its gap, whose
+// Naar is its Echoes meeting. The pole it holds on each is its trajectory, so
+// it holds no other memory: Zweven moves, Leven moves and has met, Dood does
+// neither. `thresholds` counts the Drempels a switch crosses.
+const SWITCHES = Object.freeze(Object.fromEntries([
+  ["Ontwaking", "Zweven", "Leven", 1, 1],
+  ["Herrijzenis", "Dood", "Leven", 1, 2],
+  ["Bezinking", "Leven", "Zweven", -1, 1],
+  ["Verkwisting", "Leven", "Dood", -1, 2],
+  ["Ontdooiing", "Dood", "Zweven", 1, 1],
+  ["Verstijving", "Zweven", "Dood", -1, 1]
+].map(([name, from, to, direction, thresholds]) =>
+  [name, Object.freeze({ name, from, to, direction, thresholds })])));
+
+// The switch a step of its gap brings, or none. What it reads of a Dood one is
+// read only where a crossing has moved its Bindingen again since it froze.
 export function trajectorySwitch({
   state,
   previousGap,
   currentGap,
   helling,
-  previousHelling,
   keptSide,
-  frozenGap,
-  elapsed,
-  awakened = false,
+  frozenGap = null,
   thetaLambda,
   trouw
 }) {
-  if (!(elapsed > 0)) return null;
-  const margin = 0.5 * Math.abs(trouw);
-  const side = Math.sign(currentGap);
-  const turned = keptSide !== 0 && side !== 0 && side !== keptSide;
-  const pastParity = turned && Math.abs(currentGap) > margin;
-  const moving = Math.abs(helling) > thetaLambda;
-  const stopped = Math.abs(previousHelling) > thetaLambda && !moving;
+  const moves = helling !== null && Math.abs(helling) > thetaLambda;
+  const stops = helling !== null && Math.abs(helling) < thetaLambda;
+  const passed = passesParity(currentGap, keptSide, trouw);
   if (state === "Dood") {
-    if (!awakened || !moving || Math.abs(currentGap - frozenGap) <= margin) return null;
-    return pastParity
-      ? { name: "Herrijzenis", from: "Dood", to: "Leven", direction: 1, thresholds: 2 }
-      : { name: "Ontdooiing", from: "Dood", to: "Zweven", direction: 1, thresholds: 1 };
+    if (!moves || !(Math.abs(currentGap - frozenGap) > 0.5 * Math.abs(trouw))) return null;
+    return passed ? SWITCHES.Herrijzenis : SWITCHES.Ontdooiing;
   }
   if (state === "Leven") {
-    if (stopped) {
-      return { name: "Verkwisting", from: "Leven", to: "Dood", direction: -1, thresholds: 2 };
-    }
-    if (side === keptSide && Math.abs(currentGap) > Math.abs(previousGap)) {
-      return { name: "Bezinking", from: "Leven", to: "Zweven", direction: -1, thresholds: 1 };
-    }
-    return null;
+    if (stops) return SWITCHES.Verkwisting;
+    const opens = currentGap * keptSide > 0 && Math.abs(currentGap) > Math.abs(previousGap);
+    return opens ? SWITCHES.Bezinking : null;
   }
-  if (pastParity) {
-    return { name: "Ontwaking", from: "Zweven", to: "Leven", direction: 1, thresholds: 1 };
-  }
-  if (stopped && Math.abs(currentGap) > margin) {
-    return { name: "Verstijving", from: "Zweven", to: "Dood", direction: -1, thresholds: 1 };
-  }
-  return null;
+  if (passed) return SWITCHES.Ontwaking;
+  return stops ? SWITCHES.Verstijving : null;
 }
 
 export {

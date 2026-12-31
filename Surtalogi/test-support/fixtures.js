@@ -1,3 +1,4 @@
+import { Vervorming } from "../src/vervorming.js";
 import { SpeelgoedWet } from "../src/wetten/speelgoed.js";
 
 export function makeDeclaration({ crossings = false, spectra = ["Band"] } = {}) {
@@ -29,7 +30,9 @@ export function makeDeclaration({ crossings = false, spectra = ["Band"] } = {}) 
     thetaA: 0.15,
     etaA: 0.05,
     thetaPi: 0.01,
-    thetaLambda: 0.12 + index * 0.01
+    // so low that no gap comes to rest: what these openings are read for is
+    // another mechanic, and a gap that stops costs its Relatie Trouw
+    thetaLambda: 1e-9
   });
   const lidSpectrum = (index, name) => ({
     eigen: 0.18 + index * 0.035,
@@ -143,3 +146,13 @@ export function makeDeclaration({ crossings = false, spectra = ["Band"] } = {}) 
   };
 }
 
+// Each misreading at its strength exactly, so that what shakes a look is read.
+export function shaken(work) {
+  const { normal } = Vervorming.prototype;
+  Vervorming.prototype.normal = () => 1;
+  try {
+    return work();
+  } finally {
+    Vervorming.prototype.normal = normal;
+  }
+}

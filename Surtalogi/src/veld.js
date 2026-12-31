@@ -9,7 +9,7 @@ import { RecordBus } from "./records.js";
 import { assertAcyclicMembers, validateOpening } from "./declarations.js";
 
 const SAVE_FORMAT = "surtalogi.veld";
-const SAVE_VERSION = 3;
+const SAVE_VERSION = 4;
 const CORE_RECORD_KINDS = new Set([
   "look",
   "zelf look",
@@ -48,81 +48,42 @@ function deepFreeze(value, seen = new WeakSet()) {
   return Object.freeze(value);
 }
 
-function jsonCopy(value, label) {
-  assertJsonValue(value, label, "$", new WeakSet());
-  try {
-    const json = JSON.stringify(value);
-    if (json === undefined) {
-      throw new PersistenceError(`${label} is not JSON serialisable.`, {
-        code: "NON_SERIALISABLE_STATE"
-      });
+// Plain data, copied, checked and, where asked, frozen in one walk. Each part
+// knows what holds it, so a cycle is found and a fault told by its path.
+function jsonCopy(value, label, frozen = false) {
+  const refuse = (what, key, up) => {
+    let path = "";
+    for (let [name, at] = [key, up]; at !== null; [name, at] = [at.key, at.up]) {
+      path = (Array.isArray(at.value) ? `[${name}]` : `.${name}`) + path;
     }
-    return JSON.parse(json);
-  } catch (error) {
-    if (error instanceof PersistenceError) throw error;
-    throw new PersistenceError(`${label} is not JSON serialisable.`, {
-      code: "NON_SERIALISABLE_STATE",
-      cause: error
-    });
-  }
-}
-
-function assertJsonValue(value, label, path, seen) {
-  if (
-    value === null ||
-    typeof value === "string" ||
-    typeof value === "boolean"
-  ) {
-    return;
-  }
-  if (typeof value === "number" && Number.isFinite(value)) return;
-  if (
-    typeof value === "undefined" ||
-    typeof value === "function" ||
-    typeof value === "symbol" ||
-    typeof value === "bigint"
-  ) {
-    throw new PersistenceError(
-      `${label} contains a non-JSON value at ${path}.`,
-      { code: "NON_SERIALISABLE_STATE" }
-    );
-  }
-  if (typeof value === "number") {
-    throw new PersistenceError(
-      `${label} contains a non-finite number at ${path}.`,
-      { code: "NON_SERIALISABLE_STATE" }
-    );
-  }
-  if (typeof value !== "object") {
-    throw new PersistenceError(
-      `${label} contains a non-JSON value at ${path}.`,
-      { code: "NON_SERIALISABLE_STATE" }
-    );
-  }
-  if (seen.has(value)) {
-    throw new PersistenceError(
-      `${label} contains a cycle at ${path}.`,
-      { code: "NON_SERIALISABLE_STATE" }
-    );
-  }
-  seen.add(value);
-  if (Array.isArray(value)) {
-    for (let index = 0; index < value.length; index += 1) {
-      assertJsonValue(value[index], label, `${path}[${index}]`, seen);
+    throw new PersistenceError(`${label} contains ${what} at $${path}.`, { code: "NON_SERIALISABLE_STATE" });
+  };
+  const copy = (value, key, up) => {
+    if (value === null || typeof value === "string" || typeof value === "boolean") return value;
+    if (typeof value === "number") {
+      if (!Number.isFinite(value)) refuse("a non-finite number", key, up);
+      return value + 0;
     }
-  } else {
-    const prototype = Object.getPrototypeOf(value);
-    if (prototype !== Object.prototype && prototype !== null) {
-      throw new PersistenceError(
-        `${label} contains a non-plain object at ${path}.`,
-        { code: "NON_SERIALISABLE_STATE" }
-      );
+    if (typeof value !== "object") refuse("a non-JSON value", key, up);
+    for (let at = up; at !== null; at = at.up) if (at.value === value) refuse("a cycle", key, up);
+    const here = { value, key, up };
+    let out;
+    if (Array.isArray(value)) {
+      out = [];
+      for (let index = 0; index < value.length; index += 1) out.push(copy(value[index], index, here));
+    } else {
+      const prototype = Object.getPrototypeOf(value);
+      if (prototype !== null && Object.getPrototypeOf(prototype) !== null) refuse("a non-plain object", key, up);
+      out = {};
+      for (const name of Object.keys(value)) {
+        const part = copy(value[name], name, here);
+        if (name === "__proto__") setOwn(out, name, part);
+        else out[name] = part;
+      }
     }
-    for (const [key, child] of Object.entries(value)) {
-      assertJsonValue(child, label, `${path}.${key}`, seen);
-    }
-  }
-  seen.delete(value);
+    return frozen ? Object.freeze(out) : out;
+  };
+  return copy(value, null, null);
 }
 
 function cloneOpeningDeclaration(declaration) {
@@ -152,8 +113,8 @@ function setOwn(object, name, value) {
   });
 }
 
-function eventName(event) {
-  return [event.relatie, event.spectrum, event.kind].filter(Boolean).join(":");
+function eventName({ relatie, spectrum, kind }) {
+  return `${relatie ? `${relatie}:` : ""}${spectrum ? `${spectrum}:` : ""}${kind}`;
 }
 
 class WetRuntime {
@@ -253,7 +214,7 @@ export class Veld {
 
     const saved = options.saved ?? null;
     for (const relatie of saved?.born ?? []) {
-      this.#relations.set(relatie.naam, deepFreeze(jsonCopy(relatie, "born Relatie")));
+      this.#relations.set(relatie.naam, jsonCopy(relatie, "born Relatie", true));
       this.#born.add(relatie.naam);
     }
     for (const octaaf of declaration.octaven) {
@@ -535,10 +496,7 @@ export class Veld {
       if (this.#readCache.has(name)) return this.#readCache.get(name);
       const declaration = this.#relatieDeclaration(name);
       const { instance, runtime } = this.#wetten.get(declaration.octaaf);
-      const reading = deepFreeze(jsonCopy(
-        instance.read(name, runtime, moment),
-        `${name} read model`
-      ));
+      const reading = jsonCopy(instance.read(name, runtime, moment), `${name} read model`, true);
       this.#readCache.set(name, reading);
       return reading;
     }
@@ -553,33 +511,25 @@ export class Veld {
     for (const [name, octaaf] of this.#octaven) {
       const { instance, runtime } = this.#wetten.get(name);
       setOwn(octaven, name, {
-        medium: jsonCopy(octaaf.medium, `${name} Medium`),
-        snapshot: jsonCopy(
-          instance.snapshot(runtime),
-          `${name} snapshot`
-        )
+        medium: octaaf.medium,
+        snapshot: jsonCopy(instance.snapshot(runtime), `${name} snapshot`, true)
       });
+      Object.freeze(octaven[name]);
     }
     for (const name of this.#relations.keys()) {
       const declaration = this.#relations.get(name);
       const { instance, runtime } = this.#wetten.get(declaration.octaaf);
-      const cached = this.#readCache.get(name);
-      const reading = cached ?? jsonCopy(
-        instance.read(name, runtime, this.#moment),
-        `${name} read model`
-      );
-      setOwn(relaties, name, reading);
+      if (!this.#readCache.has(name)) {
+        this.#readCache.set(name, jsonCopy(instance.read(name, runtime, this.#moment), `${name} read model`, true));
+      }
+      setOwn(relaties, name, this.#readCache.get(name));
     }
-    const snapshot = deepFreeze({
+    this.#snapshotCache = Object.freeze({
       moment: this.#moment,
-      octaven,
-      relaties
+      octaven: Object.freeze(octaven),
+      relaties: Object.freeze(relaties)
     });
-    this.#snapshotCache = snapshot;
-    for (const [name, reading] of Object.entries(relaties)) {
-      this.#readCache.set(name, snapshot.relaties[name] ?? reading);
-    }
-    return snapshot;
+    return this.#snapshotCache;
   }
 
   save() {
@@ -684,7 +634,7 @@ export class Veld {
     if (!relatie || typeof relatie.naam !== "string" || this.#relations.has(relatie.naam)) {
       throw new InvariantViolationError(`A Wet declared a Relatie without a name of its own: ${relatie?.naam}.`);
     }
-    const declared = deepFreeze(jsonCopy({ ...relatie, octaaf }, "born Relatie"));
+    const declared = jsonCopy({ ...relatie, octaaf }, "born Relatie", true);
     this.#relations.set(declared.naam, declared);
     this.#born.add(declared.naam);
     return declared;
@@ -762,7 +712,7 @@ export class Veld {
     if (event.carries !== undefined) scheduled.carries = event.carries;
     if (event.madeBy !== undefined) scheduled.madeBy = event.madeBy;
     const queued = this.#queue.push(scheduled);
-    return quiet ? null : deepFreeze(jsonCopy(queued, "scheduled event"));
+    return quiet ? null : jsonCopy(queued, "scheduled event", true);
   }
 
   #cancel(predicate) {

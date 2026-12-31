@@ -31,7 +31,8 @@
   },
   "scripts": {
     "test": "node --test",
-    "check": "node --check src/index.js && node --test"
+    "check": "node --check src/index.js && node --test",
+    "repeat": "node test-support/repeat.js"
   },
   "keywords": [
     "event-driven",

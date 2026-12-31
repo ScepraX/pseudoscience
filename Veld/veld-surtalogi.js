@@ -34,15 +34,17 @@ const whole = (trouw) => Math.max(1, Math.round(trouw / YQ)) * YQ;
 // Relaties carry across while its own Zelf stands apart gains Trouw at each
 // crossing and bears none of it away, so a last one can stand deep, and its Zelf
 // joins only once the Medium pays 1 + rho times that Trouw. An emptied stretch
-// warms towards sun / (pi * capacity * takeUp), 26 here, and so pays for one 17
-// deep. Vervorming and opening Trouw are low and deep enough for trajectory
-// switches to remain Vonken without shortening every Veld to a flash. The Veld
-// can still die out and turn, and a last Solo crosses again at a misread of its
-// own Zelf. A weaker sun lowers that ceiling.
+// warms towards sun / (pi * capacity * takeUp), 26 here, and so pays for one 19
+// deep; the deepest of sixteen hours of Veld time stood at 1.9. A gap that
+// passes through Leven leaves its Trouw weaker by rho squared of it, so a Veld
+// that misreads much wears out, and so does one whose newborns open at little.
+// With these values 4 of 28 fields died out within half an hour. So the Veld can
+// die out and turn, and a last Solo, which nothing else reads, crosses again at
+// a misread of its own Zelf. A weaker sun lowers that ceiling.
 export const DEFAULTS = {
   rho: 0.35, y0: 0.8, W: 0.5, reach: 0.5, sun: 0.025, ups: [0.12, 0.152],
   nInit: 12, thetaNew: 0.42, kMed: 0.05, stretch: 0.5, even: 3, capacity: 1, g: 0.6, takeUp: 0.0003,
-  theta: [0.44, 0.56], vol: [0.15, 0.45], volNew: 0.32, D: [1.2, 1.8], t0: [0.8, 1.0],
+  theta: [0.44, 0.56], vol: [0.15, 0.45], volNew: 0.43, D: [1.2, 1.8], t0: [0.8, 1.0],
   lam0: [3.0, 4.0], I0: 0.32, upsR: [0.02, 0.04], lean: [0.2, 0.6], gR: [0.3, 0.7],
   thetaA: [0.15, 0.22], etaA: [0.06, 0.1], thetaPi: [0.08, 0.12], thetaLambda: 0.12,
   Tt: 3.5, ageMed: 120, tauM: 0.7, beta: 0.05, alpha: 0.3,
@@ -266,7 +268,8 @@ export class Field {
     v.read = r;
     v.th = b.drempel;
     v.e = { x0: b.eigen, t0: this.t, target: b.bindingRead, T: 1, th: b.drempel, n: b.pole, wait: b.wait };
-    v.zs = { x0: b.zelfEigen, t0: this.t, target: b.zelfEigen, T: 1, th: 0.5 * b.trouw, n: b.zelfPole, wait: null };
+    v.zs = { x0: b.zelfEigen, t0: this.t, target: b.zelfEigen, T: 1, th: 0.5 * b.trouw, n: b.zelfPole, wait: b.zelfWait };
+    v.hungers = b.hungers;
     v.trouw = b.trouw;
     v.S = b.leeg;
     v.vol = b.trouw / Y0;

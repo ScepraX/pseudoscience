@@ -67,7 +67,7 @@
   var TURN = 5, GENUS = 3;   // the pause of a turning, and how long its Genus is named, in seconds of the page
   // after so many seconds of the page in which nothing crosses, forms or ends, it
   // passes on at this speed, doubled with every second more, up to this one
-  var QUIET = 5, PASS = 64, PASS_MOST = 16384, WARM_BUDGET = 6;
+  var QUIET = 5, PASS = 64, PASS_MOST = 16384, RESTS = 40, WARM_BUDGET = 6;
   var field = null, cssW = 0, cssH = 0, dpr = 1, L = 400;
   var parts = [], rings = [], labels = [], ghosts = [], tags = [], logLines = [];
 
@@ -107,7 +107,7 @@
     field = new Field({ seed: state.seed, width: cssW, height: cssH, params: sliderParams(), carry: state.carry, round: embedded });
     parts.length = 0; rings.length = 0; labels.length = 0; ghosts.length = 0;
     if (!turning) logLines.length = 0;
-    state.sel = null; state.selNode = null; state.follow = true;
+    state.sel = null; state.selNode = null; state.follow = true; drag = null;
     state.turn = null; state.genus = turning ? { t: 0 } : null; quiet = 0;
     $("seed").textContent = "field " + state.seed;
     pending.textContent = "";
@@ -279,7 +279,8 @@
           if (ev.also.indexOf(state.sel) >= 0) state.endedAt = field.t;
           break;
         case "switch":
-          label(ev.name + " " + ev.symbol, d.x, d.y - 12, ev.up ? GOLDB : WHITE);
+          // its sign where it happens; its name on the one being read
+          label((d === state.sel || d === state.selNode) && !embedded ? ev.name + " " + ev.symbol : ev.symbol, d.x, d.y - 12, ev.up ? GOLDB : WHITE);
           ring(d.x, d.y, 3, L * 0.04, 0.8, ev.up ? GOLDB : WHITE, ev.up ? "rays" : "jag");
           if (d === state.sel) {
             addLog(nm(d) + ": " + ev.name + ", " + ev.from + " to " + ev.to +
@@ -1071,14 +1072,14 @@
       if (q.state !== "live") continue;
       live++; rouw += q.rouw.length;
       if (Math.abs(q.trouw) < 0.001) worn++;
-      if (q.e.wait === "hunger" || q.zs.wait === "hunger") hungry++;
+      if (q.hungers) hungry++;
     }
     for (i = 0; i < field.wholes.length; i++) {
       var wh = field.wholes[i], key = countName(wh.leden.length);
       counts[key] = (counts[key] || 0) + 1;
       deepest = Math.max(deepest, wh.level);
       if (wh.e.n) naar++;
-      if (wh.e.wait === "hunger" || wh.zs.wait === "hunger") hungry++;
+      if (wh.hungers) hungry++;
       if (wh.bound) bound++;
     }
     var gtxt = Object.keys(counts).map(function (k) { return k + (counts[k] > 1 ? " ×" + counts[k] : ""); }).join(", ") || "none now";
@@ -1159,7 +1160,7 @@
       row("Traagheid I⁰ · Zelf Echo rate", fmt(d.traagheid) + " · " + fmt(d.eSR)) +
       (d.trajectory ? row("Trajectory · gap · Helling λ",
         TRAJ_NAMES[d.trajectory.symbol] + " " + d.trajectory.symbol + " · " +
-        fmt(d.trajectory.gap) + " · " + fmt(d.trajectory.helling)) +
+        fmt(d.trajectory.gap) + " · " + (d.trajectory.helling === null ? "none yet" : fmt(d.trajectory.helling))) +
         row("Helling Drempel θλ", fmt(d.trajectory.thetaLambda)) : "") +
       row("Wijk its Zelf last read · its Marge", d.Lhat.toFixed(4) + " · " + fmt(d.eta)) +
       (solos ? row("Vertraging " + esc(d.a.name) + "→" + esc(d.b.name) + " · back", field.delta(d.b, d.a).toFixed(2) + " · " + field.delta(d.a, d.b).toFixed(2) + " s") : "") +
@@ -1212,7 +1213,7 @@
       row("Binding read · as it stands", fmt(field.bindingRead(n)) + " · " + fmt(field.standing(n))) +
       row("self-Echo · self-gap", fmt(n.eS) + " · " + fmt(x - n.eS)) +
       row("Traagheid I⁰ · self-Echo rate", fmt(n.traagheid) + " · " + fmt(n.eSR)) +
-      row("Its Zelf", (n.zs.n ? "holds it across" : "does not hold it") +
+      row("Its Zelf", (n.zs.n ? (n.trouw < 0 ? "holds it back" : "holds it across") : "does not hold it" + (n.zs.wait === "hunger" ? ": it waits for Warmte to cross" : "")) +
         (Math.abs(n.trouw) < 0.001 ? ", its Trouw worn almost to nothing; " +
           (n.within.some(function (d) { return d.trouw > 0; }) ? "its Leeg and its Relaties hold it" : "its Leeg alone holds it") : "")) +
       row("Marge, read from outside", fmt(field.marge(n))) +
@@ -1415,8 +1416,8 @@
   var PRESETS = {
     instantie: { v: {}, note: "The values this page opens with." },
     deep: {
-      v: { "s-rho": 0.9, "s-y0": 0.9 },
-      note: "Every Relatie opens deep, and each Vonk moves its Trouw far: bonds are quick to grow and quick to go."
+      v: { "s-rho": 0.45, "s-y0": 1.2, "s-w": 0.4 },
+      note: "Every Relatie opens deep, and each Vonk moves its Trouw far: bonds are quick to grow, quick to bear and quick to go."
     },
     crowd: {
       v: { "s-init": 24, "s-reach": 0.25 },
@@ -1488,9 +1489,11 @@
       quiet = field.stirredAt === from && field.nodes.length ? quiet + dt : 0;
       if (passing) pace = state.speed;
       else pace = 0.9 * pace + 0.1 * simDt / dt;
-      // one that stays quiet at the greatest speed of all, and hungers, waits for the sun
+      // one that stays quiet at the greatest speed of all waits for the sun where it
+      // hungers; and where it rests so long that no misreading moves it, for a hand
       var shown = passing && quiet ? "a quiet stretch, passed at " + String(fast).replace(/\B(?=(\d{3})+$)/g, ",") + "×" +
-        (fast === PASS_MOST && field.hungeredAt > field.stirredAt ? ". What is left hungers: raise the sun" : "") :
+        (fast < PASS_MOST ? "" : field.hungeredAt > field.stirredAt ? ". What is left hungers: raise the sun"
+          : quiet > RESTS ? ". What is left rests: a Schrift moves it" : "") :
         state.speed > 1 && pace < 0.85 * state.speed ? "running at " + Math.round(pace) + "×" : "";
       if (shown !== paceShown) { paceShown = shown; $("pace").textContent = shown; }
     }

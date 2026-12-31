@@ -56,10 +56,20 @@ test("pre-Traagheid v2 saves are refused instead of inventing Echo rates", () =>
   );
 });
 
-test("a malformed v3 Speelgoed save is refused instead of reconstructing open state", () => {
+test("v3 saves, from before a Gevoel could stand in a Veld, are refused instead of guessing who meets whom as one", () => {
+  const saved = JSON.parse(JSON.stringify(Veld.open(makeDeclaration()).save()));
+  saved.version = 3;
+  assert.throws(
+    () => Veld.load(saved, { wetten: [SpeelgoedWet] }),
+    (error) => error.name === "PersistenceError" && /Unknown Surtalogi save format/.test(error.message)
+  );
+});
+
+test("a malformed v4 Speelgoed save is refused instead of reconstructing open state", () => {
   const opened = Veld.open(makeDeclaration()).save();
   for (const damage of [
     (saved) => delete saved.wetten.General.state[0].waarden.I0,
+    (saved) => delete saved.wetten.General.state[0].stands,
     (saved) => delete saved.wetten.General.state[0].spectra.Band.zelfEchoRate,
     (saved) => delete saved.wetten.General.state[3].sides.A.spectra.Band.rate,
     (saved) => {
@@ -69,6 +79,8 @@ test("a malformed v3 Speelgoed save is refused instead of reconstructing open st
     },
     (saved) => delete saved.wetten.General.state[0].spectra.Band.trajectory,
     (saved) => delete saved.wetten.General.state[0].spectra.Band.trajectory.waking,
+    (saved) => delete saved.wetten.General.state[0].spectra.Band.trajectory.since,
+    (saved) => { saved.wetten.General.state[0].spectra.Band.trajectory.state = "Dood"; },
     (saved) => { saved.wetten.General.state[0].spectra.Band.trajectory.gap = null; },
     (saved) => { saved.wetten.General.state[0].spectra.Band.trajectory.pending = {}; }
   ]) {

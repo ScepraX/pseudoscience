@@ -104,6 +104,8 @@ test("missing open values are refused, and only alike Leden at one Plaats are re
   // Structure §VI, From its Medium, and back): two Leden may stand at one.
   const equal = makeDeclaration();
   equal.relaties[1].plaats = { ...equal.relaties[0].plaats };
+  // None aims at another, so none forms again after an ending.
+  for (const relation of equal.relaties) relation.waarden.thetaA = 1e6;
   const shared = Veld.open(equal);
   assert.deepEqual(shared.read("B").plaats, shared.read("A").plaats);
   shared.advanceTo(5);
@@ -383,13 +385,15 @@ test("an unseeded answer halts where no vorming is declared, and an Einde runs",
   // A Relatie held as one Quantum holds it whole until a look of its Zelf
   // at itself carries it across; its Trouw has then come to nothing, and it
   // ends at that Vonk, every Duo it stood in ending with it, its Partner
-  // keeping Rouw. Its Leeg holds it across and its Vervorming here is wide,
-  // so that look comes soon. None aims at another, so none forms or parts.
+  // keeping Rouw. Its Leeg only just holds it across, so that look comes soon,
+  // also where both its Duos have ended before it: one that stands alone
+  // misreads little, and further past its Drempel it holds for thousands of
+  // looks. None aims at another, so none forms or parts.
   const ending = makeDeclaration();
   for (const relation of ending.relaties) relation.waarden.thetaA = 1e6;
   const lone = ending.relaties.find((relation) => relation.naam === "A");
   Object.assign(lone.spectra.Band, {
-    eigen: 0.9, leeg: 0.9, zelfEigen: 0.3, zelfEcho: 0.9, joined: true, trouw: ending.octaven[0].waarden.yq
+    eigen: 0.9, leeg: 0.73, zelfEigen: 0.3, zelfEcho: 0.9, joined: true, trouw: ending.octaven[0].waarden.yq
   });
   lone.waarden.ups = 2;
   const endRecords = [];

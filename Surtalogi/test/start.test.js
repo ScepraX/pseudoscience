@@ -1,13 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
+import { eigenValueAt } from "../src/formulas.js";
 import { Veld } from "../src/veld.js";
 import { SpeelgoedWet } from "../src/wetten/speelgoed.js";
 import { makeDeclaration } from "../test-support/fixtures.js";
 
 const VORMING = {
   y0: 0.4, drempel: 0.5, leeg: 0.3,
-  waarden: { t0: 1, lam0: 3, I0: 0, ups: 0.3, upsR: 0.03, lean: 0.4, gR: 0.5, thetaA: 0.01, etaA: 0.05, thetaPi: 0.01, thetaLambda: 0.12 }
+  waarden: { t0: 1, lam0: 3, I0: 0, ups: 0.3, upsR: 0.03, lean: 0.4, gR: 0.5, thetaA: 0.01, etaA: 0.05, thetaPi: 0.01, thetaLambda: 1e-9 }
 };
 const START = {
   W: 0.3,
@@ -15,7 +16,7 @@ const START = {
   step: 0.02,
   nieuw: {
     drempel: 0.6, leeg: 0.3, trouw: 0.2, zelfEigen: 0.05,
-    waarden: { D: 1, t0: 1, lam0: 3, I0: 0, ups: 0.3, upsR: 0.03, lean: 0.4, gR: 0.5, thetaA: 0.01, etaA: 0.05, thetaPi: 0.01, thetaLambda: 0.12 }
+    waarden: { D: 1, t0: 1, lam0: 3, I0: 0, ups: 0.3, upsR: 0.03, lean: 0.4, gR: 0.5, thetaA: 0.01, etaA: 0.05, thetaPi: 0.01, thetaLambda: 1e-9 }
   }
 };
 
@@ -91,6 +92,41 @@ test("§XI: a newborn is born across, carried by the parent that binds it most, 
   }
   const born = veld.read().relaties[name];
   if (born) assert.equal(born.kind, "Solo");
+});
+
+test("§II.1, The first motion kept: of a newborn nothing is read in a whole before its first signal arrives", () => {
+  const declaration = bearing();
+  const [octaaf] = declaration.octaven;
+  const [a] = declaration.relaties;
+  Object.assign(octaaf.waarden, { kMed: 0, beta: 0 });
+  Object.assign(octaaf.medium, { speed: 1, reach: 1 });
+  // It is born a wide step beyond its parent, seen from the one that reads
+  // them; and their Duo stands well short of its Drempel.
+  octaaf.start.step = 1;
+  octaaf.vorming.drempel = 5;
+  Object.assign(a.waarden, { ups: 1e-12, thetaA: 1e6 });
+  a.plaats = { x: 0, y: 0 };
+  const reader = structuredClone(a);
+  Object.assign(reader, { naam: "R", plaats: { x: 0.5, y: 0 } });
+  Object.assign(reader.waarden, { lam0: 40, thetaPi: 0.01 });
+  Object.assign(reader.spectra.Band, { eigen: 2, drempel: -5, leeg: 1.45, zelfEigen: 0.55, zelfEcho: 2, joined: true });
+  declaration.relaties.push(reader);
+  const { veld, records } = run(declaration, 0);
+  const start = () => records.find((record) => record.kind === "start");
+  while (!start()) veld.advance(0.01);
+  const { moment, what: { newborns: [naam] } } = start();
+  const from = veld.read(naam).plaats;
+  const far = Math.hypot(from.x - 0.5, from.y);
+  assert.ok(far > 1.3);
+  // The two have formed: that comes from the parent, and nothing yet of the other.
+  veld.advanceTo(moment + 0.7);
+  const stateOf = (name) => veld.save().wetten.General.state.find((state) => state.naam === name);
+  const { at, echo } = stateOf("R").read[`A–${naam}`];
+  assert.ok(at >= moment + 0.5 && at < moment + far);
+  const kept = stateOf("A").spectra.Band.history;
+  const motion = kept.findLast(({ t0 }) => t0 <= at - 0.5 + 1e-9);
+  const parent = eigenValueAt(motion, Math.max(at - 0.5, motion.t0));
+  assert.ok(Math.abs(echo.Band - parent) < 1e-9, `it reads ${echo.Band}, its parent stood at ${parent}`);
 });
 
 test("Schrift I §IV.3: where no Solo lives, the Veld turns, and the next opens with its Rouw as Trouw", () => {

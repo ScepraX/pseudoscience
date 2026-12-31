@@ -7,7 +7,7 @@ import { makeDeclaration } from "../test-support/fixtures.js";
 
 const VORMING = {
   y0: 0.4, drempel: 0.5, leeg: 0.3,
-  waarden: { t0: 1, lam0: 3, I0: 0, ups: 0.3, upsR: 0.03, lean: 0.4, gR: 0.5, thetaA: 0.01, etaA: 0.05, thetaPi: 0.01, thetaLambda: 0.12 }
+  waarden: { t0: 1, lam0: 3, I0: 0, ups: 0.3, upsR: 0.03, lean: 0.4, gR: 0.5, thetaA: 0.01, etaA: 0.05, thetaPi: 0.01, thetaLambda: 1e-9 }
 };
 
 // A Medium that keeps its Warmte stretch by stretch, under a God that gives.
@@ -32,19 +32,26 @@ test("§VI, Where it stands: a field opens even, stretch by stretch, and its boo
 });
 
 test("a stretch takes in what the God gives and gives up towards the Godin, settling between them", () => {
-  const records = [];
-  const veld = Veld.open(fielded({ gift: 2, takeUp: 0.5 }), { logger: { record: (record) => records.push(record) } });
-  try {
-    veld.advanceTo(30);
-  } catch (error) {
-    assert.equal(error.code, undefined, error.message);
+  const declaration = fielded({ gift: 2, takeUp: 0.5 });
+  const veld = Veld.open(declaration);
+  // Where no Relatie stands, nothing else moves what a stretch holds.
+  const stretch = (value) => Math.floor((value + 1) / 0.25);
+  const stand = new Set(declaration.relaties.filter(({ plaats }) => plaats)
+    .map(({ plaats }) => `${stretch(plaats.x)},${stretch(plaats.y)}`));
+  for (const moment of [0.5, 4, 30]) {
+    try {
+      veld.advanceTo(moment);
+    } catch (error) {
+      assert.equal(error.code, "UNSUPPORTED_FORMING");
+    }
+    const { field, closure } = veld.read().octaven.General.snapshot;
+    const settles = 4 + (1 - 4) * Math.exp(-0.5 * veld.moment);
+    const empty = field.cells.filter(([key]) => !stand.has(key));
+    assert.equal(empty.length, 64 - 3);
+    for (const [key, warmte] of empty) assert.ok(Math.abs(warmte - settles) < 1e-9, `${key} reads ${warmte}, not ${settles}`);
+    assert.ok(Math.abs(closure) < 1e-9, `closure ${closure}`);
   }
-  const snapshot = veld.read().octaven.General.snapshot;
-  // After many times 1/takeUp, every stretch reads near gift / takeUp.
-  for (const [, warmte] of snapshot.field.cells) assert.ok(Math.abs(warmte - 4) < 0.5, `a stretch reads ${warmte}`);
-  assert.ok(Math.abs(snapshot.closure) < 1e-6, `closure ${snapshot.closure}`);
-  const temperature = veld.read("B").temperature;
-  assert.ok(temperature > 0.5);
+  assert.ok(veld.read("B").temperature > 0.5);
 });
 
 test("a covenant sets how strongly the God gives, while the Veld runs", () => {

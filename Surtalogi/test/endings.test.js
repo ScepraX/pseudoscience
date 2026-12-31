@@ -11,7 +11,7 @@ const VORMING = {
   leeg: 0.3,
   waarden: {
     t0: 1, lam0: 3, I0: 0, ups: 0.3, upsR: 0.03, lean: 0.4, gR: 0.5,
-    thetaA: 0.01, etaA: 0.05, thetaPi: 0.01, thetaLambda: 0.12
+    thetaA: 0.01, etaA: 0.05, thetaPi: 0.01, thetaLambda: 1e-9
   }
 };
 
@@ -239,7 +239,6 @@ test("§XIII, Reïncarnatie: an ended Solo's Zelf-Rouw rests in the Medium, and 
   const declaration = room(["A", "B", "C"], (d) => {
     const a = d.relaties.find((relatie) => relatie.naam === "A");
     a.waarden.ups = 1e-9;
-    a.waarden.thetaLambda = 1e300;
     a.spectra.Band.leeg = 0.1;
     a.spectra.Band.trouw = 0.2;
     a.spectra.Band.zelfEcho = 0.9;

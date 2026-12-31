@@ -550,14 +550,15 @@
       if (x.lw === "near" && (p && BE[p.lw] && n && n.lw === "and" || n && n.lw === "and" && (c = next(ws, i + 1)) && c.lw === "far" ||
         p && p.lw === "and" && (c = prev(ws, i - 1)) && c.lw === "far")) return "a";
       if (x.lw === "inside" && p && p.own) return "n";
-      if (x.lw === "times" && p && !MANY[p.lw] && n && (/^(how|that|the)$/.test(n.lw) || n.lw === "its" && p.k === "t")) return "p";
+      if (x.lw === "times" && !(p && MANY[p.lw]) && n && (/^(how|that|the)$/.test(n.lw) || n.lw === "its" && p && p.k === "t")) return "p";
+      if (x.lw === "times" && p && /^(at|thousand)$/.test(p.lw)) return "n";
       // a Brein opens and lets go
       if (x.lw === "let" && p && p.lw === "and" || x.lw === "open" && n && n.lw === "and" && (c = next(ws, i + 1)) && c.lw === "let") return "v";
       if (x.lw === "light" && p && owns(p) && !(n && (/[nt]/.test(n.k) || n.v && n.v.form === "b"))) return "n";
       // past reach, has left reach
       if (x.lw === "reach" && p && /^(past|left|leaves|or)$/.test(p.lw)) return "n";
       if (/^(four|fif|six|seven|eigh|nin|ten)th$/.test(x.lw)) return n && (thing(n) && !n.v || p && p.lw === "the" && n.v && /[bg]/.test(n.v.form)) ? "a" : "n";
-      if (x.both) return p && (p.lw === "to" || p.lw === "also" && n && /^(it|them)$/.test(n.lw) || AUX[p.lw] || p.lw !== "it" && WHO[p.lw] && object(n) || plural(p) && object(n)) ? "v" : "a";
+      if (x.both) return p && (p.lw === "to" || p.lw === "also" && n && /^(it|them)$/.test(n.lw) || AUX[p.lw] || p.lw !== "it" && WHO[p.lw] && object(n) || plural(p) && !owns(p) && object(n)) ? "v" : "a";
       if (x.k === "n" && !x.own) {
         if (/-/.test(x.lw) && /^[^A-Z]+$/.test(x.w) && thing(n) && !object(n)) return "a";
         if (p && p.lw === "to" && !PRON[x.lw] && !object(x) && n && /^(it|them|him|us|me)$/.test(n.lw)) return "v";
@@ -565,6 +566,8 @@
       if (x.k !== "v" || x.v.form === "x") return x.k;
       f = x.v.form;
       if (/[bs]/.test(f) && DEED[x.v.stem] && x.lw !== "read") return "v";
+      // an edge it holds of its own stands where its Leden stand
+      if (x.lw === "stands" && n && n.lw === "where") return "v";
       if (f !== "g" && p && p.lw === "longer" && (c = prev(ws, i - 1)) && c.lw === "no") return EITHER[x.lw] && n && n.lw === "of" ? "n" : "v";
       if (n && (x.lw === "hands" && n.lw === "and" && !p || f === "b" && p && p.lw === "which" && (BE[n.lw] || p.w !== p.lw))) return "n";
       // a look and a hold, looks and ends: what stands beside it is alike

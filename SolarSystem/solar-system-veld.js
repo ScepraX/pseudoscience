@@ -17,7 +17,9 @@
 //
 // Choices of this page, not of the Speelgoed: how often each course is bent (a
 // fraction of the quickest pairing its body is in, read from the JPL state it
-// opens with) and the values of its Spectrum below.
+// opens with) and the values of its Spectrum below. A Vonk of a body's Zelf
+// moves a twentieth of its Trouw, so each keeps a Zelf that holds: over five
+// years none ended, and 51 or 52 of the 53 passed through Zweven, Dood and Leven.
 
 import { open } from "../Surtalogi/src/index.js";
 import { SpeelgoedWet } from "../Surtalogi/src/wetten/speelgoed.js";
@@ -62,9 +64,9 @@ export function declaration(bodies = BODIES, moment = 0) {
       spectra: [SPECTRUM],
       vervorming: { shape: "normal" },
       waarden: {
-        rho: 0.2, gZ: 0.08, gz: 0.06, kZ: 0.02, kz: 0.03, zeta: 1, alpha: 0.3,
+        rho: 0.05, gZ: 0.08, gz: 0.06, kZ: 0.02, kz: 0.03, zeta: 1, alpha: 0.3,
         Tt: 3, beta: 0.05, kMed: 0.03, ageMed: 120, S0: 0.42, Y0: 2.2,
-        // its Quantum: each body's Trouw holds three hundred of them
+        // its Quantum: each body's Trouw opens at three hundred of them
         yq: 0.001
       },
       medium: {
@@ -98,9 +100,10 @@ export function declaration(bodies = BODIES, moment = 0) {
           gR: 0.5,
           thetaA: 0.05,
           etaA: 0.05,
-          // A high Helling Drempel suppresses trajectory freezes here. A
-          // parity switch is still a real Vonk and changes Tijd by the one Wet.
-          thetaLambda: 1e6,
+          // A Helling is a rate, so its Drempel goes by the body's own pace:
+          // its gap is still where it closes by less than an eighth in a step
+          // of its Tijd.
+          thetaLambda: 0.12 / (ZELF_EVERY * h),
           // Its Waarneming reads no other: nothing of one body reaches
           // another here but its gravity, which this page writes.
           thetaPi: 1

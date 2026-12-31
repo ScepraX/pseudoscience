@@ -11,9 +11,10 @@ The package has two layers:
 1. `Veld` owns the host boundary, declarations, priority schedule, immutable
    record stream, save format, and the Speelgoed event order.
 2. A `Wet` owns the meaning of a particular Octaaf. `SpeelgoedWet` is the
-   bundled implementation of the relational mechanism: Solos, and Relaties of
-   any count of Leden, nested to any depth by one rule. Another project can
-   supply its own `Wet` subclass without changing the Veld core.
+   bundled implementation of the relational mechanism: Solos, Relaties of any
+   count of Leden, nested to any depth by one rule, and holders that feel what
+   they gain and lose, each by its own Gevoel. Another project can supply its
+   own `Wet` subclass without changing the Veld core.
 
 The bundled Wet is not named for, or coupled to, any one page. A project
 provides every exposed open value in its declaration. Choices fixed by this Wet
@@ -35,10 +36,13 @@ tested by identity in [`test/formulas.test.js`](test/formulas.test.js).
 `SpeelgoedWet` computes through these same functions, so an identity test
 checks the formula the Wet runs. Its behaviour through a running Veld is
 checked chapter by chapter in
-[`test/conformance.test.js`](test/conformance.test.js), and that of Relaties
-within Relaties in [`test/nesting.test.js`](test/nesting.test.js). It follows
-the *Formal Structure* as it stood on 30 December 2026, including the rule
-that the first retained motion stands for every moment before it began.
+[`test/conformance.test.js`](test/conformance.test.js), that of Relaties
+within Relaties in [`test/nesting.test.js`](test/nesting.test.js), of the
+trajectories in [`test/trajectories.test.js`](test/trajectories.test.js) and of
+Gevoel in [`test/gevoel.test.js`](test/gevoel.test.js). It follows
+the *Formal Structure* as it stood on 31 December 2026, including the rule
+that the first motion kept stands for all before it, while of one that began
+since the Veld opened nothing is read before its first signal arrives.
 
 | Formal Structure | Surtalogi mechanism |
 |---|---|
@@ -46,7 +50,10 @@ that the first retained motion stands for every moment before it began.
 | §I.1, only what moved is planned again | a crossing re-anchors the crosser, the Relaties it is read in or reads, and those whose Tijd or Warmte moved; a look moves only where the pace of its reader's Tijd moved, keeping its place on its own clock, or where Stilte opens at another moment; one planned on an older motion is stale, and passed over |
 | §I, three event classes and host boundary | `Veld.write`, `Wet.handle`, `Veld.read` |
 | §II, A Relatie of Leden read as one | its Eigen is its Leden's read together, each by its Greep, through every level down to its Solos, each on its own course: `valueOf`, `sideOf`. It moves only as they move, and is read again once after every event, the innermost first; its crossing is solved on that weighted sum of exponentials, `weightedCrossingMoment` and `passingOf`, which rule out whole every stretch that holds none |
-| §II, As a reader across a Medium reads a whole | each arriving Solo is weighted by its share in the whole's Greep and by the Medium's fall on that way; its Eigen, Diepte and distortion are read from that same delayed weight |
+| §II, As a reader across a Medium reads it | each way between a Solo that reads and one that is read weighs by what each holds in its own whole and by the Medium's fall along that way; Eigen, Diepte and Vervorming are read by those same weights, and what reaches of a whole is all that reaches of each. A whole that looks reads so by each of its Leden that reads, answered or not |
+| §II.1, Standing apart | each Solo is read at its own Vertraging; what a whole weighs in a larger one counts for all its Leden at once, by the newest that has arrived from any of them |
+| §II, As one of its own Leden reads it | a Lid reads the rest of its whole, itself left out |
+| §II, Within a holder | what passes between a holder's body and its Gevoel passes by the steps of that holder's own Tijd, as that Tijd ran and runs: δᵢⱼ = δ⁰ / t_K; its inside is their Medium, whose Warmte they trade with. How much of one reaches the other, and how strongly that way shakes a look, is given by those steps too, whatever the Medium outside |
 | §II, Echo, Gewenning and Diepte | `echoStep`, with the retained Echo rate and its Lid's `I0`; `growGewenning`, `growDiepte`; `fadeGewenning` at every look, `fadeDiepte` at every look of a Zelf at itself, the more slowly the greater its Greep |
 | §II, Tijd and Greep | `tijd`, `energyHeld` |
 | §II, Wijk | `marge`, `mediumYield` (L_◌ = 1 − exp(−Δt/(τ_◌·tᵢ)), Δt since the last look of the Zelf at itself), `wijk` |
@@ -58,7 +65,10 @@ that the first retained motion stands for every moment before it began.
 | §V, read Binding versus standing Binding | `pole`, `bindingRead`, `bindingStanding` |
 | §VI, At a Drempel | `crossingMoment`, `weightedCrossingMoment`, `sideOf`: what turns back at a Drempel, or comes to rest on it, stands on the side it came from, and what has no side yet stands short of it |
 | §VI, the Vonk and the supply | `vonkParts`, `learnTrouw`, `bindingEnergie` (each Trouw once); every part booked in the Warmte inside the Relatie that holds its Trouw |
-| §VII, reciprocation trajectories | `gapHelling` and `trajectorySwitch`; gap and Helling at the Relatie's own looks, and the six named switches as `switch` events whose Trouw and Warmte close as Vonken |
+| §VI, Kleur | how many Drempels a reading stands past on each Spectrum, the reader's own and its Leden's at every level |
+| §VI, What the Medium adds | what shakes a look comes together by its squares: the Medium's share along each way, by the temperature where that way is read, and the Waarneming's of the one that looks, once. In a whole that looks each of its Leden brings its own, weighed as it counts in the reading |
+| §VII, reciprocation trajectories | `gapHelling` and `trajectorySwitch`: a Relatie stands on two Drempels of its own, θ_λ on its Helling and parity on its gap, and its two poles there are its trajectory. The looks of one moment step a gap once; a gap that starts at parity reads no Helling; each of the six named switches is a `switch` event that books its Vonk for each Drempel it crosses, and one its Warmte cannot pay waits |
+| §VIII, Gevoel and Aandacht | who feels a part, whose doing it was and by which Kleur it is known, felt = π·ν(π) beyond what the Gevoel is used to of that cause, a Vertraging through its holder late; `vonkParts` of the crossing the Wijk will bring, for Angst and Liefde |
 | §XIII, Rouw and Reïncarnatie | Rouw keeps Echo, rate and signal apart; an ended Solo's Zelf-Rouw retains its ending Eigen `x_R` separately from its self-Echo `E_R` and binds by the Warmte share |
 | §XVII, records and refusals | `RecordBus`, `madeBy` provenance, `OpeningRefusedError`, `HostRefusalError` |
 | §XVIII–XIX, exactness and bounded retained work | step-invariance, persistence and bounded-history tests |
@@ -256,6 +266,93 @@ Tijd, and a declaration that names `Lm` is refused. `thetaA` must be above
 zero, since a held Zin's pull never reaches zero and could never fade below a
 Drempel of zero.
 
+## Gevoel: a holder that feels
+
+A Relatie that feels is declared as the Duo of its body, a Solo, and its
+Gevoel. Outsiders meet that holder as one, where its body stands; its body and
+its Gevoel relate within it alone, and no name but the holder's is used from
+outside. An opening that gives a holder a second Gevoel is refused with
+`SECOND_GEVOEL`, one whose Gevoel no holder holds with `UNHELD_GEVOEL`, and one
+that names from outside what stands within a holder with `WITHIN_HOLDER`:
+
+```js
+{ naam: "Ada·body", kind: "Solo", octaaf: "Example", leden: [],
+  plaats: { x: 0, y: 0 }, waarden: lid, spectra: { /* as every Solo's */ } },
+{ naam: "Ada·Gevoel", kind: "Gevoel", octaaf: "Example", leden: [],
+  waarden: lid, spectra: { /* as every Solo's; it stands where the body stands */ } },
+{ naam: "Ada", kind: "Duo", octaaf: "Example", leden: ["Ada·body", "Ada·Gevoel"],
+  waarden: {
+    ...duoValues,
+    delta0: 0.5,   // the Vertraging between the two, in steps of Ada's own Tijd
+    pi0: 0.6,      // how much of the one reaches the other
+    g: 0.25        // the share of Warmte each trades with Ada's inside at a crossing
+  },
+  spectra: { /* as every Duo's */ } }
+```
+
+Its Gevoel registers, a Vertraging through its holder later, every part of its
+holder's own Vonken; of a Partner's crossing or ending, once its holder has read
+it, the part in what the two hold together; and what every whole its holder
+stands across in crosses, wears, switches and ends. It registers each part once,
+moves nothing by it but its own Eigen, and grows used to it, cause by cause, on
+each Spectrum and each way a part goes. A cause it knows by the Kleur its holder
+reads it in, so a stranger read alike is no stranger to it. At each look of its
+holder's Zelf it registers ahead what its Wijk will bring.
+
+The `look` entry of a Gevoel lists what that look registered:
+
+```js
+veld.onRecord((record) => {
+  for (const { felt, cause, binding, energie, ahead, silent } of record.what.felt ?? []) {
+    // felt > 0: a Realisatie, or ahead of its crossing a Liefde.
+    // felt < 0: a Schok, or ahead of it an Angst; silent, a watcher's aim let go.
+    // energie: that part as the Vonk booked it, in the Relatie `binding`,
+    // laid to `cause`. Ahead or silent, it booked nothing.
+  }
+}, "look");
+```
+
+Its `what.at` is `null` where that look read no one beside. A holder's own
+`crossing` and `vonk` entries name the `cause` that carried it across.
+
+| Read | Of | What it is |
+|---|---|---|
+| `body`, `gevoel` | a holder | the names of its two Leden |
+| `onItsWay` | a holder | each part on its way to its Gevoel, with the moment `at` which it arrives |
+| `spectra[C].eigen` | a Gevoel | where its mood stands: a Realisatie lifts it, a Schok lowers it, and Stilte's Trek draws it back |
+| `knows`, `lost` | a Gevoel | each cause it knows, by its last reading and its way, with what it is used to of it; and its Rouw of those that ended |
+| `within` | a body, a Gevoel | the holder it stands in |
+| `held` | every Relatie of Leden | whom it holds most, one Lid or those it holds in a bond read as one; several where the reading can fall to each |
+| `aandacht[C]` | every Relatie, where the Octaaf declares it | `{ attention, gain }`: the Trek of the aims at it, as it last read them, and g |
+
+Where an Octaaf declares `aandacht: { theta, gain }`, what is registered of one
+grows by g = 1 + gain · (𝒜 − theta) while the Aandacht on it stands past theta.
+Where its `start.nieuw` names a `body` and a `gevoel`, each as `nieuw` itself is
+written, every newborn is born a holder: `nieuw` is then the holder's own, with
+`delta0`, `pi0` and `g` and without a `D`.
+
+Three values decide whether such a Veld lives:
+
+- **Where the two rest.** A holder's Eigen is its Leden's read together, so a
+  Partner that crosses carries it only as far as its Gevoel feels that. Where
+  body and Gevoel rest far past its Drempel or far short of it, no feeling
+  carries it across, and the Veld stands still.
+- **Their `thetaA`.** Each holds an aim at the other only while its pull passes
+  it. Where both let go, the holder parts as every Duo does.
+- **The gain of Aandacht.** A whole watches with the Trek of all its Leden, so in
+  a Veld of large wholes a small gain is felt much.
+
+[`test-support/holders.js`](test-support/holders.js) opens a Veld of twelve
+holders that lives, and a page can start from its values. Its bodies hold
+themselves deep and misread little, its Gevoelens hold lightly and misread much,
+and both rest where what their holder holds of itself lifts them to about its
+Drempel: there a Realisatie carries it across, and a Schok back. In seven such
+Velden, run for half an hour each, something crossed, formed, bore or ended 1.2
+times a second, their Gevoelens registered 5 parts a second, and the longest
+stretch in which nothing crossed, formed or ended was 105 seconds. Up to 39
+holders stood at once, and one Veld died out after 29 minutes. Run for four minutes at 60 frames a second and read at
+each, a frame took 1 to 2 ms, and under 8 in 99 of 100.
+
 ## When a look comes
 
 A Relatie looks only where Stilte stands open, at one from whom something new
@@ -279,9 +376,11 @@ where something new of it has reached it. It takes no look by that, so none of
 its Gewenning fades and its Zin reads nothing again. So a quiet Veld runs
 little but the looks each Zelf takes at itself.
 
-A Relatie of Leden looks and is looked at as one. It reads by those of its
-Solos that answer the one it reads, each by its weight in the whole and across
-its own Vertraging, and its look closes their own Echoes of that one as well.
+A Relatie of Leden looks and is looked at as one. It reads by each of its Solos
+that reads, answered or not, by what that Solo weighs in the whole and by how
+much arrives at it, each across its own Vertraging. So its reading leaps nowhere
+as one of them goes, and many together are shaken less than one alone. Its look
+closes their own Echoes of that one as well.
 From outside it is met as one, and none of its Leden is met beside it, save by
 a reader that holds a Relatie with that Lid, or belongs with it to a Relatie of
 them both.
@@ -337,7 +436,11 @@ return the same frozen model without rebuilding it; advancing to a new moment
 or taking an event invalidates that model. A Plaats read is therefore both
 consistent and cheap for an animation that asks several times for the same
 moment. Of each Relatie it gives its `leden`, the Relaties it is a Lid of as
-`lidVan`, and every Solo within it, through every level, as `solos`.
+`lidVan`, and every Solo within it, through every level, as `solos`. On each
+Spectrum it gives what its Eigen waits on at its Drempel as `wait` and what its
+Zelf waits on at its own as `zelfWait`: `"hunger"` for Warmte, `"balans"` where
+its Binding would not hold it past there, and `null` where it does not wait.
+`hungers` tells whether anything of it there waits for Warmte.
 
 An entry no listener or logger reads is numbered and handed to no one, so a
 Veld that runs many events unobserved spends nothing on its records.
@@ -429,12 +532,11 @@ const restored = load(
 
 `load` resolves a saved Wet by its stable `Wet.id`. This makes persistence
 explicit and lets applications register their own Wetten. Saves currently use
-`surtalogi.veld` version 3. Versions 1 and 2 are refused rather than guessed:
-they lack `thetaLambda`, retained Echo rates and the separate Zelf-Rouw signal
-introduced for trajectories, Traagheid and Reïncarnatie, and an Instantie's open
-quantities cannot be inferred faithfully.
-A save from before 27 December 2026 is also refused: its Relaties held other
-state.
+`surtalogi.veld` version 4. Older ones are refused rather than guessed: versions
+1 and 2 lack `thetaLambda`, retained Echo rates and the separate Zelf-Rouw
+signal of trajectories, Traagheid and Reïncarnatie, which are an Instantie's open
+quantities; version 3 does not say who is met as one, and kept what a Relatie of
+Leden reads by its own Drempel alone.
 
 ## Vervorming: no Veld is made to repeat
 
@@ -528,8 +630,10 @@ The bundled Wet implements the explicitly supported formal core:
 - reciprocation trajectories on each Spectrum: a gap sampled at its looks and
   its Helling over the stretch since its last step, with Zweven, Leven and Dood
   entered through the six named switches, each a recorded Vonk;
-- what a form keeps of Vreemdelingen, one reading for each Kleur its own
-  Drempels read them in;
+- Gevoel, and with it Aandacht, Held, and Angst and Liefde by the Wijk (Gevoel: a
+  holder that feels, above);
+- what a form keeps of Vreemdelingen, one reading for each Kleur its Drempels
+  read them in, its own and its Leden's;
 - read Binding versus standing Binding, and a crossing only where that Binding
   stands past the Drempel before its Vonk and with it taken; where it does not,
   the Eigen waits there until an event moves that Binding;
@@ -558,9 +662,10 @@ The bundled Wet implements the explicitly supported formal core:
 - Energie with each Trouw once, Vonken booked part by part in the Warmte
   inside each Relatie, hunger per Relatie, and a Telraam that closes for
   every Relatie and for the Veld;
-- bounded exact motion history, with the oldest retained motion standing at
-  its opening value for every moment before it began, and a Vervorming given
-  by chance to each look;
+- bounded exact motion history, with the oldest motion kept standing at its
+  opening value for every moment before it, save of one that began since the
+  Veld opened, of which nothing is read before its first signal arrives; and a
+  Vervorming given by chance to each look;
 - complete saves of what the Veld holds, continued by chance.
 
 ### Forming, endings and Rouw
@@ -618,7 +723,9 @@ Relaties form and end while a Veld runs, as *Formal Structure* writes them:
   signals arrive, a Vertraging after the ending, it settles towards them, and
   from then its signal moves by its keeper's `upsR` alone. At every other look
   it waits. Rouwen read alike are kept as one. Rouw leans its keeper's Zelf and
-  adds to its Diepte, and is never let go.
+  adds to its Diepte, and is never let go. A Gevoel keeps a Rouw of each cause
+  that ended, from the moment the last that one had set off reaches it: what it
+  knew that cause by and is used to of it.
 - **Zelf-Rouw** (Reïncarnatie). An ended Solo leaves its reading of itself, on
   every Spectrum and at its Zelf's Trouw, resting in the Medium's Warmte, one of
   each sign. A Relatie that forms binds of it the share of that Warmte it takes
@@ -638,8 +745,10 @@ Relaties form and end while a Veld runs, as *Formal Structure* writes them:
   out at their Duo's first crossing, or as that Duo or that parent ends. Each
   parent reads no pole of it until a look of its own reads it. Its parents are
   the Leden of the Relatie that bore it, or the Solo that did, and it joins the
-  Relatie of all of them, as any newcomer does. One simplification: a newborn
-  stands `step` from its carrier rather than within it.
+  Relatie of all of them, as any newcomer does. It is named by the one it stands
+  with and the count of births in the Veld: `E7` beside `E`, `E2` or `E2·body`.
+  One simplification: a newborn stands `step` from its carrier rather than within
+  it.
 
   ```js
   start: {
@@ -674,11 +783,14 @@ summarises the implemented differences; these are the exact boundaries.
 | Refused | Meetings and unions can cross Octaven | A Relatie holding a Lid from another Octaaf is refused with `CROSS_OCTAAF_RELATIE`; independent Octaven may run beside one another. |
 | Refused | Kringen hold a Relatie apart on Medium axes | `kringen` is unsupported; no Medium lays one. |
 | Refused | A covenant may change topology | Covenant changes are unsupported unless a custom Wet implements `covenant`. |
-| Refused | Gevoel, Aandacht, Brein, Masker and Voorspelling run as nested Relaties | These faculties are unsupported, so predictions do not suppress or anticipate looks. |
+| Refused | Brein, Masker and Voorspelling run as nested Relaties, and a Relatie rests | These are unsupported, so predictions do not suppress or anticipate looks, Angst and Liefde come by the Wijk alone, and nothing is woven in at a rest. |
+| Refused | A Gevoel can hold Leden of its own, and stand beside a body of many | It is read as one and stands beside one body, a Solo; any other is refused with `UNSUPPORTED_GEVOEL`. |
+| Simplified | Within a holder every rule runs as outside it | Nothing within a holder bears, and its Vertraging and what of one reaches the other are one value for both ways and every Spectrum. |
+| Simplified | θ_𝒜 and g are held by the watchers of each Relatie together | They are one value for the Octaaf, and g rises linearly past θ_𝒜. |
 | Simplified | A look serves all Vreemdelingen and Rouwen read alike as one | Each Vreemdeling is read separately; kept Vreemdeling state is not gathered into a Rouw by a matching read. |
 | Simplified | Newness is judged after colour, Vervorming and a carried Voorspelling | Newness is judged on the arriving Eigen before colour and Vervorming; without Voorspelling, every such change is new. |
 | Simplified | Medium axes can carry direction-, distance- and Spectrum-specific delay and state | This Wet uses one symmetric Euclidean distance and one scalar speed for every Spectrum. Plaats holds no aim, Echo or Gewenning, and a standing edge draws no later look. |
-| Simplified | A Relatie of Leden and each Solo take the looks and Echoes the formal rule assigns | A whole closes the Echoes of its Solos at each Solo's Tijd; when it loses one, the Solos' own readings continue by their Kleur and fade at their looks. |
+| Simplified | A Relatie of Leden and each Solo take the looks and Echoes the formal rule assigns | A whole closes the Echoes of its Solos at each Solo's Tijd; when it loses one, the Solos' own readings continue by their Kleur and fade at their looks. Where a Lid looks at the others of its whole, none of them answers. |
 | Simplified | Every ended Relatie leaves Zelf-Rouw where its Warmte goes | Only an ended Solo leaves Zelf-Rouw. Ended Relaties of Leden leave Partner Rouw but no own Zelf-Rouw; Warmte provenance is aggregated by sign, not kept per ending. |
 | Simplified | A Veld's next opening retains every Zelf-Rouw and all ending Warmte | Turning carries only the net retained Solo Zelf-Rouw as Trouw. Individual Rouw state and resting Warmte do not cross. |
 | Simplified | A course is bounded by the Veld, not by the Medium's signal speed, and can outrun a signal | A koers is refused at or above the Medium's one speed, so no Lid outruns a signal or reads one backwards. |
@@ -713,7 +825,13 @@ Run the package checks from `Surtalogi/` with:
 ```text
 npm test
 npm run check
+npm run repeat
 ```
+
+Every Veld runs by chance, so one pass says little: `npm run repeat` runs each
+test by itself, over and over, and says how often it failed. All of them take 90
+seconds on a machine of 16 threads; `npm run repeat -- 30 Gevoel` gives thirty
+seconds to each test named so. It needs Node 22.15 or later.
 
 The tests use only `node:test` and `node:assert/strict`, so they also run as
 ES modules in a browser that maps those two names to small stand-ins through

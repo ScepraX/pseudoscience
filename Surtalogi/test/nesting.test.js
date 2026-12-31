@@ -3,8 +3,9 @@ import assert from "node:assert/strict";
 
 import { Veld } from "../src/veld.js";
 import { OpeningRefusedError } from "../src/errors.js";
+import { eigenValueAt } from "../src/formulas.js";
 import { SpeelgoedWet } from "../src/wetten/speelgoed.js";
-import { makeDeclaration } from "../test-support/fixtures.js";
+import { makeDeclaration, shaken } from "../test-support/fixtures.js";
 
 // Relaties of three and more, and Relaties of Relaties, as Formal Structure
 // §II (A Relatie of Leden read as one), §III (How a Relatie of Leden forms),
@@ -38,7 +39,7 @@ function room({ solos = ["A", "B", "C", "D"], wholes = [], start = false, edit =
     ...solos.map(lid),
     ...wholes.map(([naam, leden], k) => whole(naam, leden, k))
   ];
-  const values = { t0: 0.8, lam0: 3, I0: 0, ups: 0.01, upsR: 0.03, lean: 0.4, gR: 0.5, thetaA: 0.05, etaA: 0.02, thetaPi: 0.3, thetaLambda: 0.12 };
+  const values = { t0: 0.8, lam0: 3, I0: 0, ups: 0.01, upsR: 0.03, lean: 0.4, gR: 0.5, thetaA: 0.05, etaA: 0.02, thetaPi: 0.3, thetaLambda: 1e-9 };
   octaaf.vorming = { y0: 0.4, drempel: 0.4, leeg: 0.3, waarden: values };
   octaaf.medium.outside = 400;
   if (start) {
@@ -146,7 +147,7 @@ test("§VIII.2: from outside a bound Relatie is looked at as one, and none of it
   assert.equal(veld.read("D").spectra.Band.zin, "ABC");
 });
 
-test("§II: an outside look weighs each Solo of a whole by what reaches it", () => {
+test("§II: a look at a whole takes in all that reaches of each Solo in it, each weighed by that", () => {
   const declaration = room({
     solos: ["A", "B", "C"],
     wholes: [["AB", ["A", "B"]]],
@@ -176,13 +177,191 @@ test("§II: an outside look weighs each Solo of a whole by what reaches it", () 
   const reader = veld.save().wetten.General.state.find(({ naam }) => naam === "C");
   const nearWeight = 0.6 * Math.exp(-0.1);
   const farWeight = 0.4 * Math.exp(-10);
-  const reach = nearWeight + farWeight;
-  const depth = farWeight * 100 / reach;
-  const eigen = (nearWeight * 0.1 + farWeight * 0.9) / reach -
+  const whole = nearWeight + farWeight;
+  const depth = farWeight * 100 / whole;
+  const eigen = (nearWeight * 0.1 + farWeight * 0.9) / whole -
     declaration.octaven[0].waarden.beta * depth;
   assert.ok(reader.read.AB, "C must read AB as one");
-  near(reader.read.AB.reach.Band, reach);
+  near(reader.read.AB.reach.Band, Math.exp(-0.1) + Math.exp(-10));
   near(reader.read.AB.echo.Band, eigen, 1e-10);
+});
+
+// Solos that hold themselves across and still, so that what one reads of
+// others is told by where they stand. Each reads itself a little short, so its
+// gap closes: at parity, under a Vervorming this small, it would now and then
+// come out alike twice, to the last digit, and so stand still and freeze.
+function still(d, all, eigens, trouw = {}) {
+  Object.assign(d.octaven[0].waarden, { kMed: 0, beta: 0 });
+  Object.assign(d.octaven[0].medium, { reach: 1, speed: 1 });
+  const holds = (naam) => trouw[naam] ?? 0.3;
+  for (const relatie of Object.values(all)) {
+    Object.assign(relatie.waarden, { ups: 1e-12, thetaA: 1e6, thetaPi: 0.1 });
+    const y = holds(relatie.naam);
+    Object.assign(relatie.spectra.Band, { drempel: -5, trouw: y, zelfEigen: y, zelfEcho: 0.5 });
+    if (relatie.leden.length > 0) continue;
+    // Its Binding holds it where it stands: its Leeg, its Zelf and its Duos.
+    const eigen = eigens[relatie.naam];
+    const duos = Object.values(all).filter(({ leden }) => leden.length === 2 && leden.includes(relatie.naam));
+    const leeg = duos.reduce((left, duo) => left - holds(duo.naam), eigen - y);
+    Object.assign(relatie.spectra.Band, { eigen, leeg, zelfEcho: eigen - 0.1 });
+  }
+}
+const readOf = (veld, reader, other) =>
+  veld.save().wetten.General.state.find(({ naam }) => naam === reader).read[other];
+// Where a Solo stood at a moment, on the course it kept.
+function stoodAt(veld, solo, moment) {
+  const { history } = veld.save().wetten.General.state.find(({ naam }) => naam === solo).spectra.Band;
+  const motion = history.findLast(({ t0 }) => t0 <= moment + 1e-9) ?? history[0];
+  return eigenValueAt(motion, Math.max(moment, motion.t0));
+}
+
+test("§II: many Leden, each past a reader's reach alone and all within it together, are read", () => {
+  for (const count of [1, 3, 5]) {
+    const leden = ["A", "B", "C", "D", "E"].slice(0, count);
+    const whole = leden.join("");
+    const { veld } = run(room({
+      solos: [...leden, "F"],
+      wholes: count > 1 ? [[whole, leden]] : [],
+      edit: (d, all) => {
+        still(d, all, { A: 0.7, B: 0.8, C: 0.9, D: 1, E: 1.1, F: 0.5 });
+        // Of each, 0.06 reaches F, whose Waarneming begins at 0.1.
+        const far = -Math.log(0.06);
+        leden.forEach((naam, k) => { all[naam].plaats = { x: far * Math.cos(k * 0.01), y: far * Math.sin(k * 0.01) }; });
+        all.F.plaats = { x: 0, y: 0 };
+      }
+    }), 8);
+    const read = readOf(veld, "F", whole);
+    assert.equal(Boolean(read?.within), count > 1);
+    if (count > 1) near(read.reach.Band, count * 0.06, 1e-12);
+  }
+});
+
+test("§II: of a Duo one of which goes ever further, a reader beside the other comes to read that one alone", () => {
+  let last = null;
+  for (const far of [0.5, 1, 2, 4, 8, 40, 744, 800, 1e6]) {
+    const { veld } = run(room({
+      solos: ["A", "B", "C"],
+      wholes: [["AB", ["A", "B"]]],
+      edit: (d, all) => {
+        still(d, all, { A: 0.2, B: 1, C: 0.5 });
+        d.octaven[0].medium.speed = 1e7;
+        all.A.plaats = { x: 0.1, y: 0 };
+        all.B.plaats = { x: 0.1 + far, y: 0 };
+        all.C.plaats = { x: 0, y: 0 };
+      }
+    }), 4);
+    const falls = Math.exp(-far);
+    const { echo, reach } = readOf(veld, "C", "AB");
+    near(echo.Band, (0.2 + 1 * falls) / (1 + falls), 1e-9);
+    near(reach.Band, Math.exp(-0.1) * (1 + falls), 1e-12);
+    if (last !== null) assert.ok(echo.Band <= last + 1e-9);
+    last = echo.Band;
+    // Nor does its going end the Duo.
+    assert.deepEqual(["A", "B", "AB"].map((naam) => veld.read(naam).state), ["live", "live", "live"]);
+    assert.ok(Number.isFinite(veld.read("AB").spectra.Band.eigen));
+  }
+});
+
+// The Leden of a whole at the places given, and C at the middle, moving on
+// slowly, that the whole reads as one. Of each reading: what stood there, and
+// what shook it.
+function together(places, { ups = 0.02, own = 0.05, kMed = 0, thetaA = 0.05 } = {}) {
+  const leden = ["A", "B", "D", "E", "F"].slice(0, places.length);
+  const whole = leden.join("");
+  const { veld } = shaken(() => run(room({
+    solos: [...leden, "C"],
+    wholes: [[whole, leden]],
+    edit: (d, all) => {
+      still(d, all, { A: 0.5, B: 0.5, D: 0.5, E: 0.5, F: 0.5, C: 0.2 });
+      Object.assign(d.octaven[0].waarden, { kMed, gZ: 1e-12, gz: 1e-12 });
+      leden.forEach((naam, k) => {
+        all[naam].plaats = { x: places[k][0], y: places[k][1] };
+        Object.assign(all[naam].waarden, { D: 1, thetaA, ups });
+      });
+      Object.assign(all[whole].waarden, { ups: own, thetaPi: 0.01 });
+      all.C.plaats = { x: 0, y: 0 };
+      all.C.spectra.Band.leeg += 1;
+    }
+  }), 12));
+  const { at, echo } = readOf(veld, whole, "C");
+  // Each reads C as it stood when that left it.
+  return { echo: echo.Band, stood: (delay) => stoodAt(veld, "C", at - delay), warm: veld.read("C").temperature };
+}
+
+test("§II.1, A whole is read by what reaches of each in it: one that looks reads so too, and leaps nowhere", () => {
+  // One of the two ever further from the one they look at: past where it
+  // answers it, and past where any of it arrives.
+  for (const far of [0.2, 1, 2, 2.9, 3, 3.1, 5, 20, 800]) {
+    const { echo, stood } = together([[0.2, 0], [far, 0]]);
+    const reaches = Math.exp(0.2 - far);
+    const [near1, far1] = [1 / (1 + reaches), reaches / (1 + reaches)];
+    const reads = near1 * stood(0.2) + (far1 > 0 ? far1 * stood(far) : 0);
+    near(echo - reads, Math.hypot(0.05, near1 * 0.02, far1 * 0.02), 1e-9);
+  }
+});
+
+test("§VI, What the Medium adds: what shakes many that look as one falls as the root of their count, and what they make up together adds stays", () => {
+  for (const count of [2, 3, 5]) {
+    // Round the one they look at, each nearer to it than to one another.
+    const round = Array.from({ length: count }, (_, k) => [0.5 * Math.cos(2 * Math.PI * k / count), 0.5 * Math.sin(2 * Math.PI * k / count)]);
+    for (const kMed of [0, 0.002]) {
+      const { echo, stood, warm } = together(round, { kMed, thetaA: 0.58 });
+      const each = Math.hypot(0.02, kMed * warm * Math.sqrt(0.5));
+      near(echo - stood(0.5), Math.hypot(0.05, each / Math.sqrt(count)), 1e-9);
+    }
+  }
+});
+
+test("§II.1, Standing apart: a whole weighs in a larger one by one weight for all its Leden, the newest that has arrived from any of them", () => {
+  const { veld, of } = run(room({
+    solos: ["A", "B", "C", "D"],
+    wholes: [["AB", ["A", "B"]], ["AB-C", ["AB", "C"]]],
+    edit: (d, all) => {
+      still(d, all, { A: 0.5, B: 0.4, C: 0.3, D: 2 });
+      ["A", "B", "C", "D"].forEach((naam, k) => { all[naam].plaats = { x: [0.2, 2, 0.3, 0][k], y: 0 }; });
+      // The Duo stands short of its Drempel, and its own crossing moves its Trouw.
+      Object.assign(all.AB.spectra.Band, { drempel: 1, leeg: 2, joined: false });
+      // D tells what comes of A's leap apart from all before it.
+      all.D.spectra.Band.drempel = 1;
+    }
+  }), 4);
+  const shares = () => {
+    const [a, b, ab, c] = ["A", "B", "AB", "C"].map((naam) => veld.read(naam).greep);
+    return { A: a / (a + b), B: b / (a + b), AB: ab / (ab + c), C: c / (ab + c) };
+  };
+  const before = shares();
+  veld.write({ relatie: "A", spectrum: "Band", value: 3 });
+  veld.advance(0.01);
+  const after = shares();
+  assert.equal(of("vonk").filter(({ relatie, what }) => relatie === "AB" && what.which === "motion").length, 1);
+  assert.ok(after.AB > before.AB + 0.03, `${before.AB} to ${after.AB}`);
+  // A's leap has reached D, and B's side of the same crossing has not.
+  veld.advanceTo(4.25);
+  const { at, echo } = readOf(veld, "D", "AB-C");
+  assert.ok(at > 4.2 - 1e-9 && at < 4.25, `it looked at ${at}`);
+  const ways = [["A", 0.2, after.AB * after.A], ["B", 2, after.AB * before.B], ["C", 0.3, before.C]]
+    .map(([naam, far, weighs]) => [weighs * Math.exp(-far), stoodAt(veld, naam, at - far)]);
+  const whole = ways.reduce((sum, [weight]) => sum + weight, 0);
+  near(echo.Band, ways.reduce((sum, [weight, eigen]) => sum + weight * eigen, 0) / whole, 1e-6);
+});
+
+test("§II, As one of its own Leden reads it: a Lid reads the rest of its whole, itself left out", () => {
+  const { veld } = run(room({
+    solos: ["A", "B", "C"],
+    wholes: [["ABC", ["A", "B", "C"]]],
+    edit: (d, all) => {
+      still(d, all, { A: 0.4, B: 0.9, C: 1.4 }, { C: 0.6 });
+      all.A.plaats = { x: 0, y: 0 };
+      all.B.plaats = { x: 0.2, y: 0 };
+      all.C.plaats = { x: 0, y: 0.7 };
+    }
+  }), 4);
+  const { echo, reach } = readOf(veld, "A", "ABC");
+  const [b, c] = [Math.exp(-0.2), Math.exp(-0.7)];
+  const { B, C } = veld.read().relaties;
+  near(reach.Band, b + c, 1e-12);
+  assert.ok(C.greep > B.greep);
+  near(echo.Band, (b * B.greep * 0.9 + c * C.greep * 1.4) / (b * B.greep + c * C.greep), 1e-9);
 });
 
 test("§VIII.2: a whole whose Lid is set down elsewhere is read as one all the while", () => {
@@ -315,7 +494,6 @@ test("§VI, The supply: a whole whose Winst its Warmte cannot pay waits at its D
       Object.assign(all.AB.spectra.Band, { drempel: 0.6, zelfEigen: 1, zelfEcho: 1 });
       all.AB.spectra.Band.zijden.A.echo = 0.2;
       all.AB.spectra.Band.zijden.B.echo = 0.2;
-      all["AB-C"].waarden.thetaLambda = 1e300;
       Object.assign(all["AB-C"].spectra.Band, { drempel: 5, zelfEcho: 0.2, joined: false });
       d.octaven[0].medium.outside = 0;
     }
@@ -339,7 +517,8 @@ test("a Veld nests, bears and ends for a while with every book closed, and saves
       edit: (d) => {
         Object.assign(d.octaven[0].medium, { warmte: 1, outside: 12 });
         d.octaven[0].start.thetaNew = 0.3;
-        for (const relatie of d.relaties) relatie.waarden.ups = 0.2;
+        // Their trajectories run too: some gaps freeze, thaw and pass parity.
+        for (const relatie of d.relaties) Object.assign(relatie.waarden, { ups: 0.2, thetaLambda: 0.1 });
       }
     }));
     for (let moment = 1; moment <= 8; moment += 1) {

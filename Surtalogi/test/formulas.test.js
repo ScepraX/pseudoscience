@@ -103,27 +103,45 @@ test("Tijd, Marge and Wijk retain both poles and remain finite", () => {
 });
 
 test("§VII: the six reciprocation switches read gap and Helling past their Marge", () => {
-  const base = {
-    previousGap: 0.8,
-    currentGap: -0.8,
-    helling: 1,
-    previousHelling: 1,
-    keptSide: 1,
-    frozenGap: 0.8,
-    elapsed: 1,
-    thetaLambda: 0.1,
-    trouw: 0.4
-  };
+  // Half its Trouw is its Marge, 0.2; the side it kept is above parity.
+  const read = (change) => trajectorySwitch({
+    state: "Zweven", previousGap: 0.8, currentGap: 0.7, helling: 1, keptSide: 1,
+    frozenGap: 0.8, thetaLambda: 0.1, trouw: 0.4, ...change
+  })?.name ?? null;
   assert.equal(gapHelling(0.8, -0.8, 1), 2);
-  assert.equal(trajectorySwitch({ ...base, state: "Zweven" }).name, "Ontwaking");
-  assert.equal(trajectorySwitch({ ...base, currentGap: 0.1, state: "Zweven" }), null);
-  assert.equal(trajectorySwitch({ ...base, state: "Zweven", currentGap: 0.5, helling: 0.01 }).name, "Verstijving");
-  assert.equal(trajectorySwitch({ ...base, state: "Dood", currentGap: 1.2, helling: 1, previousHelling: 0.01, awakened: true }).name, "Ontdooiing");
-  assert.equal(trajectorySwitch({ ...base, state: "Dood", previousHelling: 0.01, awakened: true }).name, "Herrijzenis");
-  assert.equal(trajectorySwitch({ ...base, state: "Leven", previousGap: -0.4, currentGap: -0.8, keptSide: -1 }).name, "Bezinking");
-  assert.equal(trajectorySwitch({ ...base, state: "Leven", helling: 0.01 }).name, "Verkwisting");
-  assert.equal(trajectorySwitch({ ...base, state: "Zweven", currentGap: -0.1 }), null);
-  assert.equal(trajectorySwitch({ ...base, state: "Zweven", currentGap: 0.5, helling: 0.01, previousHelling: 0 }), null);
+  assert.equal(gapHelling(-0.5, -0.25, 2), 0.25);
+  assert.equal(gapHelling(0, 0.3, 1), null, "a step that starts at parity reads none");
+
+  assert.equal(read({}), null);
+  assert.equal(read({ currentGap: -0.3 }), "Ontwaking");
+  assert.equal(read({ currentGap: -0.1 }), null, "it only trembles across parity");
+  assert.equal(read({ currentGap: 0.3, keptSide: -1 }), "Ontwaking");
+  assert.equal(read({ helling: -0.01 }), "Verstijving");
+  assert.equal(read({ currentGap: 0.1, helling: 0.01 }), "Verstijving", "no Marge holds it from freezing");
+  assert.equal(read({ helling: null }), null);
+
+  assert.equal(read({ state: "Dood", currentGap: 1.2 }), "Ontdooiing");
+  assert.equal(read({ state: "Dood", currentGap: -0.1 }), "Ontdooiing");
+  assert.equal(read({ state: "Dood", currentGap: -0.3 }), "Herrijzenis");
+  assert.equal(read({ state: "Dood", currentGap: 0.65 }), null, "within its Marge of where it froze");
+  assert.equal(read({ state: "Dood", currentGap: 1.2, helling: 0.01 }), null);
+  assert.equal(read({ state: "Dood", currentGap: 1.2, helling: null }), null);
+
+  const across = { state: "Leven", keptSide: -1, previousGap: -0.4 };
+  assert.equal(read({ ...across, currentGap: -0.8 }), "Bezinking");
+  assert.equal(read({ ...across, currentGap: -0.3 }), null);
+  assert.equal(read({ ...across, currentGap: 0.8 }), null);
+  assert.equal(read({ ...across, currentGap: -0.8, helling: 0.01 }), "Verkwisting");
+  assert.deepEqual(
+    ["Ontwaking", "Verkwisting"].map((name) => {
+      const { direction, thresholds } = trajectorySwitch({
+        state: name === "Ontwaking" ? "Zweven" : "Leven", previousGap: 0.8, currentGap: -0.8,
+        helling: name === "Ontwaking" ? 2 : 0, keptSide: 1, thetaLambda: 0.1, trouw: 0.4
+      });
+      return [direction, thresholds];
+    }),
+    [[1, 1], [-1, 2]]
+  );
 });
 
 test("a Duo crossing is solved from the weighted sum of its Leden", () => {
